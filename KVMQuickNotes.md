@@ -259,6 +259,8 @@
 * http://blog.scottlowe.org/2013/11/27/linux-containers-via-lxc-and-libvirt/
 * https://help.ubuntu.com/lts/serverguide/lxc.html
 * https://libvirt.org/drvlxc.html
+* https://libvirt.org/uri.html
+  * http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html
 
 * virsh -c lxc:/// list
   * Will only list containers that was started with libvirt, not containers started with `lxc-start -n somethingelse`
