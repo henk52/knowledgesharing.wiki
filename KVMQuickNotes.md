@@ -254,6 +254,15 @@
   * virt-install --name=base --memory=768 --vcpus=1 --location=http://10.1.2.3/linux/releases/18/Fedora/x86_64/os --pxe --os-variant=fedora20 --disk size=10 --network=default --paravirt --virt-type=kvm 
 
 
+# libvirt
+
+* http://blog.scottlowe.org/2013/11/27/linux-containers-via-lxc-and-libvirt/
+* https://help.ubuntu.com/lts/serverguide/lxc.html
+* https://libvirt.org/drvlxc.html
+
+* virsh -c lxc:/// list
+  * Will only list containers that was started with libvirt, not containers started with `lxc-start -n somethingelse`
+
 # Cookbook 
 
 ## VM Cookbook 
