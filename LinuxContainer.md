@@ -102,13 +102,14 @@ Please note, once the cache has been populated, then it will not be downloaded a
 1. `sudo lxc-wait -n u_bld -s 'RUNNING'
 1. `sudo lxc-attach -n u_bld -- /vagrant/install`
 
-`#!/bin/sh
+```
+#!/bin/sh
 BASEPATH="/vagrant"
 cd ${BASEPATH}
 git clone https://github.com/henk52/vagrant-devmachine.git
 cd ${BASEPATH}/vagrant-devmachine
 echo "sudo puppet apply build_machine_install.pp"
-`
+```
 
 ### Trying it out 
   * lxc-create -t fedora -n p1
