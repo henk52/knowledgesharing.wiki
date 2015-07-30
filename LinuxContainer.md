@@ -87,6 +87,8 @@ Please note, once the cache has been populated, then it will not be downloaded a
 1. `apt-get install puppet git`
   * `sudo lxc-attach -n u_base -- /usr/bin/apt-get --assume-yes install puppet git`
 1. `shutdown -h now`
+  * `sudo lxc-attach -n u_base -- /sbin/shutdown -h now`
+1. `sudo lxc-wait -n u_base -s 'STOPPED'`
 
 
 ### Creating a new container with puppet installation.
@@ -96,7 +98,9 @@ Please note, once the cache has been populated, then it will not be downloaded a
   * 10s
 1. `sudo mkdir /var/lib/lxc/u_bld/rootfs/vagrant`
 1. `sudo chmod +x /var/lib/lxc/u_bld/rootfs/vagrant/install`
-1. `sudo lxc-start --name u_bld /vagrant/install`
+1. `sudo lxc-start --name u_bld`
+1. `sudo lxc-wait -n u_bld -s 'RUNNING'
+1. `sudo lxc-attach -n u_bld -- /vagrant/install`
 
 `#!/bin/sh
 BASEPATH="/vagrant"
