@@ -62,15 +62,12 @@ The first time 'lxc-create' runs it will download the files to:
 Please note, once the cache has been populated, then it will not be downloaded again.
 
 ### LXC commands
-lxc(7),  (1), lxc-destroy(1), lxc-start(1), lxc-stop(1), lxc-
-       execute(1), lxc-console(1), lxc-monitor(1), lxc-wait(1), lxc-cgroup(1),
-       lxc-ls(1),  lxc-info(1), lxc-freeze(1), lxc-unfreeze(1), lxc-attach(1),
-       lxc.conf(5)
 
   * lxc-create - 
   * lxc-start - 
   * lxc-stop - 
   * lxc-execute - 
+  * lxc-attach -
   * lxc-console - 
   * lxc-monitor - 
   * lxc-wait - 
@@ -79,9 +76,17 @@ lxc(7),  (1), lxc-destroy(1), lxc-start(1), lxc-stop(1), lxc-
   * lxc-info - 
   * lxc-freeze - 
   * lxc-unfreeze - 
-  * lxc-attach -
   * lxc-clone - clone a new container from an existing one.
 
+### Creating a new container with puppet installation.
+
+  1 `sudo lxc-clone u_base u_bld` 
+    * 10s
+  1 `sudo mkdir /var/lib/lxc/u_bld/rootfs/vagrant`
+
+`#!/bin/sh
+cd /etc/puppet/modules; 
+`
 
 ### Trying it out 
   * lxc-create -t fedora -n p1
