@@ -265,6 +265,10 @@
 * virsh -c lxc:/// list
   * Will only list containers that was started with libvirt, not containers started with `lxc-start -n somethingelse`
 
+1. sudo apt-get install libvirt-bin
+1. virsh -c lxc+ssh://root@HOSTNAME/ list
+  * http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html
+
 # Cookbook 
 
 ## VM Cookbook 
