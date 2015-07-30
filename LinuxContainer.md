@@ -13,13 +13,6 @@
     * https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt
     * https://www.kernel.org/doc/Documentation/scheduler/sched-rt-group.txt
     * https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
   * https://linuxcontainers.org/
   * https://sourceforge.net/projects/lxc
   * https://github.com/lxc
@@ -57,12 +50,37 @@ Support commands:
 
 ## Some background info 
 
+### Directories, used by lxc
+  * /var/cache/lxc - Where downloaded images are stored.
+  * /usr/share/lxc/templates - The storage directory for the templates.
+  * /etc/lxc - Configuration files.
+  * /var/lib/lxc - Where the created containers are stored.
+
 The first time 'lxc-create' runs it will download the files to:   
   * /var/cache/lxc/fedora
 
 Please note, once the cache has been populated, then it will not be downloaded again.
 
+### LXC commands
+lxc(7),  (1), lxc-destroy(1), lxc-start(1), lxc-stop(1), lxc-
+       execute(1), lxc-console(1), lxc-monitor(1), lxc-wait(1), lxc-cgroup(1),
+       lxc-ls(1),  lxc-info(1), lxc-freeze(1), lxc-unfreeze(1), lxc-attach(1),
+       lxc.conf(5)
 
+  * lxc-create - 
+  * lxc-start - 
+  * lxc-stop - 
+  * lxc-execute - 
+  * lxc-console - 
+  * lxc-monitor - 
+  * lxc-wait - 
+  * lxc-cgroup - 
+  * lxc-ls - 
+  * lxc-info - 
+  * lxc-freeze - 
+  * lxc-unfreeze - 
+  * lxc-attach -
+  * lxc-clone - clone a new container from an existing one.
 
 
 ### Trying it out 
