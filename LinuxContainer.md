@@ -80,9 +80,10 @@ Please note, once the cache has been populated, then it will not be downloaded a
 
 ### Creating a new container with puppet installation.
 
-  1 `sudo lxc-clone u_base u_bld` 
-    * 10s
-  1 `sudo mkdir /var/lib/lxc/u_bld/rootfs/vagrant`
+
+1. `sudo lxc-clone u_base u_bld` 
+  * 10s
+1. `sudo mkdir /var/lib/lxc/u_bld/rootfs/vagrant`
 
 `#!/bin/sh
 BASEPATH="/vagrant"
