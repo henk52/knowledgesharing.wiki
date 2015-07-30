@@ -1,6 +1,6 @@
 #summary Spartan boot server.
 
-<wiki:toc max_depth="3" />
+
 
 = Introduction =
 
