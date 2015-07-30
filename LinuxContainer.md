@@ -77,6 +77,16 @@ Please note, once the cache has been populated, then it will not be downloaded a
   * lxc-freeze - 
   * lxc-unfreeze - 
   * lxc-clone - clone a new container from an existing one.
+  * lxc-destroy - 
+
+
+### Creating a base container
+
+1. `sudo lxc-clone u1 u_base` 
+1. `sudo lxc-start --name u_base`
+1. `apt-get install puppet git`
+1. `shutdown -h now`
+
 
 ### Creating a new container with puppet installation.
 
@@ -84,6 +94,8 @@ Please note, once the cache has been populated, then it will not be downloaded a
 1. `sudo lxc-clone u_base u_bld` 
   * 10s
 1. `sudo mkdir /var/lib/lxc/u_bld/rootfs/vagrant`
+1. `sudo chmod +x /var/lib/lxc/u_bld/rootfs/vagrant/install`
+1. `sudo lxc-start --name u_bld /vagrant/install`
 
 `#!/bin/sh
 BASEPATH="/vagrant"
