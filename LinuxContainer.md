@@ -55,7 +55,7 @@ Support commands:
   *  repoquery -lq lxc-extra
     * List content of non installed package.
 
-== Some background info ==
+## Some background info 
 
 The first time 'lxc-create' runs it will download the files to:   
   * /var/cache/lxc/fedora
@@ -65,7 +65,7 @@ Please note, once the cache has been populated, then it will not be downloaded a
 
 
 
-=== Trying it out ===
+### Trying it out 
   * lxc-create -t fedora -n p1
     * This seems to download something from the internet.
   * sudo -E lxc-start -n p1
@@ -74,20 +74,19 @@ Please note, once the cache has been populated, then it will not be downloaded a
   * ls /usr/share/lxc/templates
 
 
-= Cookbook =
+# Cookbook 
 
-== Creation ==
-
+## Creation 
 
 . If you’re using the logical volume manager (which I recommend highly), specifying “-B lvm” will cause it to allocate a new logical volume for the guest. There are options to change the volume group, disk space allocation, and file system type if necessary. For this article, I’ll be taking the defaults.
 
 
-==== Create a base container ====
+#### Create a base container 
   sudo -E lxc-create -t fedora -n base >& /tmp/lxc-create.log
 
-==== Creating a Fedora base container on Ubuntu ====
+#### Creating a Fedora base container on Ubuntu 
 
-==== Creating an Ubuntu base container on Ubuntu ====
+#### Creating an Ubuntu base container on Ubuntu 
 
 
   * https://www.stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/
@@ -131,12 +130,12 @@ lxctst@XXX:~$ date
 Wed Jul 29 02:48:17 CEST 2015
 }}}
 
-==== Cleaning out the cache to start over. ====
+#### Cleaning out the cache to start over. 
 
   * sudo rm --preserve-root --one-file-system -rf /var/cache/lxc/fedora/x86_64/20
 
 
-==== Configuration file ====
+#### Configuration file 
 man lxc.container.conf
 
 sudo -E lxc-create -t fedora -n comp1 -f my_lxc.conf 
@@ -154,7 +153,7 @@ lxc.network.name=eth1
 lxc.network.flags=up
 }}}
 
-= LXC in a vagrant virtualbox =
+# LXC in a vagrant virtualbox 
 
 What is needed to set-up an lxc environment on a vagrant machine, during boot.
 
@@ -167,12 +166,12 @@ What is needed to set-up an lxc environment on a vagrant machine, during boot.
     * Can I use augeas to hack this?
 
 
-==== Adding packages to the default installation ====
+#### Adding packages to the default installation 
 
   # vi /usr/share/lxc/templates/lxc-fedora
   # search for PKG_LIST and add your own packages to the end of the list.
 
-= CGROUPS =
+# CGROUPS 
 
   * http://www.slideshare.net/BodenRussell/realizing-linux-containerslxc
   * https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt
@@ -194,10 +193,10 @@ mount a hierarchy containing all registered subsystems.
 
 
 
-= Troubleshooting =
+# Troubleshooting 
 
 
-==== getty@tty4.service holdoff time over, scheduling restart. ====
+#### getty@tty4.service holdoff time over, scheduling restart.
 
 Maybe I need to put the fedora.common.conf into /usr/share/lxc/config ?
 
@@ -207,7 +206,8 @@ getty@tty1.service holdoff time over, scheduling restart.
 getty@tty3.service holdoff time over, scheduling restart.
 getty@tty2.service holdoff time over, scheduling restart.
 }}}
-==== Cannot make/remove an entry for the specified session ====
+
+#### Cannot make/remove an entry for the specified session 
 You don't have to set 'audit=0'
 
 You can download from https://github.com/lxc/lxc
@@ -224,11 +224,11 @@ Password:
 Cannot make/remove an entry for the specified session
 }}}
 
-== Ubuntu ==
+## Ubuntu
 
-=== Unpriviledged lxc ===
+### Unpriviledged lxc 
 
-==== WARN: could not reopen tty: Permission denied ====
+#### WARN: could not reopen tty: Permission denied 
 
 {{{
 lxc-create -t download -n u1 -- -d ubuntu -r trusty -a amd64
@@ -240,7 +240,7 @@ lxc_container: lxccontainer.c: do_create_container_dir: 760 Failed to chown cont
 lxc_container: lxc_create.c: main: 271 Error creating container u1
 }}}
 
-==== lxc_container: cgmanager.c: lxc_cgmanager_create: 299 call to cgmanager_create_sync failed: invalid request ====
+#### lxc_container: cgmanager.c: lxc_cgmanager_create: 299 call to cgmanager_create_sync failed: invalid request 
 
 Fix, for ubuntu 14.04.1:
   # sudo apt-get update
