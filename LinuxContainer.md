@@ -85,12 +85,13 @@ Please note, once the cache has been populated, then it will not be downloaded a
 1. `sudo lxc-clone u1 u_base` 
 1. `sudo lxc-start --name u_base`
 1. `apt-get install puppet git`
+  * `sudo lxc-attach -n u_base -- /usr/bin/apt-get --assume-yes install puppet git`
 1. `shutdown -h now`
 
 
 ### Creating a new container with puppet installation.
 
-
+1. `sudo lxc-destroy -n u_bld`
 1. `sudo lxc-clone u_base u_bld` 
   * 10s
 1. `sudo mkdir /var/lib/lxc/u_bld/rootfs/vagrant`
@@ -143,7 +144,7 @@ echo "sudo puppet apply build_machine_install.pp"
   # sudo chmod +x ~lxctst
 
   # lxc-create -t download -n u1 -- -d ubuntu -r trusty -a amd64
-{{{
+```
 WARN: could not reopen tty: Permission denied
 WARN: could not reopen tty: Permission denied
 WARN: could not reopen tty: Permission denied
@@ -168,7 +169,7 @@ Use lxc-attach or chroot directly into the rootfs to set a root password
 or create user accounts.
 lxctst@XXX:~$ date
 Wed Jul 29 02:48:17 CEST 2015
-}}}
+```
 
 #### Cleaning out the cache to start over. 
 
@@ -180,7 +181,7 @@ man lxc.container.conf
 
 sudo -E lxc-create -t fedora -n comp1 -f my_lxc.conf 
 
-{{{
+```
 lxc.network.type=veth
 lxc.network.type=internalbr0
 lxc.network.name=eth0
@@ -191,7 +192,7 @@ lxc.network.type=veth
 lxc.network.type=internalbr1
 lxc.network.name=eth1
 lxc.network.flags=up
-}}}
+```
 
 # LXC in a vagrant virtualbox 
 
@@ -240,12 +241,12 @@ mount a hierarchy containing all registered subsystems.
 
 Maybe I need to put the fedora.common.conf into /usr/share/lxc/config ?
 
-{{{
+```
 getty@tty4.service holdoff time over, scheduling restart.
 getty@tty1.service holdoff time over, scheduling restart.
 getty@tty3.service holdoff time over, scheduling restart.
 getty@tty2.service holdoff time over, scheduling restart.
-}}}
+```
 
 #### Cannot make/remove an entry for the specified session 
 You don't have to set 'audit=0'
@@ -257,12 +258,12 @@ Add 'audit=0' to the 'linux' command line in /boot/grub2/grub.cfg of the hosts  
   * https://bugzilla.redhat.com/show_bug.cgi?id=966807
   * https://bugzilla.redhat.com/show_bug.cgi?id=1002914
 
-{{{
+```
 p1 login: root
 Password:
 
 Cannot make/remove an entry for the specified session
-}}}
+```
 
 ## Ubuntu
 
@@ -270,7 +271,7 @@ Cannot make/remove an entry for the specified session
 
 #### WARN: could not reopen tty: Permission denied 
 
-{{{
+```
 lxc-create -t download -n u1 -- -d ubuntu -r trusty -a amd64
 WARN: could not reopen tty: Permission denied
 newuidmap: uid range [0-1) -> [100000-100001) not allowed
@@ -278,7 +279,7 @@ error mapping child
 setgid: Invalid argument
 lxc_container: lxccontainer.c: do_create_container_dir: 760 Failed to chown container dir
 lxc_container: lxc_create.c: main: 271 Error creating container u1
-}}}
+```
 
 #### lxc_container: cgmanager.c: lxc_cgmanager_create: 299 call to cgmanager_create_sync failed: invalid request 
 
@@ -288,7 +289,7 @@ Fix, for ubuntu 14.04.1:
 
 It seems like a newer systemd is needed.
 
-{{{
+```
  lxc-start -n u1
 WARN: could not reopen tty: Permission denied
 WARN: could not reopen tty: Permission denied
@@ -302,4 +303,4 @@ lxc_container: start.c: lxc_spawn: 861 failed creating cgroups
 lxc_container: start.c: __lxc_start: 1080 failed to spawn 'u1'
 lxc_container: lxc_start.c: main: 342 The container failed to start.
 lxc_container: lxc_start.c: main: 346 Additional information can be obtained by setting the --logfile and --logpriority options.
-}}}
+```
