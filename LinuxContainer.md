@@ -85,7 +85,11 @@ Please note, once the cache has been populated, then it will not be downloaded a
   1 `sudo mkdir /var/lib/lxc/u_bld/rootfs/vagrant`
 
 `#!/bin/sh
-cd /etc/puppet/modules; 
+BASEPATH="/vagrant"
+cd ${BASEPATH}
+git clone https://github.com/henk52/vagrant-devmachine.git
+cd ${BASEPATH}/vagrant-devmachine
+echo "sudo puppet apply build_machine_install.pp"
 `
 
 ### Trying it out 
