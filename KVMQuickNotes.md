@@ -51,6 +51,9 @@
 
   * Quemu
     * https://www.packer.io/docs/builders/qemu.html
+ 
+  * LXC
+    * https://wiki.deimos.fr/LXC_:_Install_and_configure_the_Linux_Containers
 
   * Console
     * http://serverfault.com/questions/257962/kvm-guest-installed-from-console-but-how-to-get-to-the-guests-console
@@ -261,6 +264,7 @@
 * https://libvirt.org/drvlxc.html
 * https://libvirt.org/uri.html
   * http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html
+* https://major.io/2015/04/11/run-virsh-and-access-libvirt-as-a-regular-user/
 
 * virsh -c lxc:/// list
   * Will only list containers that was started with libvirt, not containers started with `lxc-start -n somethingelse`
