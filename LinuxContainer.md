@@ -85,7 +85,7 @@ Please note, once the cache has been populated, then it will not be downloaded a
 1. `sudo lxc-clone u1 u_base` 
 1. `sudo lxc-start --name u_base`
 1. `apt-get install puppet git`
-  * `sudo lxc-attach -n u_base -- /usr/bin/apt-get --assume-yes install puppet git binutils`
+  * `sudo lxc-attach -n u_base -- /usr/bin/apt-get --assume-yes install puppet git binutils unzip`
 1. `shutdown -h now`
   * `sudo lxc-attach -n u_base -- /sbin/shutdown -h now`
 1. `sudo lxc-wait -n u_base -s 'STOPPED'`
