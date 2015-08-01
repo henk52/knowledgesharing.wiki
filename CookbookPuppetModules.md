@@ -42,16 +42,16 @@ So if I want to install multiple modules that all uses e.g. a web server, then t
 #### Create a new module
 
 
-  # create your project on https://github.com
-  # puppet module generate reidmv-motd
-  # mv reidmv-motd reidmv-motd.org
-  # git clone xxx
-  # cd reidmv-motd.org
-  # mv `*` ../reidmv-motd
-  # cd ../reidmv-motd
-  # git add xxx
-  # git commmit -m "Some great comment."
-  # cd ..
+1. create your project on https://github.com
+1. puppet module generate reidmv-motd
+1. mv reidmv-motd reidmv-motd.org
+1. git clone xxx
+1. cd reidmv-motd.org
+1. mv `*` ../reidmv-motd
+1. cd ../reidmv-motd
+1. git add xxx
+1. git commmit -m "Some great comment."
+1. cd ..
   # sudo mv reidmv-motd /etc/puppet/modules/motd
 
 
