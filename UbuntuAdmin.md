@@ -68,4 +68,7 @@ sudo apt-get install --download-only jenkins
 
 #### W: Failed to fetch file:/vagrant/repo/binary/Packages  Hash Sum mismatch       
 
+1. cd /vagrant/repo/binary
+1. wget http://pkg.jenkins-ci.org/debian/binary/Packages.gz
+1. apt-get update
 E: Some index files failed to download. They have been ignored, or old ones used instead.
