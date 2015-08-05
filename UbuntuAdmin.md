@@ -18,12 +18,25 @@ Describe Ubuntu administrator quick notes.
 
 ## Repo Cookbook
 
+
+
 ### Create your own repo
 
 * https://help.ubuntu.com/community/Repositories/Personal
 * https://help.ubuntu.com/community/AptGet/Offline/Repository
 
 #### Downloading packages to a local repo
+* `sudo apt-get install --downloadonly PKG`
+* /var/cache/apt/archives/
+  * This is where the downloaded files are stored.
+
+e.g.:
+```
+wget -q -O - https://jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
+sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
+sudo apt-get update
+sudo apt-get install --download-only jenkins
+```
 
 #### Generate the Pakcages index file for the local repo
 
