@@ -4,9 +4,14 @@
 
 Describe Ubuntu administrator quick notes.
 
+# General commands
+
+* `lsb_release -sc` : get the name of the release.
+
 # Repo / Packages
 * https://help.ubuntu.com/community/Repositories/Ubuntu
 * https://help.ubuntu.com/community/Repositories/CommandLine
+* https://wiki.debian.org/SecureApt
 
 ## Tools
 * scanpackages: Generate the `Packages` db file used by the `apt-get install`.
@@ -30,6 +35,7 @@ Describe Ubuntu administrator quick notes.
 
 #### Downloading packages to a local repo
 * `sudo apt-get install --downloadonly PKG`
+  * http://stackoverflow.com/questions/4419268/how-do-i-download-a-package-from-apt-get-without-installing-it
 * /var/cache/apt/archives/
   * This is where the downloaded files are stored.
 
