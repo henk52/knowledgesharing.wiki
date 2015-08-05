@@ -14,7 +14,10 @@ Describe Ubuntu administrator quick notes.
     * http://ubuntuforums.org/showthread.php?t=778188
     * Uses quite a lot of packages; like gcc
     * http://manpages.ubuntu.com/manpages/jaunty/man1/dpkg-scanpackages.1.html
-*
+* apt-get
+  * `sudo apt-get clear`: Clear the /var/cache/apt/archives
+* apt-cache
+* dpkg
 
 ## Repo Cookbook
 
