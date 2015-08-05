@@ -12,6 +12,7 @@ Describe Ubuntu administrator quick notes.
 * https://help.ubuntu.com/community/Repositories/Ubuntu
 * https://help.ubuntu.com/community/Repositories/CommandLine
 * https://wiki.debian.org/SecureApt
+* https://help.ubuntu.com/community/Synaptic/Offline
 
 ## Tools
 * scanpackages: Generate the `Packages` db file used by the `apt-get install`.
@@ -50,3 +51,21 @@ sudo apt-get install --download-only jenkins
 #### Generate the Pakcages index file for the local repo
 
 #### Adding a key to the package key chain
+
+
+# Troubleshooting
+
+## Package handling
+
+#### WARNING: The following packages cannot be authenticated!
+* http://jenkins-ci.361315.n4.nabble.com/Problem-installing-Hudson-on-Ubuntu-WARNING-The-following-packages-cannot-be-authenticated-td964213.html
+
+1. cd /vagrant/repo/binary
+1. wget http://pkg.jenkins-ci.org/debian/binary/Release.gpg
+1. wget http://pkg.jenkins-ci.org/debian/binary/Release
+1. apt-get update
+1. dpkg-scanpackages . /dev/null > Packages
+
+#### W: Failed to fetch file:/vagrant/repo/binary/Packages  Hash Sum mismatch       
+
+E: Some index files failed to download. They have been ignored, or old ones used instead.
