@@ -7,41 +7,42 @@
 
 ## References 
 
-  * SHED_RR
-    * http://serverfault.com/questions/444232/limit-memory-and-cpu-with-lxc-execute
-    * https://lists.linuxcontainers.org/pipermail/lxc-users/2012-July/003790.html
-    * https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt
-    * https://www.kernel.org/doc/Documentation/scheduler/sched-rt-group.txt
-    * https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt
-  * https://linuxcontainers.org/
-  * https://sourceforge.net/projects/lxc
-  * https://github.com/lxc
-  * https://github.com/lxc/lxc-ci
-  * https://help.ubuntu.com/lts/serverguide/lxc.html
-  * https://www.stgraber.org/2013/12/20/lxc-1-0-your-first-ubuntu-container/
-  * http://www.pdxsys.com/articles/lxc/lxc2/
-  * http://wiki.pcprobleemloos.nl/using_lxc_linux_containers_on_debian_squeeze/creating_a_lxc_virtual_machine_template
-  * http://www.nsnam.org/wiki/HOWTO_Use_Linux_Containers_to_set_up_virtual_networks
-  * https://help.ubuntu.com/lts/serverguide/lxc.html
-  * http://blog.gracewalk.net/?p=784
-  * https://ask.fedoraproject.org/en/question/8985/how-to-properly-set-up-an-linux-resource-container-lxc/
-  * http://docs.oracle.com/cd/E37670_01/E37355/html/ol_config_os_containers.html
-  * http://fabian-affolter.ch/blog/linux-container-lxc-on-fedora/
-  * http://cameroncros.blogspot.com/2013/04/creating-fedora-18-lxc-containers-using.html
-  * http://wiki.1tux.org/wiki/Lxc/Installation/Guest/Fedora/16
-  * https://linuxcontainers.org/
-  * https://help.ubuntu.com/lts/serverguide/lxc.html
-  * http://goldmann.pl/blog/2013/09/25/docker-and-fedora/
-  * http://www.pdxsys.com/articles/lxc/lxc2/
+* SHED_RR
+  * http://serverfault.com/questions/444232/limit-memory-and-cpu-with-lxc-execute
+  * https://lists.linuxcontainers.org/pipermail/lxc-users/2012-July/003790.html
+  * https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt
+  * https://www.kernel.org/doc/Documentation/scheduler/sched-rt-group.txt
+  * https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt
+* https://linuxcontainers.org/
+* https://help.ubuntu.com/lts/serverguide/lxc.html
+* https://sourceforge.net/projects/lxc
+* https://github.com/lxc
+* https://github.com/lxc/lxc-ci
+* https://help.ubuntu.com/lts/serverguide/lxc.html
+* https://www.stgraber.org/2013/12/20/lxc-1-0-your-first-ubuntu-container/
+* http://www.pdxsys.com/articles/lxc/lxc2/
+* http://wiki.pcprobleemloos.nl/using_lxc_linux_containers_on_debian_squeeze/creating_a_lxc_virtual_machine_template
+* http://www.nsnam.org/wiki/HOWTO_Use_Linux_Containers_to_set_up_virtual_networks
+* https://help.ubuntu.com/lts/serverguide/lxc.html
+* http://blog.gracewalk.net/?p=784
+* https://ask.fedoraproject.org/en/question/8985/how-to-properly-set-up-an-linux-resource-container-lxc/
+* http://docs.oracle.com/cd/E37670_01/E37355/html/ol_config_os_containers.html
+* http://fabian-affolter.ch/blog/linux-container-lxc-on-fedora/
+* http://cameroncros.blogspot.com/2013/04/creating-fedora-18-lxc-containers-using.html
+* http://wiki.1tux.org/wiki/Lxc/Installation/Guest/Fedora/16
+* https://linuxcontainers.org/
+* https://help.ubuntu.com/lts/serverguide/lxc.html
+* http://goldmann.pl/blog/2013/09/25/docker-and-fedora/
+* http://www.pdxsys.com/articles/lxc/lxc2/
 
-  * https://github.com/lxc/lxc
-  * http://cameroncros.blogspot.com/2013/04/creating-fedora-18-lxc-containers-using.html
-  * https://linuxcontainers.org/
-  * https://help.ubuntu.com/lts/serverguide/lxc.html
+* https://github.com/lxc/lxc
+* http://cameroncros.blogspot.com/2013/04/creating-fedora-18-lxc-containers-using.html
+* https://linuxcontainers.org/
+* https://help.ubuntu.com/lts/serverguide/lxc.html
 
 
-  * http://www.slideshare.net/jpetazzo/linux-containers-lxc-docker-and-security
-  * http://www.slideshare.net/BodenRussell/realizing-linux-containerslxc
+* http://www.slideshare.net/jpetazzo/linux-containers-lxc-docker-and-security
+* http://www.slideshare.net/BodenRussell/realizing-linux-containerslxc
 
 
 Support commands:
@@ -200,6 +201,8 @@ lxc.network.flags=up
 ```
 
 # LXC in a vagrant virtualbox 
+
+* https://jujucharms.com/docs/devel/config-KVM#lxc-containers-within-a-kvm-guest
 
 What is needed to set-up an lxc environment on a vagrant machine, during boot.
 
