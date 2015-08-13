@@ -14,6 +14,7 @@
   * https://www.kernel.org/doc/Documentation/scheduler/sched-rt-group.txt
   * https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt
 * https://linuxcontainers.org/
+* https://www.nsnam.org/wiki/HOWTO_Use_Linux_Containers_to_set_up_virtual_networks
 * https://help.ubuntu.com/lts/serverguide/lxc.html
 * https://sourceforge.net/projects/lxc
 * https://github.com/lxc
