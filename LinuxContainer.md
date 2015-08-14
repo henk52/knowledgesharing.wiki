@@ -203,6 +203,26 @@ lxc.network.name=eth1
 lxc.network.flags=up
 ```
 
+
+#### Setting up a secondary private network between two containers
+http://box.matto.nl/lxctwonics.html
+
+
+1. brctl addbr testbr0
+1. ifconfig testbr0 up
+1. Update the config file for each container
+```
+lxc.network.type = veth
+lxc.network.flags = up
+lxc.network.link = testbr0
+lxc.network.hwaddr = 00:16:3e:ce:7b:fd
+lxc.network.ipv4 = 172.16.0.1/24
+```
+
+* Please remember that the hwaddr has to be unique
+* you could also leave out the network address and then set it inside the container as you do with a normal machine.
+
+
 # LXC in a vagrant virtualbox 
 
 * https://jujucharms.com/docs/devel/config-KVM#lxc-containers-within-a-kvm-guest
