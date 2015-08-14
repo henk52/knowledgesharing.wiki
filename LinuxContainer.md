@@ -46,6 +46,7 @@
 * http://www.slideshare.net/jpetazzo/linux-containers-lxc-docker-and-security
 * http://www.slideshare.net/BodenRussell/realizing-linux-containerslxc
 
+* http://box.matto.nl/disklesslxc.html
 
 Support commands:
   *  repoquery -lq lxc-extra
