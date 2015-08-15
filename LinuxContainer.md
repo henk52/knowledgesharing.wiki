@@ -46,7 +46,14 @@
 * http://www.slideshare.net/jpetazzo/linux-containers-lxc-docker-and-security
 * http://www.slideshare.net/BodenRussell/realizing-linux-containerslxc
 
-* http://box.matto.nl/disklesslxc.html
+* https://wiki.gentoo.org/wiki/LXC
+
+* Storage
+  * http://box.matto.nl/disklesslxc.html
+  * https://www.stgraber.org/2013/12/27/lxc-1-0-container-storage/
+
+
+
 
 Support commands:
   *  repoquery -lq lxc-extra
@@ -205,7 +212,11 @@ lxc.network.flags=up
 
 
 #### Setting up a secondary private network between two containers
-http://box.matto.nl/lxctwonics.html
+
+* http://box.matto.nl/lxctwonics.html
+* https://wiki.debian.org/LXC/SimpleBridge
+* http://unix.stackexchange.com/questions/50201/how-to-configure-external-ip-addresses-for-lxc-guests
+* https://coderwall.com/p/k0gutq/clean-lxc-nat-configuration-debian-wheezy
 
 
 1. brctl addbr testbr0
