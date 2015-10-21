@@ -320,11 +320,11 @@ From: https://bugzilla.redhat.com/show_bug.cgi?id=512206
 
 
 #### Create a directory based storage pool 
-  # mkdir /virt_images
-  # virsh pool-define-as --name qcows --type dir --target /virt_images
-  # virsh pool-autostart qcows
-  # virsh pool-start qcows
-  # virsh pool-list
+# mkdir /virt_images
+# virsh pool-define-as --name qcows --type dir --target /virt_images
+# virsh pool-autostart qcows
+# virsh pool-start qcows
+# virsh pool-list
 
 
 ### LVM Pools 
