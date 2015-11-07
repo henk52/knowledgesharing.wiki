@@ -1,11 +1,26 @@
 
-# Introduction
+= Introduction =
 
-# Troubleshooting
 
-## Starting 
+= Installation =
 
-### ImportError: No module named defaults
+# Create the machine instance
+# connect to the machine
+# puppet module install dwerder-graphite
+# update the machine
+## apt-get update
+## apt-get upgrade
+# puppet apply tst.pp 
+#* Content of tst.pp: 
+#** class { 'graphite': }
+
+
+
+= Troubleshooting =
+
+== Starting ==
+
+=== ImportError: No module named defaults ===
 
 
 Fix:
