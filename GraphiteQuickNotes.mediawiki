@@ -32,4 +32,4 @@ tail -f /opt/graphite/storage/error.log
 
  File "/opt/graphite/webapp/graphite/urls.py", line 15, in <module>
     from django.conf.urls.defaults import *
-ImportError: No module named defaults
+ ImportError: No module named defaults
