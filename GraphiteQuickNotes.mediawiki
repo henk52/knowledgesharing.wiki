@@ -1,0 +1,35 @@
+
+# Introduction
+
+# Troubleshooting
+
+## Starting 
+
+### ImportError: No module named defaults
+
+
+Fix:
+See: https://github.com/graphite-project/graphite-web/commit/fc3f018544c19b90cc63797d18970a4cc27ef2ad#diff-e383725a971fca0685db19bfe7c65b32
+
+Delete the '.defaults' from 'from django.conf.urls.defaults import *'
+
+ vi /opt/graphite/webapp/graphite/whitelist/urls.py
+   99  vi /opt/graphite/webapp/graphite/urls.py
+  103  vi /opt/graphite/webapp/graphite/render/urls.py
+  107  vi /opt/graphite/webapp/graphite/account/urls.py
+  108  vi /opt/graphite/webapp/graphite/browser/urls.py
+  109  vi /opt/graphite/webapp/graphite/version/urls.py
+  110  vi /opt/graphite/webapp/graphite/dashboard/urls.py
+  111  vi /opt/graphite/webapp/graphite/composer/urls.py
+  112  vi /opt/graphite/webapp/graphite/events/urls.py
+  113  vi /opt/graphite/webapp/graphite/metrics/urls.py
+  114  vi /opt/graphite/webapp/graphite/graphlot/urls.py
+  118  vi /opt/graphite/webapp/graphite/cli/urls.py
+  119  service apache2 restart
+
+tail -f /opt/graphite/storage/error.log
+
+
+ File "/opt/graphite/webapp/graphite/urls.py", line 15, in <module>
+    from django.conf.urls.defaults import *
+ImportError: No module named defaults
