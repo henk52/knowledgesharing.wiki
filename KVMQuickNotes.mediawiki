@@ -1,77 +1,77 @@
-# Introduction
+= Introduction =
 
-## References 
+== References ==
 
-  * https://fedoraproject.org/wiki/Getting_started_with_virtualization?rd=Virtualization_Quick_Start
-  * http://virt-tools.org/learning/install-with-command-line/
-  * http://www.linux-kvm.org/page/HOWTO
-  * http://wiki.gentoo.org/wiki/QEMU
-  * http://opennebula.org
-  * https://www.centos.org/docs/5/html/5.2/Virtualization/chap-Virtualization-Managing_guests_with_virsh.html#form-Virtualization-Managing_guests_with_virsh-Configuring_an_XML_dump_
-  * http://www.linuxquestions.org/questions/blog/druuna-60084/rhel-local-dvd-repo-35469/
-  * http://www.cyberciti.biz/faq/centos-rhel-linux-kvm-virtulization-tutorial/
-  * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Guest_virtual_machine_disk_access_with_offline_tools-Using_virt_sysprep.html
-  * http://www.ducea.com/2011/07/06/howto-improve-io-performance-for-kvm-guests/
-  * https://www.kernel.org/doc/Documentation/virtual/kvm/api.txt
-  * http://wiki.mikrotik.com/wiki/Manual:KVM#Configuring_a_virtual_network
-  * https://help.ubuntu.com/community/KVM/CreateGuests
-  * http://cloudstack-installation.readthedocs.org/en/latest/qig.html
-  * http://www.linux-kvm.org/page/Documents
-  * http://docs.slackware.com/howtos:general_admin:kvm_libvirt
-  * http://www.linux4beginners.info/node/xen-LVM-PVM-install
-  * https://tweak4u.wordpress.com/virtulization/
-  * http://dachary.org/?p=1318 - OpenStack nested virtual machines
-  * https://blog.codecentric.de/en/2012/02/automated-virtual-test-environments-with-vagrant-and-puppet/
-  * http://jensd.be/?p=207 - Install and use CentOS 7 or RHEL 7 as KVM virtualisation host
-  * https://wiki.inf.ed.ac.uk/DICE/SimpleKVMHost
-  * http://wordeology.com/computer/complete-guide-to-setting-up-an-openstack-development-environment-devstack-in-kvm-with-kvm-in-kvm-for-guests.html
-  * http://support.c2c.com/2014/05/21/howto-migrate-repositories-from-cloud-storage-to-local-storage/
-
-
-  * Virtual routers
-    * http://hackstack.org/x/blog/2014/08/17/openwrt-images-for-openstack/
-    * Quagga
-
-  * Libvirt API
-    * http://search.cpan.org/dist/Sys-Virt/lib/Sys/Virt.pm
-
-  * virt-clone
-    * http://serverfault.com/questions/590078/how-to-clone-a-vm-on-lvm-to-another-in-kvm
-    * http://www.dedoimedo.com/computers/kvm-clone.html
-    * http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
-    * http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
+* https://fedoraproject.org/wiki/Getting_started_with_virtualization?rd=Virtualization_Quick_Start
+* http://virt-tools.org/learning/install-with-command-line/
+* http://www.linux-kvm.org/page/HOWTO
+* http://wiki.gentoo.org/wiki/QEMU
+* http://opennebula.org
+* https://www.centos.org/docs/5/html/5.2/Virtualization/chap-Virtualization-Managing_guests_with_virsh.html#form-Virtualization-Managing_guests_with_virsh-Configuring_an_XML_dump_
+* http://www.linuxquestions.org/questions/blog/druuna-60084/rhel-local-dvd-repo-35469/
+* http://www.cyberciti.biz/faq/centos-rhel-linux-kvm-virtulization-tutorial/
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Guest_virtual_machine_disk_access_with_offline_tools-Using_virt_sysprep.html
+* http://www.ducea.com/2011/07/06/howto-improve-io-performance-for-kvm-guests/
+* https://www.kernel.org/doc/Documentation/virtual/kvm/api.txt
+* http://wiki.mikrotik.com/wiki/Manual:KVM#Configuring_a_virtual_network
+* https://help.ubuntu.com/community/KVM/CreateGuests
+* http://cloudstack-installation.readthedocs.org/en/latest/qig.html
+* http://www.linux-kvm.org/page/Documents
+* http://docs.slackware.com/howtos:general_admin:kvm_libvirt
+* http://www.linux4beginners.info/node/xen-LVM-PVM-install
+* https://tweak4u.wordpress.com/virtulization/
+* http://dachary.org/?p=1318 - OpenStack nested virtual machines
+* https://blog.codecentric.de/en/2012/02/automated-virtual-test-environments-with-vagrant-and-puppet/
+* http://jensd.be/?p=207 - Install and use CentOS 7 or RHEL 7 as KVM virtualisation host
+* https://wiki.inf.ed.ac.uk/DICE/SimpleKVMHost
+* http://wordeology.com/computer/complete-guide-to-setting-up-an-openstack-development-environment-devstack-in-kvm-with-kvm-in-kvm-for-guests.html
+* http://support.c2c.com/2014/05/21/howto-migrate-repositories-from-cloud-storage-to-local-storage/
 
 
-  * Virtual nesting
-    * http://kashyapc.com/2012/01/14/nested-virtualization-with-kvm-intel/
+* Virtual routers
+** http://hackstack.org/x/blog/2014/08/17/openwrt-images-for-openstack/
+** Quagga
 
-  * vSwitch
-    * http://blog.scottlowe.org/2015/02/17/vagrant-box-ovs/
+* Libvirt API
+** http://search.cpan.org/dist/Sys-Virt/lib/Sys/Virt.pm
+
+* virt-clone
+** http://serverfault.com/questions/590078/how-to-clone-a-vm-on-lvm-to-another-in-kvm
+** http://www.dedoimedo.com/computers/kvm-clone.html
+** http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
+** http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
 
 
-  * Quemu
-    * https://www.packer.io/docs/builders/qemu.html
+* Virtual nesting
+** http://kashyapc.com/2012/01/14/nested-virtualization-with-kvm-intel/
+
+* vSwitch
+** http://blog.scottlowe.org/2015/02/17/vagrant-box-ovs/
+
+
+* Quemu
+** https://www.packer.io/docs/builders/qemu.html
  
-  * LXC
-    * https://wiki.deimos.fr/LXC_:_Install_and_configure_the_Linux_Containers
+* LXC
+** https://wiki.deimos.fr/LXC_:_Install_and_configure_the_Linux_Containers
 
-  * Console
-    * http://serverfault.com/questions/257962/kvm-guest-installed-from-console-but-how-to-get-to-the-guests-console
-    * http://serverfault.com/questions/322374/kickstart-virtual-console-no-shell-prompt-at-alt-f2
+* Console
+** http://serverfault.com/questions/257962/kvm-guest-installed-from-console-but-how-to-get-to-the-guests-console
+** http://serverfault.com/questions/322374/kickstart-virtual-console-no-shell-prompt-at-alt-f2
 
-  * Network
-    * https://forge.puppetlabs.com/thias/libvirt
-    * https://help.ubuntu.com/community/KVM/Networking
-    * http://www.wagemakers.be/english/doc/linux_kvm_private_virtual_switch
-    * http://www.linux-kvm.org/page/Networking
-    * http://ubuntuforums.org/showthread.php?t=2244446
-    * http://www.dedoimedo.com/computers/kvm-bridged.html
-    * http://packetlife.net/blog/2008/sep/24/169-254-0-0-addresses-explained/
-    * http://en.wikipedia.org/wiki/Link-local_address
-    * http://en.wikipedia.org/wiki/Zero-configuration_networking
-    * http://en.wikipedia.org/wiki/Private_network
+* Network
+** https://forge.puppetlabs.com/thias/libvirt
+** https://help.ubuntu.com/community/KVM/Networking
+** http://www.wagemakers.be/english/doc/linux_kvm_private_virtual_switch
+** http://www.linux-kvm.org/page/Networking
+** http://ubuntuforums.org/showthread.php?t=2244446
+** http://www.dedoimedo.com/computers/kvm-bridged.html
+** http://packetlife.net/blog/2008/sep/24/169-254-0-0-addresses-explained/
+** http://en.wikipedia.org/wiki/Link-local_address
+** http://en.wikipedia.org/wiki/Zero-configuration_networking
+** http://en.wikipedia.org/wiki/Private_network
 
-  * Cloud
+* Cloud
     * http://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud
 
   * Puppet
@@ -173,30 +173,30 @@
 
 
 
-## Open issues 
+== Open issues ==
 
-  * How do I inject commands into a VM guest that I'm starting up?
-    * Possibly have a local vNIC, know the MAC address, code the DHCP server to serve a specific IP address, then based on the IP address, provide the proper install script or pupet /etc/puppet/data/default file.
-    * Possibly do a wget based on the primary mac address of the guest-VM, this will be a script which is then run.  The network has to be a local network, that can't get out of the box, for security reasons.
-  * How do I create vNICs
-  * How do I crate VLANs on the vNICs
-  * How do I change the network connections for a guest-vm
+* How do I inject commands into a VM guest that I'm starting up?
+** Possibly have a local vNIC, know the MAC address, code the DHCP server to serve a specific IP address, then based on the IP address, provide the proper install script or pupet /etc/puppet/data/default file.
+** Possibly do a wget based on the primary mac address of the guest-VM, this will be a script which is then run.  The network has to be a local network, that can't get out of the box, for security reasons.
+* How do I create vNICs
+* How do I crate VLANs on the vNICs
+* How do I change the network connections for a guest-vm
 
-## Concepts 
+== Concepts ==
 
-  * Storage: Use LVM
-    * primary partition
-    * IBE, to switch to during upgrades.
-    * /swap
-    * The rest in an unused VG.
+* Storage: Use LVM
+** primary partition
+** IBE, to switch to during upgrades.
+** /swap
+** The rest in an unused VG.
 
-  * Base images
-    * Soft router: Fedora 20
-    * m1: RHEL 6.3 - 64bit, with 32bit libs and apps, common for all other images.
+* Base images
+** Soft router: Fedora 20
+** m1: RHEL 6.3 - 64bit, with 32bit libs and apps, common for all other images.
 
-# commands 
+= commands =
 
-## Virsh 
+== Virsh ==
 
   * virsh destroy - stop
   * virsh console - connect to the serial port on the machine
@@ -209,7 +209,7 @@
   * virsh attach-disk vm1 /dev/sdb vdb --driver qemu --mode shareable
   * virsh detach-disk vm1 vdb
 
-## virt- commands 
+== virt- commands ==
 
   * virt-clone 
     * virt-clone --connect qemu:///system --original baseks --name clone1 --file /var/lib/libvirt/images/clone1.qcow2
@@ -234,7 +234,7 @@
   * virt-sysprep
     * http://libguestfs.org/virt-sysprep.1.html
 
-## brctl 
+== brctl ==
 
   * brctl show
 
@@ -244,7 +244,7 @@
     * See: http://unix.stackexchange.com/questions/62751/cannot-delete-bridge-bridge-br0-is-still-up-cant-delete-it
 
   
-# testing  
+= testing =
 
   * virt-install --name baseks --memory 768 --disk "pool=vg_images,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
     * QCOW2 version: virt-install --name baseks --memory 768 --disk "pool=qcows,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
@@ -257,7 +257,7 @@
   * virt-install --name=base --memory=768 --vcpus=1 --location=http://10.1.2.3/linux/releases/18/Fedora/x86_64/os --pxe --os-variant=fedora20 --disk size=10 --network=default --paravirt --virt-type=kvm 
 
 
-# libvirt
+= libvirt =
 
 * http://blog.scottlowe.org/2013/11/27/linux-containers-via-lxc-and-libvirt/
 * https://help.ubuntu.com/lts/serverguide/lxc.html
@@ -273,20 +273,20 @@
 1. virsh -c lxc+ssh://root@HOSTNAME/ list
   * http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html
 
-# Cookbook 
+= Cookbook =
 
-## VM Cookbook 
+== VM Cookbook ==
 
-#### Creating a instance based on a base image using qcow2 images 
+==== Creating a instance based on a base image using qcow2 images ====
 See: http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
 http://forums.fedoraforum.org/showthread.php?t=292912
 
-  # qemu-img create -f qcow2 -o backing_file=/virt_images/baseks-1.qcow2 /virt_images/vrouter.qcow2
-  # virsh define --file /opt/gas/vrouter.xml
+1. qemu-img create -f qcow2 -o backing_file=/virt_images/baseks-1.qcow2 /virt_images/vrouter.qcow2
+1. virsh define --file /opt/gas/vrouter.xml
 
-### Domain creation 
+=== Domain creation ===
 
-#### define a CDROM ISO image in the domain XML file 
+==== define a CDROM ISO image in the domain XML file ====
   * http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html
   * http://serverfault.com/questions/373372/how-to-connect-a-cdrom-device-to-a-kvm-qemu-domain-using-command-line-tools
   * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/5/html/Para-virtualized_Windows_Drivers_Guide/appe-Para-virtualized_Windows_Drivers_Guide-Using_virsh_to_mount_a_CD_ROM_image_on_an_inactive_domain.html
@@ -294,13 +294,13 @@ http://forums.fedoraforum.org/showthread.php?t=292912
 
 
 
-## Network cookbook 
+== Network cookbook ==
 
-#### Creating a private network 
+==== Creating a private network ====
 
 
-  * http://serverfault.com/questions/383208/creating-a-private-network-for-two-vms
-  * https://help.ubuntu.com/community/KVM/Networking
+* http://serverfault.com/questions/383208/creating-a-private-network-for-two-vms
+* https://help.ubuntu.com/community/KVM/Networking
 
 I finally tracked down a solution. The following sysctl variables have to be set:
 ```
@@ -310,16 +310,16 @@ net.bridge.bridge-nf-call-iptables = 0
 ```
 From: https://bugzilla.redhat.com/show_bug.cgi?id=512206
 
-  # Create a virtual bridge.
-  # Define the private network and set it to forward to the relevant virtual bridge
-  # Configure the domain to use the private network.
+1. Create a virtual bridge.
+1. Define the private network and set it to forward to the relevant virtual bridge
+1. Configure the domain to use the private network.
 
-## Pools 
+== Pools ==
 
-### Directory type pools 
+=== Directory type pools ===
 
 
-#### Create a directory based storage pool 
+==== Create a directory based storage pool ====
 1. mkdir /virt_images
 1. virsh pool-define-as --name qcows --type dir --target /virt_images
 1. virsh pool-autostart qcows
@@ -327,13 +327,13 @@ From: https://bugzilla.redhat.com/show_bug.cgi?id=512206
 1. virsh pool-list
 
 
-### LVM Pools 
+=== LVM Pools ===
 
-#### Create lvm pool 
+==== Create lvm pool ====
 See: http://tjjr.fi/log/libvirt-kvm-lvm/
 
-  * vg_images: The name of the Volume group: `vgdisplay`
-    * Create using: `vgcreate vg_images`
+* vg_images: The name of the Volume group: `vgdisplay`
+** Create using: `vgcreate vg_images`
 
 ```
 # virsh pool-define-as --name vg_images --type logical --source-format lvm2 --target /dev/vg_images
@@ -347,14 +347,14 @@ Possible errors:
     * 'vg_images' already exists.
 
 
-### LVM volumes 
+=== LVM volumes ===
 
    * virsh vol-info --vol baseks-1 --pool vg_images
    * virsh vol-clone baseks-1 cloen1 --pool vg_images
 
-## VM config 
+== VM config ==
 
-#### run a script at startup 
+==== run a script at startup ====
 See: http://www.linuxquestions.org/questions/fedora-35/fedora-17-systemd-how-to-get-a-startup-script-to-execute-4175520648/
 
 ```
@@ -374,7 +374,7 @@ TimeoutSec=300
 WantedBy=multi-user.target
 ```
 
-#### Enabling hyper threading 
+==== Enabling hyper threading ====
 See: http://arstechnica.com/civis/viewtopic.php?f=16&t=1245161
 
 `acpi=ht` i needed.
@@ -388,20 +388,20 @@ Then execute `/sbin/grub2-mkconfig -o /boot/grub2/grub.cfg`
 If you want to get fancy, add an exec resource that is only refreshed when your file resource updates /etc/default/grub to run grub2-mkconfig. Otherwise, your cmdline changes won't take effect until the next kernel update, which runs grub2-mkconfig. 
 
 
-## Post boot configuration 
+== Post boot configuration ==
 
 
-  * http://daniel.haxx.se/docs/curl-vs-wget.html - wget or curl
-    * If using curl, have a manifest file, that describes what to get?
-    * Probably just use wget to get the recursive thing going.
+* http://daniel.haxx.se/docs/curl-vs-wget.html - wget or curl
+** If using curl, have a manifest file, that describes what to get?
+** Probably just use wget to get the recursive thing going.
 
-## cloud-init 
+== cloud-init ==
 
-#### user-data 
+==== user-data ====
 See also:
-  * https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
-  * https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
-  * https://www.digitalocean.com/community/tutorials/how-to-use-cloud-config-for-your-initial-server-setup
+* https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
+* https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
+* https://www.digitalocean.com/community/tutorials/how-to-use-cloud-config-for-your-initial-server-setup
 
 ```
 #cloud-config
@@ -426,11 +426,11 @@ write_files:
 ```
 
 
-## Testing 
+== Testing ==
 
-### storage testing 
+=== storage testing ===
 
-#### qcow test 
+==== qcow test ====
 
   # lvcreate --name storage --size 30G vg_images
   # mkfs.ext4 /dev/vg_images/storage
@@ -443,12 +443,12 @@ write_files:
   # virt-install --name basecow --memory 768 --disk "pool=qcows,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="acpi=on console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0 
 
 
-## Converting images 
+== Converting images ==
 
-### Convert from VMDK to QCOW2 
+=== Convert from VMDK to QCOW2 ===
 
-# time qemu-img convert -O qcow2 junos-vsrx-12.1X47-D20.7-domestic-disk1.vmdk junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3
-# time qemu-img convert -f qcow2 -O qcow2 -o compat=0.10 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2
+1. time qemu-img convert -O qcow2 junos-vsrx-12.1X47-D20.7-domestic-disk1.vmdk junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3
+1. time qemu-img convert -f qcow2 -O qcow2 -o compat=0.10 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2
 
 
 
@@ -471,12 +471,12 @@ libvirtError: internal error process exited while connecting to monitor: qemu-kv
 qemu-kvm: -drive file=/opt/zones/disks/junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2,if=none,id=drive-virtio-disk0,format=qcow2,cache=none: could not open disk image /opt/zones/disks/junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2: Operation not supported
 ```
 
-# Troubleshooting 
+= Troubleshooting =
 
 
-## cloud-init 
+== cloud-init ==
 
-#### cloud-init takes 500 seconds to start 
+==== cloud-init takes 500 seconds to start ====
 
 Removing a file, that was 19MB before Base64 encryption, fixed the issue.
 
@@ -496,19 +496,19 @@ Starting cloud-init: /usr/lib/python2.6/site-packages/cloudinit/url_helper.py:45
 Cloud-init v. 0.7.5 running 'modules:final' at Mon, 06 Apr 2015 22:29:03 +0000. Up 431.07 seconds.
 ```
 
-## Virtual devices 
+== Virtual devices ==
 
-#### first NIC is eth1, not eth0 
+==== first NIC is eth1, not eth0 ====
   * http://ubuntuforums.org/showthread.php?t=1548254
   * http://www.sysarchitects.com/em1_to_eth0
 
 Fixed it:
   * `rm /etc/udev/rules.d/70-persistent-net.rules`
 
-## Virtual networks 
+== Virtual networks ==
 
 
-#### Error starting domain: internal error: network 'alpha' uses a direct mode, but has no forward dev and no interface pool 
+==== Error starting domain: internal error: network 'alpha' uses a direct mode, but has no forward dev and no interface pool ====
 
 A forwarding  bridge must be specified as well.
 
@@ -516,9 +516,9 @@ A forwarding  bridge must be specified as well.
 Error starting domain: internal error: network 'alpha' uses a direct mode, but has no forward dev and no interface pool
 ```
 
-## VM creation 
+== VM creation ==
 
-#### ERROR    Error validating install location: Opening URL 
+==== ERROR    Error validating install location: Opening URL ====
 
 The HTTP server had not enabled directory listing.
 E.g. for lighttpd: 
@@ -530,12 +530,12 @@ E.g. for lighttpd:
 ERROR    Error validating install location: Opening URL http://169.254.0.3/images/rhel_63_x86_64 failed.
 ```
 
-#### guest VM doesn't power down after finished KS 
+==== guest VM doesn't power down after finished KS ====
 See: http://forum.proxmox.com/threads/6688-Shutdown-on-KVM-Ubuntu-guests-doesn-t-complete
 
 acpid
 
-#### ERROR    Host does not support virtualization type 'xen'  
+==== ERROR    Host does not support virtualization type 'xen'  ====
 
 `--paravirt` is the offending parameter.
 
