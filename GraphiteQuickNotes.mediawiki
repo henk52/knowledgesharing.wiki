@@ -5,6 +5,10 @@
 * https://www.safaribooksonline.com/library/view/monitoring-with-graphite/9781491916421/ch04.html
 * http://graphite.readthedocs.org/en/latest/overview.html
 
+* https://docs.puppetlabs.com/references/latest/function.html#createresources
+* https://ask.puppetlabs.com/question/2802/editing-config-files-via-puppet/
+
+
 = Installation =
 
 # Create the machine instance
@@ -32,18 +36,18 @@ See: https://github.com/graphite-project/graphite-web/commit/fc3f018544c19b90cc6
 Delete the '.defaults' from 'from django.conf.urls.defaults import *'
 
  vi /opt/graphite/webapp/graphite/whitelist/urls.py
-   99  vi /opt/graphite/webapp/graphite/urls.py
-  103  vi /opt/graphite/webapp/graphite/render/urls.py
-  107  vi /opt/graphite/webapp/graphite/account/urls.py
-  108  vi /opt/graphite/webapp/graphite/browser/urls.py
-  109  vi /opt/graphite/webapp/graphite/version/urls.py
-  110  vi /opt/graphite/webapp/graphite/dashboard/urls.py
-  111  vi /opt/graphite/webapp/graphite/composer/urls.py
-  112  vi /opt/graphite/webapp/graphite/events/urls.py
-  113  vi /opt/graphite/webapp/graphite/metrics/urls.py
-  114  vi /opt/graphite/webapp/graphite/graphlot/urls.py
-  118  vi /opt/graphite/webapp/graphite/cli/urls.py
-  119  service apache2 restart
+ vi /opt/graphite/webapp/graphite/urls.py
+ vi /opt/graphite/webapp/graphite/render/urls.py
+ vi /opt/graphite/webapp/graphite/account/urls.py
+ vi /opt/graphite/webapp/graphite/browser/urls.py
+ vi /opt/graphite/webapp/graphite/version/urls.py
+ vi /opt/graphite/webapp/graphite/dashboard/urls.py
+ vi /opt/graphite/webapp/graphite/composer/urls.py
+ vi /opt/graphite/webapp/graphite/events/urls.py
+ vi /opt/graphite/webapp/graphite/metrics/urls.py
+ vi /opt/graphite/webapp/graphite/graphlot/urls.py
+ vi /opt/graphite/webapp/graphite/cli/urls.py
+ service apache2 restart
 
 tail -f /opt/graphite/storage/error.log
 
