@@ -27,6 +27,72 @@
 
 == Starting ==
 
+```
+# https://doauto.wordpress.com/2013/06/22/how-to-change-a-file-using-puppet/
+file_line { 'whitelist':
+  path  => '/opt/graphite/webapp/graphite/whitelist/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'graphite':
+  path  => '/opt/graphite/webapp/graphite/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'render':
+  path  => '/opt/graphite/webapp/graphite/render/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'account':
+  path  => '/opt/graphite/webapp/graphite/account/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'browser':
+  path  => '/opt/graphite/webapp/graphite/browser/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'version':
+  path  => '/opt/graphite/webapp/graphite/version/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'dashboard':
+  path  => '/opt/graphite/webapp/graphite/dashboard/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'composer':
+  path  => '/opt/graphite/webapp/graphite/composer/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'events':
+  path  => '/opt/graphite/webapp/graphite/events/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'metrics':
+  path  => '/opt/graphite/webapp/graphite/metrics/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'graphlot':
+  path  => '/opt/graphite/webapp/graphite/graphlot/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+file_line { 'cli':
+  path  => '/opt/graphite/webapp/graphite/cli/urls.py',
+  line  => 'from django.conf.urls import *',
+  match => '^from django\.conf\.urls\.defaults import \*',
+}
+```
+
+ sudo systemctl restart httpd
+
 === ImportError: No module named defaults ===
 
 
