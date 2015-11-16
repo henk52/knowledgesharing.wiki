@@ -278,8 +278,8 @@
 See: http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
 http://forums.fedoraforum.org/showthread.php?t=292912
 
-1. qemu-img create -f qcow2 -o backing_file=/virt_images/baseks-1.qcow2 /virt_images/vrouter.qcow2
-1. virsh define --file /opt/gas/vrouter.xml
+# qemu-img create -f qcow2 -o backing_file=/virt_images/baseks-1.qcow2 /virt_images/vrouter.qcow2
+# virsh define --file /opt/gas/vrouter.xml
 
 === Domain creation ===
 
@@ -307,9 +307,9 @@ net.bridge.bridge-nf-call-iptables = 0
 ```
 From: https://bugzilla.redhat.com/show_bug.cgi?id=512206
 
-1. Create a virtual bridge.
-1. Define the private network and set it to forward to the relevant virtual bridge
-1. Configure the domain to use the private network.
+# Create a virtual bridge.
+# Define the private network and set it to forward to the relevant virtual bridge
+# Configure the domain to use the private network.
 
 == Pools ==
 
@@ -317,11 +317,11 @@ From: https://bugzilla.redhat.com/show_bug.cgi?id=512206
 
 
 ==== Create a directory based storage pool ====
-1. mkdir /virt_images
-1. virsh pool-define-as --name qcows --type dir --target /virt_images
-1. virsh pool-autostart qcows
-1. virsh pool-start qcows
-1. virsh pool-list
+# mkdir /virt_images
+# virsh pool-define-as --name qcows --type dir --target /virt_images
+# virsh pool-autostart qcows
+# virsh pool-start qcows
+# virsh pool-list
 
 
 === LVM Pools ===
