@@ -9,6 +9,17 @@
 * https://ask.puppetlabs.com/question/2802/editing-config-files-via-puppet/
 
 
+== First Questions ===
+
+1. How do I install the app?
+1. How do I provide data to it?
+1. Why aren't there any data points?
+1. How do I show data for the past 24 hours
+1. How do I login?
+1. How do I customize the view?
+1. How do I extract data and analyze that data?
+1. How do I provide large amounts of data efficient?
+
 = Installation =
 
 # Create the machine instance
