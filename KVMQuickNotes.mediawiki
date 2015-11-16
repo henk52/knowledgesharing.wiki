@@ -281,8 +281,8 @@
 # virt-install --name base_f20_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://dm/mirrors/f20/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://dm/configs/ks_fedora-20-x86_64_http_kvm_guest_no_cloud_init.cfg" --network bridge:virbr0
 
 ==== KS Install RedHat 6.6 KVM guest on qcow2 ====
-# virt-install --name base_rhel6_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/images/rhel-6Server-x86_64 --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_rhel66-x86_64_http_kvm_guest_no_cloud_init.cfg"  --network bridge:virbr0
 
+# virt-install --name base_rhel6_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/images/rhel-6Server-x86_64 --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_rhel66-x86_64_http_kvm_guest_no_cloud_init.cfg"  --network bridge:virbr0
 
 ==== Creating a instance based on a base image using qcow2 images ====
 See: http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
@@ -600,3 +600,7 @@ otherwise, please restart your installation.
 ```
 
 ```
+
+====  Unable to retrieve  http://10.1.233.3:/images/rhel-6Server-x86_64/images/install.img ====
+
+* A: Remove the ':' after the '.3'
