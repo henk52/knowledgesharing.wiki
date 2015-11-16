@@ -585,3 +585,12 @@ If it was, you can restart your domain by running:
   virsh --connect qemu:///system start base
 otherwise, please restart your installation.
 ```
+
+==== Warning: failed to fetch kickstart from http//dm:/configs/ks_fedora-20-x86_64_http_kvm_guest_no_cloud_init.cfg ====
+
+* A1: The 'dm' is not resolved inside the virtual machine.
+* A2: In one instance I was missing the ':' after the ip address.
+
+```
+
+```
