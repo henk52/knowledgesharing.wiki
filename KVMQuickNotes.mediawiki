@@ -332,12 +332,11 @@ See: http://tjjr.fi/log/libvirt-kvm-lvm/
 * vg_images: The name of the Volume group: `vgdisplay`
 ** Create using: `vgcreate vg_images`
 
-```
+
 # virsh pool-define-as --name vg_images --type logical --source-format lvm2 --target /dev/vg_images
 # virsh pool-autostart vg_images
 # virsh pool-start vg_images
 # virsh pool-list
-```
 
 Possible errors:
 * Pool vg_images defined
@@ -444,8 +443,8 @@ write_files:
 
 === Convert from VMDK to QCOW2 ===
 
-1. time qemu-img convert -O qcow2 junos-vsrx-12.1X47-D20.7-domestic-disk1.vmdk junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3
-1. time qemu-img convert -f qcow2 -O qcow2 -o compat=0.10 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2
+# time qemu-img convert -O qcow2 junos-vsrx-12.1X47-D20.7-domestic-disk1.vmdk junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3
+# time qemu-img convert -f qcow2 -O qcow2 -o compat=0.10 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2
 
 
 
