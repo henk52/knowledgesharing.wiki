@@ -72,104 +72,101 @@
 ** http://en.wikipedia.org/wiki/Private_network
 
 * Cloud
-    * http://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud
+** http://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud
 
-  * Puppet
-    * http://joejulian.name/blog/how-i-do-vm-management-using-puppet-kvm-and-glusterfs-on-rhelcentos/
+* Puppet
+** http://joejulian.name/blog/how-i-do-vm-management-using-puppet-kvm-and-glusterfs-on-rhelcentos/
 
-  * cloud-init
-    * http://cloudinit.readthedocs.org/en/latest/topics/examples.html#setup-and-run-puppet
-    * http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
-    * http://cloudinit.readthedocs.org/en/latest/topics/datasources.html - good overview of how it works with some sort of web server on the 169 net.
-    * https://coreos.com/docs/sdk-distributors/distributors/notes-for-distributors/
-    * http://www.projectatomic.io/blog/2014/10/getting-started-with-cloud-init/ - example of how to use an ISO for KVM virtual machine configuration.
-    * http://cloudinit.readthedocs.org/en/latest/topics/examples.html#yaml-examples - example of cloud-config data.
-    * http://people.redhat.com/mskinner/rhug/q3.2014/cloud-init.pdf - very nice overview.
-    * https://developer.rackspace.com/blog/using-cloud-init-with-rackspace-cloud/
-    * http://johnleach.co.uk/downloads/slides/cloud-init-talk-slides.pdf
-    * http://www.scalehorizontally.com/2013/02/24/introduction-to-cloud-init/
-    * https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
-    * http://stackoverflow.com/questions/23236640/when-is-cloud-init-run-and-how-does-it-find-its-data
-    * https://help.ubuntu.com/community/CloudInit
-    * https://github.com/coreos/coreos-overlay/blob/master/coreos-base/oem-rackspace/files/cloud-config.yml
-    * http://docs.openstack.org/user-guide/content/user-data-boot-scripts-and-cloud-init.html
-    * http://www.projectatomic.io/blog/2014/10/getting-started-with-cloud-init/
-    * https://help.ubuntu.com/community/CloudInit
-    * https://cloudinit.readthedocs.org/en/latest/
-    * http://docs.aws.amazon.com/AWSEC2/2007-03-01/DeveloperGuide/AESDG-chapter-instancedata.html
-    * http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
+* cloud-init
+** http://cloudinit.readthedocs.org/en/latest/topics/examples.html#setup-and-run-puppet
+** http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
+** http://cloudinit.readthedocs.org/en/latest/topics/datasources.html - good overview of how it works with some sort of web server on the 169 net.
+** https://coreos.com/docs/sdk-distributors/distributors/notes-for-distributors/
+** http://www.projectatomic.io/blog/2014/10/getting-started-with-cloud-init/ - example of how to use an ISO for KVM virtual machine configuration.
+** http://cloudinit.readthedocs.org/en/latest/topics/examples.html#yaml-examples - example of cloud-config data.
+** http://people.redhat.com/mskinner/rhug/q3.2014/cloud-init.pdf - very nice overview.
+** https://developer.rackspace.com/blog/using-cloud-init-with-rackspace-cloud/
+** http://johnleach.co.uk/downloads/slides/cloud-init-talk-slides.pdf
+** http://www.scalehorizontally.com/2013/02/24/introduction-to-cloud-init/
+** https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
+** http://stackoverflow.com/questions/23236640/when-is-cloud-init-run-and-how-does-it-find-its-data
+** https://help.ubuntu.com/community/CloudInit
+** https://github.com/coreos/coreos-overlay/blob/master/coreos-base/oem-rackspace/files/cloud-config.yml
+** http://docs.openstack.org/user-guide/content/user-data-boot-scripts-and-cloud-init.html
+** http://www.projectatomic.io/blog/2014/10/getting-started-with-cloud-init/
+** https://help.ubuntu.com/community/CloudInit
+** https://cloudinit.readthedocs.org/en/latest/
+** http://docs.aws.amazon.com/AWSEC2/2007-03-01/DeveloperGuide/AESDG-chapter-instancedata.html
+** http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
 
-    * http://www.chrismoos.com/2014/05/28/coreos-with-cloud-config-on-vmware-esxi
-    * https://www.digitalocean.com/community/tutorials/an-introduction-to-cloud-config-scripting
-    * https://access.redhat.com/articles/rhel-atomic-cloud-init-faq
-    * http://tech.flyclops.com/cloud-init-in-vagrant-with-ubuntu-12-10-and-13-04-340 - Cloud-init with Vagrant
-    * https://www.zetta.io/en/help/documentation/documentation/cloud-init-reference/
-    * http://brandon.fuller.name/archives/2011/05/02/06.40.57/
+** http://www.chrismoos.com/2014/05/28/coreos-with-cloud-config-on-vmware-esxi
+** https://www.digitalocean.com/community/tutorials/an-introduction-to-cloud-config-scripting
+** https://access.redhat.com/articles/rhel-atomic-cloud-init-faq
+** http://tech.flyclops.com/cloud-init-in-vagrant-with-ubuntu-12-10-and-13-04-340 - Cloud-init with Vagrant
+** https://www.zetta.io/en/help/documentation/documentation/cloud-init-reference/
+** http://brandon.fuller.name/archives/2011/05/02/06.40.57/
 
-    * https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
-    * http://stackoverflow.com/questions/23236640/when-is-cloud-init-run-and-how-does-it-find-its-data
-    * https://coreos.com/docs/running-coreos/cloud-providers/ec2/
+** https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
+** http://stackoverflow.com/questions/23236640/when-is-cloud-init-run-and-how-does-it-find-its-data
+** https://coreos.com/docs/running-coreos/cloud-providers/ec2/
 
-  * AWS
-    * http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/RootDeviceStorage.html
-    * https://coreos.com/docs/quickstart/
+* AWS
+** http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/RootDeviceStorage.html
+** https://coreos.com/docs/quickstart/
 
-  * Node configuration 
-    * https://docs.puppetlabs.com/guides/external_nodes.html
-    * http://www.chriscowley.me.uk/blog/2014/01/24/nfs-with-puppet-and-an-enc/
-
-
-  * Hyperthreading
-    * https://forge.puppetlabs.com/jhoblitt/hyperctl
-
-  * Networking
-    * Tunelling: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Virtual_Networking-Creating_Tunnels.html#sect-Creating_Tunnels-Creating_Multicast_tunnels
-
-    * http://askubuntu.com/questions/585421/configure-private-network-within-a-ubuntu-14-04-lts-kvm-host
-    * http://serverfault.com/questions/589375/proxmox-private-network-between-kvm-and-vz
-    * https://jaredkipe.com/blog/programming/general/ubuntu-kvm-4-second-network-interface/
-    * http://www.dedoimedo.com/computers/kvm-bridged.html
-    * http://www.cyberciti.biz/faq/rhel-linux-kvm-virtualization-bridged-networking-with-libvirt/
-    * http://www.linux-kvm.org/page/Networking
-
-    * 
-    * 
-
-  * LVM
-    * https://rhcelinuxguide.wordpress.com/2006/06/03/create-logical-volume-manager-lvm-partitions-using-kickstart/
-    * https://forge.puppetlabs.com/puppetlabs/lvm
-
-  * Quick provisioning
-    * http://kashyapc.com/2012/10/04/creating-rapid-thin-provisioned-guests-using-qemu-backing-files/
-    * https://kashyapc.fedorapeople.org/virt/thin-provisioinig-demo.txt
-    * http://serverfault.com/questions/502995/how-to-create-multiple-clones-of-a-vm-in-kvm-libvirt
-    * http://captainkvm.com/2011/11/dont-kickstart-clone/
-    * http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
-    * https://github.com/lzap/snap-guest
+* Node configuration 
+** https://docs.puppetlabs.com/guides/external_nodes.html
+** http://www.chriscowley.me.uk/blog/2014/01/24/nfs-with-puppet-and-an-enc/
 
 
-  * OVF
-    * http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
-    * http://stackoverflow.com/questions/15891515/does-qemu-kvm-support-ovf
-    * http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
+* Hyperthreading
+** https://forge.puppetlabs.com/jhoblitt/hyperctl
 
-  * Workflow
-    * http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
+* Networking
+** Tunelling: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Virtual_Networking-Creating_Tunnels.html#sect-Creating_Tunnels-Creating_Multicast_tunnels
 
-  * ACPI
-    * http://www.linuxquestions.org/questions/linux-software-2/difference-between-noapic-and-acpi%3Doff-kernel-parameters-454675/
-    * https://wiki.ubuntu.com/DebuggingACPI
-    * http://www.linux-noob.com/forums/index.php?/topic/2601-why-did-acpiht-fix-my-network-problem/
-    * https://wiki.ubuntu.com/DebuggingACPI
-    * http://en.wikipedia.org/wiki/Advanced_Configuration_and_Power_Interface
-    * http://serverfault.com/questions/406338/libvirt-cant-shutdown-or-reboot-virtual-guest
+** http://askubuntu.com/questions/585421/configure-private-network-within-a-ubuntu-14-04-lts-kvm-host
+** http://serverfault.com/questions/589375/proxmox-private-network-between-kvm-and-vz
+** https://jaredkipe.com/blog/programming/general/ubuntu-kvm-4-second-network-interface/
+** http://www.dedoimedo.com/computers/kvm-bridged.html
+** http://www.cyberciti.biz/faq/rhel-linux-kvm-virtualization-bridged-networking-with-libvirt/
+** http://www.linux-kvm.org/page/Networking
 
-  * Kernel configuration
-    * https://www.kernel.org/doc/Documentation/kernel-parameters.txt
+* LVM
+** https://rhcelinuxguide.wordpress.com/2006/06/03/create-logical-volume-manager-lvm-partitions-using-kickstart/
+** https://forge.puppetlabs.com/puppetlabs/lvm
+
+* Quick provisioning
+** http://kashyapc.com/2012/10/04/creating-rapid-thin-provisioned-guests-using-qemu-backing-files/
+** https://kashyapc.fedorapeople.org/virt/thin-provisioinig-demo.txt
+** http://serverfault.com/questions/502995/how-to-create-multiple-clones-of-a-vm-in-kvm-libvirt
+** http://captainkvm.com/2011/11/dont-kickstart-clone/
+** http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
+** https://github.com/lzap/snap-guest
 
 
-  * Performance
-    * https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/
+* OVF
+** http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
+** http://stackoverflow.com/questions/15891515/does-qemu-kvm-support-ovf
+** http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
+
+* Workflow
+** http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
+
+* ACPI
+** http://www.linuxquestions.org/questions/linux-software-2/difference-between-noapic-and-acpi%3Doff-kernel-parameters-454675/
+** https://wiki.ubuntu.com/DebuggingACPI
+** http://www.linux-noob.com/forums/index.php?/topic/2601-why-did-acpiht-fix-my-network-problem/
+** https://wiki.ubuntu.com/DebuggingACPI
+** http://en.wikipedia.org/wiki/Advanced_Configuration_and_Power_Interface
+** http://serverfault.com/questions/406338/libvirt-cant-shutdown-or-reboot-virtual-guest
+
+* Kernel configuration
+** https://www.kernel.org/doc/Documentation/kernel-parameters.txt
+
+
+* Performance
+** https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/
 
 
 
@@ -198,63 +195,63 @@
 
 == Virsh ==
 
-  * virsh destroy - stop
-  * virsh console - connect to the serial port on the machine
-    * Requires that the kernel has been given the extra args: `console=tty0 console=ttyS0,115200`
-  * virsh undefine
-  * virsh dominfo
-  * virsh shutdown
-  * virsh autostart 
-    * virsh autostart –disable 
-  * virsh attach-disk vm1 /dev/sdb vdb --driver qemu --mode shareable
-  * virsh detach-disk vm1 vdb
+* virsh destroy - stop
+* virsh console - connect to the serial port on the machine
+** Requires that the kernel has been given the extra args: `console=tty0 console=ttyS0,115200`
+* virsh undefine
+* virsh dominfo
+* virsh shutdown
+* virsh autostart 
+** virsh autostart –disable 
+* virsh attach-disk vm1 /dev/sdb vdb --driver qemu --mode shareable
+* virsh detach-disk vm1 vdb
 
 == virt- commands ==
 
-  * virt-clone 
-    * virt-clone --connect qemu:///system --original baseks --name clone1 --file /var/lib/libvirt/images/clone1.qcow2
-    * time virt-clone  --connect qemu:///system --original basecow --name vroute1 --file /virt_images/vroute1.qcow2
-       * ~1m10s
-    * With LVM: http://askaralikhan.blogspot.dk/2011/07/clone-kvm-with-virt-clone.html
-      # virsh vol-clone baseks-1 cloen1 --pool vg_images
-        * Took ~ 8 min to clone 10GB
-      # virt-clone --connect qemu:///system --original baseks --name clone1 --file /dev/vg_images/cloen1
-       * Not this, must be a different way.
-       * virsh create clone.xml --paused
-    * lvm method
-       # time lvcreate --name clone1 --size 20G vg_images
-       # time virt-resize --expand vda2 /dev/vg_images/baseks /dev/vg_images/clone1 
-         * real	8m10.571s
-         * time virt-resize --resize-force vda2=4G /dev/vg_images/baseks /dev/vg_images/clone1b
-         * ~4m, there was a block writing error.
-      # virsh dumpxml baseks > clone1.xml
-      # vi clone1.xml
-      # virsh create clone1.xml
-  * virt-install
-  * virt-sysprep
-    * http://libguestfs.org/virt-sysprep.1.html
+* virt-clone 
+** virt-clone --connect qemu:///system --original baseks --name clone1 --file /var/lib/libvirt/images/clone1.qcow2
+** time virt-clone  --connect qemu:///system --original basecow --name vroute1 --file /virt_images/vroute1.qcow2
+*** ~1m10s
+** With LVM: http://askaralikhan.blogspot.dk/2011/07/clone-kvm-with-virt-clone.html
+*# virsh vol-clone baseks-1 cloen1 --pool vg_images
+*** Took ~ 8 min to clone 10GB
+*# virt-clone --connect qemu:///system --original baseks --name clone1 --file /dev/vg_images/cloen1
+*** Not this, must be a different way.
+*** virsh create clone.xml --paused
+** lvm method
+**# time lvcreate --name clone1 --size 20G vg_images
+**# time virt-resize --expand vda2 /dev/vg_images/baseks /dev/vg_images/clone1 
+**** real	8m10.571s
+**** time virt-resize --resize-force vda2=4G /dev/vg_images/baseks /dev/vg_images/clone1b
+**** ~4m, there was a block writing error.
+**# virsh dumpxml baseks > clone1.xml
+**# vi clone1.xml
+**# virsh create clone1.xml
+* virt-install
+* virt-sysprep
+** http://libguestfs.org/virt-sysprep.1.html
 
 == brctl ==
 
-  * brctl show
+* brctl show
 
-  * deleting a bridge
-    * ifconfig virbr18 down
-    * brctl delbr virbr18
-    * See: http://unix.stackexchange.com/questions/62751/cannot-delete-bridge-bridge-br0-is-still-up-cant-delete-it
+* deleting a bridge
+** ifconfig virbr18 down
+** brctl delbr virbr18
+** See: http://unix.stackexchange.com/questions/62751/cannot-delete-bridge-bridge-br0-is-still-up-cant-delete-it
 
   
 = testing =
 
-  * virt-install --name baseks --memory 768 --disk "pool=vg_images,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
-    * QCOW2 version: virt-install --name baseks --memory 768 --disk "pool=qcows,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
-  * virt-install --name baseks --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:br0
-  * virt-install --name baseks --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_host.cfg" --network bridge:br0
-  * virt-install --name base --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/18/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200"  --network bridge:br0
-    * --extra-args="ks=http://my.server.com/pub/ks.cfg console=tty0 console=ttyS0,115200”
+* virt-install --name baseks --memory 768 --disk "pool=vg_images,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
+** QCOW2 version: virt-install --name baseks --memory 768 --disk "pool=qcows,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
+* virt-install --name baseks --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:br0
+* virt-install --name baseks --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_host.cfg" --network bridge:br0
+* virt-install --name base --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/18/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200"  --network bridge:br0
+** --extra-args="ks=http://my.server.com/pub/ks.cfg console=tty0 console=ttyS0,115200”
 
 
-  * virt-install --name=base --memory=768 --vcpus=1 --location=http://10.1.2.3/linux/releases/18/Fedora/x86_64/os --pxe --os-variant=fedora20 --disk size=10 --network=default --paravirt --virt-type=kvm 
+* virt-install --name=base --memory=768 --vcpus=1 --location=http://10.1.2.3/linux/releases/18/Fedora/x86_64/os --pxe --os-variant=fedora20 --disk size=10 --network=default --paravirt --virt-type=kvm 
 
 
 = libvirt =
@@ -263,11 +260,11 @@
 * https://help.ubuntu.com/lts/serverguide/lxc.html
 * https://libvirt.org/drvlxc.html
 * https://libvirt.org/uri.html
-  * http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html
+** http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html
 * https://major.io/2015/04/11/run-virsh-and-access-libvirt-as-a-regular-user/
 
 * virsh -c lxc:/// list
-  * Will only list containers that was started with libvirt, not containers started with `lxc-start -n somethingelse`
+** Will only list containers that was started with libvirt, not containers started with `lxc-start -n somethingelse`
 
 # sudo apt-get install libvirt-bin
 # virsh -c lxc+ssh://root@HOSTNAME/ list
@@ -287,10 +284,10 @@ http://forums.fedoraforum.org/showthread.php?t=292912
 === Domain creation ===
 
 ==== define a CDROM ISO image in the domain XML file ====
-  * http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html
-  * http://serverfault.com/questions/373372/how-to-connect-a-cdrom-device-to-a-kvm-qemu-domain-using-command-line-tools
-  * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/5/html/Para-virtualized_Windows_Drivers_Guide/appe-Para-virtualized_Windows_Drivers_Guide-Using_virsh_to_mount_a_CD_ROM_image_on_an_inactive_domain.html
-  * http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html
+* http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html
+* http://serverfault.com/questions/373372/how-to-connect-a-cdrom-device-to-a-kvm-qemu-domain-using-command-line-tools
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/5/html/Para-virtualized_Windows_Drivers_Guide/appe-Para-virtualized_Windows_Drivers_Guide-Using_virsh_to_mount_a_CD_ROM_image_on_an_inactive_domain.html
+* http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html
 
 
 
@@ -343,14 +340,14 @@ See: http://tjjr.fi/log/libvirt-kvm-lvm/
 ```
 
 Possible errors:
-  * Pool vg_images defined
-    * 'vg_images' already exists.
+* Pool vg_images defined
+** 'vg_images' already exists.
 
 
 === LVM volumes ===
 
-   * virsh vol-info --vol baseks-1 --pool vg_images
-   * virsh vol-clone baseks-1 cloen1 --pool vg_images
+* virsh vol-info --vol baseks-1 --pool vg_images
+* virsh vol-clone baseks-1 cloen1 --pool vg_images
 
 == VM config ==
 
@@ -432,15 +429,15 @@ write_files:
 
 ==== qcow test ====
 
-  # lvcreate --name storage --size 30G vg_images
-  # mkfs.ext4 /dev/vg_images/storage
-  # mkdir /virt_images
-  # mount /dev/vg_images/storage /virt_images
-  # virsh pool-define-as --name qcows --type dir --target /virt_images
-  # virsh pool-autostart qcows
-  # virsh pool-start qcows
-  # virsh pool-list
-  # virt-install --name basecow --memory 768 --disk "pool=qcows,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="acpi=on console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0 
+# lvcreate --name storage --size 30G vg_images
+# mkfs.ext4 /dev/vg_images/storage
+# mkdir /virt_images
+# mount /dev/vg_images/storage /virt_images
+# virsh pool-define-as --name qcows --type dir --target /virt_images
+# virsh pool-autostart qcows
+# virsh pool-start qcows
+# virsh pool-list
+# virt-install --name basecow --memory 768 --disk "pool=qcows,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="acpi=on console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0 
 
 
 == Converting images ==
@@ -499,11 +496,11 @@ Cloud-init v. 0.7.5 running 'modules:final' at Mon, 06 Apr 2015 22:29:03 +0000. 
 == Virtual devices ==
 
 ==== first NIC is eth1, not eth0 ====
-  * http://ubuntuforums.org/showthread.php?t=1548254
-  * http://www.sysarchitects.com/em1_to_eth0
+* http://ubuntuforums.org/showthread.php?t=1548254
+* http://www.sysarchitects.com/em1_to_eth0
 
 Fixed it:
-  * `rm /etc/udev/rules.d/70-persistent-net.rules`
+* `rm /etc/udev/rules.d/70-persistent-net.rules`
 
 == Virtual networks ==
 
@@ -522,8 +519,8 @@ Error starting domain: internal error: network 'alpha' uses a direct mode, but h
 
 The HTTP server had not enabled directory listing.
 E.g. for lighttpd: 
-  * `dir-listing.activate = "enable"`
-  * /etc/lighttpd/conf.d/dirlisting.conf
+* `dir-listing.activate = "enable"`
+* /etc/lighttpd/conf.d/dirlisting.conf
 
 ```
 # virt-install --name rhel63_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=10" --vcpus 1 --location http://169.254.0.3/images/rhel_63_x86_64 --graphics none --extra-args="acpi=on console=tty0 console=ttyS0,115200 ks=http://169.254.0.3/configs/ks_rhel-63-x86_64_http_kvm_guest.cfg" --network bridge:virbrconf
