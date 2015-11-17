@@ -274,7 +274,7 @@
 
 == VM Cookbook ==
 
-=== KS Install KVM guest on qcow2 ===
+=== Creating VMs ===
 
 ==== KS Install Fedora 20 KVM guest on qcow2 ====
 
@@ -300,6 +300,10 @@ http://forums.fedoraforum.org/showthread.php?t=292912
 * http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html
 
 
+=== Cloning VMs ===
+
+* virt-sysprep
+** virt-sysprep -a /virt_images/baseks.qcow2 
 
 == Network cookbook ==
 
