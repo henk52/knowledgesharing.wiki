@@ -4,6 +4,7 @@
 == references ==
 * https://www.safaribooksonline.com/library/view/monitoring-with-graphite/9781491916421/ch04.html
 * http://graphite.readthedocs.org/en/latest/overview.html
+* https://forge.puppetlabs.com/dwerder/graphite
 
 * https://docs.puppetlabs.com/references/latest/function.html#createresources
 * https://ask.puppetlabs.com/question/2802/editing-config-files-via-puppet/
