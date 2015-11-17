@@ -541,7 +541,7 @@ Cloud-init v. 0.7.5 running 'modules:final' at Mon, 06 Apr 2015 22:29:03 +0000. 
 Fixed it:
 * `rm /etc/udev/rules.d/70-persistent-net.rules`
 
-== Virtual networks ==
+== Virtual networks troubleshooting ==
 
 
 ==== Error starting domain: internal error: network 'alpha' uses a direct mode, but has no forward dev and no interface pool ====
@@ -551,6 +551,14 @@ A forwarding  bridge must be specified as well.
 ```
 Error starting domain: internal error: network 'alpha' uses a direct mode, but has no forward dev and no interface pool
 ```
+
+==== VM can't ping external addresses via the virbr0 ====
+
+* A: ip forwarding has to be enabled on the host.
+** Temporary: sysctl -w net.ipv4.ip_forward=1
+*** See: http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/
+** Permanent: vi /etc/sysctl.conf:
+*** net.ipv4.ip_forward = 1
 
 == VM creation ==
 
