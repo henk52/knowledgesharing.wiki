@@ -1337,7 +1337,9 @@ exec { 'install_VirtualBoxAdditions':
 ### host ops ###
 
 #### Change the host name and domain ####
-See: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-hostname.html
+See: 
+* http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-hostname.html
+* http://unix.stackexchange.com/questions/145019/how-to-change-hostname-on-centos-6-5
 
 
 ```
