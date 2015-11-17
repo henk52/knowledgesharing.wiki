@@ -8,6 +8,12 @@
 * https://docs.puppetlabs.com/references/latest/function.html#createresources
 * https://ask.puppetlabs.com/question/2802/editing-config-files-via-puppet/
 
+* http://serverfault.com/questions/593157/graphite-shows-none-for-all-data-points-even-though-i-send-it-data
+* http://graphite.readthedocs.org/en/1.0/tools.html
+* http://graphite.readthedocs.org/en/latest/feeding-carbon.html#getting-your-data-into-graphite
+* http://graphite.readthedocs.org/en/latest/feeding-carbon.html#existing-tools-and-apis
+
+
 
 == First Questions ===
 
