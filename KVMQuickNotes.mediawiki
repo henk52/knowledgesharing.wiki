@@ -310,6 +310,8 @@ http://forums.fedoraforum.org/showthread.php?t=292912
 === VM Image manipulation ===
 
 ==== Accessing the VM qcow2 image from the host ====
+See also: https://www.kumari.net/index.php/system-adminstration/49-mounting-a-qemu-image
+http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the-host
 
 # login to the host
 # sudo modprobe nbd max_part=8
