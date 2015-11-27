@@ -205,6 +205,7 @@
 ** virsh autostart –disable 
 * virsh attach-disk vm1 /dev/sdb vdb --driver qemu --mode shareable
 * virsh detach-disk vm1 vdb
+* virsh attach-disk vm1 /some.iso hdc --type cdrom
 
 == virt- commands ==
 
