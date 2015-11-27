@@ -307,6 +307,19 @@ http://forums.fedoraforum.org/showthread.php?t=292912
 * virt-sysprep
 ** virt-sysprep -a /virt_images/baseks.qcow2 
 
+=== VM Image manipulation ===
+
+==== Accessing the VM qcow2 image from the host ====
+
+# login to the host
+# sudo modprobe nbd max_part=8
+# sudo qemu-nbd -c /dev/nbd0 /virt_images/zc.qcow2
+# sudo fdisk -l /dev/nbd0
+# sudo mount /dev/nbd0p2 /mnt
+# do stuff to the content.
+# sudo umount /mnt
+# sudo qemu-nbd -d /dev/nbd0
+
 == Network cookbook ==
 
 ==== Creating a private network ====
