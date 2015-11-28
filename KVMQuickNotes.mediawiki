@@ -316,7 +316,7 @@ http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the
 
 # login to the host
 # sudo modprobe nbd max_part=8
-# sudo qemu-nbd -c /dev/nbd0 /virt_images/zc.qcow2
+# sudo qemu-nbd -c /dev/nbd0 /virt_images/vm.qcow2
 # sudo fdisk -l /dev/nbd0
 # sudo mount /dev/nbd0p2 /mnt
 # do stuff to the content.
