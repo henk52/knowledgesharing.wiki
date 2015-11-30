@@ -20,6 +20,7 @@ If I remove the disk, I don't get any output and exit value is 2. (0 means succe
 
 ==== Fixing slow ssh password prompt ====
 See: http://www.doublecloud.org/2013/06/slow-ssh-client-and-quick-hack/
+and: http://askubuntu.com/questions/246323/why-does-sshs-password-prompt-take-so-long-to-appear
 
 Further searching got me a page that suggests to use –o switch in the ssh command as follows.
 
