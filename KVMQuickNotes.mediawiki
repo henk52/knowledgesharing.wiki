@@ -369,6 +369,19 @@ network::if::bridge { "$szSecondInterface":
 }
 ```
 
+==== Getting the IP address of a Guest VM ====
+
+# virsh domiflist VM_NAME
+# arp -n
+
+e.g.
+```
+# virsh domiflist MYVM | grep virbr0 | awk '{print $5}'
+52:54:00:68:0c:1e
+# arp -n | grep 52:54:00:68:0c:1e
+192.168.122.44           ether   52:54:00:68:0c:1e   C                     virbr0
+```
+
 == Pools ==
 
 === Directory type pools ===
