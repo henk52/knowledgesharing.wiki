@@ -1,4 +1,4 @@
-[TOC]
+[toc]
 
 = Introduction =
 
@@ -17,3 +17,24 @@ If I remove the disk, I don't get any output and exit value is 2. (0 means succe
 [root@arch32-vm ~]# blkid /dev/sr0
 [root@arch32-vm ~]# echo $?
 2
+
+==== Fixing slow ssh password prompt ====
+See: http://www.doublecloud.org/2013/06/slow-ssh-client-and-quick-hack/
+
+Further searching got me a page that suggests to use –o switch in the ssh command as follows.
+
+# ssh -o GSSAPIAuthentication=no root@192.168.98.155
+The result is instant response for password, so the problem was solved. But I could not change the command line called by PackStack, so I had to make the change default without the switch.
+
+To change it system wide, you can change the file in /etc/ssh folder as follows:
+
+# vim /etc/ssh/ssh_config
+ 
+Host *
+ 
+GSSAPIAuthentication no
+It’s also possible to change it just for a particular user – just change the file “config” under the hidden folder .ssh of the user’s home directory. For example, you can change it using the following command for root user.
+
+# vim /root/.ssh/config
+Skipping GSSAPIAuthentication may have some impact on security. To find out more, check out the wiki page here.
+
