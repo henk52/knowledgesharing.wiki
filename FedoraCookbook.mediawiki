@@ -1,0 +1,19 @@
+[TOC]
+
+= Introduction =
+
+
+==== Detecting if there is a CDROM in the drive ====
+See: http://superuser.com/questions/630588/how-to-detect-whether-there-is-a-cd-rom-in-the-drive
+
+You can get information about any block device using the command blkid.
+
+[root@arch32-vm ~]# blkid /dev/sr0
+/dev/sr0: UUID="2013-05-31-23-04-19-00" LABEL="ARCH_201306" TYPE="iso9660" PTTYPE="dos"
+[root@arch32-vm ~]# echo $?
+0
+If I remove the disk, I don't get any output and exit value is 2. (0 means success. A non-zero value will typically mean something abnormal happen or an error occurred)
+
+[root@arch32-vm ~]# blkid /dev/sr0
+[root@arch32-vm ~]# echo $?
+2
