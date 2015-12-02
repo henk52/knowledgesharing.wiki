@@ -331,6 +331,12 @@ See: http://docs.puppetlabs.com/windows/installing.html
   # Download from: https://downloads.puppetlabs.com/windows/
 
 
+# Environment
+
+puppet apply  --environment test tst.pp
+
+default is: 'production'
+
 # Hiera
 
 ### test retrieving data ###
