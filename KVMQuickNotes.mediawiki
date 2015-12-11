@@ -40,6 +40,7 @@
 ** http://www.dedoimedo.com/computers/kvm-clone.html
 ** http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
 ** http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
+** http://ostolc.org/kvm-clone-guests-from-template-image.html
 
 
 * Virtual nesting
@@ -178,6 +179,11 @@
 * How do I create vNICs
 * How do I crate VLANs on the vNICs
 * How do I change the network connections for a guest-vm
+
+* Hot to use kubernetes/atomic
+** http://ostolc.org/kvm-clone-guests-from-template-image.html
+** http://www.projectatomic.io/download/
+
 
 == Concepts ==
 
