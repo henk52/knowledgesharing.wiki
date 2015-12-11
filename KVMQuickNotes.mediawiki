@@ -370,6 +370,7 @@ network::if::bridge { "$szSecondInterface":
 ```
 
 ==== Getting the IP address of a Guest VM ====
+See: http://stackoverflow.com/questions/19057915/libvirt-fetch-ipv4-address-from-guest
 
 # virsh domiflist VM_NAME
 # arp -n
