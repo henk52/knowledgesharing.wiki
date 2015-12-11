@@ -65,3 +65,8 @@ mkdir -p ~/.ssh
 echo <public key contents> >> ~/.ssh/authorized_keys
 chmod 0600 ~/.ssh/authorized_keys
 ```
+
+==== ssh in to temporary VM without having to answer yes to adding the host key ====
+See: http://askubuntu.com/questions/246323/why-does-sshs-password-prompt-take-so-long-to-appear
+
+ssh -i autolab -o StrictHostKeyChecking=no 192.168.122.229
