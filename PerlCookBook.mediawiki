@@ -1,0 +1,6 @@
+[TOC]
+
+
+#### findbin ####
+
+#### create temporary file, that will be deleted when the script ends ####
