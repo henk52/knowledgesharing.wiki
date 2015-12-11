@@ -46,3 +46,17 @@ It’s also possible to change it just for a particular user – just change the
 # vim /root/.ssh/config
 Skipping GSSAPIAuthentication may have some impact on security. To find out more, check out the wiki page here.
 
+
+==== Enable ssh access to machine, without the use of a password ====
+From: https://okeanos.grnet.gr/support/faq/cyclades-how-can-i-add-my-public-ssh-key-in-an-existing-vm/
+
+Generate the key pair
+
+1. ssh-keygen -t rsa -f autolab
+2. Then add the public key(including the second entry the '@' otherwise it wont work).
+
+```
+mkdir -p ~/.ssh
+echo <public key contents> >> ~/.ssh/authorized_keys
+chmod 0600 ~/.ssh/authorized_keys
+```
