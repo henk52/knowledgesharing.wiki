@@ -9,6 +9,10 @@
 ** http://slashsarc.com/2013/12/make-a-rhel-6-bootable-usb-installer/
 ** https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Installation_Guide/sect-making-usb-media.html
 
+* IPMI
+** https://www.thomas-krenn.com/en/wiki/Configuring_IPMI_under_Linux_using_ipmitool
+** http://russell.ballestrini.net/how-to-reset-hp-ilo-lights-out-user-and-password-settings-with-ipmitools/
+
 
 ==== Detecting if there is a CDROM in the drive ====
 See: http://superuser.com/questions/630588/how-to-detect-whether-there-is-a-cd-rom-in-the-drive
