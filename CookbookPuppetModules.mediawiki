@@ -2,55 +2,49 @@
 
 
 
-# Introduction
+= Introduction =
 
-## Purpose ##
+== Purpose ==
 
-## Scope ##
+== Scope ==
 
-## References
+== References ==
 
-  * https://blog.openshift.com/how-to-avoid-puppet-dependency-nightmares-with-defines/
+* https://blog.openshift.com/how-to-avoid-puppet-dependency-nightmares-with-defines/
+* https://tobrunet.ch/2013/01/iterate-over-datastructures-in-puppet-manifests/
+* https://github.com/thias/puppet-sysctl
 
-  * https://tobrunet.ch/2013/01/iterate-over-datastructures-in-puppet-manifests/
-
-  * https://github.com/thias/puppet-sysctl
-
-## Acronyms
+== Acronyms ==
 
 
 See:   
-  * http://puppetlabs.com/blog/writing-great-modules-an-introduction
-  * http://docs.puppetlabs.com/puppet/3/reference/modules_publishing.html
-  * http://docs.puppetlabs.com/puppet/latest/reference/modules_fundamentals.html
-  * http://docs.puppetlabs.com/guides/style_guide.html
+* http://puppetlabs.com/blog/writing-great-modules-an-introduction
+* http://docs.puppetlabs.com/puppet/3/reference/modules_publishing.html
+* http://docs.puppetlabs.com/puppet/latest/reference/modules_fundamentals.html
+* http://docs.puppetlabs.com/guides/style_guide.html
 
-  * http://www.chriscowley.me.uk/blog/2014/01/24/nfs-with-puppet-and-an-enc/
-  * http://docs.bcfg2.org/server/plugins/connectors/puppetenc.html
+* http://www.chriscowley.me.uk/blog/2014/01/24/nfs-with-puppet-and-an-enc/
+* http://docs.bcfg2.org/server/plugins/connectors/puppetenc.html
 
   
-## Combining - local combination of multiple classes 
+== Combining - local combination of multiple classes ==
 I couldn't find a way to make a module server multiple "masters", I need to have a "parent" module to rule the whole thing.
 
 So if I want to install multiple modules that all uses e.g. a web server, then the parent module needs to know what each of the modules needs of alias directories.
 
-#summary Puppet tool overview
 
-
-# Introduction
-
-## references ##
-  * https://puppetlabs.com/learn/resources
-  * http://projects.puppetlabs.com/issues/5033
-  * https://github.com/rodjek/librarian-puppet
-  * http://www.puppetcookbook.com/posts/install-multiple-packages.html
-  * Getting Help: https://ask.puppetlabs.com/questions/
-  * mcollective
+== references ==
+* https://puppetlabs.com/learn/resources
+* http://projects.puppetlabs.com/issues/5033
+* https://github.com/rodjek/librarian-puppet
+* http://www.puppetcookbook.com/posts/install-multiple-packages.html
+* Getting Help: https://ask.puppetlabs.com/questions/
+* mcollective
     * http://docs.puppetlabs.com/mcollective/deploy/standard.html
     * https://github.com/ripienaar/mcollective-vagrant/blob/master/README.md
     * http://docs.puppetlabs.com/mcollective/overview_components.html
     * http://docs.puppetlabs.com/mcollective/simplerpc/
-  * Razor
+* Razor
     * http://www.virtuallyghetto.com/2012/05/how-to-deploy-esxi-5-using-razor-puppet.html
     * http://nickapedia.com/2012/05/21/lex-parsimoniae-cloud-provisioning-with-a-razor/
     * https://github.com/puppetlabs/razor-server/wiki/Installation#wiki-server-install-from-release
@@ -58,22 +52,22 @@ So if I want to install multiple modules that all uses e.g. a web server, then t
     * https://groups.google.com/forum/#!forum/puppet-razor
     * http://nickapedia.com/2012/05/21/lex-parsimoniae-cloud-provisioning-with-a-razor/
     * http://purevirtual.eu/2012/07/02/how-to-get-started-with-razor-and-puppet-part-2/
-  * Pulp
+* Pulp
     * http://www.pulpproject.org/2012/08/29/mirroring-puppet-forge-with-pulp/
-  * switch and router configuration
+* switch and router configuration
     * http://puppetlabs.com/blog/puppet-network-device-management
-  * BIOS
+* BIOS
     * https://groups.google.com/forum/#!msg/pdxdevops/8yu24u9AtkU/NDfmOLXdLnAJ
     * https://xkyle.com/configuring-bios-settings-with-puppet/
-  * Developing modules
+* Developing modules
     * Testing: http://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-automated-tests
-  * Vagrant modules
+* Vagrant modules
     * http://forge.puppetlabs.com/modules?utf-8=%E2%9C%93&sort=rank&q=vagrant&LeadSource=Web+-+Referrer&Lead_Source_Description__c=puppetlabs.com&utm_source__c=puppetlabs.com&utm_medium__c=referral&utm_term__c=null&utm_content__c=%2Fpuppet%2Fenterprise-vs-open-source&utm_campaign__c=%28referral%29&utm_adgroup__c=null&gclid=
-  * http://projects.puppetlabs.com/projects/1/wiki/Puppet_Solaris
+* http://projects.puppetlabs.com/projects/1/wiki/Puppet_Solaris
 
 
 
-  * Distributed Puppet
+* Distributed Puppet
     * https://www.braintreepayments.com/braintrust/decentralize-your-devops-with-masterless-puppet-and-supply-drop
     * http://bitfieldconsulting.com/scaling-puppet-with-distributed-version-control
     * http://comments.gmane.org/gmane.comp.sysutils.puppet.user/6236
@@ -84,51 +78,51 @@ So if I want to install multiple modules that all uses e.g. a web server, then t
     * http://swift.siphos.be/aglara/centralcmdb.html
 
 
-## Acronyms ##
-  * Autoloading - means that your modules will be loaded by Puppet at compile time.
+== Acronyms ==
+* Autoloading - means that your modules will be loaded by Puppet at compile time.
     * Puppet runs -> compiles catalog -> load modules.
-  * Catalog
-  * Class - Collection of resources.
+* Catalog
+* Class - Collection of resources.
     * You can also think of them as named blocks of Puppet code, which are created in one place and invoked elsewhere.
-  * ENC - external node classifier.
-  * Facter - cross platform system profiler on HW and OS.
-  * Forge - a repository of modules written by our community of Puppet users for both Puppet Open Source and Puppet Enterprise IT automation software.
-  * Hiera - key/value look-up too for configuration data.
+* ENC - external node classifier.
+* Facter - cross platform system profiler on HW and OS.
+* Forge - a repository of modules written by our community of Puppet users for both Puppet Open Source and Puppet Enterprise IT automation software.
+* Hiera - key/value look-up too for configuration data.
     * Helps keep site specific data out of the manifest.
     * Supported back-ends:
-      * yaml
-      * json
-      * PostgreSQL.
-  * Inheritance  - 
-  * Manifest - 
-  * metaparamers - can be used with every resource type, like e.g: before.
+        * yaml
+        * json
+        * PostgreSQL.
+* Inheritance  - 
+* Manifest - 
+* metaparamers - can be used with every resource type, like e.g: before.
     * They do not map to system state.
     * Instead specify how puppet should act toward the resource.
-  * Module - directory on disk that contains the files for a given configuration.
-  * Providers - The interface between the underlying OS and the resource types.
-  * PuppetDB
+* Module - directory on disk that contains the files for a given configuration.
+* Providers - The interface between the underlying OS and the resource types.
+* PuppetDB
     * Stores:
-      * Most resent fact for each node.
-      * Most resent catalog for each node.
-      * Optionally last 7 days of events for each node.
-  * RAL - Resource Abstraction Layer: OS agnostic.
-  * Resource types - 
+        * Most resent fact for each node.
+        * Most resent catalog for each node.
+        * Optionally last 7 days of events for each node.
+* RAL - Resource Abstraction Layer: OS agnostic.
+* Resource types - 
     * Package
     * file 
     * service
-  * Role
+* Role
 
-## Open issues ##
+== Open issues ==
 
-  * How do I write a manifest that will work on both unix and Windows.
+* How do I write a manifest that will work on both unix and Windows.
     * Perhaps look at the ntp manifest.
-  * Can we have a custom/local forge, internal modules?
-  * TODO Find a way to make it configurable whether to use one or two NICs.
+* Can we have a custom/local forge, internal modules?
+* TODO Find a way to make it configurable whether to use one or two NICs.
 
-   * puppet parser validate manifest/init.pp
+* puppet parser validate manifest/init.pp
 
 
-### Create a custom install image ###
+=== Create a custom install image ===
   * http://forums.fedoraforum.org/showpost.php?p=1578216&postcount=4
   * http://magazine.redhat.com/2007/05/31/remixing-fedora-7/
   * https://fedorahosted.org/pungi/
@@ -143,35 +137,35 @@ So if I want to install multiple modules that all uses e.g. a web server, then t
   * http://wiki.sugarlabs.org/go/Build_Your_Own_Remix_with_Fedora
 
 
-### Puppet Enterprise vs. Open source puppet ###
+=== Puppet Enterprise vs. Open source puppet ===
 
 
-# Installation
+= Installation =
 
-## Installing puppet master ##
+== Installing puppet master ==
 
-### Installing puppet master on Ubuntu 12.04 ###
+=== Installing puppet master on Ubuntu 12.04 ===
 
-  # sudo apt-get install puppet-master
-  # 
+1. sudo apt-get install puppet-master
+1. 
 
 
-## Installing the puppet agent ##
+== Installing the puppet agent ==
 
-### Installing the puppet agent on CentOS 6.5 ###
+=== Installing the puppet agent on CentOS 6.5 ===
 
-  # Download the two DVDs DVD1 and DVD2
+1. Download the two DVDs DVD1 and DVD2
     * CentOS-6.5-x86_64-bin-DVD1.iso and CentOS-6.5-x86_64-bin-DVD2.iso
-  # Install the DVDs on the Kickstart server.
-  # Get the Puppet packages
+1. Install the DVDs on the Kickstart server.
+1. Get the Puppet packages
     * See 'populate.sh' below.
-  # Get the `rubygems-1.3.7-5.el6.noarch.rpm` and copy it to the DVD1 extraction directory.
+1. Get the `rubygems-1.3.7-5.el6.noarch.rpm` and copy it to the DVD1 extraction directory.
     * For some reason this seems to be missing from the DVD.
     * You don't have to re-run `repocreate`
     * e.g. `cp rubygems-1.3.7-5.el6.noarch.rpm /var/ks/images/centos_65_x86_64/Packages`
 
 
-#### populate.sh for getting the Puppet RPMs for CentOS 6.5 ####
+==== populate.sh for getting the Puppet RPMs for CentOS 6.5 ====
 ```
 #!/usr/bin/bash
 wget -N https://yum.puppetlabs.com/README.txt
@@ -255,27 +249,27 @@ wget -N http://mirror.centos.org/centos/6/os/x86_64/Packages/rubygems-1.3.7-5.el
 createrepo .
 ```
 
-# Puppet concepts
+= Puppet concepts =
 
-#### Class related information ####
-  * Defining - write the text.
-  * Declaring - Adds a resource to the catalog and tells puppet to manage that resources state.
+==== Class related information ====
+* Defining - write the text.
+* Declaring - Adds a resource to the catalog and tells puppet to manage that resources state.
     * cannot be declared more than once.
 
-## Modules ##
+== Modules ==
 
-  * http://puppetlabs.com/blog/design-pattern-for-dealing-with-data
+* http://puppetlabs.com/blog/design-pattern-for-dealing-with-data
 
-### Module structure ###
+=== Module structure ===
 
-  * modulepath = configuration setting to specify the location of your modules.
+* modulepath = configuration setting to specify the location of your modules.
     * default: $confdir/modules
       * $confdir is the main puppet configuration file.
         * open source: /etc/puppet
         * enterprise: /etc/puppelabs/puppet
       * Show it with: `puppet config print modulepath`
 
-  * module-name
+* module-name
     * manifests/
       * init.pp - must contain a class name that matches the module-name.
     * Modulefil
@@ -287,33 +281,33 @@ createrepo .
     * tests/
     * spec/
 
-# Creating your own modules #
+= Creating your own modules =
 PuppetModuleCookbook   
 
-# components
+= components =
 
-## Facter ##
+== Facter ==
 
   * Returns key value pairs.
   * Access the data in scripts by doing: ${::factname}
     * e.g.: `    content =>  "Hello world! Welcome to ${hostname} running ${::operatingsystem}. My IP address is ${ipaddress_eth0}.",`
 
-#### extending fact gathering with 'fact.add()' ####
+==== extending fact gathering with 'fact.add()' ====
 Ruby code.
 
 
-## augeas ##
+== augeas ==
   * http://projects.puppetlabs.com/projects/1/wiki/puppet_augeas
   * http://www.big-bubbles.fluff.org/blogs/bubbles/blog/2012/10/12/using-augeas-with-puppet/
   * http://augeas.net/docs/lenses.html
 
-### augtool command examples ###
+=== augtool command examples ===
 
   * augtool print /files/etc/hosts
     * Should list the content of etc/hosts.
 
 
-### augeas puppet example ###
+=== augeas puppet example ===
 See: http://www.crypt.gen.nz/selinux/disable_selinux.html
 
 ```
@@ -325,35 +319,35 @@ augeas { 'selinux_config':
 }
 ```
 
-## Installing puppet on Windows ##
+== Installing puppet on Windows ==
 See: http://docs.puppetlabs.com/windows/installing.html
 
   # Download from: https://downloads.puppetlabs.com/windows/
 
 
-# Environment
+= Environment =
 
 puppet apply  --environment test tst.pp
 
 default is: 'production'
 
-# Hiera
+= Hiera =
 
-### test retrieving data ###
+=== test retrieving data ===
 `puppet apply -e 'notice(hiera("motd"))'`
 
 
 
 
-# Puppet distribution
+= Puppet distribution =
 
-## Puppet Master ##
+== Puppet Master ==
 I think this is commercial, but I'm not sure.
 
 
-## GIT distribution ##
+== GIT distribution ==
 
-### References for distribution puppet with GIT ###
+=== References for distribution puppet with GIT ===
 * http://bitfieldconsulting.com/scaling-puppet-with-distributed-version-control
 * http://www-verimag.imag.fr/~moy/?Host-a-Git-repository-over-HTTP-S
 * http://current.workingdirectory.net/posts/2011/puppet-without-masters/
@@ -362,12 +356,12 @@ I think this is commercial, but I'm not sure.
 * 
 
 
-# Using modules
+= Using modules =
 
-## firewalld ##
+== firewalld ==
 See: https://forge.puppetlabs.com/jpopelka/firewalld
 
-### Adding http to the public zone ###
+=== Adding http to the public zone ===
 
 ```
 firewalld::zone { 'public':
@@ -377,11 +371,11 @@ firewalld::zone { 'public':
 
 Please note: the service list is absolute, so you have to list all the services there.
 
-# Razor
+= Razor =
 
-## Installing Razor ##
+== Installing Razor ==
 
-### Installing Razor on Ubuntu - doesn't work ###
+=== Installing Razor on Ubuntu - doesn't work ===
 
   # Install Raring Ringtail (13.04)
   # sudo apt-get install puppet
@@ -393,7 +387,7 @@ Please note: the service list is absolute, so you have to list all the services 
   # /opt/razor/bin/razor-admin --version
     * fails
 
-### Installing Razor on Fedora ###
+=== Installing Razor on Fedora ===
 See:
   * https://github.com/puppetlabs/razor-server/wiki/Installation
   * https://forge.puppetlabs.com/puppetlabs/razor
@@ -447,7 +441,7 @@ Post stuff:
   # Use a puppet module to configure the firewall.
   # Add Support for ESXi deployment
 
-#### razor_stuff.pp ####
+==== razor_stuff.pp ====
 ```
 class { 'postgresql::server': }
 
@@ -465,7 +459,7 @@ postgresql::server::db { 'razor_test':
 }
 ```
 
-#### precondition_packages.pp ####
+==== precondition_packages.pp ====
 ```
 # See: https://gist.github.com/lutter/6618013
 # http://www.puppetcookbook.com/posts/install-package.html
@@ -483,7 +477,7 @@ user { "razor":
 }
 ```
 
-#### config.yaml.mystuff ####
+==== config.yaml.mystuff ====
 ```
 ---
 # This is the configuration file for the Razor server. For each
@@ -542,7 +536,7 @@ all:
 ```
 
 
-#### fedora_second_nic.pp ####
+==== fedora_second_nic.pp ====
 ```
 # TODO make the parms configurable.
 network::if::static { 'enp0s29f7u3':
@@ -554,20 +548,20 @@ network::if::static { 'enp0s29f7u3':
 
 
 
-# Getting an infrastructure up and running with Puppet
+= Getting an infrastructure up and running with Puppet =
 
   * http://projects.puppetlabs.com/projects/1/wiki/bootstrapping_with_puppet
   * http://projects.puppetlabs.com/projects/1/wiki/Puppet_Windows
   * 
 
 
-# Puppet cookbook
+= Puppet cookbook =
 
 
-### augeas - recipes ###
+=== augeas - recipes ===
 
 
-#### Disable fedora repos ####
+==== Disable fedora repos ====
 ```
 augeas { 'repo_fedora_updates':
  context => '/files/etc/yum.repos.d/fedora-updates.repo',
@@ -578,10 +572,10 @@ augeas { 'repo_fedora_updates':
 }
 ```
 
-### exec - recipes ###
+=== exec - recipes ===
 
 
-#### Source a file from the web ####
+==== Source a file from the web ====
 ```
 file { '/var/puppetextras':
   ensure => directory,
@@ -595,7 +589,7 @@ exec { 'get_VBoxLinuxAdditions_run':
 ```
 
 
-#### Adding a nopasswd group to sudoers ####
+==== Adding a nopasswd group to sudoers ====
 ```
 # Allow users belonging admin group to use sudo
 #   See: http://www.redbottledesign.com/blog/how-control-etcsudoers-file-puppet-and-augeas
@@ -611,7 +605,7 @@ augeas { 'sudowheel':
 }
 ```
 
-#### Generating id_rsa ####
+==== Generating id_rsa ====
 
 ```
 package { 'openssh':
@@ -653,12 +647,12 @@ exec { 'vagrant_rsa':
 ```
 
 
-# Troubleshooting
+= Troubleshooting =
 
-## puppet modules ##
+== puppet modules ==
 
 
-#### Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class  ####
+==== Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class  ====
 
 Solution: run the command with `sudo` since the modules are installed with sudo.
 
@@ -669,7 +663,7 @@ Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not 
 Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class dnsmasq at /home/cadm/Source/razor_wrapper/manifests/razor_dnsmasq_configuration.pp:14 on node puppetmaster
 </pre>
 
-#### Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class lvm at /home/cadm/puppet/manifests/lvm_configuration.pp:1 on node trinity.localdomain ####
+==== Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class lvm at /home/cadm/puppet/manifests/lvm_configuration.pp:1 on node trinity.localdomain ====
 
 Solution: The module provided a 'define' not a 'class', so no include is done.
 
@@ -686,9 +680,9 @@ Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not 
 Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class lvm at /home/cadm/puppet/manifests/lvm_configuration.pp:1 on node trinity.localdomain
 </pre>
 
-### firwalld issues ###
+=== firwalld issues ===
 
-#### Error: Could not find dependency Package[firewalld] for File[/etc/firewalld/zones/] at /etc/puppet/modules/firewalld/manifests/zone.pp:36 ####
+==== Error: Could not find dependency Package[firewalld] for File[/etc/firewalld/zones/] at /etc/puppet/modules/firewalld/manifests/zone.pp:36 ====
 
 
 ```
@@ -701,9 +695,9 @@ firewalld::zone { 'public':
   services => ['ssh', 'http', 'vnc-server'],
 }
 ```
-## troubleshooting PostGreSQL ##
+== troubleshooting PostGreSQL ==
 
-#### Error: No preferred version defined or automatically detected. at /etc/puppet/modules/postgresql/manifests/globals.pp:81 on node localhost.localdomain ####
+==== Error: No preferred version defined or automatically detected. at /etc/puppet/modules/postgresql/manifests/globals.pp:81 on node localhost.localdomain ====
 Fix: `export LANGUAGE=en_US.UTF-8 export LANG=en_US.UTF-8 export LC_ALL=en_US.UTF-8`
   * See: http://comments.gmane.org/gmane.comp.sysutils.puppet.bugs/50934
 
@@ -726,9 +720,9 @@ Error: No preferred version defined or automatically detected. at /etc/puppet/mo
 </pre>
 
 
-## Troubleshooting razor ##
+== Troubleshooting razor ==
 
-#### [ERROR] JBOSS_HOME is not set. Install torquebox-server gem (and ensure it's in your Gemfile) or manually set JBOSS_HOME ####
+==== [ERROR] JBOSS_HOME is not set. Install torquebox-server gem (and ensure it's in your Gemfile) or manually set JBOSS_HOME ====
 
 <pre>
 sudo -i
@@ -753,7 +747,7 @@ RuntimeError: $JBOSS_HOME is not set
           (root) at /opt/razor-torquebox/jruby/bin/torquebox:23
 </pre>
 
-#### LoadError: no such file to load -- sequel ####=
+==== LoadError: no such file to load -- sequel =====
 Fix: `cd /opt/razor`
   * See: https://github.com/puppetlabs/razor-server/issues/58
 
@@ -771,7 +765,7 @@ LoadError: no such file to load -- sequel
    (root) at /opt/razor/bin/razor-admin:57
 </pre>
 
-#### Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class sudo ####
+==== Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class sudo ====
 
 Maybe this will fix it: `sudo puppet module install saz/sudo`
 
@@ -785,13 +779,13 @@ Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find de
 </pre>
 
 
-#### syntax error at '{'; expected '}' at /etc/puppet/modules/razor/manifests/libarchive.pp:22 on node ucobbler ####
+==== syntax error at '{'; expected '}' at /etc/puppet/modules/razor/manifests/libarchive.pp:22 on node ucobbler ====
 
 This seems to be a PE3 language thing, so removing the 'unless' block made this work.
 This is a hacl , and should probably be replaced by an 'if' statement. or better yet, figure out why I get a .pp file with PE3 syntax in it.
 
 
-#### /usr/bin/env: jruby: No such file or directory ####
+==== /usr/bin/env: jruby: No such file or directory ====
 Try: sudo apt-get install jruby
 
 <pre>
@@ -800,7 +794,7 @@ Try: sudo apt-get install jruby
 </pre>
 
 
-#### require': no such file to load -- bundler/setup (LoadError) from /opt/razor/bin/razor-admin:4 ####
+==== require': no such file to load -- bundler/setup (LoadError) from /opt/razor/bin/razor-admin:4 ====
  
   * http://stackoverflow.com/questions/19061774/cannot-load-such-file-bundler-setup-loaderror
 
@@ -818,9 +812,9 @@ Try: sudo apt-get install jruby
 	from /opt/razor/bin/razor-admin:4
 </pre>
 
-## Ruby issues ##
+== Ruby issues ==
 
-#### Error: Non-HTTP proxy URI: ####
+==== Error: Non-HTTP proxy URI: ====
 This seems to be a bug in ruby.
 Fix:
 # `sudo -i`
@@ -852,9 +846,9 @@ Error: Non-HTTP proxy URI: https://ADDRESS:PORT
 Error: Try 'puppet help module install' for usage
 </pre>
 
-## Puppet issues ##
+== Puppet issues ==
 
-#### Error: Could not find dependency File[/etc/lighttpd/lighttpd.conf] for File_line[add_git_share] ####
+==== Error: Could not find dependency File[/etc/lighttpd/lighttpd.conf] for File_line[add_git_share] ====
 See: https://github.com/boxen/our-boxen/issues/77
 
 Turns out I have to have the 'file { '':' definition as well, it is not enough that the file is there in the environment.
@@ -864,9 +858,9 @@ sudo puppet apply git_server.pp
 Error: Could not find dependency File[/etc/lighttpd/lighttpd.conf] for File_line[add_git_share]
 ```
 
-## augeas troubleshooting ##
+== augeas troubleshooting ==
 
-#### augtool print /files/etc/environment - returns nothing ####
+==== augtool print /files/etc/environment - returns nothing ====
 
 It turns out, the terminating '"' (double-quote) was missing.
 
@@ -875,13 +869,13 @@ It turns out, the terminating '"' (double-quote) was missing.
 PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ```
 
-#### Warning: Augeas[etc_environment](provider=augeas): Loading failed for one or more files, see debug for /augeas//error output ####
+==== Warning: Augeas[etc_environment](provider=augeas): Loading failed for one or more files, see debug for /augeas//error output ====
 I have no idea of where the '/augeas//error' is suppose to be found.
 
 
-## hiera troubleshooting ##
+== hiera troubleshooting ==
 
-#### Failed to start Hiera: Psych::SyntaxError: (/etc/hiera.yaml): found character that cannot start any token while scanning for the next token  ####
+==== Failed to start Hiera: Psych::SyntaxError: (/etc/hiera.yaml): found character that cannot start any token while scanning for the next token  ====
 
 See: https://bugzilla.redhat.com/show_bug.cgi?id=1015002
 
@@ -907,7 +901,7 @@ Failed to start Hiera: Psych::SyntaxError: (/etc/hiera.yaml): found character th
 ```
 
 
-#### Error: Could not set 'file' on ensure: No such file or directory -  ####
+==== Error: Could not set 'file' on ensure: No such file or directory -  ====
 
 Turns out the 'config' dir '/usr/share/lxc/config' dir not exist.
 
@@ -922,12 +916,12 @@ No such file or directory - /usr/share/lxc/config/fedora.common.conf20140426-255
 Error: /Stage[main]/Main/File[/usr/share/lxc/config/fedora.common.conf]/ensure: change from absent to file failed: Could not set 'file' on ensure: No such file or directory - /usr/share/lxc/config/fedora.common.conf20140426-25598-fu22f4 at 67:/etc/puppet/modules/lxc/manifests/lxc_install.pp
 ```
 
-# Cookbook
+= Cookbook =
 
 
-## Modules
+== Modules ==
 
-#### Create a new module
+==== Create a new module ====
 
 
 1. create your project on https://github.com
@@ -943,7 +937,7 @@ Error: /Stage[main]/Main/File[/usr/share/lxc/config/fedora.common.conf]/ensure: 
   # sudo mv reidmv-motd /etc/puppet/modules/motd
 
 
-#### Testing the new module 
+==== Testing the new module ====
 See: http://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-automated-tests
 
 
@@ -956,33 +950,33 @@ See: http://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-aut
   * `sudo puppet apply test/init.pp --noop`
 
 
-### External modules
+=== External modules ===
   * MySQL: https://forge.puppetlabs.com/puppetlabs/mysql
   * Network configuration: https://github.com/razorsedge/puppet-network
   * PostGreSQL:  puppetlabs/postgresql 
   * Puppetlabs stdlib: https://forge.puppetlabs.com/puppetlabs/stdlib
   * PuppetLabs concat: https://forge.puppetlabs.com/puppetlabs/concat
 
-## rspec 
+== rspec ==
   * http://rspec-puppet.com/tutorial/
   * https://rubygems.org/gems/rspec-puppet/
   * https://rubygems.org/gems/rspec
 
-### Installing the RSPEC app ###
+=== Installing the RSPEC app ===
   # Download rspec: https://rubygems.org/gems/rspec
   # Download rspec-puppet: https://rubygems.org/gems/rspec-puppet/
   # 
 
-### Create the rspec structure in your module ###
+=== Create the rspec structure in your module ===
   * See: http://rspec-puppet.com/setup/
 
   # rspec-puppet-init
 
-#### Releasing your module ####
+==== Releasing your module ====
 
-### Dependencies ###
+=== Dependencies ===
 
-#### require multiple resources ####
+==== require multiple resources ====
 http://docs.puppetlabs.com/guides/techniques.html
 
 ```
@@ -1034,15 +1028,15 @@ file_line { 'kickstart_dir':
 ```
 
 # Manifest operations
-## File ##
+== File ==
 
   * http://perlstalker.vuser.org/blog/2012/08/28/managing-etc-hosts-with-puppet/
 
-### Templating ###
+=== Templating ===
   * http://docs.puppetlabs.com/guides/templating.html
   * http://docs.puppetlabs.com/learning/templates.html
 
-#### creating a file from a template ####
+==== creating a file from a template ====
 See: https://github.com/puppetlabs/puppetlabs-motd/blob/master/manifests/init.pp
 
 <pre>
@@ -1053,7 +1047,7 @@ file { '/etc/motd':
     }
 </pre>
 
-#### Making the template file related to the module ####
+==== Making the template file related to the module ====
 To make use a template delivered with your module you need to add the module name as a relative path to the template name.
 
 I think the module is expected to be installed in '/etc/puppet/module' or another officially configured path.
@@ -1062,12 +1056,12 @@ I think the module is expected to be installed in '/etc/puppet/module' or anothe
 Would expect to find the 'motd.erb' in /etc/puppet/modules/motd/templates/motd.erb
 
 
-#### Passing data to templates ####
+==== Passing data to templates ====
   * https://coderwall.com/p/cwxjma
   * http://stackoverflow.com/questions/7079857/how-do-you-pass-an-array-to-an-erb-template-in-ruby-and-have-it-iterated-over
 
 
-### file_line ###
+=== file_line ===
 See: https://ask.puppetlabs.com/question/14366/file_line-resource-match-problems/
 
 ```
@@ -1093,9 +1087,9 @@ file_line { 'sonar_postgresql':
 }
 ```
 
-### Augeas ###
+=== Augeas ===
 
-#### change grub.cfg with augeas ####
+==== change grub.cfg with augeas ====
 See also: http://serverfault.com/questions/554092/how-to-update-grub-with-puppet
 
 ```
@@ -1114,11 +1108,11 @@ exec { 'grub-update':
 }
 ```
 
-## Manifest variables ##
+== Manifest variables ==
 
-### Hash ###
+=== Hash ===
 
-#### Hash of Hashes created in hieara ####
+==== Hash of Hashes created in hieara ====
 See also: https://docs.puppetlabs.com/hiera/1/data_sources.html
 
 ```
@@ -1138,7 +1132,7 @@ netconfig:
     netmask: 255.255.255.0
 ```
 
-#### Hash of hashes created in manifest ####
+==== Hash of hashes created in manifest ====
 
 ```
 $netconfigs = {
@@ -1160,7 +1154,7 @@ $netconfigs = {
 }
 ```
 
-#### Hash of hashes used in manifest ####
+==== Hash of hashes used in manifest ====
 See: https://ask.puppetlabs.com/question/724/iterate-nested-hash-from-hiera-in-manifest/
 ```
 define notify_netconfigs($nic_name, $ip_addr, $netmask) {
@@ -1172,7 +1166,7 @@ create_resources( notify_netconfigs, $netconfigs )
 ```
 
 
-#### Hash of hashes used in template ####
+==== Hash of hashes used in template ====
 
 ```
   <% @netconfigs.each do |hNetConfigSet| -%>
@@ -1181,15 +1175,15 @@ create_resources( notify_netconfigs, $netconfigs )
 ```
 
 
-### Array ###
+=== Array ===
 
 
-### facts in manifests ###
+=== facts in manifests ===
   * `$operatingsystem` will give you the content from the fact of that name.
 
-### manifest variable handling ###
+=== manifest variable handling ===
 
-#### Convert a string to an array ####
+==== Convert a string to an array ====
 
 See: https://ask.puppetlabs.com/question/3540/split-string-into-multiple-variables/
 ```
@@ -1198,7 +1192,7 @@ See: https://ask.puppetlabs.com/question/3540/split-string-into-multiple-variabl
 ```
 
 
-#### setting a new value if the class parameter wasn't set ####
+==== setting a new value if the class parameter wasn't set ====
 
 ```
 class server-of-diskless-boot (
@@ -1221,9 +1215,9 @@ class server-of-diskless-boot (
 }
 ```
 
-## manifest network configuration ##
+== manifest network configuration ==
 
-#### Static IP ####
+==== Static IP ====
 See: https://forge.puppetlabs.com/razorsedge/network
 
 ```
@@ -1233,9 +1227,9 @@ See: https://forge.puppetlabs.com/razorsedge/network
     netmask   => '255.255.255.0',
   }
 ```
-## general module information ##
+== general module information ==
 
-#### meta parameters ####
+==== meta parameters ====
 See also: http://docs.puppetlabs.com/guides/techniques.html
 
    * before - applied to be applied  before the target resource
@@ -1254,13 +1248,13 @@ The above relationship can also be defined using '~>'
 ```File['/etc/ntp.conf'] ~> Service[ntpd]```
 This means that: "Service will be notified when the File is updated."
 
-#### inheritance ####
+==== inheritance ====
   * Use it sparingly since it very easily can cause breakage.
   * Only useful for overriding resource attributes[01-1105].
     * any other use case is better accomplished with other methods.
     * relationship override - Use a single class with conditional relationship declarations.
 
-#### Variable ####
+==== Variable ====
 
   * $variables always start with a dollar sign. You assign to variables with the = operator.
   * Variables can hold strings, numbers, booleans, arrays, hashes, and the special undef value.
@@ -1274,10 +1268,10 @@ This means that: "Service will be notified when the File is updated."
   * You can only assign the same variable once in a given scope. In this way, theyʼre more like constants from other programming languages.
 
 
-#### RPM your module ####
+==== RPM your module ====
   * https://fedoraproject.org/wiki/How_to_create_an_RPM_package?rd=PackageMaintainers/CreatingPackageHowTo
   * https://fedoraproject.org/wiki/How_to_create_a_GNU_Hello_RPM_package
-## Manifest ##
+== Manifest ==
 See the cookbook at: http://www.puppetcookbook.com/posts/run-exec-if-file-absent.html
 
   * exec
@@ -1285,9 +1279,9 @@ See the cookbook at: http://www.puppetcookbook.com/posts/run-exec-if-file-absent
   * Installing local gem packages
     * http://blog.moertel.com/posts/2007-11-15-a-couple-of-tips-for-writing-puppet-manifests.html
 
-## Services ##
+== Services ==
 
-### Enable xinet service - rsh ###
+=== Enable xinet service - rsh ===
 See: http://linoxide.com/how-tos/howto-enable-rshrlogin-on-linux-server/
 ```
 package { 'rsh-server':
@@ -1310,11 +1304,11 @@ service { 'xinetd':
 
 ```
 
-## Installation ##
+== Installation ==
 
-#### Multiple packages ####
+==== Multiple packages ====
 
-#### Grab a file from an external source ####
+==== Grab a file from an external source ====
 
 ```
 exec { 'get_VBoxLinuxAdditions_run':
@@ -1325,7 +1319,7 @@ exec { 'get_VBoxLinuxAdditions_run':
 ```
 
 
-#### Install a special application package ####
+==== Install a special application package ====
 
 ```
 exec { 'install_VirtualBoxAdditions':
@@ -1335,14 +1329,14 @@ exec { 'install_VirtualBoxAdditions':
 }
 ```
 
-### user ###
+=== user ===
 
-#### generate a password thingy ####
+==== generate a password thingy ====
 
 
-### host ops ###
+=== host ops ===
 
-#### Change the host name and domain ####
+==== Change the host name and domain ====
 See: 
 * http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-hostname.html
 * http://unix.stackexchange.com/questions/145019/how-to-change-hostname-on-centos-6-5
@@ -1361,11 +1355,11 @@ See:
   * puppet class parameters
   * http://docs.puppetlabs.com/puppet/latest/reference/lang_classes.html
 
-## Class parameters ##
+== Class parameters ==
 
-### Creating a Class with parameters ###
+=== Creating a Class with parameters ===
 
-#### Class with a single parameter ####
+==== Class with a single parameter ====
 
 See: http://docs.puppetlabs.com/puppet/latest/reference/lang_classes.html
 ```
@@ -1377,9 +1371,9 @@ class apache ($version = 'latest') {
 }
 ```
 
-#### Provide a default value to a parameter ####
+==== Provide a default value to a parameter ====
 
-#### Defaulting a parameter to a default value, in Hiera ####
+==== Defaulting a parameter to a default value, in Hiera ====
 
 ```
 class lighttpd (
@@ -1391,9 +1385,9 @@ class lighttpd (
 ```
 
 
-### Transfer parameters in class instantiation ###
+=== Transfer parameters in class instantiation ===
 
-#### Hash, class parameters ####
+==== Hash, class parameters ====
 
 The Class header:
 ```
@@ -1427,11 +1421,11 @@ class { "lighttpd":
 ```
 
 
-#### Default parameter values ####
+==== Default parameter values ====
 
 
 
-#### modify a line in a file ####
+==== modify a line in a file ====
 
 ```
 #sonar.jdbc.url=jdbc:postgresql:
@@ -1443,9 +1437,9 @@ file_line { 'set_sonar_db_postgresql':
 }
 ```
 
-## Hiera ##
+== Hiera ==
 
-### Configuration of Hiera ###
+=== Configuration of Hiera ===
 From Listing 12.8 in 'Pro Puppet'
 
   # sudo mv /etc/hiera.yaml /etc/puppet/hiera.yaml
@@ -1458,7 +1452,7 @@ From Listing 12.8 in 'Pro Puppet'
     * `IpAddressForSupportingKickStart: '10.1.233.3'`
   # hiera IpAddressForSupportingKickStart
 
-#### Lookup missing values in Hiera ####
+==== Lookup missing values in Hiera ====
 
 # rspec
 
@@ -1466,11 +1460,11 @@ From Listing 12.8 in 'Pro Puppet'
   * http://stackoverflow.com/questions/201385/getting-started-with-rspec-looking-for-tutorials
 
 
-## File operations ##
+== File operations ==
 
-### LVM ###
+=== LVM ===
 
-### mounting ###
+=== mounting ===
 
 https://awaseroot.wordpress.com/2012/11/03/puppet-module-for-etcfstab-mounts/
 
@@ -1492,9 +1486,9 @@ mount { '/var/ks':
 
 # Modules in action
 
-## Network configuration ##
+== Network configuration ==
 
-### razorsedge/network ###
+=== razorsedge/network ===
 For configuring the network interfaces.
 
 See: https://forge.puppetlabs.com/razorsedge/network
@@ -1503,7 +1497,7 @@ See: https://forge.puppetlabs.com/razorsedge/network
 
 # Virtual machine preparation/installs
 
-## files ##
+== files ==
 
 ```
 # ---------------------------------------------------------------------
