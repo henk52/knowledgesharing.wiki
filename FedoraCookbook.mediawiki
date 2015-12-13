@@ -4,6 +4,9 @@
 
 == References ==
 
+* http://www.devopsbookmarks.com/orchestration
+
+
 * Installing from USB
 ** http://www.softpanorama.org/Commercial_linuxes/RHEL/Installation/installation_from_usb_drive.shtml
 ** http://slashsarc.com/2013/12/make-a-rhel-6-bootable-usb-installer/
