@@ -1,43 +1,45 @@
-Introduction
-Purpose
-Scope
-References
+= Introduction =
+== Purpose ==
+== Scope ==
+== References ==
 
-    https://blog.openshift.com/how-to-avoid-puppet-dependency-nightmares-with-defines/
+* https://blog.openshift.com/how-to-avoid-puppet-dependency-nightmares-with-defines/
+* https://tobrunet.ch/2013/01/iterate-over-datastructures-in-puppet-manifests/
+* https://github.com/thias/puppet-sysctl
 
-    https://tobrunet.ch/2013/01/iterate-over-datastructures-in-puppet-manifests/
+== Acronyms ==
 
-    https://github.com/thias/puppet-sysctl
+See: 
+* http://puppetlabs.com/blog/writing-great-modules-an-introduction 
+* http://docs.puppetlabs.com/puppet/3/reference/modules_publishing.html 
+* http://docs.puppetlabs.com/puppet/latest/reference/modules_fundamentals.html 
+* http://docs.puppetlabs.com/guides/style_guide.html
+** http://www.chriscowley.me.uk/blog/2014/01/24/nfs-with-puppet-and-an-enc/
+** http://docs.bcfg2.org/server/plugins/connectors/puppetenc.html
 
-Acronyms
-
-See: * http://puppetlabs.com/blog/writing-great-modules-an-introduction * http://docs.puppetlabs.com/puppet/3/reference/modules_publishing.html * http://docs.puppetlabs.com/puppet/latest/reference/modules_fundamentals.html * http://docs.puppetlabs.com/guides/style_guide.html
-
-    http://www.chriscowley.me.uk/blog/2014/01/24/nfs-with-puppet-and-an-enc/
-    http://docs.bcfg2.org/server/plugins/connectors/puppetenc.html
-
-Combining - local combination of multiple classes
-
+=== Combining - local combination of multiple classes ===
 I couldn't find a way to make a module server multiple "masters", I need to have a "parent" module to rule the whole thing.
 
-So if I want to install multiple modules that all uses e.g. a web server, then the parent module needs to know what each of the modules needs of alias directories.
-Cookbook
-Modules
-Create a new module
+So if I want to install multiple modules that all uses e.g. a web server, then the parent module needs to know what each 
+of the modules needs of alias directories.
 
-    create your project on https://github.com
-    puppet module generate reidmv-motd
-    mv reidmv-motd reidmv-motd.org
-    git clone xxx
-    cd reidmv-motd.org
-    mv * ../reidmv-motd
-    cd ../reidmv-motd
-    git add xxx
-    git commmit -m "Some great comment."
-    cd ..
-    sudo mv reidmv-motd /etc/puppet/modules/motd
+= Cookbook =
+== Modules ==
+==== Create a new module ====
 
-Testing the new module
+# create your project on https://github.com
+#    puppet module generate reidmv-motd
+#    mv reidmv-motd reidmv-motd.org
+#    git clone xxx
+#    cd reidmv-motd.org
+#    mv * ../reidmv-motd
+#    cd ../reidmv-motd
+#    git add xxx
+#    git commmit -m "Some great comment."
+#    cd ..
+#    sudo mv reidmv-motd /etc/puppet/modules/motd
+
+==== Testing the new module ====
 
 See: http://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-automated-tests
 
