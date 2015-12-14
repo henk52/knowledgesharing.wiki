@@ -10,6 +10,9 @@
 
 == References ==
 
+* https://groups.google.com/forum/#!topic/puppet-users/ld-6aQ9ZbCA
+Troubleshooting: 
+
 * https://blog.openshift.com/how-to-avoid-puppet-dependency-nightmares-with-defines/
 * https://tobrunet.ch/2013/01/iterate-over-datastructures-in-puppet-manifests/
 * https://github.com/thias/puppet-sysctl
