@@ -1003,6 +1003,7 @@ require => Apt::Ppa['ppa:git-core/ppa'],
 
 If you were declaring a class called apt::ppa, you would want to require the class:
 
+```
 require => Class['apt::ppa'],
 ```
 
@@ -1042,20 +1043,23 @@ file_line { 'kickstart_dir':
 ==== creating a file from a template ====
 See: https://github.com/puppetlabs/puppetlabs-motd/blob/master/manifests/init.pp
 
-<pre>
+```
 file { '/etc/motd':
       ensure  => file,
       backup  => false,
       content => template('motd/motd.erb'),
     }
-</pre>
+```
 
 ==== Making the template file related to the module ====
 To make use a template delivered with your module you need to add the module name as a relative path to the template name.
 
 I think the module is expected to be installed in '/etc/puppet/module' or another officially configured path.
 
-``` content => template('motd/motd.erb'), ```
+```
+content => template('motd/motd.erb'), 
+```
+
 Would expect to find the 'motd.erb' in /etc/puppet/modules/motd/templates/motd.erb
 
 
