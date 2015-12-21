@@ -16,3 +16,8 @@
 
 === Jobs ===
 ==== Create a job ====
+See: http://lifuzu.com/blog/2014/04/24/playing-with-jenkins-create-job/
+
+# java -jar jenkins-cli.jar -s http://localhost:8080/ get-job MyTemplateJob > template.xml
+# Create a job.xml file.
+# java -jar jenkins-cli.jar -s http://localhost:8080/ create-job SmokeTest < smoketest.xml
