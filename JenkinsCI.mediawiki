@@ -1,0 +1,18 @@
+= Jenkins Cookbook =
+
+== Introduction ==
+
+=== References ===
+* http://www.devopsbookmarks.com
+
+* /var/lib/jenkins/jobs
+* /var/lib/jenkins/plugins
+* /var/log/jenkins/jenkins.log
+
+
+==== Get the Jenkins cli jar file ====
+# wget --no-proxy http://localhost:8080/jnlpJars/jenkins-cli.jar
+# java -jar jenkins-cli.jar -s http://localhost:8080/ help
+
+=== Jobs ===
+==== Create a job ====
