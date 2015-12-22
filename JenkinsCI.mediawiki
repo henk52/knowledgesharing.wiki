@@ -21,3 +21,28 @@ See: http://lifuzu.com/blog/2014/04/24/playing-with-jenkins-create-job/
 # java -jar jenkins-cli.jar -s http://localhost:8080/ get-job MyTemplateJob > template.xml
 # Create a job.xml file.
 # java -jar jenkins-cli.jar -s http://localhost:8080/ create-job SmokeTest < smoketest.xml
+
+=== Nodes ===
+
+==== Add a node via the Web interface ====
+Add the node names to the /etc/hosts
+
+# Click: Manage Jenkins
+# Click: Manage Nodes
+# Click:  New Node
+#* Node name: XXX
+#* Dumb slave
+# Click: Ok
+# fill in
+#* remote root directory: /var/lib/jenkins
+#* Labels: nightly
+#* Usage: 
+#* Launch method: Launch slave agent ... ssh
+#* 
+#** Kind: ssh username with private key
+#** Scope: Global
+#** Username: jenkins
+#** description: 
+#** Private Key: From the Jenkins master ~/.ssh 
+#** Click Add.
+#* Availability: 
