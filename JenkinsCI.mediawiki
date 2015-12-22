@@ -50,6 +50,8 @@ Add the node names to the /etc/hosts
 ==== Add node via CLI ====
 Please note, you have to have set the credentials for jenkins, prior to running this.
 
+# java -jar jenkins-cli.jar -s http://localhost:8080/  create-node < node_tst3.xml
+
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <slave>
