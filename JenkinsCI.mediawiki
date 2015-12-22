@@ -46,3 +46,27 @@ Add the node names to the /etc/hosts
 #** Private Key: From the Jenkins master ~/.ssh 
 #** Click Add.
 #* Availability: 
+
+==== Add node via CLI ====
+Please note, you have to have set the credentials for jenkins, prior to running this.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<slave>
+  <name>NODE_NAME</name>
+  <description>NODE DESCRIPTION.</description>
+  <remoteFS>/var/lib/jenkins</remoteFS>
+  <numExecutors>3</numExecutors>
+  <mode>EXCLUSIVE</mode>
+  <retentionStrategy class="hudson.slaves.RetentionStrategy$Always"/>
+  <launcher class="hudson.plugins.sshslaves.SSHLauncher" plugin="ssh-slaves@1.9">
+    <host>NODE_HOST_NAME</host>
+    <port>22</port>
+    <credentialsId>CREDENTIAL_ID_PREVIOUSLY_CREATED</credentialsId>
+    <maxNumRetries>0</maxNumRetries>
+    <retryWaitTime>0</retryWaitTime>
+  </launcher>
+  <label>OPTIOANL_LABELS</label>
+  <nodeProperties/>
+</slave>
+```
