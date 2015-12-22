@@ -1,8 +1,15 @@
-[TOC]
+= Introduction =
 
+== Purpose ==
+
+== References ==
 
 * http://search.cpan.org/~mjd/Text-Template-1.46/lib/Text/Template.pm
+
 
 ==== findbin ====
 
 ==== create temporary file, that will be deleted when the script ends ====
+
+==== Get long command line options ====
+http://perldoc.perl.org/Getopt/Long.html
