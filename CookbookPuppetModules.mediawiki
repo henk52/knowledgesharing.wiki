@@ -42,6 +42,8 @@ of the modules needs of alias directories.
 ==== Testing the new module ====
 
 See: http://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-automated-tests
+* http://puppet-lint.com/checks/2sp_soft_tabs/
+* https://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-automated-tests
 
 # puppet-lint manifests/init.pp
 #*        Get puppet-lint: https://github.com/rodjek/puppet-lint
