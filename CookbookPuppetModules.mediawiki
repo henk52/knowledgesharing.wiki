@@ -245,9 +245,10 @@ class server-of-diskless-boot {
     notify{ "Network interface name not set.": } 
     $arInterfaceList = split($interfaces, ',')
     $szNicName = $arInterfaceList[1] 
-  } else { $szNicName = $szNetworkInterfaceName }
-    notify{ "NIC: $szNicName ( $szServiceIpAddress )": }
+  } else { 
+    $szNicName = $szNetworkInterfaceName 
   }
+  notify{ "NIC: $szNicName ( $szServiceIpAddress )": }
 } # end class.
 ```
 
