@@ -97,7 +97,8 @@ user { "tim":
 ```
 
 See: https://ask.puppetlabs.com/question/3339/require-a-subclass/ 
-``` It looks like you are using a defined type called apt::ppa, so you would need to capitalize all the words of the type:
+``` 
+It looks like you are using a defined type called apt::ppa, so you would need to capitalize all the words of the type:
 
 require => Apt::Ppa['ppa:git-core/ppa'],
 
@@ -107,12 +108,27 @@ require => Class['apt::ppa'],
 ```
 
 ```
- lvm::volume { 'kickstart': ensure => present, vg => 'vg_images', pv => '/dev/sda5', fstype => 'ext4', size => '10G', }
+lvm::volume { 'kickstart':
+  ensure => present,
+  vg => 'vg_images',
+  pv => '/dev/sda5',
+  fstype => 'ext4',
+  size => '10G',
+}
 
-file { '/var/ks': ensure => directory, }
+file { '/var/ks':
+  ensure => directory,
+}
 /dev/vg_images/kickstart
 
-file_line { 'kickstart_dir': path => '/etc/fstab', line => '/dev/vg_images/kickstart /var/ks ext4 defaults 1 2', require => [ File ['/var/ks' ], Lvm::Volume[ 'kickstart' ], ], } 
+file_line { 'kickstart_dir':
+  path => '/etc/fstab',
+  line => '/dev/vg_images/kickstart /var/ks ext4 defaults 1 2',
+  require => [ 
+        File['/var/ks' ],
+        Lvm::Volume[ 'kickstart' ],
+             ],
+} 
 ```
 
 == Manifest operations ==
@@ -157,13 +173,26 @@ See: https://ask.puppetlabs.com/question/14366/file_line-resource-match-problems
 ```
 sonar.jdbc.username=sonar
 
-file_line { 'sonar_username': path => '/opt/sonar/conf/sonar.properties', line => 'sonar.jdbc.username=sonar', match => '^.sonar.jdbc.username=', }
+file_line { 'sonar_username':
+  path => '/opt/sonar/conf/sonar.properties',
+  line => 'sonar.jdbc.username=sonar',
+  match => '^.sonar.jdbc.username=',
+}
 sonar.jdbc.password=sonar
 
-file_line { 'sonar_password': path => '/opt/sonar/conf/sonar.properties', line => 'sonar.jdbc.password=sonarpasswd', match => '^.sonar.jdbc.password=', }
+file_line { 'sonar_password':
+  path => '/opt/sonar/conf/sonar.properties',
+  line => 'sonar.jdbc.password=sonarpasswd',
+  match => '^.sonar.jdbc.password=',
+}
+
 sonar.jdbc.url=jdbc:postgresql:
 
-file_line { 'sonar_postgresql': path => '/opt/sonar/conf/sonar.properties', line => 'sonar.jdbc.url=jdbc:postgresql://localhost/sonar', match => '^.sonar.jdbc.url=jdbc:postgresql:', } 
+file_line { 'sonar_postgresql':
+  path => '/opt/sonar/conf/sonar.properties',
+  line => 'sonar.jdbc.url=jdbc:postgresql://localhost/sonar',
+  match => '^.sonar.jdbc.url=jdbc:postgresql:',
+} 
 ```
 
 === Augeas ===
