@@ -73,3 +73,7 @@ chmod 0600 ~/.ssh/authorized_keys
 See: http://askubuntu.com/questions/246323/why-does-sshs-password-prompt-take-so-long-to-appear
 
 ssh -i autolab -o StrictHostKeyChecking=no 192.168.122.229
+
+==== F23 fail cp dracut ====
+Turns out it needs 1GB RAM, and then it works.
+* https://fedorahosted.org/fedora-infrastructure/ticket/4930
