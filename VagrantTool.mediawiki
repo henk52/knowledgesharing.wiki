@@ -16,3 +16,64 @@ http://docs-v1.vagrantup.com/v1/docs/config/vm/boot_mode.html
 *#* The name given after --base name the machine has in virtual box.
 * Or
 *# bin/create_vagrant_base_box.pl --dstname rt-fedora-heisenbug64
+
+
+
+== Hosting your boxes locally ==
+=== Creating a versioned box ===
+
+* http://superuser.com/questions/747699/vagrant-box-url-for-json-metadata-file
+* https://github.com/vube/vagrant-boxer
+* https://vagrantcloud.com/
+* https://docs.vagrantup.com/v2/vagrantfile/machine_settings.html 
+
+==== upload your box ====
+# rm srv-fedora-heisenbug64.box
+# vagrant package --base FedoraBase20 --output srv-fedora-heisenbug64.box
+# scp srv-fedora-heisenbug64.box cadm@10.1.2.3:/var/webstorage/vagrant 
+# create the .json file 
+
+Create the srv-fedora-heisenbug64.json
+```
+{
+    "description": "Fedora 20 x86_64 server, with puppet.",
+    "short_description": "Fedora 20 x86_64 server.",
+    "name": "company/srv-fedora-heisenbug64",
+    "versions": [{
+        "version": "0.2.0",
+        "status": "active",
+        "description_html": "<p>Dev Environment</p>",
+        "description_markdown": "Dev Environment",
+        "providers": [{
+            "name": "virtualbox",
+            "url": "http:\/\/10.1.2.3/storage/vagrant/srv-fedora-heisenbug64.box"
+        }]
+    }]
+}
+```
+
+==== Getting a box based on a json ====
+
+# mkdir MyBox
+# cd MyBox
+# vagrant box add http://10.1.2.3/storage/vagrant/srv-fedora-heisenbug64.json
+#* add the box to vagrant using the definition from srv-fedora-heisenbug64.json
+#* (the box is actually downloaded here, so it can take a minute...or 10)
+# vagrant init company/srv-fedora-heisenbug64
+#* init the box (this creates a .vagrant folder and a Vagrantfile in the cwd with the appropriate box name)
+# vagrant up
+#* boot the box
+
+Or write a Vagrantfile for use with the .json file
+```
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+# Vagrantfile API/syntax version. Don't touch unless you know what you're doing!
+VAGRANTFILE_API_VERSION = "2"
+
+Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+  config.vm.box = "company/srv-fedora-heisenbug64"
+  config.vm.box_url = "http://10.1.2.3/storage/vagrant/srv-fedora-heisenbug64.json"
+end
+```
