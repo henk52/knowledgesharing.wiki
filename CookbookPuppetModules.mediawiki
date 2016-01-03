@@ -391,9 +391,15 @@ Default parameter values modify a line in a file
 ```
 sonar.jdbc.url=jdbc:postgresql:
 
-file_line { 'set_sonar_db_postgresql': path => "$SONARRUNNER_CONF", line => 'sonar.jdbc.url=jdbc:postgresql://localhost/sonar', match => '^.sonar.jdbc.url=jdbc:postgresql:', require => Exec [ 'install_sonar' ], } ```
-Hiera
-Configuration of Hiera
+file_line { 'set_sonar_db_postgresql': 
+  path => "$SONARRUNNER_CONF", line => 'sonar.jdbc.url=jdbc:postgresql://localhost/sonar',
+  match => '^.sonar.jdbc.url=jdbc:postgresql:', 
+  require => Exec [ 'install_sonar' ], 
+} 
+```
+
+=== Hiera ===
+==== Configuration of Hiera ====
 
 From Listing 12.8 in 'Pro Puppet'
 
@@ -413,8 +419,8 @@ From Listing 12.8 in 'Pro Puppet'
 *    http://rspec-puppet.com/tutorial/
 *    http://stackoverflow.com/questions/201385/getting-started-with-rspec-looking-for-tutorials
 
-File operations
-LVM
+== File operations ==
+=== LVM ===
 ==== mounting ====
 
 https://awaseroot.wordpress.com/2012/11/03/puppet-module-for-etcfstab-mounts/
@@ -429,8 +435,8 @@ mount { '/var/ks':
 
 }
 
-Modules in action
-Network configuration
+= Modules in action =
+== Network configuration ==
 
 === razorsedge/network ===
 
@@ -442,18 +448,30 @@ Virtual machine preparation/installs
 ==== files ====
 
 ```
----------------------------------------------------------------------
-------------------------
+# ---------------------------------------------------------------------
+# ------------------------
+sub GetFile { 
+  my $szHttpBaseSource = shift; 
+  my $szLocalDestination = shift; 
+  my $szFileName = shift;
 
-sub GetFile { my $szHttpBaseSource = shift; my $szLocalDestination = shift; my $szFileName = shift;
+  if ( ! -f "$szLocalDestination/$szFileName" ) { 
+    cd $szLocalDestination; wget $szHttpBaseSource/$szFileName; 
+  }
+}
 
-if ( ! -f "$szLocalDestination/$szFileName" ) { cd $szLocalDestination; wget $szHttpBaseSource/$szFileName; } }
----------------------------------------------------------------------
-------------------------
+#---------------------------------------------------------------------
+#------------------------
+sub GetAndDeployModuleTgz { 
+  my $szPuppetPackageName = shift;
+  my $szPuppetModuleName = shift;
 
-sub GetAndDeployModuleTgz { my $szPuppetPackageName = shift; my $szPuppetModuleName = shift;
+  GetFile($f_szHttpBaseSourcePuppet, $f_szLocalDestination, "$szPuppetPackageName.tar.gz");
 
-GetFile($f_szHttpBaseSourcePuppet, $f_szLocalDestination, "$szPuppetPackageName.tar.gz");
-
-if ( ! -e "/etc/puppet/modules/$szPuppetModuleName" ) { print "III Installing the $szPuppetPackageName module.\n"; cd /etc/puppet/modules; tar -zxf $f_szLocalDestination/${szPuppetPackageName}.tar.gz; cd /etc/puppet/modules; ln -s $szPuppetPackageName $szPuppetModuleName; } } 
+  if ( ! -e "/etc/puppet/modules/$szPuppetModuleName" ) {
+    print "III Installing the $szPuppetPackageName module.\n"; 
+    cd /etc/puppet/modules; tar -zxf $f_szLocalDestination/${szPuppetPackageName}.tar.gz; 
+    cd /etc/puppet/modules; ln -s $szPuppetPackageName $szPuppetModuleName; 
+  }
+} 
 ```
