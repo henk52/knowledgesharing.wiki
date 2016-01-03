@@ -1,0 +1,18 @@
+https://code.google.com/p/charm-development-scripts/wiki/VagranTool
+
+
+==== Create a vagrant base box ====
+If this is a desktop thing, then set-up the vagrant file to allow graphical display.
+config.vm.boot_mode
+http://docs-v1.vagrantup.com/v1/docs/config/vm/boot_mode.html
+* Using the windows shell
+*# start a windows command shell.
+*# cd C:\Profiles\helplife\VirtualBox VMs\uvagrant\
+*# del package.box
+*# vagrant package --base uvagrant --output srv-ubuntu-precise64.box
+* Using cygwin shell
+*# cd ~/vagrant-tools/vagrant_boxes
+*# vagrant package --base u-dsk-vagrant --output dsk-ubuntu-precise64.box
+*#* The name given after --base name the machine has in virtual box.
+* Or
+*# bin/create_vagrant_base_box.pl --dstname rt-fedora-heisenbug64
