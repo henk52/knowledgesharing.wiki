@@ -16,16 +16,16 @@
 
 
 
-== First Questions ===
+== First Questions ==
 
-1. How do I install the app?
-1. How do I provide data to it?
-1. Why aren't there any data points?
-1. How do I show data for the past 24 hours
-1. How do I login?
-1. How do I customize the view?
-1. How do I extract data and analyze that data?
-1. How do I provide large amounts of data efficient?
+# How do I install the app?
+# How do I provide data to it?
+# Why aren't there any data points?
+# How do I show data for the past 24 hours
+# How do I login?
+# How do I customize the view?
+# How do I extract data and analyze that data?
+# How do I provide large amounts of data efficient?
 
 = Installation =
 
