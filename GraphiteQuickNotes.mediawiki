@@ -14,6 +14,11 @@
 * http://graphite.readthedocs.org/en/latest/feeding-carbon.html#getting-your-data-into-graphite
 * http://graphite.readthedocs.org/en/latest/feeding-carbon.html#existing-tools-and-apis
 
+* Graphite intro
+** https://ianunruh.com/2014/05/monitor-everything-part-4.html
+** http://slidedeck.io/gord1anknot/graphite-vs-elasticsearch
+** https://www.safaribooksonline.com/library/view/monitoring-with-graphite/9781491916421/ch04.html
+** https://graphite.readthedocs.org/en/latest/
 
 
 == First Questions ==
