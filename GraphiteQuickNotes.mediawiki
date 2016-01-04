@@ -45,6 +45,13 @@
 #** class { 'graphite': }
 
 
+== trying out installing via std RPMs ==
+
+* http://www.michael-noll.com/blog/2013/06/06/installing-and-running-graphite-via-rpm-and-supervisord/
+
+# sudo python /usr/lib/python2.7/site-packages/graphite/manage.py syncdb
+# python /usr/share/graphite/graphite-web.wsgi
+
 
 = Troubleshooting =
 
@@ -144,3 +151,26 @@ tail -f /opt/graphite/storage/error.log
  File "/opt/graphite/webapp/graphite/urls.py", line 15, in <module>
     from django.conf.urls.defaults import *
  ImportError: No module named defaults
+
+==== OSError: [Errno 2] No such file or directory ====
+Seems to not be a problem, running the httpd it works without issue.
+
+* /var/log/httpd/graphite-web-error.log
+
+```
+ python /usr/share/graphite/graphite-web.wsgi
+Traceback (most recent call last):
+  File "/usr/share/graphite/graphite-web.wsgi", line 22, in <module>
+    import graphite.metrics.search  # noqa
+  File "/usr/lib/python2.7/site-packages/graphite/metrics/search.py", line 111, in <module>
+    searcher = IndexSearcher(settings.INDEX_FILE)
+  File "/usr/lib/python2.7/site-packages/graphite/metrics/search.py", line 17, in __init__
+    retcode = subprocess.call(build_index_path)
+  File "/usr/lib/python2.7/subprocess.py", line 522, in call
+    return Popen(*popenargs, **kwargs).wait()
+  File "/usr/lib/python2.7/subprocess.py", line 710, in __init__
+    errread, errwrite)
+  File "/usr/lib/python2.7/subprocess.py", line 1335, in _execute_child
+    raise child_exception
+OSError: [Errno 2] No such file or directory
+```
