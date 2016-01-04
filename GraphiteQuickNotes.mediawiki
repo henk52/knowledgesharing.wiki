@@ -50,6 +50,8 @@
 * http://www.michael-noll.com/blog/2013/06/06/installing-and-running-graphite-via-rpm-and-supervisord/
 
 # sudo python /usr/lib/python2.7/site-packages/graphite/manage.py syncdb
+#* http://stackoverflow.com/questions/1466827/automatically-create-an-admin-user-when-running-djangos-manage-py-syncdb
+#* http://source.mihelac.org/2009/10/23/django-avoiding-typing-password-for-superuser/
 # python /usr/share/graphite/graphite-web.wsgi
 
 
@@ -174,3 +176,8 @@ Traceback (most recent call last):
     raise child_exception
 OSError: [Errno 2] No such file or directory
 ```
+
+==== OperationalError: attempt to write a readonly database ====
+The quick fix is to restart the httpd service, that takes care of it.
+
+
