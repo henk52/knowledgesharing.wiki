@@ -50,6 +50,7 @@ See: http://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-aut
 #*      or: : sudo gem install puppet-lint
 # puppet-lint tests/init.pp
 # sudo puppet parser validate manifests/init.pp
+#* See also: https://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-automated-tests
 # sudo puppet parser validate test/init.pp
 # sudo puppet apply test/init.pp --noop
 
