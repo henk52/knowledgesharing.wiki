@@ -18,6 +18,11 @@
 ** http://russell.ballestrini.net/how-to-reset-hp-ilo-lights-out-user-and-password-settings-with-ipmitools/
 
 
+==== Adding static assignments in dnsmaq ====
+See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
+
+
+
 ==== Detecting if there is a CDROM in the drive ====
 See: http://superuser.com/questions/630588/how-to-detect-whether-there-is-a-cd-rom-in-the-drive
 
