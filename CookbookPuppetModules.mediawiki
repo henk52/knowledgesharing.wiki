@@ -142,7 +142,8 @@ file_line { 'kickstart_dir':
 *    http://docs.puppetlabs.com/guides/templating.html
 *    http://docs.puppetlabs.com/learning/templates.html
 
-=== creating a file from a template ===
+
+==== creating a file from a template ====
 
 See: https://github.com/puppetlabs/puppetlabs-motd/blob/master/manifests/init.pp
 
@@ -154,7 +155,7 @@ file { '/etc/motd':
 }
 ```
 
-=== Making the template file related to the module ===
+=== Making the template file relative to the module ===
 
 To make use a template delivered with your module you need to add the module name as a relative path to the template name.
 
@@ -162,6 +163,22 @@ I think the module is expected to be installed in '/etc/puppet/module' or anothe
 
 content => template('motd/motd.erb'), Would expect to find the 'motd.erb' in /etc/puppet/modules/motd/templates/motd.erb
 
+
+==== inline_template ====
+
+```
+$arRepoAdmPublicKeys = hiera('repoadmpubkeys')
+
+file { '/home/repoadm/.ssh/authorized_keys':
+  ensure  => file,
+  owner   => 'repoadm',
+  mode    => '700',
+  content => inline_template("<% @arRepoAdmPublicKeys.each do |szKey| -%>
+<%= szKey %>
+<% end %>"),
+  require => File['/home/repoadm/.ssh'],
+}
+```
 === Passing data to templates ===
 
 *    https://coderwall.com/p/cwxjma
