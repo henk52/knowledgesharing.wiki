@@ -11,6 +11,13 @@
 
 ==== create temporary file, that will be deleted when the script ends ====
 
+==== Get short cli parameters ====
+See: http://perldoc.perl.org/Getopt/Std.html
+```
+use Getopt::Std;
+my %hOptions;
+getopts('oif:', \%hOptions);  # Values in %hOptions.
+```
 ==== Get long command line options ====
 http://perldoc.perl.org/Getopt/Long.html
 
