@@ -7,3 +7,13 @@
 ** OpenNMS
 ** (op5)
 * http://serverfault.com/questions/44/what-tool-do-you-use-to-monitor-your-servers
+** Zabbix
+** (spiceworks)
+** (Zenoss core)
+** AlertFox?
+** Munin: http://munin-monitoring.org/
+** (Hyperic)?
+** 
+* others
+** xymon
+** smokeping
