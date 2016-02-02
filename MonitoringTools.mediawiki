@@ -13,6 +13,33 @@
 ** AlertFox?
 ** Munin: http://munin-monitoring.org/
 ** (Hyperic)?
+* https://blog.profitbricks.com/top-47-cloud-server-monitoring-sysadmin-tools/
+** Ganglia Monitoring System
+** MRTG Multi Router Traffic Grapher
+** Capsa Free
+** NetXMS
+** nmon Linux
+** ntopng
+** Xymon
+** Total Network Monitor
+** Collectd
+** Argus
+** iftop - network
+** fiddler - network
+** 
+** 
+** 
+** 
+** 
+** 
+** 
+** 
+** 
+** 
+** 
+** 
+** 
+** 
 ** 
 * others
 ** xymon
