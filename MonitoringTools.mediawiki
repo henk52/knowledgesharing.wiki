@@ -1,0 +1,9 @@
+
+
+* http://mashable.com/2015/11/17/network-server-tools/#cpfnafZ1zgqR
+** Performance Co-Pilot
+** Nagios: 
+** iCinga:
+** OpenNMS
+** (op5)
+* http://serverfault.com/questions/44/what-tool-do-you-use-to-monitor-your-servers
