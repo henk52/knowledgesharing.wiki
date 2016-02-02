@@ -6,6 +6,7 @@
 * https://blog.openshift.com/how-to-avoid-puppet-dependency-nightmares-with-defines/
 * https://tobrunet.ch/2013/01/iterate-over-datastructures-in-puppet-manifests/
 * https://github.com/thias/puppet-sysctl
+* https://puppetlabs.com/blog/git-workflow-and-puppet-environments
 
 == Acronyms ==
 
@@ -432,11 +433,6 @@ From Listing 12.8 in 'Pro Puppet'
 #*    hiera IpAddressForSupportingKickStart
 
 ==== Lookup missing values in Hiera ====
-==== rspec ====
-
-*    http://rspec-puppet.com/tutorial/
-*    http://stackoverflow.com/questions/201385/getting-started-with-rspec-looking-for-tutorials
-
 == File operations ==
 === LVM ===
 ==== mounting ====
@@ -452,6 +448,24 @@ mount { '/var/ks':
             File ['/var/ks' ], Lvm::Volume'kickstart' , ],
 
 }
+
+== Testing ==
+
+* https://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-automated-tests
+* https://puppetlabs.com/presentations/continuously-testing-infrastructure-beyond-module-testing-gareth-rushgrove-puppet-labs
+* https://puppetlabs.com/automation-2/video-continuous-integration-for-your-puppet-code
+* https://puppetlabs.com/blog/no-nasty-surprises-continuous-testing-continuous-integration-for-successful-release-management
+* https://puppetlabs.com/presentations/beaker-automated-cloud-based-acceptance-testing-alice-nodelman-puppet-labs
+* https://puppetlabs.com/blog/flaky-tests-and-monkeys-what-i-learned-gtac-2014
+
+
+==== rspec ====
+*    http://rspec-puppet.com/tutorial/
+*    http://stackoverflow.com/questions/201385/getting-started-with-rspec-looking-for-tutorials
+
+
+
+
 
 = Modules in action =
 == Network configuration ==
