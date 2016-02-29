@@ -25,6 +25,13 @@ http://perldoc.perl.org/Getopt/Long.html
 ==== Provide a call tree when dieing ====
 http://perldoc.perl.org/Carp.html
 
+= GUI =
+
+== Tk ==
+
+== Web ==
+
+=== CGI with lighttpd ===
 
 = Architecture patterns =
 
