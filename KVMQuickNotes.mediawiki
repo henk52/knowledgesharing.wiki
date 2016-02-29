@@ -149,7 +149,12 @@
 * OVF
 ** http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
 ** http://stackoverflow.com/questions/15891515/does-qemu-kvm-support-ovf
-** http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
+** https://fedoraproject.org/wiki/Changes/Move_to_ImageFactory_For_Cloud_Image_Creation
+** http://imgfac.org/
+** https://github.com/redhat-imaging/imagefactory
+** https://github.com/imcleod/imagefactory-examples
+** https://en.wikipedia.org/wiki/Open_Virtualization_Format
+** https://spin.atomicobject.com/2013/06/03/ovf-virtual-machine/
 
 * Workflow
 ** http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
@@ -332,6 +337,14 @@ http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the
 # do stuff to the content.
 # sudo umount /mnt
 # sudo qemu-nbd -d /dev/nbd0
+
+
+=== Exporting to OVA ===
+# Stop the machine
+# create a vmdk
+# write the .ovf
+# write the manifest.md
+# generate the ova
 
 == Network cookbook ==
 
