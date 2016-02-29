@@ -30,7 +30,7 @@ http://perldoc.perl.org/Carp.html
 == Tk ==
 
 == Web ==
-
+* http://www.perlmonks.org/?node_id=1050387 - Simple example of CGI (Perl) + HTML + CSS + Javascript/jQuery + Ajax
 === CGI with lighttpd ===
 
 = Architecture patterns =
