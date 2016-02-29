@@ -25,6 +25,12 @@ http://perldoc.perl.org/Getopt/Long.html
 ==== Provide a call tree when dieing ====
 http://perldoc.perl.org/Carp.html
 
+= File operation =
+
+== XML ==
+* http://search.cpan.org/dist/XML-LibXML/LibXML.pod
+
+
 = GUI =
 
 == Tk ==
@@ -43,3 +49,13 @@ http://perldoc.perl.org/Carp.html
 ** http://www.perlmonks.org/?node_id=402070 The Model View Controller pattern in web applications
 ** http://martinfowler.com/eaaDev/uiArchs.html
 ** http://stackoverflow.com/questions/8221210/how-to-avoid-globals-in-perl-tk-tkx-gui-programming-using-an-mvc-model?lq=1
+
+
+= Testing =
+
+== Test::More ==
+* http://perldoc.perl.org/Test/More.html
+
+
+== Test::Exception ==
+* http://search.cpan.org/~exodist/Test-Exception-0.43/lib/Test/Exception.pm
