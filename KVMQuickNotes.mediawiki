@@ -148,6 +148,7 @@
 
 * OVF
 ** http://www.dmtf.org/standards/ovf
+** 
 ** http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
 ** http://stackoverflow.com/questions/15891515/does-qemu-kvm-support-ovf
 ** https://fedoraproject.org/wiki/Changes/Move_to_ImageFactory_For_Cloud_Image_Creation
@@ -358,6 +359,11 @@ Order:
 * 2) The remaining files shall be in the same order as listed in the References section (see 7.1).
 * 3) OVF manifest
 * 4) OVF certificate
+
+==== the minimal OVF 1.1 ====
+It seems that VMWare only supports OVF 1.0.0 and 1.1.0 (https://www.virtualbox.org/ticket/7982)
+
+* DSP0004:  http://www.dmtf.org/standards/cim
 
 == Network cookbook ==
 
