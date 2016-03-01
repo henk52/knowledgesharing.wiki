@@ -342,6 +342,7 @@ http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the
 === Exporting to OVA ===
 # Stop the machine
 # create a vmdk
+#* qemu-img convert -O vmdk base.qcow2 base.vmdk
 # write the .ovf
 # write the manifest.md
 # generate the ova
