@@ -348,6 +348,17 @@ http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the
 # write the manifest.md
 # generate the ova
 
+==== the ova format ====
+Generated using 'tar'
+From: 5.3 Distribution as a Single File
+  An OVF package may be stored as a single file using the TAR format. The extension of that file shall be 433 .ova (open virtual appliance or application).
+
+Order:
+* 1) OVF descriptor
+* 2) The remaining files shall be in the same order as listed in the References section (see 7.1).
+* 3) OVF manifest
+* 4) OVF certificate
+
 == Network cookbook ==
 
 ==== Creating a private network ====
