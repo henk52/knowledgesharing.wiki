@@ -147,6 +147,7 @@
 
 
 * OVF
+** http://www.dmtf.org/standards/ovf
 ** http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
 ** http://stackoverflow.com/questions/15891515/does-qemu-kvm-support-ovf
 ** https://fedoraproject.org/wiki/Changes/Move_to_ImageFactory_For_Cloud_Image_Creation
