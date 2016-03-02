@@ -365,6 +365,12 @@ It seems that VMWare only supports OVF 1.0.0 and 1.1.0 (https://www.virtualbox.o
 
 * DSP0004:  http://www.dmtf.org/standards/cim
 
+=== Troubleshooting OVA import on other hypervisors ===
+
+==== Error uploading file disk1.vmdk to server. Not a supported disk format(sparse VMDK version too old) ====
+On ESXi 5.1
+The vmdk was created with qemu-img version 2.4.1
+
 == Network cookbook ==
 
 ==== Creating a private network ====
