@@ -370,6 +370,9 @@ It seems that VMWare only supports OVF 1.0.0 and 1.1.0 (https://www.virtualbox.o
 ==== Error uploading file disk1.vmdk to server. Not a supported disk format(sparse VMDK version too old) ====
 Use qemu-img info *.vmdk to see 'create type: monolithicSparse'
 
+
+https://patchwork.ozlabs.org/patch/359685/
+
 See also:
 * https://en.wikibooks.org/wiki/QEMU/Images
 * http://sanbarrow.com/vmdk-basics.html#monolithicFlat
@@ -385,6 +388,13 @@ Could not open the medium storage unit 'disk1.vmdk'.
 VMDK: inconsistent references to grain directory in 'disk1.vmdk' (VERR_VD_VMDK_INVALID_HEADER).
 VD: error VERR_VD_VMDK_INVALID_HEADER opening image file 'disk1.vmdk' (VERR_VD_VMDK_INVALID_HEADER).
 
+
+
+==== capacity of uploaded disk is larger than requested ====
+https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2094607
+
+The 'ovf:capacityAllocationUnits' was wrong (it was 2^10).
+ <Disk ovf:capacity="10" ovf:capacityAllocationUnits="byte * 2^30" ...
 
 == Network cookbook ==
 
