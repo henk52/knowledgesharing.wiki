@@ -368,6 +368,13 @@ It seems that VMWare only supports OVF 1.0.0 and 1.1.0 (https://www.virtualbox.o
 === Troubleshooting OVA import on other hypervisors ===
 
 ==== Error uploading file disk1.vmdk to server. Not a supported disk format(sparse VMDK version too old) ====
+Use qemu-img info *.vmdk to see 'create type: monolithicSparse'
+
+See also:
+* https://en.wikibooks.org/wiki/QEMU/Images
+* http://sanbarrow.com/vmdk-basics.html#monolithicFlat
+* http://sanbarrow.com/vmdk-basics.html
+
 On ESXi 5.1
 The vmdk was created with qemu-img version 2.4.1
 
