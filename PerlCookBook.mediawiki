@@ -31,6 +31,12 @@ http://perldoc.perl.org/Carp.html
 * http://search.cpan.org/dist/XML-LibXML/LibXML.pod
 
 
+== Text::Template ==
+See: http://search.cpan.org/~mjd/Text-Template-1.46/lib/Text/Template.pm
+
+use Text::Template;
+
+
 = GUI =
 
 == Tk ==
