@@ -368,6 +368,15 @@ It seems that VMWare only supports OVF 1.0.0 and 1.1.0 (https://www.virtualbox.o
 === Troubleshooting OVA import on other hypervisors ===
 
 ==== Error uploading file disk1.vmdk to server. Not a supported disk format(sparse VMDK version too old) ====
+It now imports, but it can't boot, nothing happens.
+Tried 
+# Set VMDK version 3 for foo.vmdk
+$ printf '\x03' | dd conv=notrunc of=foo.vmdk bs=1 seek=$((0x4))
+https://bugzilla.redhat.com/show_bug.cgi?id=1299185
+https://patchwork.ozlabs.org/patch/359685/
+https://bugs.launchpad.net/ubuntu/+source/qemu-kvm/+bug/1006655
+http://cot.readthedocs.org/en/latest/_modules/COT/helpers/qemu_img.html
+
 Use qemu-img info *.vmdk to see 'create type: monolithicSparse'
 
 
