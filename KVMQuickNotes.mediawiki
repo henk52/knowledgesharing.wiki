@@ -371,6 +371,14 @@ It seems that VMWare only supports OVF 1.0.0 and 1.1.0 (https://www.virtualbox.o
 On ESXi 5.1
 The vmdk was created with qemu-img version 2.4.1
 
+==== VD: error VERR_VD_VMDK_INVALID_HEADER opening image file 'disk1.vmdk' (VERR_VD_VMDK_INVALID_HEADER). ====
+On VirtualBox 4.3.10
+
+Could not open the medium storage unit 'disk1.vmdk'.
+VMDK: inconsistent references to grain directory in 'disk1.vmdk' (VERR_VD_VMDK_INVALID_HEADER).
+VD: error VERR_VD_VMDK_INVALID_HEADER opening image file 'disk1.vmdk' (VERR_VD_VMDK_INVALID_HEADER).
+
+
 == Network cookbook ==
 
 ==== Creating a private network ====
