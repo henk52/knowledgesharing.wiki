@@ -26,6 +26,9 @@
 Preset
 * https://freedesktop.org/wiki/Software/systemd/Preset/
 
+
+* systemctl daemon-reload
+
 ==== xorp example ====
 
 
