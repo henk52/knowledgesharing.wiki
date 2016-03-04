@@ -17,7 +17,44 @@
 ** https://www.thomas-krenn.com/en/wiki/Configuring_IPMI_under_Linux_using_ipmitool
 ** http://russell.ballestrini.net/how-to-reset-hp-ilo-lights-out-user-and-password-settings-with-ipmitools/
 
+= ? =
 
+== Systemctl ==
+* https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+* https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
+
+Preset
+* https://freedesktop.org/wiki/Software/systemd/Preset/
+
+==== xorp example ====
+
+
+# usr/bin/systemctl preset xorp.service
+# /usr/bin/systemctl enable xorp.service 
+# /usr/bin/systemctl start xorp
+
+See also: http://0pointer.de/public/systemd-man/systemd.unit.html
+
+
+```
+[Unit]
+Description=XORP softrouter.
+After=network.target
+
+[Service]
+Type=forking
+PIDFile=/var/run/xorp.pid
+ExecStart=/root/xorp_bg
+#ExecReload=/opt/sonar/bin/linux-x86-64/sonar.sh restart
+ExecStop=/root/stop_xorp
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+= Cook Book =
 ==== Adding static assignments in dnsmaq ====
 See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 
