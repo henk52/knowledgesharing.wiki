@@ -41,6 +41,10 @@ use Text::Template;
 
 == Tk ==
 
+==== Status Bar ====
+PerlCD3.0/tk/ch05_01.htm
+
+
 == Web ==
 * http://www.perlmonks.org/?node_id=1050387 - Simple example of CGI (Perl) + HTML + CSS + Javascript/jQuery + Ajax
 === CGI with lighttpd ===
