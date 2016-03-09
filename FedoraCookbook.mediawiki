@@ -58,6 +58,12 @@ WantedBy=multi-user.target
 ```
 
 = Cook Book =
+
+=== tcpdump ===
+
+* http://www.cyberciti.biz/faq/tcpdump-capture-record-protocols-port/
+
+
 ==== Adding static assignments in dnsmaq ====
 See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 
