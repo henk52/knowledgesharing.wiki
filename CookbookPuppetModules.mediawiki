@@ -305,7 +305,9 @@ class server-of-diskless-boot {
 
 See: https://forge.puppetlabs.com/razorsedge/network
 
+```
 network::if::static { "$szNicName": ensure => 'up', ipaddress => "$szServiceIpAddress", netmask => '255.255.255.0', }
+```
 
 === general module information ===
 ==== meta parameters ====
