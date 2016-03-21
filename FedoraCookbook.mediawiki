@@ -6,6 +6,8 @@
 
 * http://www.devopsbookmarks.com/orchestration
 
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Understanding_the_Device_Renaming_Procedure.html
+
 
 * Installing from USB
 ** http://www.softpanorama.org/Commercial_linuxes/RHEL/Installation/installation_from_usb_drive.shtml
