@@ -11,3 +11,12 @@
 * https://www.elastic.co/guide/en/logstash/current/first-event.html
 
 = Extracting data =
+
+
+= Trouble shooting =
+
+==== No data coming into elistisearch ====
+
+Solution?: 
+
+Date on logstash server was behind the date on the servers providing the logs.
