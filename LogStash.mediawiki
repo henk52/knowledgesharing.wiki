@@ -1,0 +1,11 @@
+= LogStash =
+
+[TOC]
+
+= Installation =
+
+= New filters =
+
+* https://www.elastic.co/guide/en/logstash/current/first-event.html
+
+= Extracting data =
