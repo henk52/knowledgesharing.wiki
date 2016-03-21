@@ -19,7 +19,10 @@
 ** https://www.thomas-krenn.com/en/wiki/Configuring_IPMI_under_Linux_using_ipmitool
 ** http://russell.ballestrini.net/how-to-reset-hp-ilo-lights-out-user-and-password-settings-with-ipmitools/
 
-= ? =
+= systemd =
+
+* https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+* https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
 
 == Systemctl ==
 * https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
