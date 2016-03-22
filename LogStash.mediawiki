@@ -3,6 +3,7 @@
 == References ==
 
 * https://www.elastic.co/guide/en/logstash/current/command-line-flags.html
+* https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html
 
 = Installation =
 
@@ -24,9 +25,17 @@ Date on logstash server was behind the date on the servers providing the logs.
 ==== No data shown in logstash-web ====
 
 
-Try
-See: http://stackoverflow.com/questions/25156517/logstash-date-parsing-as-timestamp-using-the-date-filter
-
+Fix:
+<verbatim>
+  date {
+    match => [ "date_time", "MM/dd/yy HH:mm:ss.SSS", "EEE MMM dd HH:mm:ss YYYY", "EEE MMM  d HH:mm:ss YYYY" ]
+    timezone => "UTC"
+  }
+</verbatim>
+See: 
+* http://stackoverflow.com/questions/25156517/logstash-date-parsing-as-timestamp-using-the-date-filter
+* http://stackoverflow.com/questions/20401663/logstash-replace-timestamp-with-syslog-date
+* https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html
 
 Try Change /etc/sysconfig/clock: ZONE="UTC"
  Didn't fix it.
