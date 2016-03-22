@@ -23,5 +23,14 @@ Date on logstash server was behind the date on the servers providing the logs.
 
 ==== No data shown in logstash-web ====
 
+
+Try
+See: http://stackoverflow.com/questions/25156517/logstash-date-parsing-as-timestamp-using-the-date-filter
+
+
+Try Change /etc/sysconfig/clock: ZONE="UTC"
+ Didn't fix it.
+See: https://logstash.jira.com/browse/LOGSTASH-1897
+
 It turned out that logstash converted the time so that the timestamp was 5h in the future.
 Changing the time range to include future time showed the data.
