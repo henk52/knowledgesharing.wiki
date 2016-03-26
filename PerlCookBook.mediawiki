@@ -58,6 +58,24 @@ You get and set data through the return reference you get when creating the 'Tex
 The '-variable'
 If set to one of the names in the list, will ensure that, that name is highlighted/selected.
 
+You can provide the options as either an array of scalar or an array of hashes.
+
+* If the option is a scalar, then both the -variable and @_ will be the option text.
+* If the option is a hash,  then both the -variable and @_ will be the option value(referenced in hash).
+```
+  my $palette="Magenta";
+  my @colors = qw/Black red4 DarkGreen NavyBlue gray75 Red Green Blue
+    gray50 Yellow Cyan Magenta White Brown DarkSeaGreen DarkViolet/;
+
+  my $om = $window->Optionmenu(
+        -variable => \$palette,
+        -options  => [@colors],
+        -command  => [sub {print "args=@_  variable=$palette\n"}],
+        );
+  $om->pack;
+  #$om->addOptions(['chlorophyll' => '#8395ffff0000']);
+```
+
 
 
 
