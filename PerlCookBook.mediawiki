@@ -45,6 +45,22 @@ use Text::Template;
 PerlCD3.0/tk/ch05_01.htm
 
 
+=== Single line Entry Fields ===
+
+=== Multi line Entry Fields ===
+
+* Text
+You get and set data through the return reference you get when creating the 'Text' field.
+
+
+=== Pull down menu ===
+
+The '-variable'
+If set to one of the names in the list, will ensure that, that name is highlighted/selected.
+
+
+
+
 == Web ==
 * http://www.perlmonks.org/?node_id=1050387 - Simple example of CGI (Perl) + HTML + CSS + Javascript/jQuery + Ajax
 === CGI with lighttpd ===
