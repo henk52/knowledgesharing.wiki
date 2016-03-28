@@ -7,3 +7,7 @@
 
 
 * http://www.dd-wrt.com/wiki/index.php/MyPage
+
+* http://www.buffalo-technology.com/en/products/networking/dual-band-n/routers/whr-600d-dual-band-airstationtm-wireless-router.html
+* http://www.buffalo-technology.com/Download_t3f.php?elif=%2Fuserfiles%2Ffile%2Fdownloads%2FWHR-600D_FW2.10_changelog.pdf
+* 
