@@ -64,6 +64,7 @@ WantedBy=multi-user.target
 
 = Cook Book =
 
+== Network ==
 === tcpdump ===
 
 * http://www.cyberciti.biz/faq/tcpdump-capture-record-protocols-port/
@@ -73,6 +74,18 @@ WantedBy=multi-user.target
 See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 
 
+==== Default GW ====
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/s1-networkscripts-static-routes.html
+
+==== Domain name ====
+* https://access.redhat.com/solutions/1276563
+
+
+==== Find Out What Program / Service is Listening on a Specific TCP Port ====
+* http://www.cyberciti.biz/faq/find-out-which-service-listening-specific-port/
+
+* lsof -Pnl +M -i4
+== devices ==
 
 ==== Detecting if there is a CDROM in the drive ====
 See: http://superuser.com/questions/630588/how-to-detect-whether-there-is-a-cd-rom-in-the-drive
