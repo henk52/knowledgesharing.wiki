@@ -9,6 +9,9 @@
 * /var/lib/jenkins/plugins
 * /var/log/jenkins/jenkins.log
 
+* http://fitnesse.org/
+* http://testlink.org/ - Open Source Test Management
+
 
 ==== Get the Jenkins cli jar file ====
 # wget --no-proxy http://localhost:8080/jnlpJars/jenkins-cli.jar
