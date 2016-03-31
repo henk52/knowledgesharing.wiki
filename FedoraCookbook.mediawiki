@@ -143,6 +143,15 @@ See: http://askubuntu.com/questions/246323/why-does-sshs-password-prompt-take-so
 
 ssh -i autolab -o StrictHostKeyChecking=no 192.168.122.229
 
+
+== Services ==
+
+==== Enable rsh ====
+* http://people.redhat.com/kzak/docs/rsh-rlogin-howto.html
+
+= Trouble shooting =
+
+== Installation ==
 ==== F23 fail cp dracut ====
 Turns out it needs 1GB RAM, and then it works.
 * https://fedorahosted.org/fedora-infrastructure/ticket/4930
