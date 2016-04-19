@@ -44,3 +44,6 @@
 * others
 ** xymon
 ** smokeping
+
+== Sensu ==
+* https://sensuapp.org/
