@@ -1,6 +1,7 @@
 = IceWM =
 
 * http://www.icewm.org/
+* http://box-look.org/index.php?xcontentmode=7311
 
 # Get the .gz file from Source forge
 # cd source
@@ -9,3 +10,6 @@
 # ./autogen.sh
 # /configure --prefix=/usr --sysconfdir=/etc -enable-shaped-decorations --enable-gradients --disable-menus-gnome2 --disable-guievents
 # make V=0
+
+
+* cant use guievents: https://sourceforge.net/p/icewm/bugs/910/
