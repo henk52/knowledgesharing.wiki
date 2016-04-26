@@ -1,0 +1,11 @@
+= IceWM =
+
+* http://www.icewm.org/
+
+# Get the .gz file from Source forge
+# cd source
+# tar -zxf icewm-1.3.8.tar.gz
+# cd icewm-1.3.8
+# ./autogen.sh
+# /configure --prefix=/usr --sysconfdir=/etc -enable-shaped-decorations --enable-gradients --disable-menus-gnome2 --disable-guievents
+# make V=0
