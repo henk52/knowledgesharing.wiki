@@ -78,7 +78,7 @@ Please note, you have to have set the credentials for jenkins, prior to running 
 
 
 ==== Adding more heap space to Java ====
-   * http://stackoverflow.com/questions/14762162/how-do-i-give-jenkins-more-heap-space-when-its-running-as-a-daemon-on-ubuntu
+   * See also: http://stackoverflow.com/questions/14762162/how-do-i-give-jenkins-more-heap-space-when-its-running-as-a-daemon-on-ubuntu
 
 Add '-Xmx1048m' to the JENKINS_JAVA_OPTIONS in _/etc/sysconfig/jenkins_
 
