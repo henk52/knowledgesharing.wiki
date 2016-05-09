@@ -155,9 +155,112 @@ ssh -i autolab -o StrictHostKeyChecking=no 192.168.122.229
 * http://askubuntu.com/questions/429306/ntpdate-no-server-suitable-for-synchronization-found
 * https://bugzilla.redhat.com/show_bug.cgi?id=1255098
 
+
+
 ==== NTP server ====
 
+```
+package { 'ntp': ensure => present, }
+
+# ntpq -pn
+
+
+# Disable selinux
+# /etc/selinux/config
+
+# disable the firewalld
+service { 'firewalld':
+  ensure => stopped,
+  enable => false,
+}
+
+$szNicName="ens33"
+$szServiceIpAddress="10.1.2.8"
+network::if::static { "$szNicName": ensure => 'up', ipaddress => "$szServiceIpAddress", netmask => '255.255.255.0', }
+
+# http://www.thegeekstuff.com/2014/06/linux-ntp-server-client/
+# noquery prevents dumping status data from ntpd.
+# notrap prevents control message trap service.
+# nomodify prevents all ntpq queries that attempts to modify the server.
+# nopeer prevents all packets that attempts to establish a peer association.
+# Kod - Kiss-o-death packet is to be sent to reduce unwanted querie
+file_line { 'ntp_conf_restrict':
+  path => '/etc/ntp.conf',
+  line => 'restrict default kod nomodify notrap nopeer noquery',
+  match => '^restrict default',
+}
+
+
+file_line { 'ntp_conf_restrict_local':
+  path => '/etc/ntp.conf',
+  line => 'restrict 10.1.2.0 mask 255.255.255.0 nomodify notrap',
+}
+
+
+file_line { 'ntp_conf_server':
+  path => '/etc/ntp.conf',
+  line => 'server  127.127.1.0 # local clock',
+  match => '^server 192.168',
+}
+
+file_line { 'ntp_conf_fudge':
+  path => '/etc/ntp.conf',
+  line => 'fudge   127.127.1.0 stratum 1',
+}
+
+file_line { 'ntp_conf_log':
+  path => '/etc/ntp.conf',
+  line => 'logfile /var/log/ntp.log',
+}
+
+
+service { 'ntpd':
+  ensure  => running,
+  enable  => true,
+  require => File_line['ntp_conf_restrict','ntp_conf_server','ntp_conf_fudge','ntp_conf_log','ntp_conf_restrict_local'],
+}
+
+```
+
+* ntpq -pn
+```
+ntpq -pn
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ 127.127.1.0     .LOCL.           1 l    -   64    0    0.000    0.000   0.000
+```
+
+
+
 ==== NTP client ====
+
+* Please note: If the 'receive(10.1.2.8)' is not seen, the possibly there is a firewall between the client and the server.
+
+/usr/sbin/ntpdate -v -d -U ntp -b -p 2 10.1.2.8
+```
+ X May 10:49:36 ntpdate[XXX]: ntpdate 4.XXX@XXX XXXXXXXXX (1)
+Looking for host 10.1.2.8 and service ntp
+host found : 10.1.2.8
+transmit(10.1.2.8)
+receive(10.1.2.8)
+transmit(10.1.2.8)
+receive(10.1.2.8)
+server 10.1.2.8, port 123
+stratum 2, precision -24, leap 00, trust 000
+refid [10.1.2.8], delay 0.02579, dispersion 0.00000
+transmitted 2, in filter 2
+reference time:    dadae999.21e6f516  Mon, May  9 2016 10:48:57.132
+originate timestamp: dadae9c2.c68890b3  Mon, May  9 2016 10:49:38.775
+transmit timestamp:  dadae9c2.cc6bfa06  Mon, May  9 2016 10:49:38.798
+filter delay:  0.02586  0.02579  0.00000  0.00000 
+         0.00000  0.00000  0.00000  0.00000 
+filter offset: -0.02313 -0.02315 0.000000 0.000000
+         0.000000 0.000000 0.000000 0.000000
+delay 0.02579, dispersion 0.00000
+offset -0.023155
+
+ 9 May 10:49:38 ntpdate[XXX]: step time server 10.1.233.88 offset -0.023155 sec
+```
 
 
 = Trouble shooting =
