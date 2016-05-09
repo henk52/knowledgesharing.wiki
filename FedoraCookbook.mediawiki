@@ -149,6 +149,17 @@ ssh -i autolab -o StrictHostKeyChecking=no 192.168.122.229
 ==== Enable rsh ====
 * http://people.redhat.com/kzak/docs/rsh-rlogin-howto.html
 
+
+=== NTP ===
+* http://www.satsignal.eu/ntp/Raspberry-Pi-quickstart.html
+* http://askubuntu.com/questions/429306/ntpdate-no-server-suitable-for-synchronization-found
+* https://bugzilla.redhat.com/show_bug.cgi?id=1255098
+
+==== NTP server ====
+
+==== NTP client ====
+
+
 = Trouble shooting =
 
 == Installation ==
