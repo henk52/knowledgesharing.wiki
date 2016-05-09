@@ -187,6 +187,7 @@ file { '/home/repoadm/.ssh/authorized_keys':
 
 === file_line ===
 
+* You need to install the puppetlabs-stdlib module.
 See: https://ask.puppetlabs.com/question/14366/file_line-resource-match-problems/
 
 ```
@@ -508,4 +509,14 @@ sub GetAndDeployModuleTgz {
     cd /etc/puppet/modules; ln -s $szPuppetPackageName $szPuppetModuleName; 
   }
 } 
+```
+
+
+= Trouble shooting =
+
+==== Error: Evaluation Error: Error while evaluating a Resource Statement, Invalid resource type file_line at ====
+You need to install the puppetlabs-stdlib module.
+
+```
+Error: Evaluation Error: Error while evaluating a Resource Statement, Invalid resource type file_line at /root/install_ntp.pp:10:1 on node localhost
 ```
