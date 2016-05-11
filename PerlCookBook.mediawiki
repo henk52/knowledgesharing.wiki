@@ -7,6 +7,12 @@
 * http://search.cpan.org/~mjd/Text-Template-1.46/lib/Text/Template.pm
 
 
+* http://perldoc.perl.org/functions/uc.html
+* http://perldoc.perl.org/perlre.html - regular expressions
+* http://perldoc.perl.org/File/Temp.html - temporary files
+* http://stackoverflow.com/questions/9444915/how-to-check-if-a-hash-is-empty-in-perl - empty hash
+
+
 ==== findbin ====
 
 ==== create temporary file, that will be deleted when the script ends ====
