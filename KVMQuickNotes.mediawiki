@@ -6,7 +6,7 @@
 * http://virt-tools.org/learning/install-with-command-line/
 * http://www.linux-kvm.org/page/HOWTO
 * http://wiki.gentoo.org/wiki/QEMU
-* http://opennebula.org
+* http://opcrennebula.org
 * https://www.centos.org/docs/5/html/5.2/Virtualization/chap-Virtualization-Managing_guests_with_virsh.html#form-Virtualization-Managing_guests_with_virsh-Configuring_an_XML_dump_
 * http://www.linuxquestions.org/questions/blog/druuna-60084/rhel-local-dvd-repo-35469/
 * http://www.cyberciti.biz/faq/centos-rhel-linux-kvm-virtulization-tutorial/
@@ -295,6 +295,9 @@
 ==== Phone home with netcat(NC) ====
 * http://www.thegeekstuff.com/2012/04/nc-command-examples/
 * http://www.g-loaded.eu/2006/11/06/netcat-a-couple-of-useful-examples/
+
+==== KS Install Fedora 23 KVM guest on qcow2 ====
+# virt-install --name base_f23_x86_64 --memory 1024 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://dm/mirrors/fedora23/linux/releases/23/Server/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://dm/configs/ks_fedora-23-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
 
 ==== KS Install Fedora 20 KVM guest on qcow2 ====
 
