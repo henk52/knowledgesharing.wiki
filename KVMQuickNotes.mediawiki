@@ -297,7 +297,7 @@
 * http://www.g-loaded.eu/2006/11/06/netcat-a-couple-of-useful-examples/
 
 ==== KS Install Fedora 23 KVM guest on qcow2 ====
-# virt-install --name base_f23_x86_64 --memory 1024 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://dm/mirrors/fedora23/linux/releases/23/Server/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://dm/configs/ks_fedora-23-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
+# virt-install --name base_f23_x86_64 --memory 1024 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/mirrors/fedora23/linux/releases/23/Server/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-23-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
 
 ==== KS Install Fedora 20 KVM guest on qcow2 ====
 
