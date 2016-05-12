@@ -64,6 +64,17 @@ WantedBy=multi-user.target
 
 = Cook Book =
 
+== DNF ==
+
+* dnf clean all
+* Disable Delta RPMs
+** vi /etc/dnf/dnf.conf
+```
+# disable delta RPMs
+deltarpm=0
+```
+
+  
 == Network ==
 === tcpdump ===
 
