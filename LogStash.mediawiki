@@ -5,6 +5,13 @@
 * https://www.elastic.co/guide/en/logstash/current/command-line-flags.html
 * https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html
 
+=== Trying it out ===
+
+# local logs
+# filebeat, with fixed time stamps
+# syslog plugin: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-syslog.html
+# snmptrap: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-snmptrap.html
+
 = Installation =
 
 = New filters =
