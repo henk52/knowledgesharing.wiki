@@ -82,7 +82,7 @@ filter {
     # To convert to the original time stamp, not the timestamp, of when the log was read.
     # https://www.elastic.co/webinars/beats-lightweight-shippers-for-all-kinds-of-data?baymax=rtp&elektra=downloads&iesrc=ctr
     grok {
-      match => { "message" => "%{TIMESTAMP_ISO8601:time} %{GREEDYDATE:log_message}" }
+      match => { "message" => "%{TIMESTAMP_ISO8601:time} %{GREEDYDATA:log_message}" }
     }
     date {
       match => ["time", "YYYY-MM-dd HH:mm:ss"]
