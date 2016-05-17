@@ -32,14 +32,10 @@ filebeat:
       paths:
         - "/var/log/*.log"
       input_type: log
-# Configure what outputs to use when sending the data collected by the beat.
-# Multiple outputs may be used.
-#output:
-#  ### Elasticsearch as output
-#  elasticsearch:
-#    # Array of hosts to connect to.
-#     hosts: ["10.0.3.199:9200"]
-
+      fields:
+        environment: docker
+        service: test
+        zone: zone1
 
 # Seeting up the use of logstash
 # https://www.elastic.co/guide/en/beats/libbeat/1.2/logstash-installation.html#logstash-setup
@@ -47,6 +43,10 @@ output:
   logstash:
     hosts: ["10.0.3.199:5044"]
 
+    index: "filebeat"
+
+logging:
+  level: info
 ```
 
 
