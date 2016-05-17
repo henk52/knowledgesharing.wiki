@@ -11,6 +11,7 @@
 # filebeat, with fixed time stamps
 # syslog plugin: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-syslog.html
 # snmptrap: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-snmptrap.html
+# topbeat: https://www.elastic.co/downloads/beats/topbeat
 
 = Installation =
 
