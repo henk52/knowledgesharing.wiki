@@ -52,6 +52,11 @@ output:
 
 ==== logstash configuration ====
 ```
+#syslog auth.log kern.log
+# See: http://logstash.net/docs/1.4.2//configuration
+#path => [ "/var/log/messages", "/var/log/*.log" ]
+#path => "/data/mysql/mysql.log"
+
 input {
   file {
     path => "/var/log/syslog"
@@ -71,6 +76,16 @@ filter {
     }
     date {
       match => [ "syslog_timestamp", "MMM  d HH:mm:ss", "MMM dd HH:mm:ss" ]
+    }
+  } else {
+    # for the filebeat input.
+    # To convert to the original time stamp, not the timestamp, of when the log was read.
+    # https://www.elastic.co/webinars/beats-lightweight-shippers-for-all-kinds-of-data?baymax=rtp&elektra=downloads&iesrc=ctr
+    grok {
+      match => { "message" => "%{TIMESTAMP_ISO8601:time} %{GREEDYDATE:log_message}" }
+    }
+    date {
+      match => ["time", "YYYY-MM-dd HH:mm:ss"]
     }
   }
 }
