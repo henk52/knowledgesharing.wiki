@@ -280,3 +280,13 @@ offset -0.023155
 ==== F23 fail cp dracut ====
 Turns out it needs 1GB RAM, and then it works.
 * https://fedorahosted.org/fedora-infrastructure/ticket/4930
+
+
+== Services ==
+
+=== NTP ===
+
+==== ntpdate: no server suitable for synchronization found ====
+Update the server IP addresses in both:
+* /etc/ntp.conf
+* /etc/ntp/step-tickers
