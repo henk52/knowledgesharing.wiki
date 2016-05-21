@@ -105,6 +105,13 @@ output {
 ```
 
 
+= elasticsearch =
+
+== elasticsearch api ==
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/date-math-index-names.html
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/common-options.html
+* https://www.elastic.co/guide/en/elasticsearch/guide/current/_who_should_read_this_book.html
+
 = Trouble shooting =
 
 ==== No data coming into elistisearch ====
