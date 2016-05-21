@@ -112,6 +112,9 @@ output {
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/common-options.html
 * https://www.elastic.co/guide/en/elasticsearch/guide/current/_who_should_read_this_book.html
 
+=== Elasitcsearch PERL API ===
+* https://www.elastic.co/guide/en/elasticsearch/client/index.html
+
 = Trouble shooting =
 
 ==== No data coming into elistisearch ====
