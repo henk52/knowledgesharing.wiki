@@ -116,7 +116,9 @@ output {
 * https://www.elastic.co/guide/en/elasticsearch/client/index.html
 
 
+== elasticsearch cookbook ==
 * Get list of templates: curl -XGET localhost:9200/_template/?pretty
+* Put new template: curl -XPUT 'http://localhost:9200/_template/topbeat' -d@/opt/filebeat-1.2.2-x86_64/filebeat.template.json
 
 = Trouble shooting =
 
