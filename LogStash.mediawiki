@@ -118,6 +118,7 @@ output {
 
 == elasticsearch cookbook ==
 * Get list of templates: curl -XGET localhost:9200/_template/?pretty
+* Get list of indices: curl 'localhost:9200/_cat/indices?v'
 * Put new template: curl -XPUT 'http://localhost:9200/_template/topbeat' -d@/opt/filebeat-1.2.2-x86_64/filebeat.template.json
 
 = Trouble shooting =
