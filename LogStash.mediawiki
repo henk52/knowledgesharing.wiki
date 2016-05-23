@@ -115,6 +115,9 @@ output {
 === Elasitcsearch PERL API ===
 * https://www.elastic.co/guide/en/elasticsearch/client/index.html
 
+
+* Get list of templates: curl -XGET localhost:9200/_template/?pretty
+
 = Trouble shooting =
 
 ==== No data coming into elistisearch ====
