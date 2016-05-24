@@ -5,6 +5,12 @@
 * https://www.elastic.co/guide/en/logstash/current/command-line-flags.html
 * https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html
 
+* Videos
+** Kibana
+*** https://www.youtube.com/watch?v=96og3aIgyrc
+** Time series
+*** https://www.youtube.com/watch?v=d9l2-3QeDTs#t=3.884807
+
 === Trying it out ===
 
 # local logs
