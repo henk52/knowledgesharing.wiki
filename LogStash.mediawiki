@@ -145,6 +145,10 @@ output {
 * Get list of indices: curl 'localhost:9200/_cat/indices?v'
 * Put new template: curl -XPUT 'http://localhost:9200/_template/topbeat' -d@/opt/filebeat-1.2.2-x86_64/filebeat.template.json
 
+
+= Kibana =
+* https://discuss.elastic.co/t/how-to-save-dashboard-as-json-file/24561
+
 = Trouble shooting =
 
 ==== No data coming into elistisearch ====
