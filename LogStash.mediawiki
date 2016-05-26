@@ -12,6 +12,10 @@
 ** Time series
 *** https://www.youtube.com/watch?v=d9l2-3QeDTs#t=3.884807
 
+
+
+* https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html#plugins-filters-date-match
+
 === Trying it out ===
 
 # local logs
