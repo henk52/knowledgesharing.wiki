@@ -4,6 +4,7 @@
 
 * https://www.elastic.co/guide/en/logstash/current/command-line-flags.html
 * https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html
+* https://www.elastic.co/blog/found-crash-elasticsearch
 
 * Videos
 ** Kibana
