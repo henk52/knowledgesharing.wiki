@@ -148,6 +148,8 @@ output {
 
 = Kibana =
 * https://discuss.elastic.co/t/how-to-save-dashboard-as-json-file/24561
+* https://www.elastic.co/guide/en/beats/libbeat/current/load-kibana-dashboards.html
+
 
 = Trouble shooting =
 
