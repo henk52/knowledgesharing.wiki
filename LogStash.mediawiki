@@ -22,6 +22,17 @@
 
 = Installation =
 
+=== install logstash plugins ===
+   * 
+
+# /opt/logstash/bin/logstash-plugin install  /root/logstash-filter-range-master/logstash-filter-range-2.0.4.gem 
+# /opt/logstash/bin/logstash-plugin list | grep range
+# /opt/logstash/bin/logstash -e 'filter {range {}}'
+
+* https://www.elastic.co/guide/en/logstash/current/working-with-plugins.html
+* https://github.com/logstash-plugins/logstash-filter-range
+
+
 = New filters =
 
 * https://www.elastic.co/guide/en/logstash/current/first-event.html
