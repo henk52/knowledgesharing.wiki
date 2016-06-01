@@ -12,6 +12,8 @@
 *** https://www.youtube.com/watch?v=96og3aIgyrc
 ** Time series
 *** https://www.youtube.com/watch?v=d9l2-3QeDTs#t=3.884807
+** Elasticsearch
+*** https://www.youtube.com/watch?v=PpX7J-G2PEo - Elasticsearch from the bottom up
 
 
 
