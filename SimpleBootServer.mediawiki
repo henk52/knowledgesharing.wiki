@@ -79,7 +79,7 @@ See: http://www.techrepublic.com/blog/linux-and-open-source/create-your-own-yum-
 
 * yumdownloader  --destdir DIR --resolve
 
-install: `sudo yum install yum-utils`
+install: sudo yum install yum-utils
 
 * rpm -ql puppet
 * rpm -qR puppet
