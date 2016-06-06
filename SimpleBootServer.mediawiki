@@ -172,42 +172,39 @@ part / --fstype="ext4" --grow --size=1
 # sudo tar -zxf /var/webstorage/puppet/puppetlabs-rsync-0.4.0.tar.gz
 # sudo ln -s puppetlabs-rsync-0.4.0 rsync
 # Puppet manifest:
-{{{
+```
 rsync::server::module{ 'extrarepo':
   path      => "$szKickStartExtraRepos",
   require   => File[ "$szKickStartExtraRepos" ],
   read_only => 'yes',
   list      => 'yes',
 }
-}}} 
+```
 
 
 On the client node:
 * `rsync -avz rsync://10.1.2.3:/extrarepo/rhel_63_x86_64_puppetlabs  rhel_63_x86_64_puppetlabs`
 
-# 
-# 
-# 
 
 = Rolling you own ISO, using pungi =
 
-  1 pungi -c /vagrant/files/fedora19_boot_server_ks.cfg --nosource --destdir=/var/ks/pungi --force >& pungi.log
-  1  grep fail pungi.log | awk '{ print $2 }'
-    * or: grep fail pungi.log | awk '{ printf("%s ", $2) }'
-  1 yumdownloader --resolve --destdir tmp tmux firstboot firstaidkit-plugin-passwd firstaidkit-plugin-key-recovery firstaidkit-plugin-mdadm-conf memtest86+ anaconda-dracut xorg-x11-drivers at-spi jfsutils python-volume_key volume_key system-storage-manager python-ethtool tigervnc-server-module mt-st hdparm libmlx4 madan-fonts xorg-x11-fonts-misc gdb-gdbserver python-epdb icfg yum-plugin-fastestmirror
-  1 sudo cp ~vagrant/tmp/`*`.rpm /var/ks/repo/fedora-19/x86_64
-  1  yumdownloader --resolve --destdir /var/ks/repo/fedora-19/x86_64 dbus-libs
-  1 yumdownloader --resolve --destdir /var/ks/repo/fedora-19/x86_64 dbus
-  1 pushd /var/ks/repo/fedora-19/x86_64
-  1 sudo createrepo .
-  1 sudo chown -R vagrant:vagrant .
-  1 cd /var/ks/pungi
+# pungi -c /vagrant/files/fedora19_boot_server_ks.cfg --nosource --destdir=/var/ks/pungi --force >& pungi.log
+#  grep fail pungi.log | awk '{ print $2 }'
+#* or: grep fail pungi.log | awk '{ printf("%s ", $2) }'
+# yumdownloader --resolve --destdir tmp tmux firstboot firstaidkit-plugin-passwd firstaidkit-plugin-key-recovery firstaidkit-plugin-mdadm-conf memtest86+ anaconda-dracut xorg-x11-drivers at-spi jfsutils python-volume_key volume_key system-storage-manager python-ethtool tigervnc-server-module mt-st hdparm libmlx4 madan-fonts xorg-x11-fonts-misc gdb-gdbserver python-epdb icfg yum-plugin-fastestmirror
+# sudo cp ~vagrant/tmp/`*`.rpm /var/ks/repo/fedora-19/x86_64
+#  yumdownloader --resolve --destdir /var/ks/repo/fedora-19/x86_64 dbus-libs
+# yumdownloader --resolve --destdir /var/ks/repo/fedora-19/x86_64 dbus
+# pushd /var/ks/repo/fedora-19/x86_64
+# sudo createrepo .
+# sudo chown -R vagrant:vagrant .
+# cd /var/ks/pungi
 
 === the KS file ===
-  * Create it using: /usr/sbin/system-config-kickstart
-  * yum install system-config-kickstart
+* Create it using: /usr/sbin/system-config-kickstart
+* yum install system-config-kickstart
 
-{{{
+```
 #platform=x86, AMD64, or Intel EM64T
 #version=DEVEL
 #  This is for setting up a boot server, replicating itself ;-)
@@ -281,7 +278,7 @@ tcpdump
 net-tools
 
 %end
-}}}
+```
 
 
 ==== Generating an encrypted password ====
