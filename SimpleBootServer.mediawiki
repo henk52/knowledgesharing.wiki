@@ -5,25 +5,25 @@
 = Introduction =
 
 == Reference ==
-  * http://fedoraproject.org/wiki/Anaconda/Kickstart
-  * http://kickstart-tools.sourceforge.net/howkickstartworks.html
-  * http://serverfault.com/questions/340679/centos-6-kickstart-ignoring-selinux-disabled
-  * http://www.thegeekstuff.com/2010/07/tftpboot-server/
-  * Puppet in kickstart
-    * http://projects.puppetlabs.com/projects/1/wiki/bootstrapping_with_puppet
-    * http://projects.theforeman.org/projects/foreman/wiki/Kickstart
-  * Kickstart
-    * http://fedoraproject.org/wiki/Anaconda/Kickstart#firstboot
-    * http://docs.fedoraproject.org/en-US/Fedora/20/html/Installation_Guide/ch-kickstart2.html
-    * http://docs.fedoraproject.org/en-US/Fedora/17/html/Installation_Guide/index.html
-    * http://llbb.wordpress.com/2007/06/14/installing-ubuntu-or-fedora-via-pxe-netboot/
-    * http://docs.fedoraproject.org/en-US/Fedora/14/html/Storage_Administration_Guide/nfs-diskless-systems.html
-    * http://docs.oracle.com/cd/E37670_01/E37355/html/ol_config_os_containers.html
-    * http://wiki.pcprobleemloos.nl/using_lxc_linux_containers_on_debian_squeeze/creating_a_lxc_virtual_machine_template
-    * https://peterpap.net/index.php/Installing_CentOS/RedHat_on_disks_larger_than_2Tb
+* http://fedoraproject.org/wiki/Anaconda/Kickstart
+* http://kickstart-tools.sourceforge.net/howkickstartworks.html
+* http://serverfault.com/questions/340679/centos-6-kickstart-ignoring-selinux-disabled
+* http://www.thegeekstuff.com/2010/07/tftpboot-server/
+* Puppet in kickstart
+** http://projects.puppetlabs.com/projects/1/wiki/bootstrapping_with_puppet
+** http://projects.theforeman.org/projects/foreman/wiki/Kickstart
+* Kickstart
+** http://fedoraproject.org/wiki/Anaconda/Kickstart#firstboot
+** http://docs.fedoraproject.org/en-US/Fedora/20/html/Installation_Guide/ch-kickstart2.html
+** http://docs.fedoraproject.org/en-US/Fedora/17/html/Installation_Guide/index.html
+** http://llbb.wordpress.com/2007/06/14/installing-ubuntu-or-fedora-via-pxe-netboot/
+** http://docs.fedoraproject.org/en-US/Fedora/14/html/Storage_Administration_Guide/nfs-diskless-systems.html
+** http://docs.oracle.com/cd/E37670_01/E37355/html/ol_config_os_containers.html
+** http://wiki.pcprobleemloos.nl/using_lxc_linux_containers_on_debian_squeeze/creating_a_lxc_virtual_machine_template
+** https://peterpap.net/index.php/Installing_CentOS/RedHat_on_disks_larger_than_2Tb
 
-  * Jumpstart
-    * http://www.petertribble.co.uk/Solaris/isosetup.html
+* Jumpstart
+** http://www.petertribble.co.uk/Solaris/isosetup.html
 
   * Ubuntu kickstart
     * https://help.ubuntu.com/community/KickstartCompatibility
@@ -77,12 +77,12 @@ See: http://www.techrepublic.com/blog/linux-and-open-source/create-your-own-yum-
 
 === yumdownloader ===
 
-  * yumdownloader  --destdir DIR --resolve
+* yumdownloader  --destdir DIR --resolve
 
 install: `sudo yum install yum-utils`
 
-  * rpm -ql puppet
-  * rpm -qR puppet
+* rpm -ql puppet
+* rpm -qR puppet
 
 Make sure the packages aren't there already.
 grep libyaml c601b1538f5b6e6f6d1e927cc1c6d51b8e00c70f51e5ec66e680fa581e2df069-filelists.xml  | grep "<package" | awk -F '"' '{ print $4 }'
@@ -93,13 +93,13 @@ grep libyaml c601b1538f5b6e6f6d1e927cc1c6d51b8e00c70f51e5ec66e680fa581e2df069-fi
 
 == Kickstart scripts ==
 
-  * http://projects.theforeman.org/projects/foreman/wiki/Kickstart
+* http://projects.theforeman.org/projects/foreman/wiki/Kickstart
 
 === CentOS 6.5 ===
 
 
 ==== CentOS 6.5 - pxe.cfg ====
-{{{
+```
 prompt 1
 default netboot
 timeout 1
@@ -109,10 +109,10 @@ timeout 1
 label netboot
 kernel centos_65_x86_64/vmlinuz
 append initrd=centos_65_x86_64/initrd.img ksdevice=eth0 ks=nfs:10.1.2.3:/var/ks/configs/ks_centos-65-x86_64_nfs.cfg ramdisk_size=9216 noapic acpi=off selinux=0
-}}}
+```
 
 ==== CentOS 6.5 - KS ====
-{{{
+```
 #platform=x86, AMD64, or Intel EM64T
 #version=DEVEL
 # Install OS instead of upgrade
@@ -160,7 +160,7 @@ part / --fstype="ext4" --grow --size=1
 %packages
 @core
 %end
-}}}
+```
 
 == Rsync sync ==
 
@@ -183,7 +183,7 @@ rsync::server::module{ 'extrarepo':
 
 
 On the client node:
-* `rsync -avz rsync://10.1.2.3:/extrarepo/rhel_63_x86_64_puppetlabs  rhel_63_x86_64_puppetlabs`
+* rsync -avz rsync://10.1.2.3:/extrarepo/rhel_63_x86_64_puppetlabs  rhel_63_x86_64_puppetlabs
 
 
 = Rolling you own ISO, using pungi =
