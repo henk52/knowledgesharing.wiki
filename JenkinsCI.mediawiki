@@ -17,7 +17,15 @@
 # wget --no-proxy http://localhost:8080/jnlpJars/jenkins-cli.jar
 # java -jar jenkins-cli.jar -s http://localhost:8080/ help
 
+==== Execute via jenkins-cli.jar on a server with authentication ====
+
+# generate the ssh keys: ssh-keygen -trsa
+# Create the user you are executing as, in the Jenkins web server
+# cat ~/.ssh/id_rsa.pub
+# copy the public key content to the http://localhost:8080/user/YOUR_USER/configure
+
 === Jobs ===
+
 ==== Create a job ====
 See: http://lifuzu.com/blog/2014/04/24/playing-with-jenkins-create-job/
 
