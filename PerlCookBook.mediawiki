@@ -55,8 +55,7 @@ PerlCD3.0/tk/ch05_01.htm
 
 === Multi line Entry Fields ===
 
-* Text
-You get and set data through the return reference you get when creating the 'Text' field.
+* Text You get and set data through the return reference you get when creating the 'Text' field.
 
 
 === Pull down menu ===
@@ -82,7 +81,20 @@ You can provide the options as either an array of scalar or an array of hashes.
   #$om->addOptions(['chlorophyll' => '#8395ffff0000']);
 ```
 
+=== Geometry Managers ===
 
+* Only use one geometry manager within the same area, otherwise you can cause infinite re-calculation loops.
+* 
+
+==== Grid Geometry manager ====
+
+* Each call to grid will create another row in the window.
+** grid($widget1, $widget2, $widget3);
+** $widget1->grid($widget2, $widget3);
+* Special characters:
+** "-" : span, previous to this coloumn.
+** "x" : leave this cell empty.
+** "^" : Span previous row into this one.
 
 
 == Web ==
