@@ -42,6 +42,11 @@ See: http://search.cpan.org/~mjd/Text-Template-1.46/lib/Text/Template.pm
 
 use Text::Template;
 
+== SQLite ==
+
+* #   $szHeadline would be 'description' then the HEADLINE content would be the same as the DESCRIPTION content.
+* my $stmt = qq(UPDATE SERIES set HEADLINE = '$szHeadline', DESCRIPTION = '$szDescription' where ID=1;);
+
 
 = GUI =
 
