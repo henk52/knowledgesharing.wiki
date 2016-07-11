@@ -31,6 +31,19 @@ http://perldoc.perl.org/Getopt/Long.html
 ==== Provide a call tree when dieing ====
 http://perldoc.perl.org/Carp.html
 
+
+= Structure operations =
+
+== Array operations ==
+
+==== Insert element in the middle of an array ====
+* See: http://perlmaven.com/splice-to-slice-and-dice-arrays-in-perl
+
+==== delete element from the middle of the array ====
+* See: http://perlmaven.com/splice-to-slice-and-dice-arrays-in-perl
+
+
+
 = File operation =
 
 == XML ==
