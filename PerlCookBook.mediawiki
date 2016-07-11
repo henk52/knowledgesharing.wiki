@@ -102,6 +102,8 @@ You can provide the options as either an array of scalar or an array of hashes.
   #$om->addOptions(['chlorophyll' => '#8395ffff0000']);
 ```
 
+* http://www.perlmonks.org/?node_id=634530
+
 === Geometry Managers ===
 
 * Only use one geometry manager within the same area, otherwise you can cause infinite re-calculation loops.
