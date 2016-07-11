@@ -42,6 +42,9 @@ http://perldoc.perl.org/Carp.html
 ==== delete element from the middle of the array ====
 * See: http://perlmaven.com/splice-to-slice-and-dice-arrays-in-perl
 
+==== Getting length of referenced array ====
+* http://www.perlmonks.org/?node_id=624484
+* scalar @{ $arrayref }
 
 
 = File operation =
