@@ -103,6 +103,8 @@ You can provide the options as either an array of scalar or an array of hashes.
 ```
 
 * http://www.perlmonks.org/?node_id=634530
+* file:///home/cadm/Dropbox/books/PerlCD3.0/tk/ch13_01.htm
+** You can actually change the list at run-time, with the $widget-configure(--option => newvalue)
 
 === Geometry Managers ===
 
