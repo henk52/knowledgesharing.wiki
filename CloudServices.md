@@ -8,11 +8,14 @@
 * ZeroTOProTraining.com - Hasan Mir. What is NoSQL database? Youtube; HandsonERP.
 
 ## Definitions
+* ACID: Atomic, Consistent, Isolated, Durable (RDBMS)
+* BASE: (Contrived acronym(Fow))
 * SOA: Service Oriented Architecture
 * Microservice: 
 * RDBMS: Tables
 * OLAP: Cubes
-* NoSQL: Collections
+* NoSQL: Collections (Originally a hashtag for a single meeting).
+* Impedance Mismatch problem: Cohesive data(on screen) splattered accross multiple tables.
 
 
 ### NoSQL
@@ -22,22 +25,35 @@
 * High availability
 * Less functionality than RDBMS, More performance.
 
-Type of NoSQL storage
+Characteristics(Fow)
+* non-relational
+* open-source
+* cluster-friendly: able to run on big clusters.
+* 21st Century Web
+* Schema-less
+
+Data model/Type of NoSQL storage
 * Key Values Store.
-** Examples:
-*** Memcahced
-*** Coherence
-*** Redis
-* Tabular.
-** Examples:
-*** BitTable
+** Memcached
+** Coherence
+** Redis
+** Project Voldemort
+** riak
+* Tabular:
+*** BigTable
 *** Hbase
 *** Accumulo
-* Document Oriented.
-** Examples of implementation
+*** Dynamo?
+* Document Oriented(complex data) - usually done in json, but could be done in XML.
 *** MongoDB
 *** Couch DB
 *** Cloudant
+*** RAVEN DB
+* Column.family
+** Cassandra
+** Apache HBASE
+* Graph
+** Neo4J
 
 What is Missing:
 * No 'Joins' support
