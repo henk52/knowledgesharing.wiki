@@ -52,7 +52,7 @@ Data model/Type of NoSQL storage
 * Column.family
 ** Cassandra
 ** Apache HBASE
-* Graph
+* Graph (Tend to be ACID)
 ** Neo4J
 
 What is Missing:
@@ -78,3 +78,6 @@ When not to use:
 * Complex transactions need to be handled
 * Joins must be handled by databases.
 Validations must be handled by databases.
+
+### Design concepts
+Keep your transactions within a single agragate(Fow).
