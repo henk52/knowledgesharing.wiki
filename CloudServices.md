@@ -9,3 +9,14 @@
 ## Definitions
 * SOA: Service Oriented Architecture
 * Microservice: 
+* RDBMS
+* OLA
+* NoSQL
+
+
+### NoSQL
+
+* Scalability
+* Performance
+* High availability
+* Less functionality than RDBMS, More performance.
