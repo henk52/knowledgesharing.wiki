@@ -5,6 +5,7 @@
 ## References
 
 * https://www.youtube.com/watch?v=2yko4TbC8cI
+* ZeroTOProTraining.com - Hasan Mir. What is NoSQL database? Youtube; HandsonERP.
 
 ## Definitions
 * SOA: Service Oriented Architecture
@@ -55,3 +56,9 @@ When to use:
 * The data is not structured or the structure is changing with time.
 * Prototypes or fast applications need to be developed.
 * Constraints and validations logic is not required to be implemented in database.
+
+
+When not to use:
+* Complex transactions need to be handled
+* Joins must be handled by databases.
+Validations must be handled by databases.
