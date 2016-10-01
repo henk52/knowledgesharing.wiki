@@ -6,10 +6,15 @@
 
 * https://www.youtube.com/watch?v=2yko4TbC8cI
 * ZeroTOProTraining.com - Hasan Mir. What is NoSQL database? Youtube; HandsonERP.
+* Fow12: GOTO 2012 - Introduction to NoSQL - Martin Fowler.
+* _NoSQL Distilled_ A brief guide to the emerging world of polyglot persistence. Martin Fowler, ThoughtWorks.
 
 ## Definitions
 * ACID: Atomic, Consistent, Isolated, Durable (RDBMS)
 * BASE: (Contrived acronym(Fow))
+* CAP Theorem: Consistency, Availability, PartitionTolerance - Pick andy 2(Fow)
+** Partioion; Do you want consistency or availability?(it can be a spectrum/sliding choice).
+** It is actually more a Consistency vs Response time.
 * SOA: Service Oriented Architecture
 * Microservice: 
 * RDBMS: Tables
@@ -24,6 +29,9 @@
 * Performance
 * High availability
 * Less functionality than RDBMS, More performance.
+
+
+* Encapsulate the DB
 
 Characteristics(Fow)
 * non-relational
@@ -78,6 +86,16 @@ When not to use:
 * Complex transactions need to be handled
 * Joins must be handled by databases.
 Validations must be handled by databases.
+
+Fowlers quick select:
+* User sessions: Redis
+* Financial data: RDBMS
+* Shopping cart: Riak
+* Recomendations: Neo4J
+* Product catalog: MongoDB
+* Reporting: RDBMS
+* Analytics: Cassandra
+* User activity logs: Cassandra
 
 ### Design concepts
 Keep your transactions within a single agragate(Fow).
