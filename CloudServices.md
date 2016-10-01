@@ -6,7 +6,7 @@
 
 * https://www.youtube.com/watch?v=2yko4TbC8cI
 * ZeroTOProTraining.com - Hasan Mir. What is NoSQL database? Youtube; HandsonERP.
-* Fow12: GOTO 2012 - Introduction to NoSQL - Martin Fowler.
+* Fow12: GOTO 2012 - Introduction to NoSQL - Martin Fowler. https://www.youtube.com/watch?v=qI_g07C_Q5I
 * _NoSQL Distilled_ A brief guide to the emerging world of polyglot persistence. Martin Fowler, ThoughtWorks.
 
 ## Definitions
