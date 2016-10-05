@@ -12,9 +12,9 @@
 ## Definitions
 * ACID: Atomic, Consistent, Isolated, Durable (RDBMS)
 * BASE: (Contrived acronym(Fow))
-* CAP Theorem: Consistency, Availability, PartitionTolerance - Pick andy 2(Fow)
-** Partioion; Do you want consistency or availability?(it can be a spectrum/sliding choice).
-** It is actually more a Consistency vs Response time.
+* CAP Theorem: Consistency, Availability, PartitionTolerance - Pick any 2(Fow)
+  * Partition; Do you want consistency or availability?(it can be a spectrum/sliding choice).
+  * It is actually more a Consistency vs Response time.
 * SOA: Service Oriented Architecture
 * Microservice: 
 * RDBMS: Tables
@@ -33,8 +33,6 @@
 
 * Encapsulate the DB
 
-* one a
-** two b
 
 Characteristics(Fow)
 * non-relational
@@ -45,26 +43,26 @@ Characteristics(Fow)
 
 Data model/Type of NoSQL storage
 * Key Values Store.
-** Memcached
-** Coherence
-** Redis
-** Project Voldemort
-** riak
+  * Memcached
+  * Coherence
+  * Redis
+  * Project Voldemort
+  * riak
 * Tabular:
-*** BigTable
-*** Hbase
-*** Accumulo
-*** Dynamo?
+  * BigTable
+  * Hbase
+  * Accumulo
+  * Dynamo?
 * Document Oriented(complex data) - usually done in json, but could be done in XML.
-*** MongoDB
-*** Couch DB
-*** Cloudant
-*** RAVEN DB
+  * MongoDB
+  * Couch DB
+  * Cloudant
+  * RAVEN DB
 * Column.family
-** Cassandra
-** Apache HBASE
+  * Cassandra
+  * Apache HBASE
 * Graph (Tend to be ACID)
-** Neo4J
+  * Neo4J
 
 What is Missing:
 * No 'Joins' support
