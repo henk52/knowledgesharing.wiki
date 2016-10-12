@@ -377,6 +377,15 @@ fedora_filters.txt
 }}}
 
 ---
+
+= Other oprion: foreman =
+
+I've started looking into foreman
+
+== Foreman references ==
+
+* Foreman YouTube channel: https://www.youtube.com/channel/UCCo7AZ1oG6TbG0-dwjRqCmw
+* katello: (Foreman deep dive: Introduction to Katello) https://www.youtube.com/watch?v=ggn85eNeqSQ 
 = Troubleshooting =
 
 == Pungi ==
