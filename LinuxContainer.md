@@ -130,6 +130,32 @@ echo "sudo puppet apply build_machine_install.pp"
 
   * ls /usr/share/lxc/templates
 
+## Create a Fedora container on Ubuntu
+
+From a Local repo
+
+Change: mirrorurl in /usr/share/lxc/templates/lxc-fedora
+or add the address to your /etc/hosts.
+
+On ubuntu:
+1. grep mirrorurl /usr/share/lxc/templates/lxc-fedora
+1. sudo vi /etc/hosts
+On the Repo server
+1. dnf install rsync-daemon
+1. vi /etc/rsync.conf
+[ fedora ]
+path            = /var/ks/mirrors/fedora20
+read only       = yes
+write only      = no
+list            = yes
+uid             = 0
+gid             = 0
+incoming chmod  = 0644
+outgoing chmod  = 0644
+max connections = 0
+# This file is being maintained by Puppet.
+# DO NOT EDIT
+
 
 # Cookbook 
 
