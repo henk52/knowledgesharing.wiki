@@ -185,6 +185,13 @@ rsync::server::module{ 'extrarepo':
 On the client node:
 * rsync -avz rsync://10.1.2.3:/extrarepo/rhel_63_x86_64_puppetlabs  rhel_63_x86_64_puppetlabs
 
+= foreman =
+
+* https://theforeman.org/manuals/1.13/quickstart_guide.html
+
+1 dnf -y install https://yum.theforeman.org/releases/1.13/f24/x86_64/foreman-release.rpm
+1 dnf -y install foreman-installer
+1 
 
 = Rolling you own ISO, using pungi =
 
