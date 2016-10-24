@@ -282,6 +282,15 @@ What is needed to set-up an lxc environment on a vagrant machine, during boot.
   # vi /usr/share/lxc/templates/lxc-fedora
   # search for PKG_LIST and add your own packages to the end of the list.
 
+# Docker
+
+## References
+
+* https://www.youtube.com/watch?v=zDuTIZBh5_Q
+
+WatchList
+* https://www.youtube.com/watch?v=pjN7CaGPFB4
+
 # CGROUPS 
 
   * http://www.slideshare.net/BodenRussell/realizing-linux-containerslxc
