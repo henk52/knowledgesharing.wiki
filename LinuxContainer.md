@@ -290,6 +290,7 @@ What is needed to set-up an lxc environment on a vagrant machine, during boot.
 
 WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
+* https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
 
 # CGROUPS 
 
