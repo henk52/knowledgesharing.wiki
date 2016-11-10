@@ -100,3 +100,97 @@ Fowlers quick select:
 
 ### Design concepts
 Keep your transactions within a single agragate(Fow).
+
+
+
+# cynefin model
+
+To watch
+* https://www.youtube.com/watch?v=1aaw7iYS_VM&t=301s
+* https://www.youtube.com/watch?v=yPvef9R3k-M
+* https://www.youtube.com/watch?v=57UK46qfBLY
+* https://www.youtube.com/watch?v=pwpxq9-uw_0
+
+
+* From: https://www.youtube.com/watch?v=yPf5MfOZPY0
+Microservices:
+* Very,very small
+* Team size of one to develop/maintain
+* Loosely coupled (including flow)
+* Multiple versions acceptable(encouraged?)
+* self-monitoring of each service
+* Publish interesing "stuff" (w/o explicit requirements)
+* "application" seems to be a poor conceptualization.
+
+## Challenges:
+### Inexperience
+
+### Challenge 1: Deconstructing databases.
+* Microserices view:
+  * event bus replaces operational database.
+  * DB per MicroService (if persistence needed)
+  * Poly-glot (various NoSQL, SQL)
+  * Few(10%) writable; even fewer transactional.
+
+* Rapids: every event
+* Rivers: Themed events
+* Ponds: State/History
+
+Need High-Performance event bus (like kafka)
+250k msgs/sec (Both reads and writes counts as a msg)
+OMQ
+
+* Always publish to the river
+* Always listen to the river.
+
+* Event publishing
+* Solution collecting
+Redis
+
+### Challenge 2: Synchronous or Asynchronous
+
+Chad Fowler vs. Fred George
+* Chad: Use Synchronous as default
+  * Alorith typically described serially
+  * programmer understanding -> productivity
+* Fred: Use Asynchronous as default
+  * Robustness should be primary goal
+  * Supports bette de-coupling (which gives easier testing)
+  * Teach the programmers!
+
+30:37
+Post need, select Solution.
+
+34:58 - Service Taxonomy
+
+### Challenge 3: MicroServices or Clojure
+Microservices like OO
+* Conceptualization(job)
+  * Every service has one job
+  * If two jobs, make two services
+* Communication
+  * Minimize messages (whether RESTful or Events)
+* Encapsulate
+  * Service has its own persistence
+  * If sharing persistence, just one logical service
+
+Clojure Loves Shared data
+
+### Challenge 4: Choosing architectures and frameworks (we candidates, no established ones)
+
+PIGATO - an high-perforamce microservices framework based on RabbitMQ
+
+### Challenge 5: No Design patterns book yet.
+
+### Challenge 6: Corequisite technology, processes, and organization
+
+### Challenge 7: What is a microservice
+
+Taxonomy may be useful(before it's to late)
+* Synchroniciti degree
+  * primary API access to services
+* Ratio of number of services and average size
+  * Zones for clarity
+* DB / service ratio
+  * Expose potential DB hindrances to rapid deployment
+
