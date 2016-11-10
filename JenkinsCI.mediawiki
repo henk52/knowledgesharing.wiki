@@ -12,6 +12,10 @@
 * http://fitnesse.org/
 * http://testlink.org/ - Open Source Test Management
 
+Other CI servers
+* https://en.wikipedia.org/wiki/Comparison_of_continuous_integration_software
+* http://www.agilesoftwaretools.com/continuousintegration.php
+
 
 ==== Get the Jenkins cli jar file ====
 # wget --no-proxy http://localhost:8080/jnlpJars/jenkins-cli.jar
