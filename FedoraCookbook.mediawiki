@@ -273,6 +273,24 @@ offset -0.023155
  9 May 10:49:38 ntpdate[XXX]: step time server 10.1.233.88 offset -0.023155 sec
 ```
 
+=== writing your own systemd services ===
+
+==== Writing a oneshot systemd service ====
+
+```
+[Unit]
+Description=execute /usr/local/bin/autoinstfromisodev.sh at start-up.
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/autoinstfromisodev.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
 
 = Trouble shooting =
 
