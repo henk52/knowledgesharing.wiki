@@ -194,3 +194,17 @@ Taxonomy may be useful(before it's to late)
 * DB / service ratio
   * Expose potential DB hindrances to rapid deployment
 
+
+
+# Real World Microservices #
+* https://www.youtube.com/watch?v=1aaw7iYS_VM&t=303s
+
+* Values and pricipals / complexities
+* Autonomy / Communication
+  * The people responisble for the external interfaces needs to be very good at communication.
+* Speed of change / Execution
+  * You need to pay for automation of testing and deployment to keep up with the flux of releases.
+* scale / Ressilience
+  * Providing consistencies.
+* Composabilities / Maintenance
+* Tech diversity / Operational overhead
