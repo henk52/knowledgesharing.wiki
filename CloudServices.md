@@ -208,3 +208,26 @@ Taxonomy may be useful(before it's to late)
   * Providing consistencies.
 * Composabilities / Maintenance
 * Tech diversity / Operational overhead
+
+## Spliting from monolith ##
+
+### Brown field ###
+15min
+Possibly boundary indicators:
+* Domain bounded context(e.g. language change)
+* Rate of change
+* Team structure (Conways law)
+* What hurts most
+  * E.g. put service in from of pain point legacy services.
+
+### Green field ####
+20min
+(neo4j)
+
+* Evolutionary
+  * One service at a time(not 20 in a bang).
+* Back to basic principle
+  * Single responsibility
+  * Loose coupling
+  * High cohesion
+  * SOLID principles
