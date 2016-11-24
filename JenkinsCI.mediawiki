@@ -103,3 +103,8 @@ Stopping and starting the jenkins server fixed this.
 
 # service jenkins stop
 # service jenkins start
+
+
+= Guidelines =
+
+* Put in breakers so that if e.g. build statistics can't be created, then it should not break the pipeline.
