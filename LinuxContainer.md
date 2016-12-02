@@ -74,6 +74,7 @@ Please note, once the cache has been populated, then it will not be downloaded a
 
 ### LXC commands
 
+  * lxc-copy - Copy base to a new container. E.g. lxc-copy --name f24 --newname f24_graphite
   * lxc-create - 
   * lxc-start - 
   * lxc-stop - 
@@ -87,7 +88,7 @@ Please note, once the cache has been populated, then it will not be downloaded a
   * lxc-info - 
   * lxc-freeze - 
   * lxc-unfreeze - 
-  * lxc-clone - clone a new container from an existing one.
+  * lxc-clone - Seems to be replaced with: 'lxc-copy'. clone a new container from an existing one.
   * lxc-destroy - 
 
 
