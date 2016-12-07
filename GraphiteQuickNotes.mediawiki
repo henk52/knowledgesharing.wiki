@@ -2,19 +2,23 @@
 = Introduction =
 
 == references ==
-* https://www.safaribooksonline.com/library/view/monitoring-with-graphite/9781491916421/ch04.html
-* http://graphite.readthedocs.org/en/latest/overview.html
-* https://forge.puppetlabs.com/dwerder/graphite
+* Graphite Web sites
+** https://graphiteapp.org/
+** https://github.com/graphite-project
 
-* https://docs.puppetlabs.com/references/latest/function.html#createresources
-* https://ask.puppetlabs.com/question/2802/editing-config-files-via-puppet/
+* Installation
+** https://forge.puppetlabs.com/dwerder/graphite
+*** https://docs.puppetlabs.com/references/latest/function.html#createresources
+*** https://ask.puppetlabs.com/question/2802/editing-config-files-via-puppet/
 
-* http://serverfault.com/questions/593157/graphite-shows-none-for-all-data-points-even-though-i-send-it-data
-* http://graphite.readthedocs.org/en/1.0/tools.html
-* http://graphite.readthedocs.org/en/latest/feeding-carbon.html#getting-your-data-into-graphite
-* http://graphite.readthedocs.org/en/latest/feeding-carbon.html#existing-tools-and-apis
+* Feeding graphite
+** http://serverfault.com/questions/593157/graphite-shows-none-for-all-data-points-even-though-i-send-it-data
+** http://graphite.readthedocs.org/en/1.0/tools.html
+** http://graphite.readthedocs.org/en/latest/feeding-carbon.html#getting-your-data-into-graphite
+** http://graphite.readthedocs.org/en/latest/feeding-carbon.html#existing-tools-and-apis
 
 * Graphite intro
+** http://graphite.readthedocs.org/en/latest/overview.html
 ** https://ianunruh.com/2014/05/monitor-everything-part-4.html
 ** http://slidedeck.io/gord1anknot/graphite-vs-elasticsearch
 ** https://www.safaribooksonline.com/library/view/monitoring-with-graphite/9781491916421/ch04.html
@@ -34,6 +38,7 @@
 
 = Installation =
 
+== Puppet dwerder-graphite ==
 # Create the machine instance
 # connect to the machine
 # puppet module install dwerder-graphite
