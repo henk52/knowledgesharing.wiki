@@ -22,7 +22,7 @@
 * NoSQL: Collections (Originally a hashtag for a single meeting).
 * Impedance Mismatch problem: Cohesive data(on screen) splattered accross multiple tables.
 
-
+# Data Storage
 ### NoSQL
 
 * Scalability
@@ -102,6 +102,13 @@ Fowlers quick select:
 Keep your transactions within a single agragate(Fow).
 
 
+
+# message bus
+
+* Kafka
+  * https://www.youtube.com/watch?v=b8Cj5-LieH0
+  * https://www.youtube.com/watch?v=Q5wOegcVa8E
+  * https://kafka.apache.org/
 
 # cynefin model
 
