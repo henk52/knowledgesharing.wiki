@@ -109,6 +109,7 @@ Keep your transactions within a single agragate(Fow).
   * https://www.youtube.com/watch?v=b8Cj5-LieH0
   * https://www.youtube.com/watch?v=Q5wOegcVa8E
   * https://kafka.apache.org/
+  * https://www.youtube.com/watch?v=1Og9n9FJteM sample prg
 
 # cynefin model
 
