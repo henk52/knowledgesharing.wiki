@@ -283,15 +283,6 @@ What is needed to set-up an lxc environment on a vagrant machine, during boot.
   # vi /usr/share/lxc/templates/lxc-fedora
   # search for PKG_LIST and add your own packages to the end of the list.
 
-# Docker
-
-## References
-
-* https://www.youtube.com/watch?v=zDuTIZBh5_Q
-
-WatchList
-* https://www.youtube.com/watch?v=pjN7CaGPFB4
-* https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
 
 # CGROUPS 
 
@@ -312,6 +303,22 @@ When mounting a cgroup hierarchy, you may specify a
 comma-separated list of subsystems to mount as the filesystem mount
 options.  By default, mounting the cgroup filesystem attempts to
 mount a hierarchy containing all registered subsystems.
+
+
+# Docker
+
+## References
+
+* https://www.youtube.com/watch?v=zDuTIZBh5_Q
+* Dont use the 'docker' group: https://fosterelli.co/privilege-escalation-via-docker.html
+* 
+
+## Create a base image
+* https://docs.docker.com/engine/userguide/eng-image/baseimages/
+
+WatchList
+* https://www.youtube.com/watch?v=pjN7CaGPFB4
+* https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
 
 
 
