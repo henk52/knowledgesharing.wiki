@@ -239,3 +239,7 @@ Possibly boundary indicators:
   * Loose coupling
   * High cohesion
   * SOLID principles
+
+# Architecture
+
+* http://microservices.io/patterns/microservices.html
