@@ -254,3 +254,30 @@ Possibly boundary indicators:
 * Buy vs build
   * Use or contribute to OSS technologies first.
   * Only build what you have to.
+* Services should be stateless*
+  * Must not rely on sticky sessions
+  * Prove by Chaos testing
+  * (*Except the persistence/Caching layers)
+* Scale out vs. scale up
+  * if you keep scaling up, you'll hit a limit.
+  * Horizontal scaling gives you a longer runway.
+* Redundancy and isolation for resiliency
+  * Make more than one of anything
+  * Isolate the blast radius for any given failure.
+* Automate destructive testing
+  * Simian Army
+  * Started with Chaos Monkey
+
+
+#### Stateless services
+Time: 11:00
+* Register into service discovery
+* Implement externally callable host check
+  * Be able to verify it is operational.
+* Be able to get information on how to connect to other services.
+* Verify stateless: Caos monkey
+  * Randomly kill services
+
+Time: 13:34 Data
+
+* 
