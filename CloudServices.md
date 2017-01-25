@@ -243,3 +243,14 @@ Possibly boundary indicators:
 # Architecture
 
 * http://microservices.io/patterns/microservices.html
+
+# In practice
+
+### Microservices at Netflix Scale
+* https://www.youtube.com/watch?v=57UK46qfBLY - GOTO 2016 • Microservices at Netflix Scale: Principles, Tradeoffs & Lessons Learned • R. Meshenberg
+
+* It took 7 years to go completely into the Cloud.
+#### First principles
+* Buy vs build
+  * Use or contribute to OSS technologies first.
+  * Only build what you have to.
