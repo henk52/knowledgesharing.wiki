@@ -279,5 +279,57 @@ Time: 11:00
   * Randomly kill services
 
 Time: 13:34 Data
+* Data - from RDBMS to Cassandra
+  * Multi-regional replication
+* Billing - 15:40
 
-* 
+#### Benefit from microservices
+16:35
+
+* Our priorities
+  * 1. Innovation
+    * Tight coupling doesn't work
+    * Loose coupling: Each team work independently. End to end ownership
+      * Develop, test, Deploy, Support
+      * Architect -> Design -> Develop -> Review -> Test -> Deploy -> Run -> Support -> Architect...
+    * Separation of concerns: 19:23
+      * UI: Feature A > Feature B > Feature C
+      * Personalization: Feature D > A/B test E
+      * Mid-tier: A/B Test F > Feature H
+      * Infrastructure: Availabililty > Scalability > Security
+  * 2. Reliability
+  * 3. Efficiency
+
+#### Cost of microservices
+20:00
+
+* Microserives is an Org change
+* Evolving the organization
+* Central infrastructure investment
+* Migration doesn't happen overnight(Roman horse riding(two horses, one rider))
+  * Living in the hybrid world
+  * Supporting 2 tech stacks
+  * Double the maintenane
+  * Multi-master data replication
+
+#### Microservice lessons learned
+23:16
+* IPC is crucial for loose coupling
+  * Common language between the services
+  * Establishes the contract of interaction
+* Caching to protect DBs: 24:56 (Most heavily hit DBs)
+  1 Read from cache
+  2 on cache miss call service
+  3 service calls DB and responds
+  4 service updates the cache
+#### Operational visibility matters (Telemetry) - 26:21
+* Of you can't see it, you can't improve it.
+* Will your telemetry scale
+  * Observe -> orient -> Decide -> Act -> Observe...
+  * 20 mil metrics per sec at netflix
+    * Some of this data will be fed into automated error correction tools
+
+
+
+
+Deployment: Asgaard, spinaker
