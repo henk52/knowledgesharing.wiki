@@ -22,6 +22,24 @@
 * NoSQL: Collections (Originally a hashtag for a single meeting).
 * Impedance Mismatch problem: Cohesive data(on screen) splattered accross multiple tables.
 
+## View list
+Micro services
+* https://www.youtube.com/watch?v=gEeHZwjwehs from Monolith to mServ
+* https://www.youtube.com/watch?v=kb-m2fasdDY Saling uber
+* https://www.youtube.com/watch?v=pTf5mqOrwvY bld high perf team
+* Real World Microservices https://www.youtube.com/watch?v=1aaw7iYS_VM&t=301s
+* A Microservices Reference Architecture - https://www.youtube.com/watch?v=KHqMPRA6jVI
+* The State of the Art in Microservices by Adrian Cockcroft - https://www.youtube.com/watch?v=pwpxq9-uw_0
+
+Docker
+* Faster, Cheaper and Safer: Secure Microservice Architectures using Docker - https://www.youtube.com/watch?v=zDuTIZBh5_Q
+* 
+
+Kafka
+* kafka event bus
+* Waht is Apachae Kafka - https://www.youtube.com/watch?v=mAgmwHHR6xY
+* Developing Real-Time Data Pipelines with Apache Kafka - https://www.youtube.com/watch?v=GRPLRONVDWY
+
 # Data Storage
 ### NoSQL
 
@@ -370,3 +388,5 @@ Zuul: Front end proxy
 
 
 Deployment: Asgaard, spinaker
+
+Visual : Flux and Flow
