@@ -329,16 +329,44 @@ Time: 13:34 Data
   * 20 mil metrics per sec at netflix
     * Some of this data will be fed into automated error correction tools
 
-You don't have the luxury of an arcitectural diagrams because things change all the time, you must have run-time dicern:
+* You don't have the luxury of an arcitectural diagrams because things change all the time, you must have run-time dicern:
   * who calls who
   * how
   * where are the errors
   * where is traffic flowing
   * is there  congestion into the system
 
+#### Reliability matters
+* Cascading failures affect the whole uptime
+* Curcuite breaker
+  * Detect the problem
+  * Is it 
+    * If not fatal, go to fall backs: 
+      * Hystrix
+      * FIT: Failure Injection Test framework
+        * latency
+        * others
+  * Mothly randomly select on region, and fail it. As a user, you will not see a thing (Chaos Kong)
 
+#### A word on containers
+* Containers change the level of encapsulation from VM to process
+* Containers can help deliver great developer experience
+* To run containers in production at scale... 37:35
+  * Titus UI/API
+  * Fenzo
+  * Cassandra
+  * Zookeeper
+  * Docker
+  * mesos
 
+#### Microservices resources
+* netflix.github.com
 
+#### Summary
+* Microservices at scale require organizational change and centralized infrastructure investment.
+* Be aware of your situation and what works for you.
+
+Zuul: Front end proxy
 
 
 Deployment: Asgaard, spinaker
