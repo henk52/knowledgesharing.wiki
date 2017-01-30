@@ -382,11 +382,8 @@ Time: 13:34 Data
 
 #### Summary
 * Microservices at scale require organizational change and centralized infrastructure investment.
-* Be aware of your situation and what works for you.
+* Be aware of your situation and what works for you. 41:33
 
-Zuul: Front end proxy
-
-
-Deployment: Asgaard, spinaker
-
-Visual : Flux and Flow
+* Zuul: Front end proxy
+* Deployment: Asgaard, spinaker
+* Visual : Flux and Flow
