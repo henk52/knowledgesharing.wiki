@@ -124,6 +124,19 @@ There are two ways to do this:
 # Master copies data from repo.
 # Master removes data from repo.
 
+Setup:
+# On repo
+  # Create user: cimstr
+  # create ~cimstr/.ssh/authorizedkey with public key from jenkins master
+  # create user+group: cislave
+  # create ~cislave/.ssh/authorizedkey with public key from jenkins slave(s)
+  # mkdir /var/cirepo
+  # chown -R cimstr:cislave /var/cirepo
+# On slave(s)
+  # write the common pub+priv key pair from puppet repo.
+# On Master
+  * Nothing to be done.
+
 = Troubleshooting =
 
 ==== Jenkins can't access node, after IP address was changed on node ====
