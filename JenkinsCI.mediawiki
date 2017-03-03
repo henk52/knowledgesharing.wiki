@@ -102,8 +102,20 @@ Then restart the jenkins service.
 
 ==== Copy data from test machine to Jenkins Job ====
 
-==== Copy data from slave jenkins job to parent job ====
+=== Copy data from slave jenkins job to parent job ===
 
+There are two ways to do this:
+* Slave copies to a repo and master copies from that repo.
+* Master copies from slave.
+  * The Master must know where the slave stores the data
+* Slave copy to master.
+  * The slave must have write access 
+
+==== Slave copies to a repo and master copies from that repo ====
+
+# Slave copies data to repo (with a predefined naming convention)
+# Master copies data from repo.
+# Master removes data from repo.
 
 = Troubleshooting =
 
