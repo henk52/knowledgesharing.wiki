@@ -106,12 +106,19 @@ Then restart the jenkins service.
 
 There are two ways to do this:
 * Slave copies to a repo and master copies from that repo.
+  * All slaves and Master must have credentials to access the repo
 * Master copies from slave.
   * The Master must know where the slave stores the data
 * Slave copy to master.
   * The slave must have write access 
 
 ==== Slave copies to a repo and master copies from that repo ====
+
+* How can slave copy data to repo:
+  * scp (which requires credentials)
+  * nfs mount
+  * web interface
+  * sftp
 
 # Slave copies data to repo (with a predefined naming convention)
 # Master copies data from repo.
