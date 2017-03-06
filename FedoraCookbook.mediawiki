@@ -127,6 +127,7 @@ Preset
 
 
 * systemctl daemon-reload
+** Always run the systemctl d aemo n-rel o ad command after creating new unit files or modifying existing unit files
 * systemctl list-dependencies --after gdm.service
 ** what services are ordered to start before the specified service
 * systemctl list-dependencies --before gdm.service
