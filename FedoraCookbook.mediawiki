@@ -121,6 +121,7 @@ ssh -i autolab -o StrictHostKeyChecking=no 192.168.122.229
 * https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
 * https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
 * https://access.redhat.com/documentation/en/red-hat-enterprise-linux/?version=7/ system administration book.
+* https://fedoramagazine.org/systemd-unit-dependencies-and-order/
 
 Preset
 * https://freedesktop.org/wiki/Software/systemd/Preset/
