@@ -19,50 +19,8 @@
 ** https://www.thomas-krenn.com/en/wiki/Configuring_IPMI_under_Linux_using_ipmitool
 ** http://russell.ballestrini.net/how-to-reset-hp-ilo-lights-out-user-and-password-settings-with-ipmitools/
 
-= systemd =
-
-* https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
-* https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
-
-== Systemctl ==
-* https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
-* https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
-
-Preset
-* https://freedesktop.org/wiki/Software/systemd/Preset/
-
-
-* systemctl daemon-reload
-
-==== xorp example ====
-
-
-# usr/bin/systemctl preset xorp.service
-# /usr/bin/systemctl enable xorp.service 
-# /usr/bin/systemctl start xorp
-
-See also: http://0pointer.de/public/systemd-man/systemd.unit.html
-
-
-```
-[Unit]
-Description=XORP softrouter.
-After=network.target
-
-[Service]
-Type=forking
-PIDFile=/var/run/xorp.pid
-ExecStart=/root/xorp_bg
-#ExecReload=/opt/sonar/bin/linux-x86-64/sonar.sh restart
-ExecStop=/root/stop_xorp
-
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
 = Cook Book =
+
 
 == DNF ==
 
@@ -153,6 +111,55 @@ chmod 0600 ~/.ssh/authorized_keys
 See: http://askubuntu.com/questions/246323/why-does-sshs-password-prompt-take-so-long-to-appear
 
 ssh -i autolab -o StrictHostKeyChecking=no 192.168.122.229
+
+= systemd =
+
+* https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+* https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
+
+== Systemctl ==
+* https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+* https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
+* https://access.redhat.com/documentation/en/red-hat-enterprise-linux/?version=7/ system administration book.
+
+Preset
+* https://freedesktop.org/wiki/Software/systemd/Preset/
+
+
+* systemctl daemon-reload
+* systemctl list-dependencies --after gdm.service
+  * what services are ordered to start before the specified service
+* systemctl list-dependencies --before gdm.service
+  * what services are ordered to start after the specified service
+
+==== xorp example ====
+
+
+# usr/bin/systemctl preset xorp.service
+# /usr/bin/systemctl enable xorp.service 
+# /usr/bin/systemctl start xorp
+
+See also: http://0pointer.de/public/systemd-man/systemd.unit.html
+
+
+```
+[Unit]
+Description=XORP softrouter.
+After=network.target
+
+[Service]
+Type=forking
+PIDFile=/var/run/xorp.pid
+ExecStart=/root/xorp_bg
+#ExecReload=/opt/sonar/bin/linux-x86-64/sonar.sh restart
+ExecStop=/root/stop_xorp
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
 
 
 == Services ==
