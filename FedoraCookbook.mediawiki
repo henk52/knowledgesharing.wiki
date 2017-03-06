@@ -131,6 +131,16 @@ Preset
   * what services are ordered to start before the specified service
 * systemctl list-dependencies --before gdm.service
   * what services are ordered to start after the specified service
+* systemctl enable name.service
+  * reads the [Install] section of the selected service unit and creates appropriate symbolic links to the /usr/lib/systemd/system/name.service file in the /etc/systemd /system/ directory and its subdirectories. (Does not re-create an existing link).
+* systemctl reenable name.service
+* systemctl disable name.service
+* systemctl mask name.service
+  * to prevent it from being started manually or by another service.
+* systemctl unmask name.service
+
+
+* Target units
 
 ==== xorp example ====
 
