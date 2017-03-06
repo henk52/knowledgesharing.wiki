@@ -145,6 +145,18 @@ Preset
 
 * Target units
 
+=== Content of the unit.service file ===
+
+* [Unit]
+  * After: Start this unit(defined by this file) to start after the units give in the after list.
+     * What happens if a unit in the 'After=' list isn't started?
+  * Before: Start this unit, before the given list of units.
+  * Requires: Dont start this unit until the given unit is running, start the given unit if needed.
+    * If the given unit doesn't start, then this unit isn't started.
+    * If the given unit is restarted, then this unit is restarted as well(I think)
+  * Wants: start this unit if the given unit is running or attempted to be started.
+    * If the given unit doesn't start successfully, this unit is still started.
+
 ==== xorp example ====
 
 
