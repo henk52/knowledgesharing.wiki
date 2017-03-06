@@ -142,7 +142,10 @@ Preset
 * systemctl list-units --type target
 * systemctl get-default
 * systemctl list-units --type target [--all]
+* systemctl show name.service [-p PARM]
 
+
+* systemd -delta
 
 * Target units
 
