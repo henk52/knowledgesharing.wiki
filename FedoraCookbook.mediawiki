@@ -138,6 +138,9 @@ Preset
 * systemctl mask name.service
   * to prevent it from being started manually or by another service.
 * systemctl unmask name.service
+* systemctl list-units --type target
+* systemctl get-default
+* systemctl list-units --type target [--all]
 
 
 * Target units
