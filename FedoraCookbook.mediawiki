@@ -162,6 +162,7 @@ http://www.dsm.fordham.edu/cgi-bin/man-cgi.pl?topic=systemd.unit&ampsect=5
 *** If the given unit doesn't start, then this unit isn't started.
 *** If one of the other units gets deactivated or its activation fails, this unit will be deactivated.
 *** If the given unit is restarted, then this unit is restarted as well(I think)
+*** Note that requirement dependencies do not influence the order in which services are started or stopped. This has to be configured independently with the After= or Before= options.
 ** Wants: start this unit if the given unit is running or attempted to be started.
 *** If the given unit doesn't start successfully, this unit is still started.
 
