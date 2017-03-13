@@ -19,6 +19,18 @@
 ** https://www.thomas-krenn.com/en/wiki/Configuring_IPMI_under_Linux_using_ipmitool
 ** http://russell.ballestrini.net/how-to-reset-hp-ilo-lights-out-user-and-password-settings-with-ipmitools/
 
+= Background info =
+
+== Kernel ==
+
+* SHMMAX Parameter: the maximum size in bytes of a single shared memory segment that a Linux process can allocate in its virtual address space.
+** It also seems to be the max total amount of shared memory a process can attach to.
+*** So is SHMMAX is 3G and 3 process has allocated 2GB each, then a process can only attach to one of the pages at a time. (from RHEL3?)
+** Access to it:
+*** cat /proc/sys/kernel/shmmax
+*** sysctl -w kernel.shmmax=2147483648
+***  echo "kernel.shmmax=2147483648" >> /etc/sysctl.conf
+
 = Cook Book =
 
 
