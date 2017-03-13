@@ -11,6 +11,7 @@
 
 ## Definitions
 * ACID: Atomic, Consistent, Isolated, Durable (RDBMS)
+* ADC: Application Delivery Controller. https://www.oreilly.com/learning/developer-defined-application-delivery?imm_mid=0ee8c5&cmp=em-webops-na-na-newsltr_20170310
 * BASE: (Contrived acronym(Fow))
 * CAP Theorem: Consistency, Availability, PartitionTolerance - Pick any 2(Fow)
   * Partition; Do you want consistency or availability?(it can be a spectrum/sliding choice).
@@ -22,6 +23,10 @@
 * NoSQL: Collections (Originally a hashtag for a single meeting).
 * Impedance Mismatch problem: Cohesive data(on screen) splattered accross multiple tables.
 
+
+### Tools
+* Kubernetes 
+* NGINX
 ## View list
 Micro services
 * https://www.youtube.com/watch?v=gEeHZwjwehs from Monolith to mServ
@@ -387,3 +392,23 @@ Time: 13:34 Data
 * Zuul: Front end proxy
 * Deployment: Asgaard, spinaker
 * Visual : Flux and Flow
+
+
+# Cloud service components
+
+## Application Delivery Controllers (ADC)
+* https://www.oreilly.com/learning/developer-defined-application-delivery?imm_mid=0ee8c5&cmp=em-webops-na-na-newsltr_20170310
+
+## Monitoring
+Probably ties into ADC.
+
+failures and errors will be detected, mitigated, and resolved before they bring down any part of the microservice ecosystem.
+
+Monitoring a production-ready microservice has four components (https://www.oreilly.com/learning/monitoring-a-production-ready-microservice?imm_mid=0ee8c5&cmp=em-webops-na-na-newsltr_20170310)
+# The first is proper logging of all relevant and important information,
+#* which allows developers to understand the state of the microservice at any time in the present or in the past.
+# The second is the use of well-designed dashboards that accurately reflect the health of the microservice,
+#* and are organized in such a way that anyone at the company could view the dashboard and understand the health and status of the microservice without difficulty. 
+# The third component is actionable and effective alerting on all key metrics,
+#* a practice that makes it easy for developers to mitigate and resolve problems with the microservice before they cause outages.
+# The final component is the implementation and practice of running a sustainable on-call rotation responsible for the monitoring of the microservice.
