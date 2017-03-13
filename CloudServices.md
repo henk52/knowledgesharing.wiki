@@ -412,3 +412,36 @@ Monitoring a production-ready microservice has four components (https://www.orei
 # The third component is actionable and effective alerting on all key metrics,
 #* a practice that makes it easy for developers to mitigate and resolve problems with the microservice before they cause outages.
 # The final component is the implementation and practice of running a sustainable on-call rotation responsible for the monitoring of the microservice.
+
+* the behavior of a microservice is the sum of its behavior across all of its instantiations
+* identifying which properties of a microservice are necessary and sufficient for describing its behavior, and then determining what changes in those properties tell us about the overall status and health of the microservice. 
+
+* Host and infrastructure metrics are those that pertain to the status of the infrastructure and the servers on which the microservice is running,
+* while microservice metrics are metrics that are unique to the individual microservice.
+
+* the CPU utilized by the microservice on each host,
+* the RAM utilized by the microservice on each host, 
+* the available threads, 
+* the microservice’s open file descriptors (FD),
+* and the number of database connections that the microservice has to any databases it uses.
+
+developers should be able to know how much CPU their microservice is using on one particular host and how much CPU their microservice is using across all hosts it runs on.
+
+Microservice key metrics:
+
+* Language-specific metrics
+* Availability
+* SLA
+* Latency
+* Endpoint success
+* Endpoint responses
+* Endpoint response times
+* Clients
+* Errors and exceptions
+* Dependencies
+
+ we also must monitor the availability of the service, the service-level agreement (SLA) of the service, latency (of both the service as a whole and its API endpoints), success of API endpoints, responses and average response times of API endpoints, the services (clients) from which API requests originate (along with which endpoints they send requests to), errors and exceptions (both handled and unhandled), and the health and status of dependencies.
+
+Importantly, all key metrics should be monitored everywhere that the application is deployed. This means that every stage of the deployment pipeline should be monitored. Staging must be closely monitored in order to catch any problems before a new candidate for production (a new build) is deployed to servers running production traffic. 
+
+* Logging needs to be such that developers can determine from the logs exactly what went wrong and where things fell apart.
