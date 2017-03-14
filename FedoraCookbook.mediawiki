@@ -40,11 +40,16 @@
 * shmall: The total amount of shared memory pages that can be used system wide.
 ** Please note this is in pages, not in bytes.
 
-getconf PAGE_SIZE
-
+* getconf PAGE_SIZE
 * ipcs -m 
 * pmap -p PID
-
+* /proc/PID/map
+**  containing the currently mapped memory regions and their access permissions.
+** The format is:
+*** address           perms offset  dev   inode      pathname
+** From: Documentation/filesystems/proc.txt in the linux source tree.
+** I looks like the "inode" for shm is actually the shmid (not the key)
+*** it seems that all the /SYSV are shared memory.
 
 = Cook Book =
 
