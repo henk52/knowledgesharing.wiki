@@ -25,14 +25,26 @@
 
 * http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/proc.html
 * https://github.com/torvalds/linux
+** ./Documentation/sysctl/kernel.txt
+** ./include/uapi/linux/shm.h
 
-* SHMMAX Parameter: the maximum size in bytes of a single shared memory segment that a Linux process can allocate in its virtual address space.
+* shmmax Parameter: the maximum size in bytes of a single shared memory segment that a Linux process can allocate in its virtual address space.
+** Default: (ULONG_MAX - (1UL << 24))
+*** include/uapi/linux/shm.h
 ** It also seems to be the max total amount of shared memory a process can attach to.
-*** So is SHMMAX is 3G and 3 process has allocated 2GB each, then a process can only attach to one of the pages at a time. (from RHEL3?)
+*** So if SHMMAX is 3G and 3 process has allocated 2GB each, then a process can only attach to one of the pages at a time. (from RHEL3?)
 ** Access to it:
 *** cat /proc/sys/kernel/shmmax
 *** sysctl -w kernel.shmmax=2147483648
 ***  echo "kernel.shmmax=2147483648" >> /etc/sysctl.conf
+* shmall: The total amount of shared memory pages that can be used system wide.
+** Please note this is in pages, not in bytes.
+
+getconf PAGE_SIZE
+
+* ipcs -m 
+* pmap -p PID
+
 
 = Cook Book =
 
