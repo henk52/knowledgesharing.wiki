@@ -23,6 +23,9 @@
 
 == Kernel ==
 
+* http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/proc.html
+* https://github.com/torvalds/linux
+
 * SHMMAX Parameter: the maximum size in bytes of a single shared memory segment that a Linux process can allocate in its virtual address space.
 ** It also seems to be the max total amount of shared memory a process can attach to.
 *** So is SHMMAX is 3G and 3 process has allocated 2GB each, then a process can only attach to one of the pages at a time. (from RHEL3?)
