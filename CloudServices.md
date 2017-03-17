@@ -405,13 +405,13 @@ Probably ties into ADC.
 failures and errors will be detected, mitigated, and resolved before they bring down any part of the microservice ecosystem.
 
 Monitoring a production-ready microservice has four components (https://www.oreilly.com/learning/monitoring-a-production-ready-microservice?imm_mid=0ee8c5&cmp=em-webops-na-na-newsltr_20170310)
-# The first is proper logging of all relevant and important information,
-#* which allows developers to understand the state of the microservice at any time in the present or in the past.
-# The second is the use of well-designed dashboards that accurately reflect the health of the microservice,
-#* and are organized in such a way that anyone at the company could view the dashboard and understand the health and status of the microservice without difficulty. 
-# The third component is actionable and effective alerting on all key metrics,
-#* a practice that makes it easy for developers to mitigate and resolve problems with the microservice before they cause outages.
-# The final component is the implementation and practice of running a sustainable on-call rotation responsible for the monitoring of the microservice.
+1. The first is proper logging of all relevant and important information,
+   * which allows developers to understand the state of the microservice at any time in the present or in the past.
+2. The second is the use of well-designed dashboards that accurately reflect the health of the microservice,
+   * and are organized in such a way that anyone at the company could view the dashboard and understand the health and status of the microservice without difficulty. 
+3. The third component is actionable and effective alerting on all key metrics,
+   * a practice that makes it easy for developers to mitigate and resolve problems with the microservice before they cause outages.
+4. The final component is the implementation and practice of running a sustainable on-call rotation responsible for the monitoring of the microservice.
 
 * the behavior of a microservice is the sum of its behavior across all of its instantiations
 * identifying which properties of a microservice are necessary and sufficient for describing its behavior, and then determining what changes in those properties tell us about the overall status and health of the microservice. 
@@ -445,16 +445,16 @@ Microservice key metrics:
 Importantly, all key metrics should be monitored everywhere that the application is deployed. This means that every stage of the deployment pipeline should be monitored. Staging must be closely monitored in order to catch any problems before a new candidate for production (a new build) is deployed to servers running production traffic. 
 
 * Logging needs to be such that developers can determine from the logs exactly what went wrong and where things fell apart.
-**  tracking and logging requests and responses throughout the entire client and dependency chains from end-to-end can illuminate important information about the system that would otherwise go unknown (such as total latency and availability of the stack).
-** logging is expensive: they are expensive to store, they are expensive to access, and both storing and accessing logs comes with the additional cost associated with making expensive calls over the network.
-** Avoid adding debugging logs in code that will be deployed to production—such logs are very costly.
-*** If any logs are added specifically for the purpose of debugging, developers should take great care to ensure that any branch or build containing these additional logs does not ever touch production.
+   * tracking and logging requests and responses throughout the entire client and dependency chains from end-to-end can illuminate important information about the system that would otherwise go unknown (such as total latency and availability of the stack).
+   * logging is expensive: they are expensive to store, they are expensive to access, and both storing and accessing logs comes with the additional cost associated with making expensive calls over the network.
+   * Avoid adding debugging logs in code that will be deployed to production—such logs are very costly.
+      * If any logs are added specifically for the purpose of debugging, developers should take great care to ensure that any branch or build containing these additional logs does not ever touch production.
 * Logging needs to be scalable, it needs to be available, and it needs to be easily accessible and searchable.
-** it’s often necessary to impose 
-*** per-service logging quotas 
-*** limits and standards on what information can be logged
-*** how many logs each microservice can store
-*** how long the logs will be stored before being deleted.
+   * it’s often necessary to impose 
+      * per-service logging quotas 
+      * limits and standards on what information can be logged
+      * how many logs each microservice can store
+      * how long the logs will be stored before being deleted.
 
 ### Dashboard
 
@@ -463,21 +463,21 @@ Importantly, all key metrics should be monitored everywhere that the application
 
 * Dashboards should be easy to interpret so that an outsider can quickly determine the health of the microservice: anyone should be able to look at the dashboard and know immediately whether or not the microservice is working correctly.
 * A dashboard should also serve as an accurate reflection of the overall quality of monitoring of the entire microservice. 
-** Any key metric that is alerted on should be included in the dashboard.
+   * Any key metric that is alerted on should be included in the dashboard.
 * the exclusion of any key metric in the dashboard will reflect poor monitoring of the service,
 * while the inclusion of metrics that are not necessary will reflect a neglect of alerting (and, consequently, monitoring) best practices.
 
 *  In addition to key metrics, information about each phase of the deployment pipeline should be displayed, though not necessarily within the same dashboard.
-** Developers working on microservices that require monitoring a large number of key metrics may opt to set up separate dashboards for each deployment phase 
-*** one for staging
-*** one for canary
-*** and one for production
-** to accurately reflect the health of the microservice at each deployment phase
+   * Developers working on microservices that require monitoring a large number of key metrics may opt to set up separate dashboards for each deployment phase 
+      * one for staging
+      * one for canary
+      * and one for production
+   * to accurately reflect the health of the microservice at each deployment phase
 
 * developers should never need to watch a microservice’s dashboard in order to detect incidents and outages.
 
 * To assist in determining problems introduced by new deployments, it helps to include information about when a deployment occurred in the dashboard. 
-** The most effective and useful way to accomplish this is to make sure that deployment times are shown within the graphs of each key metric.
+   * The most effective and useful way to accomplish this is to make sure that deployment times are shown within the graphs of each key metric.
 
 * Well-designed dashboards also give developers an easy, visual way to detect anomalies and determine alerting thresholds.
 *  Very slight or gradual changes or disturbances in key metrics run the risk of not being caught by alerting, but a careful look at an accurate dashboard can illuminate anomalies that would otherwise go undetected.
@@ -487,29 +487,29 @@ Importantly, all key metrics should be monitored everywhere that the application
 * Effective and actionable alerting is essential to preserving the availability of a microservice and preventing downtime.
 
 * Alerts must be set up for all key metrics.
-** Any change in a key metric at the host level, infrastructure level, or microservice level that could
-*** lead to an outage,
-*** cause a spike in latency,
-*** or somehow harm the availability of the microservice
-** should trigger an alert. Importantly, 
-** alerts should also be triggered whenever a key metric is not seen.
+   * Any change in a key metric at the host level, infrastructure level, or microservice level that could
+      * lead to an outage,
+      * cause a spike in latency,
+      * or somehow harm the availability of the microservice
+   * should trigger an alert. Importantly, 
+   * alerts should also be triggered whenever a key metric is not seen.
 
 * Three types of thresholds should be set for each key metric, and have both upper and lower bounds:
-** normal
-*** reflect the usual, appropriate upper and lower bounds of each key metric and shouldn’t ever trigger an alert.
-** warning
-*** Warning thresholds on each key metric will trigger alerts when there is a deviation from the norm that could lead to a problem with the microservice; 
-**** warning thresholds should be set such that they will trigger alerts before any deviations from the norm cause an outage or otherwise negatively affect the microservice.
-** critical.
-*** should be set based on which upper and lower bounds on key metrics actually cause an outage, cause latency to spike, or otherwise hurt a microservice’s availability. 
+   * normal
+      * reflect the usual, appropriate upper and lower bounds of each key metric and shouldn’t ever trigger an alert.
+   * warning
+      * Warning thresholds on each key metric will trigger alerts when there is a deviation from the norm that could lead to a problem with the microservice; 
+         * warning thresholds should be set such that they will trigger alerts before any deviations from the norm cause an outage or otherwise negatively affect the microservice.
+   * critical.
+      * should be set based on which upper and lower bounds on key metrics actually cause an outage, cause latency to spike, or otherwise hurt a microservice’s availability. 
 
 * In an ideal world, warning thresholds should trigger alerts that lead to quick detection, mitigation, and resolution before any critical thresholds are reached.
-** In each category, thresholds should be
-*** high enough to avoid noise, 
-*** but low enough to catch any and all real problems with key metrics.
+   * In each category, thresholds should be
+      * high enough to avoid noise, 
+      * but low enough to catch any and all real problems with key metrics.
 * To determine the appropriate thresholds for a new microservice (or even an old one), developers can run load testing on the microservice to gauge where the thresholds should lie.
-** Running "normal" traffic loads through the microservice can determine the normal thresholds, 
-** while running larger-than-expected traffic loads can help determine warning and critical thresholds.
+   * Running "normal" traffic loads through the microservice can determine the normal thresholds, 
+   * while running larger-than-expected traffic loads can help determine warning and critical thresholds.
 
 * The first step is to create step-by-step instructions for each known alert that detail how to triage, mitigate, and resolve each alert.
 * Runbooks are crucial to the monitoring of a microservice: they allow any on-call developer to have step-by-step instructions on how to mitigate and resolve the root causes of each alert.
