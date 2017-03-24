@@ -97,6 +97,8 @@ See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 ** Delete
 * iptables -L -t nat -n
 ** List NAT table with numbers
+* iptables -t nat -F
+** Clear the nat table entries.
 
 == devices ==
 
