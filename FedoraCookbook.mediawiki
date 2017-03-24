@@ -69,6 +69,9 @@ deltarpm=0
 === tcpdump ===
 
 * http://www.cyberciti.biz/faq/tcpdump-capture-record-protocols-port/
+* https://danielmiessler.com/study/tcpdump/#source-destination
+
+* tcpdump -i eth0 dst 192.168.1.18
 
 
 ==== Adding static assignments in dnsmaq ====
