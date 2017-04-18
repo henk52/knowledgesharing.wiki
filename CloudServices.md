@@ -125,7 +125,16 @@ Fowlers quick select:
 ### Design concepts
 Keep your transactions within a single agragate(Fow).
 
+#### Multiple agents updating the same data at the same time ####
 
+Use delta/diff from each update.
+
+* http://www.toadworld.com/platforms/nosql/w/wiki/353.idempotent-updates-with-cassandra
+
+
+Notice that multiple applications can add columns to the same row without conflicting–they only conflict if they try to update a column with the same name. Hence, we can resolve the conflict by "moving" the column name in the Fields table to the row key, creating a compound key: <field name>/<field value>. (For this example, we're using a slash ‚'/' to separate the two parts of the key.) This will yield one row per field name/field value pair. 
+
+ It also doesn't matter which order the column updates occur since they will all be added to the same row. The only rule we have to follow is that each log record is processed by a single update application.
 
 # message bus
 
