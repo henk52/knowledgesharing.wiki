@@ -136,6 +136,10 @@ Notice that multiple applications can add columns to the same row without confli
 
  It also doesn't matter which order the column updates occur since they will all be added to the same row. The only rule we have to follow is that each log record is processed by a single update application.
 
+* http://www.allthingsdistributed.com/2008/12/eventually_consistent.html
+* https://highlyscalable.wordpress.com/2012/09/18/distributed-algorithms-in-nosql-databases/
+
+
 # message bus
 
 * Kafka
