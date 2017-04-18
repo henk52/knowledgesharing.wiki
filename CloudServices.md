@@ -138,7 +138,16 @@ Notice that multiple applications can add columns to the same row without confli
 
 * http://www.allthingsdistributed.com/2008/12/eventually_consistent.html
 * https://highlyscalable.wordpress.com/2012/09/18/distributed-algorithms-in-nosql-databases/
+* https://pettermahlen.com/2011/10/18/do-nosql-databases-make-consistency-too-hard/
 
+* http://www.infoworld.com/article/3085390/application-development/how-to-handle-concurrency-conflicts-in-entity-framework.html
+
+When updating  a page:
+1. Send full structure back, with information on what changed in which fields.
+2. Apply the updates.
+3. refresh the whole structure
+4. Send the structure back to the page
+ 
 
 # message bus
 
