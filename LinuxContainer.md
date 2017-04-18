@@ -52,6 +52,8 @@
   * http://box.matto.nl/disklesslxc.html
   * https://www.stgraber.org/2013/12/27/lxc-1-0-container-storage/
 
+* Tips
+  * https://opensource.com/life/16/9/8-best-practices-building-containerized-applications?sc_cid=701600000012BzhAAE&imm_mid=0f0e69&cmp=em-webops-na-na-newsltr_20170414
 
 
 
@@ -320,7 +322,19 @@ WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
 * https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
 
+## Container best practices
 
+### 8 best practices for building containerized applications
+https://opensource.com/life/16/9/8-best-practices-building-containerized-applications?sc_cid=701600000012BzhAAE&imm_mid=0f0e69&cmp=em-webops-na-na-newsltr_20170414
+
+1.  Instances are disposable
+2. Retry instead of crashing
+3. Persistent data is special
+4. Use stdout not log files
+5. Secrets (and other configurations) are special too
+6. Don't assume co-location of services
+7. Plan for redundancy / high availability
+8. Implement readiness and liveness checks
 
 # Troubleshooting 
 
