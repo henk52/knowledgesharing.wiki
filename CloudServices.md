@@ -141,6 +141,7 @@ Notice that multiple applications can add columns to the same row without confli
 * https://pettermahlen.com/2011/10/18/do-nosql-databases-make-consistency-too-hard/
 
 * http://www.infoworld.com/article/3085390/application-development/how-to-handle-concurrency-conflicts-in-entity-framework.html
+* https://www.xaprb.com/blog/2014/12/08/eventual-consistency-simpler-than-mvcc/
 
 When updating  a page:
 1. Send full structure back, with information on what changed in which fields.
