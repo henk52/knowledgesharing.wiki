@@ -18,6 +18,8 @@ Other CI servers
 * https://en.wikipedia.org/wiki/Comparison_of_continuous_integration_software
 * http://www.agilesoftwaretools.com/continuousintegration.php
 
+Notes on CI/CD
+* http://www.informationweek.com/devops/continuous-delivery-7-hard-earned-lessons-for-getting-it-right/a/d-id/1328684?imm_mid=0f1442&cmp=em-webops-na-na-newsltr_20170428
 
 ==== Get the Jenkins cli jar file ====
 # wget --no-proxy http://localhost:8080/jnlpJars/jenkins-cli.jar
