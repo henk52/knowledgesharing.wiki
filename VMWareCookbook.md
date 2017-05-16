@@ -9,9 +9,17 @@
 Clone VM in vSphere: https://www.youtube.com/watch?v=Bu0XLOA07yU
 
 
+# vmrun
+
 * vmrun -T server -h IP_ADDR -u root -p ROOT_PW list
     * list all apps
 * vmrun -T server -h IP_ADDR -u root -p ROOT_PW -gu GUEST_ROOT -gp GUEST_ROOT_PW runProgramInGuest "[DATASTORAGE] SOMETHING.vmx" /test_run.sh
 
 
 fin
+# vmtool
+
+## installation
+1. download
+2. TERM=DUMB sh /VMware-ovftool-4.2.0-4586971-lin.x86_64.bundle  --required --eulas-agreed --console
+
