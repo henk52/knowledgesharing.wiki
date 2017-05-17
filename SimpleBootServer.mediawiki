@@ -551,3 +551,22 @@ This seems to have occurred due to the inclusion of an i386 repo.
 Starting init: /bin/sh exists but couldn't execute it (error -8)
 Kernel panic - not syncing: No working init found. Try passing init= option to kernel. See Linux Documentation/init.txt for guidance.
 }}}
+
+== troubleshooting Network installation ==
+
+=== KVM guest install network install ===
+
+==== Source changed - please verify ====
+
+ 3) [x] Installation source               4) [!] Software selection
+        (http://10.1.2.3/images/rhe          (Source changed - please
+        l73)                                      verify)
+
+The path given in  --location was different from the path given in 'url' in the ks.cfg
+
+==== NoSuchGroup: core ====
+
+Hope: I had generated a new repodata dir, I copied the original back in and hope this helps.
+
+Running the command ends up with this anaconda error: 
+  NoSuchGroup: core
