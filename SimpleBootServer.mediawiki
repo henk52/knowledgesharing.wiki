@@ -557,6 +557,11 @@ Kernel panic - not syncing: No working init found. Try passing init= option to k
 === KVM guest install network install ===
 
 ==== Source changed - please verify ====
+The real issue, one of the packages can't be resolved.
+Start removing packages from the install list until it works.
+One of the anaconda tabs may explain why.
+
+https://bugzilla.redhat.com/show_bug.cgi?id=1419945
 
  3) [x] Installation source               4) [!] Software selection
         (http://10.1.2.3/images/rhe          (Source changed - please
