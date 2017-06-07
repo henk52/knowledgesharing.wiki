@@ -32,3 +32,12 @@ Copying files...
 Configuring...
 Installation was successful.
 
+### Converting KVM image to ESXi
+
+#### Converting qcow2 to vmdk and import it
+
+* https://nowhere.dk/articles/moving-virtual-machines-from-kvm-to-esxi-6-0
+
+
+1. 
+
