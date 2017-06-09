@@ -41,3 +41,9 @@ Installation was successful.
 
 1. 
 
+# Troubleshooting
+## troubleshooting ovftool
+### troubleshooting ovftool upload problems
+
+#### Error: Invalid target disk adapter type: pvscsi
+
