@@ -50,3 +50,24 @@ Installation was successful.
 ####  - Invalid VM configuration. Reason: 'Incompatible device backing specified for device '7'.' for property 'virtualDevice.backing'
 
 On the same freaking host that the OVF was pulled from...
+
+https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2128084
+To remove the Serial Port Section:
+
+1. Navigate to the location of the OVF template.
+2. Create a backup of the templatename.ovf and templatename.mf files.
+3. Open the templatename.ovf file using a text editor.
+4.  Locate and remove the Serial Port section and save the templatename.ovf file. The Serial Port section looks similar to:
+
+    <Item ovf:required="false">
+            <rasd:AutomaticAllocation>true</rasd:AutomaticAllocation>
+            <rasd:ElementName>Serial port 1</rasd:ElementName>
+            <rasd:InstanceID>12</rasd:InstanceID>
+            <rasd:ResourceSubType>vmware.serialport.device</rasd:ResourceSubType>
+            <rasd:ResourceType>21</rasd:ResourceType>
+            <vmw:Config ovf:required="false" vmw:key="yieldOnPoll" vmw:value="true" />
+          </Item>
+5.    Open the templatename.mf file using a text editor.
+6.  Locate the row that contains the SHA1 hash of templatename.ovf and remove this line.
+7.  Save the templatename.mf file.
+8.  Redeploy the virtual machine using the modified templatename.ovf.
