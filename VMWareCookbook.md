@@ -47,3 +47,6 @@ Installation was successful.
 
 #### Error: Invalid target disk adapter type: pvscsi
 
+####  - Invalid VM configuration. Reason: 'Incompatible device backing specified for device '7'.' for property 'virtualDevice.backing'
+
+On the same freaking host that the OVF was pulled from...
