@@ -42,6 +42,9 @@
 ** http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
 ** http://ostolc.org/kvm-clone-guests-from-template-image.html
 
+* virt-convert
+** converts e.g. .ovf to running vm. img conversion is done by qemu-img.
+** 
 
 * Virtual nesting
 ** http://kashyapc.com/2012/01/14/nested-virtualization-with-kvm-intel/
@@ -177,7 +180,8 @@
 ** https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/
 
 
-
+* VirtualBox
+** VBoxManage clonehd /path/to/image.vdmk /path/to/newimage.raw --format RAW
 == Open issues ==
 
 * How do I inject commands into a VM guest that I'm starting up?
