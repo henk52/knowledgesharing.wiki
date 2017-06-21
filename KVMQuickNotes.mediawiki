@@ -352,6 +352,8 @@ http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the
 # Stop the machine
 # create a vmdk
 #* qemu-img convert -O vmdk base.qcow2 base.vmdk
+#* or: qemu-img convert -f qcow2 -O vmdk -o adapter_type=lsilogic,subformat=streamOptimized,compat6 SC-1.qcow2 SC-1.vmdk
+#** https://stackoverflow.com/questions/37794846/convert-qcow2-to-vmdk-and-make-it-esxi-6-0-compatible
 # write the .ovf
 # write the manifest.md
 # generate the ova
