@@ -358,6 +358,10 @@ http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the
 # write the manifest.md
 # generate the ova
 
+See also:
+* https://superuser.com/questions/1002764/how-to-convert-qcow2-to-vmdk-in-openstack-kilo
+* http://blog.yolo.pro/converting-qcow2-disks-for-use-with-vmware-vsphere/
+
 ==== the ova format ====
 Generated using 'tar'
 From: 5.3 Distribution as a Single File
