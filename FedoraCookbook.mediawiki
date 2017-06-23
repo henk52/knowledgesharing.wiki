@@ -99,6 +99,14 @@ See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 
 === IP Tables ===
 
+* https://www.frozentux.net/iptables-tutorial/chunkyhtml/c962.html
+* https://www.karlrupp.net/en/computer/nat_tutorial
+* https://serverfault.com/questions/233760/port-forwarding-from-host-to-guest-with-libvirt-0-8-3-using-kvm-on-ubuntu
+* https://docs.fedoraproject.org/en-US/Fedora/13/html/Security_Guide/sect-Security_Guide-Firewalls-FORWARD_and_NAT_Rules.html
+* https://www.cyberciti.biz/faq/howto-iptables-show-nat-rules/
+* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/4/html/Security_Guide/s1-firewall-ipt-fwd.html
+
+
 *  iptables -A PREROUTING -t nat -i eth0-p tcp --dport 443 -j DNAT --to 192.168.41.6:443
 ** Add
 *  iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 443 -j DNAT --to 192.168.41.6:443
