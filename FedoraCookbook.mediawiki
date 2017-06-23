@@ -91,6 +91,11 @@ See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 * lsof -Pnl +M -i4
 
 
+=== Routing ===
+
+
+* https://linuxconfig.org/how-to-turn-on-off-ip-forwarding-in-linux
+* https://docs.fedoraproject.org/en-US/Fedora/13/html/Security_Guide/sect-Security_Guide-Firewalls-FORWARD_and_NAT_Rules.html
 
 === IP Tables ===
 
