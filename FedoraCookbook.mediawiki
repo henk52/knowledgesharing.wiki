@@ -103,6 +103,19 @@ See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 * iptables -t nat -F
 ** Clear the nat table entries.
 
+==== Port forwarding to sub nets ====
+* Source: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/4/html/Security_Guide/s1-firewall-ipt-fwd.html
+
+* Manual set-up
+** iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+** iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 1022 -j DNAT --to 10.1.2.3:22
+** iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 2022 -j DNAT --to 10.2.3.4:22
+
+* Permanent storage
+** Source https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/4/html/Security_Guide/s2-firewall-ipt-act-sav.html
+** RHEL6: /sbin/service iptables save
+** Stored in: /etc/sysconfig/iptables 
+
 == devices ==
 
 ==== Detecting if there is a CDROM in the drive ====
