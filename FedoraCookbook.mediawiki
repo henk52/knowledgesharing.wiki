@@ -119,6 +119,12 @@ See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 
 * For KVMs
 * https://serverfault.com/questions/233760/port-forwarding-from-host-to-guest-with-libvirt-0-8-3-using-kvm-on-ubuntu
+
+
+=== Firewall ===
+
+* https://www.liquidweb.com/kb/how-to-stop-and-disable-firewalld-on-fedora-21/
+
 == devices ==
 
 ==== Detecting if there is a CDROM in the drive ====
