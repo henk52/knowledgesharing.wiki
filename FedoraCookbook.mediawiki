@@ -441,3 +441,20 @@ Turns out it needs 1GB RAM, and then it works.
 Update the server IP addresses in both:
 * /etc/ntp.conf
 * /etc/ntp/step-tickers
+
+== X ==
+
+====  xterm Xt error: Can't open display: %s ====
+Answer: hostname and the hostname in /etc/sysconfig/network had to be the same.
+the VNC server used the name from: /etc/sysconfig/network
+
+Changed the HOSTNAME= in /etc/sysconfig/network and restarted vncserver and it worked.
+
+```
+:No protocol specified
+Warning: This program is an suid-root program or is being run by the root user.
+The full text of the error or warning message cannot be safely formatted
+in this environment. You may get a more descriptive message by running the
+program as a non-root user or by removing the suid bit on the executable.
+xterm Xt error: Can't open display: %s
+```
