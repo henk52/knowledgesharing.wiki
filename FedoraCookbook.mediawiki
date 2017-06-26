@@ -107,6 +107,14 @@ See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 * https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/4/html/Security_Guide/s1-firewall-ipt-fwd.html
 
 
+* https://fedoraproject.org/wiki/How_to_edit_iptables_rules#Making_changes_persistent
+** /etc/sysconfig/iptables
+
+* commands
+** iptables
+** iptables-save
+*** iptables-save > /etc/sysconfig/iptables
+
 *  iptables -A PREROUTING -t nat -i eth0-p tcp --dport 443 -j DNAT --to 192.168.41.6:443
 ** Add
 *  iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 443 -j DNAT --to 192.168.41.6:443
