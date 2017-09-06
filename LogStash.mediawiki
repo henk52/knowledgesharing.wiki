@@ -45,6 +45,13 @@
 
 * https://www.elastic.co/guide/en/logstash/current/first-event.html
 
+==== Filter for how long something took ====
+* https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-elapsed.html
+
+==== Filtering Json data ====
+* https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-json.html
+
+
 = Extracting data =
 
 
