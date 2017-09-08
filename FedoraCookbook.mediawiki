@@ -425,6 +425,13 @@ WantedBy=multi-user.target
 ```
 
 
+= Applications =
+
+==== Installing Mono ====
+* https://blog.kloud.com.au/2016/05/30/installing-mono-into-amazon-linux/
+* http://www.mono-project.com/download/#download-lin-centos
+
+
 = Trouble shooting =
 
 == Installation ==
