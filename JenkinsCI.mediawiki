@@ -152,6 +152,10 @@ Setup:
 * https://jenkins.io/doc/book/pipeline/development/
 * https://www.cloudbees.com/blog/top-10-best-practices-jenkins-pipeline-plugin
 
+
+* Declarative: You use the plugins and base language functions.
+* Scripted: You write groovy scripting of execution.
+
 = Troubleshooting =
 
 ==== Jenkins can't access node, after IP address was changed on node ====
