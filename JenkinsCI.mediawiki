@@ -128,16 +128,16 @@ There are two ways to do this:
 
 Setup:
 # On repo
-  # Create user: cimstr
-  # create ~cimstr/.ssh/authorizedkey with public key from jenkins master
-  # create user+group: cislave
-  # create ~cislave/.ssh/authorizedkey with public key from jenkins slave(s)
-  # mkdir /var/cirepo
-  # chown -R cimstr:cislave /var/cirepo
+## Create user: cimstr
+## create ~cimstr/.ssh/authorizedkey with public key from jenkins master
+## create user+group: cislave
+## create ~cislave/.ssh/authorizedkey with public key from jenkins slave(s)
+## mkdir /var/cirepo
+## chown -R cimstr:cislave /var/cirepo
 # On slave(s)
-  # write the common pub+priv key pair from puppet repo.
+## write the common pub+priv key pair from puppet repo.
 # On Master
-  * Nothing to be done.
+#* Nothing to be done.
 
 
 = Jenkins Pipeline operations =
@@ -145,7 +145,7 @@ Setup:
  
 * https://jenkins.io/doc/pipeline/steps/ - List of all steps/plugins for Pipeline
 * https://jenkins.io/doc/pipeline/steps/klocwork/
-  * https://github.com/jenkinsci/klocwork-plugin
+** https://github.com/jenkinsci/klocwork-plugin
 * https://jenkins.io/doc/pipeline/steps/workflow-basic-steps/
 * https://jenkins.io/doc/pipeline/steps/pipeline-build-step/
 * https://github.com/jenkinsci/pipeline-examples
