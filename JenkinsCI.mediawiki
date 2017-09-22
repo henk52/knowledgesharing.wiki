@@ -139,6 +139,19 @@ Setup:
 # On Master
   * Nothing to be done.
 
+
+= Jenkins Pipeline operations =
+
+ 
+* https://jenkins.io/doc/pipeline/steps/ - List of all steps/plugins for Pipeline
+* https://jenkins.io/doc/pipeline/steps/klocwork/
+  * https://github.com/jenkinsci/klocwork-plugin
+* https://jenkins.io/doc/pipeline/steps/workflow-basic-steps/
+* https://jenkins.io/doc/pipeline/steps/pipeline-build-step/
+* https://github.com/jenkinsci/pipeline-examples
+* https://jenkins.io/doc/book/pipeline/development/
+* https://www.cloudbees.com/blog/top-10-best-practices-jenkins-pipeline-plugin
+
 = Troubleshooting =
 
 ==== Jenkins can't access node, after IP address was changed on node ====
