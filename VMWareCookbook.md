@@ -33,6 +33,13 @@ Copying files...
 Configuring...
 Installation was successful.
 
+#### Instantiating an OVF on an ESXi server
+  ovftool --name=ESXI_NAME_OF_VM  --datastore=ESXI_STORAGE --net:cp1=ESXI_NETWORK_A --net:cp2=ESXI_NETWORK_B  --net:znm0=ESXI_NETWORK_C  /export/ocs/release/ZC-Astro-07.16.00.55-01/ZC-Astro-07.16.00.55-01/ZC-Astro-07.16.00.55-01.ovf vi://root:ESXI_ROOT_PASSWORD@ESXI_IP
+
+* ESXI_ROOT_PASSWORD: Please note that special char like '!' and '*' etc must be provided as Hex numbers prepended by '%': 
+  * E.g. '!' is "%21"
+* ESXI_NAME_OF_VM: Name shown in vSphere and lists, not the hostname in the guest.
+
 ### Converting KVM image to ESXi
 
 #### Converting qcow2 to vmdk and import it
