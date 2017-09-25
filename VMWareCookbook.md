@@ -49,6 +49,18 @@ Installation was successful.
 
 1. 
 
+# Performance analysis
+
+## esxtop
+
+
+* https://www.altaro.com/vmware/introduction-esxtop-part-1/
+
+Starting esxtop:
+* ssh -l root ESXI_IP
+* or: login to the console/terminal directly on the physical server.
+
+
 # Troubleshooting
 ## troubleshooting ovftool
 ### troubleshooting ovftool upload problems
