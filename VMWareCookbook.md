@@ -88,7 +88,16 @@ Information from: https://www.altaro.com/vmware/introduction-esxtop-part-2/
 
 # Troubleshooting
 ## troubleshooting ovftool
+
 ### troubleshooting ovftool upload problems
+
+####
+* https://lukebarklimore.wordpress.com/2012/10/25/esxi-5-1-fixing-failed-to-deploy-ovf-package-the-task-was-canceled-by-a-user/
+
+1. tar -xf my.ova
+1. rm my.mf
+1. vi my.ovf
+    *     change: vmware.cdrom.iso to vmware.cdrom.atapi
 
 #### Error: Invalid target disk adapter type: pvscsi
 
