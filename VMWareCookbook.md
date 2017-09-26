@@ -59,6 +59,8 @@ Installation was successful.
 
 
 * https://www.altaro.com/vmware/introduction-esxtop-part-1/
+* https://communities.vmware.com/docs/DOC-9279 - Interpreting esxtop Statistics
+* https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1008205#Analyzing%20esxtop%20columns
 
 Starting esxtop:
 * ssh -l root ESXI_IP
