@@ -54,6 +54,7 @@ Installation was successful.
 * https://www.vmware.com/content/dam/digitalmarketing/vmware/en/pdf/techpaper/vmware-vsphere-cpu-sched-performance-white-paper.pdf
 * http://www.electricmonk.org.uk/2014/08/03/understanding-cpu-ready-time-in-vmware-5-x/
 * https://www.lynda.com/vSphere-tutorials/Understanding-CPU-Scheduler/499091/516921-4.html
+* https://docs.vmware.com/en/VMware-vSphere/5.5/vsphere-esxi-vcenter-server-552-monitoring-performance-guide.pdf
 
 ## esxtop
 
