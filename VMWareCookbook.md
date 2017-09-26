@@ -68,9 +68,44 @@ Installation was successful.
 Starting esxtop:
 * ssh -l root ESXI_IP
 * or: login to the console/terminal directly on the physical server.
+You can find a description of each field in:  https://docs.vmware.com/en/VMware-vSphere/5.5/vsphere-esxi-vcenter-server-552-monitoring-performance-guide.pdf : Using the resxtop Utility
+
+* %SYS Percentage of time spent in the ESXi VMkernel on behalf of the resource pool, virtual machine, or world to process interrupts and to perform other system activities. This time is part of the time used to calculate %USED. %USED = %RUN + %SYS - %OVRLP
+* %WAIT Percentage of time the resource pool, virtual machine, or world spent in the blocked or busy wait state. This percentage includes the percentage of time the resource pool, virtual machine, or world was idle. 100% = %RUN + %RDY + %CSTP + %WAIT
+* %VMWAIT The total percentage of time the Resource Pool/World spent in a blocked state waiting for events.
+* %IDLE Percentage of time the resource pool, virtual machine, or world was idle. The difference, %WAIT- %IDLE, of the VCPU worlds can be used to estimate guest I/O wait time. To find the VCPU worlds, use the single-key command e to expand a virtual machine and search for the world NAME starting with "vcpu". (The VCPU worlds might wait for other events in addition to I/O events, so this measurement is only an estimate.)
+* Percentage of total time scheduled. This time does not account for hyperthreading and system time. On a hyperthreading enabled server, the %RUN can be twice as large as %USED.
+    * %RUN > %USED the pCPU is not running at its rated clock frequency. Probably due Power saving.
+    * %USED might depend on the frequency with which the CPU core is running. When running with lower CPU core frequency, %USED can be smaller than %RUN. On CPUs which support turbo mode, CPU frequency can also be higher than the nominal rated) frequency, and %USED can be larger than %RUN.
+%MLMTD (max limited) - Percentage of time the ESXi VMkernel deliberately did not run the resource pool, virtual machine, or world because doing so would violate the resource pool, virtual machine, or world's limit setting. Because the resource pool, virtual machine, or world is ready to run when it is prevented from running in this way, the %MLMTD (max limited) time is included in %RDY time.
+%LAT_C Percentage of time the resource pool or world was ready to run but was not scheduled to run because of CPU resource contention.
+%LAT_M Percentage of time the resource pool or world was ready to run but was not scheduled to run because of memory resource contention.
+%DMD CPU demand in percentage. It represents the average active CPU load in the past minute.
+
+
+* e Toggles whether CPU statistics are displayed expanded or unexpanded. The expanded display includes CPU resource utilization statistics broken down by individual worlds belonging to a resource pool or virtual machine. All percentages for the individual worlds are percentage of a single physical CPU.
+* U Sorts resource pools, virtual machines, and worlds by the resource pool’s or virtual machine’s %Used column. This is the default sort order.
+* R Sorts resource pools, virtual machines, and worlds by the resource pool’s or virtual machine’s %RDY column.
+* N Sorts resource pools, virtual machines, and worlds by the GID column.
+* V Displays virtual machine instances only.
+* L Changes the displayed length of the NAME column.
+
+If you expand a world? GID then you can see the processes.
+use 'e' and then give the GID.
+
+Seems like it is the 'vmx' that has the %RDY.
+See: http://virtual-hike.com/vsphere-performance-troubleshooting-part1-cpu/
+* vmx
+* vmxast - Memory scan?
+* vmx-vthread-4: Possible explanation: vthread is just a platform independent threading library
+* vmx-vthread-5:
+* vmx-mks - mouse, keyboard, screen
+* vmx-svga:
+* vmx-vcpu-0 - Amount of cVPU worlds.
+
+
 
 Information from: https://www.altaro.com/vmware/introduction-esxtop-part-2/
-
 * CPU
     * %RDY- Indicates the percentage of time a VM was ready to run but could not because there wasn’t enough CPU resources available.  Could be due to too many vCPUs, vSMP VMs or a CPU limit enforced on a VM. Threshold: Higher than 10.
     * %SWPWT – Indicates the percentage of time a VM has to wait for the host to swap memory. This could be a sign of overcommitted memory. Threshold: Higher than 5.
