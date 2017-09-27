@@ -55,6 +55,7 @@ Installation was successful.
 * http://www.electricmonk.org.uk/2014/08/03/understanding-cpu-ready-time-in-vmware-5-x/
 * https://www.lynda.com/vSphere-tutorials/Understanding-CPU-Scheduler/499091/516921-4.html
 * https://docs.vmware.com/en/VMware-vSphere/5.5/vsphere-esxi-vcenter-server-552-monitoring-performance-guide.pdf
+* http://www.joshodgers.com/2012/07/22/common-mistake-using-cpu-reservations-to-solve-cpu-ready/
 
 ## esxtop
 
@@ -106,6 +107,7 @@ See: http://virtual-hike.com/vsphere-performance-troubleshooting-part1-cpu/
 * vmx-svga - svga is a process to handle the mks thread. (https://communities.vmware.com/thread/459962)
 * vmx-vcpu-0 - Amount of cVPU worlds.
 
+* On conventional operating systems, the execution context corresponds to a process or a thread; on ESXi, it corresponds to a world.
 
 
 Information from: https://www.altaro.com/vmware/introduction-esxtop-part-2/
