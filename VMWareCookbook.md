@@ -64,6 +64,7 @@ Installation was successful.
 * https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1008205#Analyzing%20esxtop%20columns
 * http://www.running-system.com/wp-content/uploads/2012/08/esxtop_english_v11.pdf
 * http://www.running-system.com/wp-content/uploads/2015/04/ESXTOP_vSphere6.pdf
+* https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=1017926
 
 Starting esxtop:
 * ssh -l root ESXI_IP
@@ -83,6 +84,8 @@ You can find a description of each field in:  https://docs.vmware.com/en/VMware-
 %DMD CPU demand in percentage. It represents the average active CPU load in the past minute.
 
 
+* co-stop when vCPUs have to be held back because they have been running more than some of the other vCPUs in the same VM.
+
 * e Toggles whether CPU statistics are displayed expanded or unexpanded. The expanded display includes CPU resource utilization statistics broken down by individual worlds belonging to a resource pool or virtual machine. All percentages for the individual worlds are percentage of a single physical CPU.
 * U Sorts resource pools, virtual machines, and worlds by the resource pool’s or virtual machine’s %Used column. This is the default sort order.
 * R Sorts resource pools, virtual machines, and worlds by the resource pool’s or virtual machine’s %RDY column.
@@ -100,7 +103,7 @@ See: http://virtual-hike.com/vsphere-performance-troubleshooting-part1-cpu/
 * vmx-vthread-4: Possible explanation: vthread is just a platform independent threading library
 * vmx-vthread-5:
 * vmx-mks - mouse, keyboard, screen
-* vmx-svga:
+* vmx-svga - svga is a process to handle the mks thread. (https://communities.vmware.com/thread/459962)
 * vmx-vcpu-0 - Amount of cVPU worlds.
 
 
@@ -129,6 +132,12 @@ Information from: https://www.altaro.com/vmware/introduction-esxtop-part-2/
     * GAVG/cmd– Average guest operating system latency per command. This value is calculated by the sum of the DAVG and KAVG. Threshold: Over 25
     * Resets/s– Command reset’s per second. A reset command get issued when the operation fails to reach the target. Threshold: Anything over 0
 
+
+### analyzing esxtop batchfiles
+* http://www.yellow-bricks.com/esxtop/
+
+#### visualesxtop
+* https://labs.vmware.com/flings/visualesxtop
 
 # Troubleshooting
 ## troubleshooting ovftool
