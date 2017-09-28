@@ -99,13 +99,16 @@ use 'e' and then give the GID.
 
 Seems like it is the 'vmx' that has the %RDY.
 See: http://virtual-hike.com/vsphere-performance-troubleshooting-part1-cpu/
-* vmx
+https://communities.vmware.com/docs/DOC-9279
+
+* vmx - The VMX world assists the vcpu worlds (the hypervisor). The usage of the VMX world is out of the scope of this document. In ESX 4.0, there is only one vmx world.
 * vmxast - Memory scan?
 * vmx-vthread-4: Possible explanation: vthread is just a platform independent threading library
 * vmx-vthread-5:
 * vmx-mks - mouse, keyboard, screen
 * vmx-svga - svga is a process to handle the mks thread. (https://communities.vmware.com/thread/459962)
-* vmx-vcpu-0 - Amount of cVPU worlds.
+* vmx-vcpu - there is one vcpu (hypervisor) world corresponding to each VCPU of the VM.
+   * the guest activities are represented mostly by the vcpu worlds.
 
 * On conventional operating systems, the execution context corresponds to a process or a thread; on ESXi, it corresponds to a world.
 
