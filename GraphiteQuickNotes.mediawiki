@@ -24,6 +24,13 @@
 ** https://www.safaribooksonline.com/library/view/monitoring-with-graphite/9781491916421/ch04.html
 ** https://graphite.readthedocs.org/en/latest/
 
+* Other noteworthy pages
+** http://dieter.plaetinck.be/post/a_few_common_graphite_problems_and_how_they_are_already_solved/
+** http://dieter.plaetinck.be/post/25-graphite-grafana-statsd-gotchas/
+** https://grafana.com/blog/2016/03/03/25-graphite-grafana-and-statsd-gotchas/
+** https://sysadmin.compxtreme.ro/clean-up-whisper-database/
+** https://github.com/graphite-project/carbon/issues/389
+** https://www.hostedgraphite.com/docs/
 
 == First Questions ==
 
@@ -185,4 +192,10 @@ OSError: [Errno 2] No such file or directory
 ==== OperationalError: attempt to write a readonly database ====
 The quick fix is to restart the httpd service, that takes care of it.
 
+== troubleshooting data problems ==
 
+==== No data ====
+https://theholyjava.wordpress.com/2014/05/05/graphite-shows-metrics-but-no-data-troubleshooting/
+
+or it could be a problem of e.g. using a db with 5 second resolution and your data only being sent every 16 seconds.
+Fix: Send your data 4 times with a 0,5,10,15 second timestamp delta, then it will show up.
