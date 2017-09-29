@@ -144,6 +144,10 @@ Information from: https://www.altaro.com/vmware/introduction-esxtop-part-2/
 #### visualesxtop
 * https://labs.vmware.com/flings/visualesxtop
 
+#### Graphite
+
+Note that, in batch mode, we show the corresponding "CORE UTIL(%)" of each PCPU. So, PCPU 0 and PCPU 1 have the same "CORE UTIL(%)" number, i.e. the "CORE UTIL(%)" of Core 0. (https://communities.vmware.com/docs/DOC-9279)
+
 # Troubleshooting
 ## troubleshooting ovftool
 
