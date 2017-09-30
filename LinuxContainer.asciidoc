@@ -141,10 +141,14 @@ From a Local repo
 
 Change: mirrorurl in /usr/share/lxc/templates/lxc-fedora
 or add the address to your /etc/hosts.
+
 On the Repo server
+
 1. dnf install rsync-daemon
 1. systemctl daemon-reload
 1. vi /etc/rsync.conf
+
+```
 [ fedora ]
 path            = /var/ks/mirrors/fedora20
 read only       = yes
@@ -157,7 +161,7 @@ outgoing chmod  = 0644
 max connections = 0
 # This file is being maintained by Puppet.
 # DO NOT EDIT
-
+```
 
 On ubuntu:
 1. grep mirrorurl /usr/share/lxc/templates/lxc-fedora
@@ -168,7 +172,7 @@ On ubuntu:
 
 ## Creation 
 
-. If you’re using the logical volume manager (which I recommend highly), specifying “-B lvm” will cause it to allocate a new logical volume for the guest. There are options to change the volume group, disk space allocation, and file system type if necessary. For this article, I’ll be taking the defaults.
+If you’re using the logical volume manager (which I recommend highly), specifying “-B lvm” will cause it to allocate a new logical volume for the guest. There are options to change the volume group, disk space allocation, and file system type if necessary. For this article, I’ll be taking the defaults.
 
 
 #### Create a base container 
@@ -179,20 +183,21 @@ On ubuntu:
 #### Creating an Ubuntu base container on Ubuntu 
 
 
-  * https://www.stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/
-    * https://help.ubuntu.com/lts/serverguide/lxc.html
-    * https://github.com/lxc/lxc/issues/206
+* https://www.stgraber.org/2014/01/17/lxc-1-0-unprivileged-containers/
+** https://help.ubuntu.com/lts/serverguide/lxc.html
+** https://github.com/lxc/lxc/issues/206
 
-  # sudo apt-get update
-  # sudo apt-get dist-upgrade
-    * This will not upgrade to a new OS version. It is just more thorough in its update.
-    * see also `man apt-get`
-  # sudo puppet apply lxc.pp
-  # sudo usermod --add-subuids 100000-165536 lxctst
-  # sudo usermod --add-subgids 100000-165536 lxctst
-  # sudo chmod +x ~lxctst
+1. sudo apt-get update
+1. sudo apt-get dist-upgrade
+  * This will not upgrade to a new OS version. It is just more thorough in its update.
+  * see also `man apt-get`
+1. sudo puppet apply lxc.pp
+1. sudo usermod --add-subuids 100000-165536 lxctst
+1. sudo usermod --add-subgids 100000-165536 lxctst
+1. sudo chmod +x ~lxctst
 
-  # lxc-create -t download -n u1 -- -d ubuntu -r trusty -a amd64
+1. lxc-create -t download -n u1 -- -d ubuntu -r trusty -a amd64
+
 ```
 WARN: could not reopen tty: Permission denied
 WARN: could not reopen tty: Permission denied
@@ -222,7 +227,7 @@ Wed Jul 29 02:48:17 CEST 2015
 
 #### Cleaning out the cache to start over. 
 
-  * sudo rm --preserve-root --one-file-system -rf /var/cache/lxc/fedora/x86_64/20
+* sudo rm --preserve-root --one-file-system -rf /var/cache/lxc/fedora/x86_64/20
 
 
 #### Configuration file 
@@ -235,7 +240,6 @@ lxc.network.type=veth
 lxc.network.type=internalbr0
 lxc.network.name=eth0
 lxc.network.flags=up
-
 
 lxc.network.type=veth
 lxc.network.type=internalbr1
@@ -255,6 +259,7 @@ lxc.network.flags=up
 1. brctl addbr testbr0
 1. ifconfig testbr0 up
 1. Update the config file for each container
+
 ```
 lxc.network.type = veth
 lxc.network.flags = up
@@ -273,33 +278,32 @@ lxc.network.ipv4 = 172.16.0.1/24
 
 What is needed to set-up an lxc environment on a vagrant machine, during boot.
 
-  * optional proxy server.
-  * lxc package
-  * lxc patches to make it run on Fedora 20.
-  * Base environment.
-    * Since this takes about 10 min, it might be a good idea to have this in a tgz.
-    * Here I need a list of additional packages that has to go into the lxc to form a base image.
-    * Can I use augeas to hack this?
+* optional proxy server.
+* lxc package
+* lxc patches to make it run on Fedora 20.
+* Base environment.
+  * Since this takes about 10 min, it might be a good idea to have this in a tgz.
+  * Here I need a list of additional packages that has to go into the lxc to form a base image.
+  * Can I use augeas to hack this?
 
 
 #### Adding packages to the default installation 
 
-  # vi /usr/share/lxc/templates/lxc-fedora
-  # search for PKG_LIST and add your own packages to the end of the list.
+1. vi /usr/share/lxc/templates/lxc-fedora
+1. search for PKG_LIST and add your own packages to the end of the list.
 
 
 # CGROUPS 
 
-  * http://www.slideshare.net/BodenRussell/realizing-linux-containerslxc
-  * https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt
-  * http://serverfault.com/questions/444232/limit-memory-and-cpu-with-lxc-execute
-  * https://lists.linuxcontainers.org/pipermail/lxc-users/2012-July/003784.html
-  * 
-  * https://www.kernel.org/doc/Documentation/scheduler/sched-rt-group.txt
+* http://www.slideshare.net/BodenRussell/realizing-linux-containerslxc
+* https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt
+* http://serverfault.com/questions/444232/limit-memory-and-cpu-with-lxc-execute
+* https://lists.linuxcontainers.org/pipermail/lxc-users/2012-July/003784.html
+* https://www.kernel.org/doc/Documentation/scheduler/sched-rt-group.txt
 
 
-  * lssubsys –am
-    * sudo yum install libcgroup-tools
+* lssubsys –am
+  * sudo yum install libcgroup-tools
 
 
 From: https://www.kernel.org/doc/Documentation/cgroups/cgroups.txt
@@ -315,7 +319,10 @@ mount a hierarchy containing all registered subsystems.
 
 * https://www.youtube.com/watch?v=zDuTIZBh5_Q
 * Dont use the 'docker' group: https://fosterelli.co/privilege-escalation-via-docker.html
-* 
+
+## Docker vocabolary
+
+* Docker image: A collection of all the files that make up an executable software application.
 
 ## Create a base image
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/
