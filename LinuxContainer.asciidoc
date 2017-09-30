@@ -2,12 +2,9 @@
 
 summary creating a linux container.
 
-<wiki:toc max_depth="3" />
+= Introduction 
 
-
-= Introduction =
-
-== References ==
+== References
 
 * SHED_RR
 ** http://serverfault.com/questions/444232/limit-memory-and-cpu-with-lxc-execute
