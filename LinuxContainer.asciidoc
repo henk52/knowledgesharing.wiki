@@ -48,60 +48,63 @@ summary creating a linux container.
 * https://wiki.gentoo.org/wiki/LXC
 
 * Storage
-  * http://box.matto.nl/disklesslxc.html
-  * https://www.stgraber.org/2013/12/27/lxc-1-0-container-storage/
+** http://box.matto.nl/disklesslxc.html
+** https://www.stgraber.org/2013/12/27/lxc-1-0-container-storage/
 
 * Tips
-  * https://opensource.com/life/16/9/8-best-practices-building-containerized-applications?sc_cid=701600000012BzhAAE&imm_mid=0f0e69&cmp=em-webops-na-na-newsltr_20170414
+** https://opensource.com/life/16/9/8-best-practices-building-containerized-applications?sc_cid=701600000012BzhAAE&imm_mid=0f0e69&cmp=em-webops-na-na-newsltr_20170414
 
 
 
 Support commands:
-  *  repoquery -lq lxc-extra
-    * List content of non installed package.
+
+*  repoquery -lq lxc-extra
+** List content of non installed package.
 
 ## Some background info 
 
 ### Directories, used by lxc
-  * /var/cache/lxc - Where downloaded images are stored.
-  * /usr/share/lxc/templates - The storage directory for the templates.
-  * /etc/lxc - Configuration files.
-  * /var/lib/lxc - Where the created containers are stored.
+
+* /var/cache/lxc - Where downloaded images are stored.
+* /usr/share/lxc/templates - The storage directory for the templates.
+* /etc/lxc - Configuration files.
+* /var/lib/lxc - Where the created containers are stored.
 
 The first time 'lxc-create' runs it will download the files to:   
-  * /var/cache/lxc/fedora
+
+* /var/cache/lxc/fedora
 
 Please note, once the cache has been populated, then it will not be downloaded again.
 
 ### LXC commands
 
-  * lxc-copy - Copy base to a new container. E.g. lxc-copy --name f24 --newname f24_graphite
-  * lxc-create - 
-  * lxc-start - 
-  * lxc-stop - 
-  * lxc-execute - 
-  * lxc-attach -
-  * lxc-console - 
-  * lxc-monitor - 
-  * lxc-wait - 
-  * lxc-cgroup - 
-  * lxc-ls - 
-  * lxc-info - 
-  * lxc-freeze - 
-  * lxc-unfreeze - 
-  * lxc-clone - Seems to be replaced with: 'lxc-copy'. clone a new container from an existing one.
-  * lxc-destroy - 
+* lxc-copy - Copy base to a new container. E.g. lxc-copy --name f24 --newname f24_graphite
+* lxc-create - 
+* lxc-start - 
+* lxc-stop - 
+* lxc-execute - 
+* lxc-attach -
+* lxc-console - 
+* lxc-monitor - 
+* lxc-wait - 
+* lxc-cgroup - 
+* lxc-ls - 
+* lxc-info - 
+* lxc-freeze - 
+* lxc-unfreeze - 
+* lxc-clone - Seems to be replaced with: 'lxc-copy'. clone a new container from an existing one.
+* lxc-destroy - 
 
 
 ### Creating a base container
 
-1. `sudo lxc-clone u1 u_base` 
-1. `sudo lxc-start --name u_base`
-1. `apt-get install puppet git`
-  * `sudo lxc-attach -n u_base -- /usr/bin/apt-get --assume-yes install puppet git binutils unzip`
-1. `shutdown -h now`
-  * `sudo lxc-attach -n u_base -- /sbin/shutdown -h now`
-1. `sudo lxc-wait -n u_base -s 'STOPPED'`
+. `sudo lxc-clone u1 u_base` 
+. `sudo lxc-start --name u_base`
+. `apt-get install puppet git`
+.* `sudo lxc-attach -n u_base -- /usr/bin/apt-get --assume-yes install puppet git binutils unzip`
+. `shutdown -h now`
+.* `sudo lxc-attach -n u_base -- /sbin/shutdown -h now`
+. `sudo lxc-wait -n u_base -s 'STOPPED'`
 
 
 ### Creating a new container with puppet installation.
