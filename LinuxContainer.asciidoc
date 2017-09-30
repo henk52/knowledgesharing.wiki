@@ -323,6 +323,19 @@ mount a hierarchy containing all registered subsystems.
 ## Docker vocabolary
 
 * Docker image: A collection of all the files that make up an executable software application.
+  * This collection includes the application plus all the libraries, binaries, and other dependencies such as the deployment descriptor, just needed to run the application everywhere.
+  * files in the Docker image are read-only and hence the content of the image cannot be altered. If you choose to alter the content of your image, the only option Docker allows is to add another layer with the new changes. In other words, a Docker image is made up of layers
+* Base image: Bottom layer image, that only holds the base necessities to provide an operational entity, no kernel nor device drivers.
+* Docker Registry: a place where Docker images can be stored in order to be publicly or privately found, accessed, and used.
+  * You can have multiple versions of an image in the registry and use tags on those versions.
+
+## docker Commands
+
+* docker push - push an image to the docker registry.
+* docker pull - pull an image from the docker registry.
+  * sudo docker pull busybox
+  * sudo docker pull busybox:1.24 (Pulls a specific version).
+* docker images - list the images, downloaded locally.
 
 ## Create a base image
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/
