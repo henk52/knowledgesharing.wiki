@@ -334,6 +334,7 @@ mount a hierarchy containing all registered subsystems.
 
 ## docker Commands
 
+* docker container prune - remove all stopped containers.
 * docker help - list the docker commands.
 * docker images - list the images, downloaded locally.
 * docker push - push an image to the docker registry.
