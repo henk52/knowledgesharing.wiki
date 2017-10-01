@@ -337,6 +337,7 @@ mount a hierarchy containing all registered subsystems.
 * docker container prune - remove all stopped containers.
 * docker help - list the docker commands.
 * docker images - list the images, downloaded locally.
+* docker logs - list the console output? for a given container id
 * docker push - push an image to the docker registry.
 * docker pull - pull an image from the docker registry.
   * sudo docker pull busybox
