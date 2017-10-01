@@ -347,13 +347,24 @@ mount a hierarchy containing all registered subsystems.
 * docker search - will list docker images found
   * sudo docker search mysql
 
+## Docker cookbook
 
-## Create a base image
+### Create a base image
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/
 
 WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
 * https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
+
+### using a local docker registry
+
+1. sudo docker run -d -p 5000:5000 --restart=always --name registry registry:2
+1. sudo docker ps -a
+1. sudo docker images
+1. sudo docker tag hello-world localhost:5000/hello-world
+1. sudo docker push localhost:5000/hello-world
+1. sudo docker pull localhost:5000/hello-world
+
 
 ## Container best practices
 
