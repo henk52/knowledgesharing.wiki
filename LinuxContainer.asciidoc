@@ -349,6 +349,16 @@ mount a hierarchy containing all registered subsystems.
 
 ## Docker cookbook
 
+### Installing the Docker host
+
+#### Installing docker on Fedora 23
+* https://www.liquidweb.com/kb/how-to-install-docker-on-fedora-23/
+* http://www.techrepublic.com/article/how-to-install-docker-on-fedora-25/
+
+
+### Installing the docker registry
+
+
 ### Create a base image
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/
 
