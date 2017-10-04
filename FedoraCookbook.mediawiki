@@ -146,6 +146,11 @@ See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 
 * https://www.liquidweb.com/kb/how-to-stop-and-disable-firewalld-on-fedora-21/
 
+
+* sudo firewall-cmd --add-service=cockpit --permanent
+* sudo firewall-cmd --reload
+
+
 == devices ==
 
 ==== Detecting if there is a CDROM in the drive ====
