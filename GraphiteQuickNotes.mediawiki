@@ -33,6 +33,10 @@
 ** https://github.com/graphite-project/carbon/issues/389
 ** https://www.hostedgraphite.com/docs/
 
+* Graphana
+** https://www.linode.com/docs/uptime/monitoring/how-to-install-graphite-and-grafana-on-ubuntu-14-04
+** http://www.dburkland.com/how-to-setup-grafana-with-graphite-and-create-basic-dashboards/
+
 == First Questions ==
 
 # How do I install the app?
@@ -43,6 +47,8 @@
 # How do I customize the view?
 # How do I extract data and analyze that data?
 # How do I provide large amounts of data efficient?
+
+* Installing user: https://github.com/graphite-project/graphite-web/issues/667
 
 = Installation =
 
