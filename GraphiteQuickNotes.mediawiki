@@ -206,3 +206,9 @@ https://theholyjava.wordpress.com/2014/05/05/graphite-shows-metrics-but-no-data-
 
 or it could be a problem of e.g. using a db with 5 second resolution and your data only being sent every 16 seconds.
 Fix: Send your data 4 times with a 0,5,10,15 second timestamp delta, then it will show up.
+
+
+==== 'Search' tab in graphite is not active ====
+Must be owned by the HTTPD
+e.g.
+ chown apache:apache /var/lib/graphite-web/index
