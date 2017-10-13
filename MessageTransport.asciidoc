@@ -18,6 +18,7 @@
 ## Using RabbitMQ from PERL
 
 * https://github.com/cooldaemon/AnyEvent-RabbitMQ
+* http://search.cpan.org/~markellis/Net-AMQP-RabbitMQ-2.30000/RabbitMQ.pm
 
 1. cd
 2. mkdir source
