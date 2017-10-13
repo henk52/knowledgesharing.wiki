@@ -27,3 +27,20 @@
 6. perl Makefile.PL
 7. make && make test
 8. sudo make install
+
+```
+package {'perl-Module-Build': ensure => present }
+package {'perl-Module-Install': ensure => present }
+package {'perl-Module-Install-AuthorTests': ensure => present }
+
+# Required by: perl Makefile.PL
+package {'perl-Test-Exception': ensure => present }
+package {'perl-List-MoreUtils': ensure => present }
+package {'perl-namespace-clean': ensure => present }
+package {'perl-File-ShareDir': ensure => present }
+package {'perl-Readonly': ensure => present }
+
+# Required during install
+package {'perl-Class-Accessor': ensure => present }
+package {'perl-Class-Data-Inheritable': ensure => present }
+```
