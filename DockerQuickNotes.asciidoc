@@ -1,0 +1,81 @@
+:toc:
+
+# Docker
+
+## References
+
+* https://www.youtube.com/watch?v=zDuTIZBh5_Q
+* Dont use the 'docker' group: https://fosterelli.co/privilege-escalation-via-docker.html
+
+## Docker vocabolary
+
+* Docker hub: docker repository. Default: index.docker.io 
+* Docker image: A collection of all the files that make up an executable software application.
+  * This collection includes the application plus all the libraries, binaries, and other dependencies such as the deployment descriptor, just needed to run the application everywhere.
+  * files in the Docker image are read-only and hence the content of the image cannot be altered. If you choose to alter the content of your image, the only option Docker allows is to add another layer with the new changes. In other words, a Docker image is made up of layers
+  * Aka: 'Dockerized application'.
+* Base image: Bottom layer image, that only holds the base necessities to provide an operational entity, no kernel nor device drivers.
+* Docker Registry: a place where Docker images can be stored in order to be publicly or privately found, accessed, and used.
+  * You can have multiple versions of an image in the registry and use tags on those versions.
+  * You can prepende the image name with a contributer path like: docker pull happycontributor/newimage
+
+## docker Commands
+
+* docker container prune - remove all stopped containers.
+* docker help - list the docker commands.
+* docker images - list the images, downloaded locally.
+* docker inspect - Return low-level information on a container, image or task
+* docker logs - list the console output? for a given container id
+* docker push - push an image to the docker registry.
+* docker pull - pull an image from the docker registry.
+  * sudo docker pull busybox
+  * sudo docker pull busybox:1.24 (Pulls a specific version).
+  * sudo docker pull registry.example.com/myapp
+    * Pulls from an alternative site. (will try http, https, ftp)
+* docker search - will list docker images found
+  * sudo docker search mysql
+
+## Docker cookbook
+
+### Installing the Docker host
+
+#### Installing docker on Fedora 23
+* https://www.liquidweb.com/kb/how-to-install-docker-on-fedora-23/
+* http://www.techrepublic.com/article/how-to-install-docker-on-fedora-25/
+
+
+### Installing the docker registry
+
+
+### Create a base image
+* https://docs.docker.com/engine/userguide/eng-image/baseimages/
+
+WatchList
+* https://www.youtube.com/watch?v=pjN7CaGPFB4
+* https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
+
+### using a local docker registry
+
+1. sudo docker run -d -p 5000:5000 --restart=always --name registry registry:2
+  * or: sudo docker run -d -p 5000:5000 --restart=always --name registry -v `pwd`/data:/var/lib/registry registry:2
+1. sudo docker ps -a
+1. sudo docker images
+1. sudo docker tag hello-world localhost:5000/hello-world
+1. sudo docker push localhost:5000/hello-world
+1. sudo docker pull localhost:5000/hello-world
+
+
+## Container best practices
+
+### 8 best practices for building containerized applications
+https://opensource.com/life/16/9/8-best-practices-building-containerized-applications?sc_cid=701600000012BzhAAE&imm_mid=0f0e69&cmp=em-webops-na-na-newsltr_20170414
+
+1.  Instances are disposable
+2. Retry instead of crashing
+3. Persistent data is special
+4. Use stdout not log files
+5. Secrets (and other configurations) are special too
+6. Don't assume co-location of services
+7. Plan for redundancy / high availability
+8. Implement readiness and liveness checks
+
