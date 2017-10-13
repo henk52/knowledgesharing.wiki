@@ -6,6 +6,8 @@
 
 # RabbitMQ
 
+* https://www.rabbitmq.com/devtools.html
+
 ## Installing RabbitMQ via Docker
 
 * https://hub.docker.com/_/rabbitmq/
@@ -14,3 +16,14 @@
   * docker run -d --hostname my-rabbit --name some-rabbit -p 8080:15672 rabbitmq:3-management
 
 ## Using RabbitMQ from PERL
+
+* https://github.com/cooldaemon/AnyEvent-RabbitMQ
+
+1. cd
+2. mkdir source
+3. cd source
+4. git clone https://github.com/cooldaemon/AnyEvent-RabbitMQ.git
+5. cd AnyEvent-RabbitMQ/
+6. perl Makefile.PL
+7. make && make test
+8. sudo make install
