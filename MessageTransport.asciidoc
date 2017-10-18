@@ -24,6 +24,17 @@
 
 * Examples: https://github.com/oylenshpeegul/RabbitMQ-Tutorial-Perl
 
+### 
+
+1. get http://search.cpan.org/~mstemle/Net-AMQP-RabbitMQ-0.310000/RabbitMQ.pm
+2. package {'libmath-int64-perl': ensure => present }
+3. perl Makefile.PL
+4. make
+5. make test
+6. sudo make install
+
+### testing AnyEvent-RabbitMQ
+
 1. cd
 2. mkdir source
 3. cd source
