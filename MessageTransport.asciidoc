@@ -22,6 +22,8 @@
 * http://search.cpan.org/~markellis/Net-AMQP-RabbitMQ-2.30000/RabbitMQ.pm
 * https://github.com/rabbitmq/rabbitmq-tutorials/tree/master/perl
 
+* Examples: https://github.com/oylenshpeegul/RabbitMQ-Tutorial-Perl
+
 1. cd
 2. mkdir source
 3. cd source
