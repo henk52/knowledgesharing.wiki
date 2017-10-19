@@ -151,6 +151,23 @@ Information from: https://www.altaro.com/vmware/introduction-esxtop-part-2/
 
 * Group_: A group statistics is the sum of world statistics for all the worlds contained in that group.
 
+
+# ESXcli command list
+
+https://pubs.vmware.com/vsphere-50/index.jsp?topic=%2Fcom.vmware.vcli.ref.doc_50%2Fesxcli_storage.html
+
+
+* esxcli storage core device list
+* esxcli storage core path list - List all the SCSI paths on the system.
+* esxcli storage core plugin list
+* esxcli storage core plugin registration list
+* esxcli storage filesystem list
+* esxcli storage nmp device list
+* esxcli storage nmp path list
+* esxcli storage core adapter list
+* esxcli 
+* esxcli 
+
 # Troubleshooting
 ## troubleshooting ovftool
 
