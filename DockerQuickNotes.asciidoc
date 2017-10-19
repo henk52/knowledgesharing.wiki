@@ -24,8 +24,9 @@
 * docker container prune - remove all stopped containers.
 * docker help - list the docker commands.
 * docker images - list the images, downloaded locally.
-* docker inspect <container-id> - Return low-level information on a container, image or task
+* docker inspect - Return low-level information on a container, image or task
 * docker logs - list the console output? for a given container id
+* docker ps --all
 * docker push - push an image to the docker registry.
 * docker pull - pull an image from the docker registry.
   * sudo docker pull busybox
