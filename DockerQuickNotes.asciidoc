@@ -74,7 +74,7 @@
 . cat /etc/os-release
 . sudo debootstrap stretch stretch
 . sudo tar -C stretch -c . | sudo docker import - stretch
-
+. sudo docker run stretch cat /etc/os-release
 
 WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
