@@ -68,6 +68,11 @@
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/#create-a-full-image-using-tar
 
 
+### Create a Raspberry Pi Base image
+
+. sudo apt-get install debootstrap
+. cat /etc/os-release
+. sudo debootstrap stretch stretch
 
 WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
