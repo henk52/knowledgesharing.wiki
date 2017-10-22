@@ -73,6 +73,8 @@
 . sudo apt-get install debootstrap
 . cat /etc/os-release
 . sudo debootstrap stretch stretch
+. sudo tar -C stretch -c . | sudo docker import - stretch
+
 
 WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
