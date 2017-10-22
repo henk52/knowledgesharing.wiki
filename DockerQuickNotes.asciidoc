@@ -95,3 +95,10 @@ https://opensource.com/life/16/9/8-best-practices-building-containerized-applica
 7. Plan for redundancy / high availability
 8. Implement readiness and liveness checks
 
+
+# Troubleshooting
+
+#### Error response from daemon: Cannot start container xxx: [8] System error: exec format error
+
+Error response from daemon: Cannot start container d81646156ff60a44599a7fdb750821e51bddeb9b4ae0a53ce145092828ee1f4e: [8] System error: exec format error
+
