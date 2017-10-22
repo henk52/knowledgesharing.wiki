@@ -51,20 +51,23 @@
 *** --volume=[]
 *** --workdir=
 
-## Docker cookbook
+# Docker cookbook
 
-### Installing the Docker host
+## Installing the Docker host
 
 #### Installing docker on Fedora 23
 * https://www.liquidweb.com/kb/how-to-install-docker-on-fedora-23/
 * http://www.techrepublic.com/article/how-to-install-docker-on-fedora-25/
 
 
-### Installing the docker registry
+## Installing the docker registry
 
 
-### Create a base image
+## Create a base image
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/
+* https://docs.docker.com/engine/userguide/eng-image/baseimages/#create-a-full-image-using-tar
+
+
 
 WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
