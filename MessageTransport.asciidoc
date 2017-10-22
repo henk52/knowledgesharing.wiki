@@ -13,15 +13,15 @@
 
 * https://hub.docker.com/_/rabbitmq/
 
-1.  sudo docker run -d  --name rabbitmq -p 15672:15672 rabbitmq:3-management
+1.  sudo docker run -d  --name rabbitmq -p 5672:5672 -p 15672:15672 --restart=always rabbitmq:3-management
   * docker run -d --hostname my-rabbit --name some-rabbit -p 8080:15672 rabbitmq:3-management
 
 ## Using RabbitMQ from PERL
 
-* https://github.com/cooldaemon/AnyEvent-RabbitMQ
+
 * http://search.cpan.org/~markellis/Net-AMQP-RabbitMQ-2.30000/RabbitMQ.pm
 * https://github.com/rabbitmq/rabbitmq-tutorials/tree/master/perl
-
+* https://github.com/cooldaemon/AnyEvent-RabbitMQ
 
 ### Semi official exampls
 * Examples: https://github.com/oylenshpeegul/RabbitMQ-Tutorial-Perl
