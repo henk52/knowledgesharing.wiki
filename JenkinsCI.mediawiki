@@ -173,6 +173,9 @@ Host key verification failed.
 fatal: Could not read from remote repository.
 ```
 
+See also: https://linuxacademy.com/community/posts/show/topic/16008-jenkins-adding-a-slave
+You can set the node for manual verification and then switch to automatic afterwards...
+
 = Guidelines =
 
 * Put in breakers so that if e.g. build statistics can't be created, then it should not break the pipeline.
