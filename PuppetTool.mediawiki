@@ -654,6 +654,11 @@ exec { 'vagrant_rsa':
 
 == puppet modules ==
 
+==== Error: Evaluation Error: Unknown function: 'is_ip_address' ====
+
+```
+Error: Evaluation Error: Unknown function: 'is_ip_address'. at /etc/puppet/modules/network/manifests/if/static.pp:73:8 on node localhost
+```
 
 ==== Error: Puppet::Parser::AST::Resource failed with error ArgumentError: Could not find declared class  ====
 
