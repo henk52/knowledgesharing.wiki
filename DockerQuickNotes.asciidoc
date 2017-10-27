@@ -130,3 +130,13 @@ https://opensource.com/life/16/9/8-best-practices-building-containerized-applica
 
 Error response from daemon: Cannot start container d81646156ff60a44599a7fdb750821e51bddeb9b4ae0a53ce145092828ee1f4e: [8] System error: exec format error
 
+
+#### Error user can't run docker without sudo
+See: 
+* https://docs.docker.com/engine/installation/linux/linux-postinstall/
+* https://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo
+
+
+sudo groupadd docker
+[root@zcdockerreg ~]# sudo usermod -aG docker jenkins
+[root@zcdockerreg ~]# systemctl restart docker
