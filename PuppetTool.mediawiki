@@ -655,7 +655,8 @@ exec { 'vagrant_rsa':
 == puppet modules ==
 
 ==== Error: Evaluation Error: Unknown function: 'is_ip_address' ====
-
+Install stdlibs and
+ln -s /usr/share/puppet/modules/stdlib/lib/puppet /var/lib/puppet/lib
 ```
 Error: Evaluation Error: Unknown function: 'is_ip_address'. at /etc/puppet/modules/network/manifests/if/static.pp:73:8 on node localhost
 ```
