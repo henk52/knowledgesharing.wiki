@@ -90,6 +90,18 @@ WatchList
 1. sudo docker push localhost:5000/hello-world
 1. sudo docker pull localhost:5000/hello-world
 
+## Image manipulation
+
+#### Copy an Image from one machine to another machine
+
+1.  sudo docker pull registry
+1.  sudo docker images | grep registry
+1.  sudo docker save --output registry.dkr 2ba7189700c8
+1.  scp registry.dkr SomeUser@SomeHost:/tmp
+1. login to the destination machine
+1.  docker load --input /tmp/registry.dkr
+1. docker images
+1. docker run 2ba7189700c8
 
 ## Container best practices
 
