@@ -5,7 +5,8 @@
 
 ## Vocabulary
 * Data: Predictor or set of predictors used to make a prediction.
-* Factor analysis: a regression method to discover root causes or hidden factors that are present in the data set but not observable
+* Factor analysis: a regression method to discover root causes or hidden factors that are present in the data set but not observable.
+** Factor analysis is a method you used to regress on features in order to discover factors that you can use as variables to represent the original data set
 * Feature: variable, column, attribute, or field.
 * Instances: row, data point, value, or case.
 * PCA: Principle Component Analysis
