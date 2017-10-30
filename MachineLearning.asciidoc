@@ -1,0 +1,7 @@
+
+:TOC:
+
+# Introduction
+
+## Vocabulary
+* Feature: variable, column, attribute, or field
