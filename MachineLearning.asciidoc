@@ -10,14 +10,26 @@
 * Feature: variable, column, attribute, or field.
 * Instances: row, data point, value, or case.
 * PCA: Principle Component Analysis
+* Singular Value Decomposition: a linear algebra method that you use to decompose a matrix into three resultant matrices.
 * supervised methods: make predictions from labeled data, 
+* SVD: Singular Value Decomposition.
 * Target: predictant or dependent variable
 * unsupervised methods: make predictions from unlabeled data.
 
 
 ## Overview
 
-# workbook
+# cookbook
 
 * Put up to 2/3 of the data set into learning
 * Use the last 1/3 for testing.
+
+
+### Using Anaconda
+
+* https://hub.docker.com/r/continuumio/anaconda/
+** 
+
+### Factor analysis
+
+* The factor analysis model assumes that you're features are metric, that they are either continuous or ordinal, that you have a correlation coefficient R greater than 0.3, that you have more than 100 observations, and more than five observations per feature. It also assumes that you're sample is homogenous.
