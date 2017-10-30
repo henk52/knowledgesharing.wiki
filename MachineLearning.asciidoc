@@ -4,4 +4,5 @@
 # Introduction
 
 ## Vocabulary
-* Feature: variable, column, attribute, or field
+* Feature: variable, column, attribute, or field.
+* Instances: row, data point, value, or case.
