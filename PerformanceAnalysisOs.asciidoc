@@ -42,7 +42,8 @@
 ** sched:sched_switch
 * syscalls:sys_enter_sched_*
 
-perf stat -e sched:* --pid 29077
+perf stat -e sched:* --pid 29077 -I 1000
+* -I 1000: print every 1 second.
 
 
 # Performance engineering
