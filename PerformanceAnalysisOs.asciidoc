@@ -3,8 +3,11 @@
 # Introduction
 
 ## References
-   * [[http://app.engage.redhat.com/e/er?s=1795&lid=13798&elq=6a9dc8ad1ac44901b14e1cce87106cbc][Webinar for DTS 2.0]] 
-   * http://bit.ly/RHELDevOnYouTube
+* [[http://app.engage.redhat.com/e/er?s=1795&lid=13798&elq=6a9dc8ad1ac44901b14e1cce87106cbc][Webinar for DTS 2.0]] 
+* http://bit.ly/RHELDevOnYouTube
+
+* CPU
+** http://brendangregg.com/blog/2015-07-08/choosing-a-linux-tracer.html
 
 
 # Tools of interest
