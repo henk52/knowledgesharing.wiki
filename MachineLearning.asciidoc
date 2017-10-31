@@ -10,6 +10,9 @@
 ** Factor analysis is a method you used to regress on features in order to discover factors that you can use as variables to represent the original data set
 * Feature: variable, column, attribute, or field.
 * Instances: row, data point, value, or case.
+* K-means:
+** K-means Precision: a measure of the models relevancy. (Higher is better)
+** K-means recall: a measure of the models completeness. (Higher is better)
 * Outliers: You want less then 5% of your data-set marked as outliers.
 ** Point outliers: observations anomalous with respect to the majority observations in a feature.
 ** Contextual outliers: observations concidered anomalous given a specific context.
