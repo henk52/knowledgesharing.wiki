@@ -32,6 +32,19 @@
 ** rpm -ivh perf-*
 *qperf?
 
+
+### perf
+
+* irq:
+* irq_vectors
+* sched: 
+** sched:sched_stat_blocked
+** sched:sched_switch
+* syscalls:sys_enter_sched_*
+
+perf stat -e sched:* --pid 29077
+
+
 # Performance engineering
 
 * Linpack MPI
