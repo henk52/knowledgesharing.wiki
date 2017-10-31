@@ -10,7 +10,7 @@
 ** Factor analysis is a method you used to regress on features in order to discover factors that you can use as variables to represent the original data set
 * Feature: variable, column, attribute, or field.
 * Instances: row, data point, value, or case.
-* Outliers
+* Outliers: You want less then 5% of your data-set marked as outliers.
 ** Point outliers: observations anomalous with respect to the majority observations in a feature.
 ** Contextual outliers: observations concidered anomalous given a specific context.
 ** Collective outliers: A collection of observation anomalous but appear close to one another because they all have similar anomalous value
