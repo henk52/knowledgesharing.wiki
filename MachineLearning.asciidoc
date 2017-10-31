@@ -9,6 +9,10 @@
 ** Factor analysis is a method you used to regress on features in order to discover factors that you can use as variables to represent the original data set
 * Feature: variable, column, attribute, or field.
 * Instances: row, data point, value, or case.
+* Outliers
+** Point outliers: observations anomalous with respect to the majority observations in a feature.
+** Contextual outliers: observations concidered anomalous given a specific context.
+** Collective outliers: A collection of observation anomalous but appear close to one another because they all have similar anomalous value
 * PCA: Principle Component Analysis
 * Singular Value Decomposition: a linear algebra method that you use to decompose a matrix into three resultant matrices.
 * supervised methods: make predictions from labeled data, 
