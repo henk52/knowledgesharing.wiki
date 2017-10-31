@@ -85,3 +85,7 @@ Available profiles:
 Current active profile: latency-performance
 # tuned-adm profile default (to disable)
 ```
+
+## CPU Performance analysis
+
+* http://www.brendangregg.com/offcpuanalysis.html
