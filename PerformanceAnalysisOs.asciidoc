@@ -26,6 +26,12 @@
 * KernelShark
 ** http://lwn.net/Articles/425583/
 
+## Kernel performance
+
+* perf
+** rpm -ivh perf-*
+*qperf?
+
 # Performance engineering
 
 * Linpack MPI
