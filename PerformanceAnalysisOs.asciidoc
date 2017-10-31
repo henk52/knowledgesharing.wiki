@@ -1,0 +1,87 @@
+:TOC:
+
+# Introduction
+
+## References
+   * [[http://app.engage.redhat.com/e/er?s=1795&lid=13798&elq=6a9dc8ad1ac44901b14e1cce87106cbc][Webinar for DTS 2.0]] 
+   * http://bit.ly/RHELDevOnYouTube
+
+
+# Tools of interest
+
+* Dyninst - API that aids the development of performance measurement tools, debuggers and simulators by permitting the insertion of code into a running program.
+* strace - trace system calls of a running application.
+* memstomp - provide tools to help identify code with undefined behavior at a lower runtime cost than other tools such as Valgrind.
+* SystemTap
+* OProfile
+* Valgrind
+* elfutils
+* DWZ
+* numastat
+* netsniff-ng
+** ifpps
+* KernelShark
+** http://lwn.net/Articles/425583/
+
+# Performance engineering
+
+* Linpack MPI
+* SPECcpu
+* AIM 7
+* OLTP
+* DSS
+* SPECsfs NFS
+* Postmark
+* SAP - SLCS, SD
+* STAC = FSI 
+
+## Benchmarks - code path coverage
+Source: https://access.redhat.com/site/sites/default/files/attachments/rh_perf_jan2014_shak.pdf
+
+* CPU
+** linpack
+** lmbench
+** Stream ?
+** Java - SPECjbb
+* Disk IO
+** Iozone
+** aiostress - scsi
+** FC
+* filesystem
+** postmark
+* network
+** netperf
+* Advanced performance tools
+* Tuna/tuned/perf
+
+* Performance Co-Pilot Support
+** pmatop awesome, 
+** pmcollectl
+* SPECvirt2010/2012
+* SPECvirt_sc2013
+* TPC-VMS
+
+
+ 
+## Hardware
+* hwloc
+* lstopo
+
+
+### Example
+
+#### RHEL "tuned" package
+```
+# yum install tune*
+# tuned-adm profile latency-performance
+# tuned-adm list
+Available profiles:
+- latency-performance
+- default
+- enterprise-storage
+- virtual-guest
+- throughput-performance
+- virtual-host
+Current active profile: latency-performance
+# tuned-adm profile default (to disable)
+```
