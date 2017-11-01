@@ -42,6 +42,7 @@
 ** Ward
 ** Complete
 ** Average
+Basically, with hierarchical clustering, you just try every combination of parameter settings that are possible, and the model that returns the most accurate results is the one you want to go with.
 
 # cookbook
 
