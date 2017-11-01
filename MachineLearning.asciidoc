@@ -33,6 +33,16 @@
 
 ## Overview
 
+### Hierarchical Clustering 
+* Distance metrics can be set as either
+** Euclidean
+** Manhattan
+** Cosine
+* linkage parameters are:
+** Ward
+** Complete
+** Average
+
 # cookbook
 
 * Put up to 2/3 of the data set into learning
