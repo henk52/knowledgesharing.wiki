@@ -52,6 +52,17 @@
 * perf buildid-list -i perf.data
 ** Binary identification with build-id
 
+#### A description of the perf events
+
+* ./tools/perf/util/parse-events.l:context-switches|cs                            { return sym(yyscanner, PERF_TYPE_SOFTWARE, PERF_COUNT_SW_CONTEXT_SWITCHES); }
+* ./tools/perf/util/parse-events.c:               .symbol = "context-switches",
+* ./Documentation/static-keys.txt
+* ./include/linux/perf_event.h
+* ./tools/perf/design.txt:        PERF_COUNT_SW_CONTEXT_SWITCHES  = 3,
+* ./tools/include/uapi/linux/perf_event.h:        PERF_COUNT_SW_CONTEXT_SWITCHES          = 3,
+* ./tools/perf/tests/attr/test-stat-default
+* ./tools/perf/tests/attr/test-stat-detailed-1
+
 
 # Performance engineering
 
