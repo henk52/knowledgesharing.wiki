@@ -35,6 +35,8 @@
 
 ### perf
 
+* The design of the perf_event kernel interface uses one file descriptor per event per-thread or per-cpu.
+
 * irq:
 * irq_vectors
 * sched: 
@@ -42,9 +44,9 @@
 ** sched:sched_switch
 * syscalls:sys_enter_sched_*
 
-perf stat -e sched:* --pid 29077 -I 1000 -x,
-* -I 1000: print every 1 second.
-* -x, : produce comma separated list.
+*perf stat -e sched:* --pid 29077 -I 1000 -x,
+** -I 1000: print every 1 second.
+** -x, : produce comma separated list.
 
 
 # Performance engineering
