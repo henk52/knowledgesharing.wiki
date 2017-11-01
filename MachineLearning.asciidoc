@@ -6,9 +6,15 @@
 ## Vocabulary
 * DBSCAN: 
 * Data: Predictor or set of predictors used to make a prediction.
+* Dendrogram:
 * Factor analysis: a regression method to discover root causes or hidden factors that are present in the data set but not observable.
 ** Factor analysis is a method you used to regress on features in order to discover factors that you can use as variables to represent the original data set
 * Feature: variable, column, attribute, or field.
+* hierarchical clustering:  an unsupervised machine learning method that you can use to predict subgroups based on the difference between data points and their nearest neighbors.
+** hospital resource management
+** business process management
+** customer segmentation analysis
+** social network analysis.
 * Instances: row, data point, value, or case.
 * K-means:
 ** K-means Precision: a measure of the models relevancy. (Higher is better)
