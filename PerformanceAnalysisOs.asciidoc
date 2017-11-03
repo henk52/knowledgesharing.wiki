@@ -137,3 +137,27 @@ Current active profile: latency-performance
 ## CPU Performance analysis
 
 * http://www.brendangregg.com/offcpuanalysis.html
+
+
+#### failed to write feature 2
+See:
+
+* https://stackoverflow.com/questions/21756067/profiling-sleep-times-with-perf
+
+```
+ perf inject -v -s -i ~/perf.data.raw -o ~/perf.data
+registering plugin: /usr/lib64/traceevent/plugins/plugin_xen.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_scsi.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_cfg80211.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_function.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_hrtimer.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_kvm.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_sched_switch.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_mac80211.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_jbd2.so
+registering plugin: /usr/lib64/traceevent/plugins/plugin_kmem.so
+overriding event (310) sched:sched_switch with new print handler
+build id event received for [kernel.kallsyms]: 1d6b07240aeb5cf1ab9a5a82cf2fc0d6abba6d19
+failed to write feature 2
+```
+
