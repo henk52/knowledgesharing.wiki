@@ -139,10 +139,17 @@ Current active profile: latency-performance
 * http://www.brendangregg.com/offcpuanalysis.html
 
 
+#### Error: The /root/perf.data file has no samples!
+
+
+
 #### failed to write feature 2
 See:
 
 * https://stackoverflow.com/questions/21756067/profiling-sleep-times-with-perf
+
+Describes the code added that provides the error message: 'failed to write feature'
+* https://lwn.net/Articles/460520/
 
 ```
  perf inject -v -s -i ~/perf.data.raw -o ~/perf.data
