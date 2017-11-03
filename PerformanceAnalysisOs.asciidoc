@@ -63,6 +63,13 @@
 * ./tools/perf/tests/attr/test-stat-default
 * ./tools/perf/tests/attr/test-stat-detailed-1
 
+### using perf to see the off CPU reasons
+From: https://perf.wiki.kernel.org/index.php/Tutorial
+
+1. perf record -e sched:sched_stat_sleep -e sched:sched_switch  -e sched:sched_process_exit -g -o ~/perf.data.raw sleep 20
+1. perf inject -v -s -i ~/perf.data.raw -o ~/perf.data
+1. perf report --stdio --show-total-period -i ~/perf.data
+
 
 # Performance engineering
 
