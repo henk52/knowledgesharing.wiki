@@ -140,6 +140,11 @@ Current active profile: latency-performance
 
 
 #### Error: The /root/perf.data file has no samples!
+See: https://stackoverflow.com/questions/21756067/profiling-sleep-times-with-perf
+
+ perf report -I --stdio -i ~/perf.data
+Error:
+The /root/perf.data file has no samples!
 
 
 
