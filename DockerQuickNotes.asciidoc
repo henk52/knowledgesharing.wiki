@@ -111,6 +111,14 @@ WatchList
 
 ## Container best practices
 
+## Generate an image
+
+1. mkdir rhel7bld
+1. vi Dockerfile
+1.* FROM rhel7_base:latest
+1.* CMD cat /etc/redhat-release
+
+
 ### 8 best practices for building containerized applications
 https://opensource.com/life/16/9/8-best-practices-building-containerized-applications?sc_cid=701600000012BzhAAE&imm_mid=0f0e69&cmp=em-webops-na-na-newsltr_20170414
 
