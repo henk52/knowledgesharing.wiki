@@ -52,6 +52,15 @@
 * perf buildid-list -i perf.data
 ** Binary identification with build-id
 
+#### Enabling schedstats in Red Hat
+
+Add ' schedstats=enable' to the kernel boot parameter list in grub.cfg
+
+linux/Documentation/admin-guide/kernel-parameters.txt
+
+
+Documented in: 
+
 #### A description of the perf events
 
 * ./tools/perf/util/parse-events.l:context-switches|cs                            { return sym(yyscanner, PERF_TYPE_SOFTWARE, PERF_COUNT_SW_CONTEXT_SWITCHES); }
