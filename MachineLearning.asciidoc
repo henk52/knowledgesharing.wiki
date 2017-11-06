@@ -23,6 +23,11 @@
 ** Point outliers: observations anomalous with respect to the majority observations in a feature.
 ** Contextual outliers: observations concidered anomalous given a specific context.
 ** Collective outliers: A collection of observation anomalous but appear close to one another because they all have similar anomalous value
+* Network analysis
+** Nodes: vertices around which the graph is formed 
+** Edges: the lines that connect them. 
+** Directed graphs: a graph where there is a direction assigned to each edge that connects the nodes.
+** Directed edge: an edge feature that has been a assigned direction between those nodes.
 * PCA: Principle Component Analysis
 * Singular Value Decomposition: a linear algebra method that you use to decompose a matrix into three resultant matrices.
 * supervised methods: make predictions from labeled data, 
