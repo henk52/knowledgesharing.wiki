@@ -148,6 +148,27 @@ Current active profile: latency-performance
 * http://www.brendangregg.com/offcpuanalysis.html
 
 
+#### sysctl: cannot stat /proc/sys/kernel/sched_schedstats: No such file or directory
+sysctl kernel.sched_schedstats=1
+```
+sysctl: cannot stat /proc/sys/kernel/sched_schedstats: No such file or directory
+```
+
+```
+rpm -qa| grep debug
+kernel-debug-3.10.0-327.22.2.el7.x86_64
+
+# rpm -ql kernel-debug-3.10.0-327.22.2.el7.x86_64 | grep config
+/boot/config-3.10.0-327.22.2.el7.x86_64.debug
+
+grep SCHEDSTATS /boot/config-3.10.0-327.22.2.el7.x86_64.debug
+CONFIG_SCHEDSTATS=y
+
+ cat /proc/cmdline
+BOOT_IMAGE=/vmlinuz-3.10.0-327.22.2.el7.x86_64.debug ... schedstats=enable
+```
+
+
 #### Error: The /root/perf.data file has no samples!
 See: https://stackoverflow.com/questions/21756067/profiling-sleep-times-with-perf
 
