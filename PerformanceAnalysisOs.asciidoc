@@ -54,7 +54,7 @@
 
 #### Enabling schedstats in Red Hat
 
-Add ' schedstats=enable' to the kernel boot parameter list in grub.cfg
+Add 'schedstats=enable' to the kernel boot parameter list in grub.cfg
 
 linux/Documentation/admin-guide/kernel-parameters.txt
 
@@ -153,6 +153,7 @@ See: https://stackoverflow.com/questions/21756067/profiling-sleep-times-with-per
 
  sysctl kernel.sched_schedstats=1
 
+For RedHat add 'schedstats=enable' to the kernel boot parameter list in grub.cfg
 
  perf report -I --stdio -i ~/perf.data
 Error:
