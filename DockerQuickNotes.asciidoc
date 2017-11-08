@@ -72,6 +72,9 @@
 1. Download docker for windows: https://store.docker.com/editions/community/docker-ce-desktop-windows
 1. https://blog.jayway.com/2017/04/19/running-docker-on-bash-on-windows/
 
+
+* https://docs.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines
+
 ## Installing the docker registry
 
 
