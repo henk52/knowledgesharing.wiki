@@ -75,6 +75,9 @@
 
 * https://docs.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines
 
+* Unable to translate current working directory. Using C:\WINDOWS\system32
+** https://github.com/geerlingguy/drupal-vm/issues/1012
+
 ## Installing the docker registry
 
 
