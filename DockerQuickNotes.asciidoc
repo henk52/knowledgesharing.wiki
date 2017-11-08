@@ -65,7 +65,11 @@
 * https://www.liquidweb.com/kb/how-to-install-docker-on-fedora-23/
 * http://www.techrepublic.com/article/how-to-install-docker-on-fedora-25/
 
+### Installing docker on windows
 
+1. Enable hyper-v
+1. Download docker for windows: https://store.docker.com/editions/community/docker-ce-desktop-windows
+1. 
 ## Installing the docker registry
 
 
