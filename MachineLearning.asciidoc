@@ -19,6 +19,12 @@
 * K-means:
 ** K-means Precision: a measure of the models relevancy. (Higher is better)
 ** K-means recall: a measure of the models completeness. (Higher is better)
+* Linear regression: all variables are continuous numeric variables and not categorical ones, that your data is free of missing values and outliers. That there's a linear relationship between predictors and predictant, that all predictors are independent of one another, and that your residuals are normally distributed. 
+** all variables are continuous numeric variables and not categorical ones,
+** your data is free of missing values and outliers.
+** That there's a linear relationship between predictors and predictant, 
+** that all predictors are independent of one another, 
+** that your residuals are normally distributed. 
 * Outliers: You want less then 5% of your data-set marked as outliers.
 ** Point outliers: observations anomalous with respect to the majority observations in a feature.
 ** Contextual outliers: observations concidered anomalous given a specific context.
