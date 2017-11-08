@@ -68,8 +68,10 @@
 ### Installing docker on windows
 
 1. Enable hyper-v
+1.* Turn windows featrues on or off
 1. Download docker for windows: https://store.docker.com/editions/community/docker-ce-desktop-windows
-1. 
+1. https://blog.jayway.com/2017/04/19/running-docker-on-bash-on-windows/
+
 ## Installing the docker registry
 
 
