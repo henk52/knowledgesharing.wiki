@@ -98,6 +98,9 @@ WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
 * https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
 
+### Create RHEL base image
+* http://cloudgeekz.com/625/howto-create-a-docker-image-for-rhel.html
+
 ### using a local docker registry
 
 1. sudo docker run -d -p 5000:5000 --restart=always --name registry registry:2
