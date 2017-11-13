@@ -25,6 +25,7 @@
 ** That there's a linear relationship between predictors and predictant, 
 ** that all predictors are independent of one another, 
 ** that your residuals are normally distributed. 
+* Logistic regression: is a simple machine learning method that you can use to predict an observation's category based on the relationship between the target feature and independent categorical predictive features in the data set.
 * Outliers: You want less then 5% of your data-set marked as outliers.
 ** Point outliers: observations anomalous with respect to the majority observations in a feature.
 ** Contextual outliers: observations concidered anomalous given a specific context.
