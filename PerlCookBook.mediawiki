@@ -15,6 +15,13 @@
 
 ==== findbin ====
 
+```
+use FindBin;
+push( @INC, "$FindBin::RealBin", "$FindBin::RealBin/Linux" );    ## Path to local modules
+
+system("$FindBin::RealBin/support_script.pl");
+```
+
 ==== create temporary file, that will be deleted when the script ends ====
 
 ==== Get short cli parameters ====
