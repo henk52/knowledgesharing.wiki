@@ -217,4 +217,8 @@ failed to write feature 2
 * -B paging
 * -b storage
 * -I ALL | XALL  interupt
-* -n DEV -n EDEV
+* -n DEV network stats
+* -n EDEV network errors
+* -P ALL
+* -u ALL more cpu info that -P ?
+* -w switches per seconds
