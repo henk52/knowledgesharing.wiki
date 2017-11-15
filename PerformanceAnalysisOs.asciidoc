@@ -143,6 +143,8 @@ Current active profile: latency-performance
 # tuned-adm profile default (to disable)
 ```
 
+
+
 ## CPU Performance analysis
 
 * http://www.brendangregg.com/offcpuanalysis.html
@@ -207,3 +209,12 @@ build id event received for [kernel.kallsyms]: 1d6b07240aeb5cf1ab9a5a82cf2fc0d6a
 failed to write feature 2
 ```
 
+# tools
+
+## sar
+
+* -q queue length
+* -B paging
+* -b storage
+* -I ALL | XALL  interupt
+* -n DEV -n EDEV
