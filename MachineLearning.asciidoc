@@ -39,6 +39,10 @@
 ** Undirected edge: an edge that flows both ways between nodes.
 ** Graph size: the number of edges in a graph.
 ** Graph order: the number of vertices in a graph, and the term degree refers to the number of edges connected to a vertex. It's a measure of connectedness.
+* Naive Baysian
+**  Multinomial: is good for when your features are categorical or continuous and describe discrete frequency counts.
+** Bernoulli: is good for making predictions from binary features.
+** Gaussian: approach is good for making predictions from normally distributed features.
 * PCA: Principle Component Analysis
 * Singular Value Decomposition: a linear algebra method that you use to decompose a matrix into three resultant matrices.
 * supervised methods: make predictions from labeled data, 
