@@ -222,3 +222,5 @@ failed to write feature 2
 * -P ALL
 * -u ALL more cpu info that -P ?
 * -w switches per seconds
+
+%steal: http://blog.scoutapp.com/articles/2013/07/25/understanding-cpu-steal-time-when-should-you-be-worried
