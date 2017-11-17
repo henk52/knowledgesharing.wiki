@@ -515,7 +515,9 @@ sub GetAndDeployModuleTgz {
 = Trouble shooting =
 
 ==== Error: Evaluation Error: Error while evaluating a Resource Statement, Invalid resource type file_line at ====
-You need to install the puppetlabs-stdlib module.
+* https://serverfault.com/questions/675616/puppet-how-to-fix-invalid-resource-type-file-line
+
+# dnf install puppetlabs-stdlib
 
 ```
 Error: Evaluation Error: Error while evaluating a Resource Statement, Invalid resource type file_line at /root/install_ntp.pp:10:1 on node localhost
