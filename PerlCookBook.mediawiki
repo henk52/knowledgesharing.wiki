@@ -168,3 +168,13 @@ You can provide the options as either an array of scalar or an array of hashes.
 
 == Test::Exception ==
 * http://search.cpan.org/~exodist/Test-Exception-0.43/lib/Test/Exception.pm
+
+
+= Troubleshooting =
+
+==== Invalid resource type file_line ====
+* https://serverfault.com/questions/675616/puppet-how-to-fix-invalid-resource-type-file-line
+
+```
+Error: Evaluation Error: Error while evaluating a Resource Statement, Invalid resource type file_line at /etc/puppet/modules/logstash/elk.pp:34:1 on node localhost
+```
