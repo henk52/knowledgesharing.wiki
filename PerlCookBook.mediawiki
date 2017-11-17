@@ -12,7 +12,22 @@
 * http://perldoc.perl.org/File/Temp.html - temporary files
 * http://stackoverflow.com/questions/9444915/how-to-check-if-a-hash-is-empty-in-perl - empty hash
 
+= Cookbook =
 
+== perl stuff ==
+
+==== Pattern Extraction ====
+See: https://stackoverflow.com/questions/1661217/how-can-i-extract-the-matches-from-the-perl-match-operator-into-variables
+```
+my $nEpoch = 0;
+
+if ( $szTimeStampLine =~ m/.*?UTC seconds: (\d+)/ ) {
+   $nEpoch = $1;
+}
+```
+
+
+== Modules ==
 ==== findbin ====
 
 ```
