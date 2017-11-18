@@ -159,6 +159,17 @@ output {
 * https://discuss.elastic.co/t/how-to-save-dashboard-as-json-file/24561
 * https://www.elastic.co/guide/en/beats/libbeat/current/load-kibana-dashboards.html
 
+= Other log handling tools =
+
+* logstash: http://www.logwatch.org
+* petit: http://crunchtools.com/software/petit/
+* loggly: https://en.wikipedia.org/wiki/Loggly
+* logwatch
+* logtools
+* graylog2 : 
+* swatch : http://swatch.sourceforge.net/
+* splunk
+* http://blog.takipi.com/the-7-log-management-tools-you-need-to-know/
 
 = Trouble shooting =
 
