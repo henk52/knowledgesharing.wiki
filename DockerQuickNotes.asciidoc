@@ -46,6 +46,7 @@
 *** -p public:container  (you can have multiple of these
 *** --restart=always (Start at boot time)
 *** --hostname=
+*** -i, --interactive                    Keep STDIN open even if not attached
 *** --cap-add=[]
 *** --cpuset-cpus=
 *** --device=[]
@@ -54,6 +55,7 @@
 *** --memory-swap=
 *** --memory-swappiness=
 *** --name=
+*** -t, --tty                            Allocate a pseudo-TTY
 *** --volume=[]
 *** --workdir=
 
