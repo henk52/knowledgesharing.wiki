@@ -139,6 +139,12 @@ https://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo
 
 ## Generate an image
 
+Dockerfile entries:
+
+* FROM - must be the first entry
+* CMD - The main purpose of a CMD is to provide defaults for an executing container.
+* RUN - 
+
 1. mkdir rhel7bld
 1. vi Dockerfile
 1.* FROM rhel7_base:latest
