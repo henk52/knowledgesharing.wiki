@@ -57,6 +57,9 @@
 *** --volume=[]
 *** --workdir=
 
+* sudo docker run -i -t fedora:25 /bin/bash
+** Start an interactive session
+
 # Docker cookbook
 
 ## Installing the Docker host
