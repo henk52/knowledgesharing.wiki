@@ -85,7 +85,6 @@
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/#create-a-full-image-using-tar
 
-
 ### Create a Raspberry Pi Base image
 
 . sudo apt-get install debootstrap
@@ -95,6 +94,7 @@
 . sudo docker run stretch cat /etc/os-release
 
 WatchList
+
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
 * https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
 
@@ -125,6 +125,12 @@ WatchList
 1.  docker run -d --restart=always -p 5000:5000 2ba7189700c8 --name=registry
 
 ## Container best practices
+
+#### Allow a user to execute docker commands without sudo
+
+https://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo
+
+ 
 
 ## Generate an image
 
