@@ -180,3 +180,8 @@ See:
 sudo groupadd docker
 [root@zcdockerreg ~]# sudo usermod -aG docker jenkins
 [root@zcdockerreg ~]# systemctl restart docker
+
+
+#### lstat filebeat-6.0.0-x86_64.rpm: no such file or directory
+Do check the .dockerignore file too.
+* https://stackoverflow.com/questions/32997269/copying-a-file-in-a-dockerfile-no-such-file-or-directory
