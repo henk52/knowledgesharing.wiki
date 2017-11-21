@@ -1,0 +1,4 @@
+
+* https://docs.chef.io/chef_solo.html
+* www.opinionatedprogrammer.com/2011/06/chef-solo-tutorial-managing-a-single-server-with-chef/
+* http://gettingstartedwithchef.com/first-steps-with-chef.html
