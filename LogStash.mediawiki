@@ -136,6 +136,14 @@ output {
   stdout { codec => rubydebug }
 }
 ```
+### Logstash configuration
+
+#### Get timestamp from date 'Sep 14, 2017 00:00:46 -0500'
+
+ # https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html
+    date {
+      match => [ "DateTime", "MMM d, yyyy HH:mm:ss Z" ]
+    }
 
 
 = elasticsearch =
