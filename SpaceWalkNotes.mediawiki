@@ -1,4 +1,17 @@
 
+# Satellite
+
+* https://www.youtube.com/watch?v=jTt_yZaaYN0
+
+Tools in Satellite
+* foreman
+* katello
+* pulp
+* puppet
+* candlepin
+
+
+# SpaceWalk
 * https://fedorahosted.org/spacewalk
 * https://fedorahosted.org/spacewalk/wiki/HowToInstall
 * http://spacewalk.redhat.com/documentation.html
