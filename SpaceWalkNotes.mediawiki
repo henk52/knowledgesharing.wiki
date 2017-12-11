@@ -8,7 +8,7 @@ Tools in Satellite
 * katello: https://github.com/Katello/katello
 * pulp
 * puppet
-* candlepin
+* candlepin: http://www.candlepinproject.org/
 
 
 # SpaceWalk
