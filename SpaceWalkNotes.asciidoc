@@ -5,6 +5,13 @@
 * https://www.youtube.com/watch?v=SwMSSNuL8Fo - Foreman/Katello/Satellite Server
 
 
+* https://www.redhat.com/en/services/training/rh403-red-hat-satellite-6-administration
+* https://access.redhat.com/documentation/en-us/red_hat_satellite/6.0/html/installation_guide/sect-red_hat_satellite-installation_guide-installing_a_rednbsphat_satellite_capsule_server
+* https://www.redhat.com/en/technologies/management/satellite/faq
+* https://www.redhat.com/en/technologies/management/satellite
+* https://www.redhat.com/en/services/training/all-courses-exams
+* https://www.redhat.com/en/services/training/learning-subscription
+
 Tools in Satellite
 
 * foreman: https://theforeman.org/
