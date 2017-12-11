@@ -4,6 +4,7 @@
 * https://www.youtube.com/watch?v=jTt_yZaaYN0
 
 Tools in Satellite
+
 * foreman
 * katello: https://github.com/Katello/katello
 * pulp
