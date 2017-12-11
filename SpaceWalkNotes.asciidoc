@@ -5,7 +5,7 @@
 
 Tools in Satellite
 
-* foreman
+* foreman: https://theforeman.org/
 * katello: https://github.com/Katello/katello
 * pulp: https://pulpproject.org/
 * puppet
