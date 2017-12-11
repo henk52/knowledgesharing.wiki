@@ -3,7 +3,7 @@
 
 * https://access.redhat.com/products/red-hat-insights
 * https://www.youtube.com/watch?v=XwD2eEreCoQ - Reduce operational risk with analytics from Red Hat Access Insights - 2015 Red Hat Summit
-
+* https://www.youtube.com/watch?v=t1tlntxyJyc - Proactively manage your infrastructure with Red Hat® Insights
 
 # Satellite
 
