@@ -2,6 +2,8 @@
 # Satellite
 
 * https://www.youtube.com/watch?v=jTt_yZaaYN0
+* https://www.youtube.com/watch?v=SwMSSNuL8Fo - Foreman/Katello/Satellite Server
+
 
 Tools in Satellite
 
