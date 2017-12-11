@@ -10,6 +10,9 @@ Tools in Satellite
 * puppet
 * candlepin: http://www.candlepinproject.org/
 
+## foreman
+* https://www.youtube.com/watch?v=2dwyzPpFJYQ
+
 ## Katello
 
 * https://www.youtube.com/watch?v=ggn85eNeqSQ
