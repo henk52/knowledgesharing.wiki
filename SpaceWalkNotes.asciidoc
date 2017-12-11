@@ -1,4 +1,8 @@
 
+# Insights
+* https://access.redhat.com/products/red-hat-insights
+* https://www.youtube.com/watch?v=XwD2eEreCoQ
+
 # Satellite
 
 * https://www.youtube.com/watch?v=jTt_yZaaYN0
@@ -12,7 +16,7 @@
 * https://www.redhat.com/en/services/training/all-courses-exams
 * https://www.redhat.com/en/services/training/learning-subscription
 
-Tools in Satellite
+## Tools in Satellite
 
 * foreman: https://theforeman.org/
 * katello: https://github.com/Katello/katello
