@@ -78,6 +78,8 @@ http://perldoc.perl.org/Carp.html
 
 * https://stackoverflow.com/questions/31589948/how-to-delete-a-node-from-xml-using-xmlsimple-in-perl
 === XML::Twig ===
+* http://www.xmltwig.org/xmltwig/
+* http://search.cpan.org/~mirod/XML-Twig-3.52/Twig.pm
 
 ```
 #!/usr/bin/perl -w
