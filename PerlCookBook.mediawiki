@@ -77,6 +77,33 @@ http://perldoc.perl.org/Carp.html
 * DEPRECATED: http://search.cpan.org/~grantm/XML-Simple-2.24/lib/XML/Simple.pm
 
 * https://stackoverflow.com/questions/31589948/how-to-delete-a-node-from-xml-using-xmlsimple-in-perl
+=== XML::Twig ===
+
+```
+#!/usr/bin/perl -w
+use strict;
+use XML::Twig;
+my $twig = XML::Twig->new;
+$twig->parsefile('/tmp/v2vlibvirt1f5bf4.xml.org');
+
+my ($eth1) =  $twig->findnodes('/domain/devices/interface/source[@network]');
+$eth1->set_att(network => "default");
+
+my ($eth2) =  $twig->findnodes('/domain/devices/interface/source[@network = "Ethernet 2"]');
+$eth2->set_att(network => "j434_cont1");
+
+for my $number ( $twig->findnodes('/domain/devices/disk[@device = "floppy"]') ) {
+  $number->delete;
+}
+
+# Hopefully this is the second cdrom entry.
+for my $number ( $twig->findnodes('/domain/devices/disk/target[@dev = "hdb"]') ) {
+  $number->parent->delete;
+}
+
+$twig->set_pretty_print('indented_c');
+$twig->print;
+```
 
 == Text::Template ==
 See: http://search.cpan.org/~mjd/Text-Template-1.46/lib/Text/Template.pm
