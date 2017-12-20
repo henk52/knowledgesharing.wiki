@@ -33,6 +33,14 @@
 
 * https://www.youtube.com/watch?v=ggn85eNeqSQ
 
+# Opensource path
+
+# installing open foreman
+
+
+* sudo lxc-copy --name base_f27_x86_64 --newname foreman
+
+
 # SpaceWalk
 * https://fedorahosted.org/spacewalk
 * https://fedorahosted.org/spacewalk/wiki/HowToInstall
