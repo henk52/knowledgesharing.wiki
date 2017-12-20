@@ -386,8 +386,8 @@ It seems that VMWare only supports OVF 1.0.0 and 1.1.0 (https://www.virtualbox.o
 * https://access.redhat.com/articles/1351963
 * https://access.redhat.com/articles/1351473
 
-1 export LIBGUESTFS_BACKEND=direct
-2 virt-v2v -v -x -i ova MY.ova -o libvirt -of qcow2 -os qcowpool
+# export LIBGUESTFS_BACKEND=direct
+# virt-v2v -v -x -i ova MY.ova -o libvirt -of qcow2 -os qcowpool
 
 === Troubleshooting OVA import on other hypervisors ===
 
