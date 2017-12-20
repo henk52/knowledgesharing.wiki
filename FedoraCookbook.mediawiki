@@ -150,6 +150,27 @@ See: http://docs.slackware.com/howtos:network_services:dhcp_server_via_dnsmasq
 * sudo firewall-cmd --add-service=cockpit --permanent
 * sudo firewall-cmd --reload
 
+=== SFTP service ===
+
+==== Enable user as sftp account, for remote edit ====
+
+See: https://www.server-world.info/en/note?os=Fedora_25&p=ssh&f=5
+# groupadd sftp_users
+# usermod -G sftp_users fedora 
+# vi /etc/ssh/sshd_config
+#* It seems that after the ssh_config update the users in sftp_users can only use sftp, not ssh
+#* Also you can't put another users home dir in the ChrootDirectory you get a broken link.
+```
+#Subsystem sftp /usr/libexec/openssh/sftp-server
+Subsystem sftp internal-sftp
+# add to the end
+Match Group sftp_users
+  X11Forwarding no
+  AllowTcpForwarding no
+  ChrootDirectory /home
+  ForceCommand internal-sftp
+```
+
 
 == devices ==
 
