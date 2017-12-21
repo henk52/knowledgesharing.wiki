@@ -41,6 +41,8 @@
 . sudo lxc-copy --name base_centos7 --newname foreman
 . sudo lxc-start -n foreman 
 . sudo lxc-attach -n foreman
+. Install foreman: https://theforeman.org/manuals/1.16/index.html#2.Quickstart
+  
 
 
 Retrying:
