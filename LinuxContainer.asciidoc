@@ -80,6 +80,7 @@ Please note, once the cache has been populated, then it will not be downloaded a
 
 * lxc-copy - Copy base to a new container. E.g. lxc-copy --name f24 --newname f24_graphite
 * lxc-create - 
+  * sudo lxc-create -t centos -n base_centos7 -- --release 7
 * lxc-start - 
 * lxc-stop - 
 * lxc-execute - 
