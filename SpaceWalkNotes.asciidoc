@@ -37,8 +37,8 @@
 
 # installing open foreman
 
-
-. sudo lxc-copy --name base_f27_x86_64 --newname foreman
+. sudo lxc-create -t centos -n base_centos7 -- --release 7
+. sudo lxc-copy --name base_centos7 --newname foreman
 . sudo lxc-start -n foreman 
 . sudo lxc-attach -n foreman
 
