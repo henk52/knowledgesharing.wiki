@@ -40,6 +40,7 @@
 
 . sudo lxc-copy --name base_f27_x86_64 --newname foreman
 . sudo lxc-start -n foreman 
+. sudo lxc-attach -n foreman
 
 
 # SpaceWalk
