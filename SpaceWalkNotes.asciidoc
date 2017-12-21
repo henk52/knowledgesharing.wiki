@@ -43,6 +43,10 @@
 . sudo lxc-attach -n foreman
 
 
+Retrying:
+* sudo lxc-stop -n foreman
+* sudo lxc-destroy -n foreman
+
 # SpaceWalk
 * https://fedorahosted.org/spacewalk
 * https://fedorahosted.org/spacewalk/wiki/HowToInstall
