@@ -41,6 +41,9 @@
 . sudo lxc-copy --name base_centos7 --newname foreman
 . sudo lxc-start -n foreman 
 . sudo lxc-attach -n foreman
+. Edit /etc/bashrc
+  * PATH=${PATH}:/opt/puppetlabs/puppet/bin
+. bash
 . Install foreman: https://theforeman.org/manuals/1.16/index.html#2.Quickstart
   * foreman-installer --enable-foreman --enable-foreman-cli --enable-foreman-cli-openscap --enable-foreman-compute-libvirt --enable-foreman-compute-vmware --enable-foreman-plugin-bootdisk --enable-foreman-plugin-cockpit --enable-foreman-plugin-default-hostgroup --enable-foreman-plugin-dhcp-browser --enable-foreman-plugin-discovery --enable-foreman-plugin-docker --enable-foreman-plugin-expire-hosts --enable-foreman-plugin-hooks --enable-foreman-plugin-openscap --enable-foreman-plugin-puppetdb --enable-foreman-plugin-remote-execution --enable-foreman-plugin-tasks --enable-puppet
 
