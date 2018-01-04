@@ -35,6 +35,7 @@
 
 
  cat install_sensu.pp
+```
 # See: https://sensuapp.org/docs/latest/install-redis-on-rhel-centos
 package { 'redis': ensure => present }
 
@@ -238,3 +239,4 @@ file { '/etc/sensu/uchiwa.json':
 
 # TODO C Set-up checks: https://sensuapp.org/docs/1.0/quick-start/learn-sensu-basics.html
 # https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/8/html/red_hat_openstack_platform_operational_tools/installing_the_availability_monitoring_suite
+```
