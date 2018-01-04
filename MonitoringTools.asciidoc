@@ -49,6 +49,7 @@ See: https://sensuapp.org/docs/1.0/guides/getting-started/intro-to-checks.html
 You need to restart the server: 
 #  systemctl restart sensu-server
 #  systemctl status sensu-server
+# tail /var/log/sensu/sensu-server.log
 
 == Sensu server installation ==
  cat install_sensu.pp
