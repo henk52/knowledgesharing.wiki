@@ -40,6 +40,16 @@
 == Sensu client install ==
 The client will register with the server and run the checks related to the subscriptions in /etc/sensu/conf.d/client.json
 
+See: https://sensuapp.org/docs/1.0/platforms/sensu-on-rhel-centos.html#sensu-core
+
+
+== Sensu adding checks ==
+See: https://sensuapp.org/docs/1.0/guides/getting-started/intro-to-checks.html
+
+You need to restart the server: 
+#  systemctl restart sensu-server
+#  systemctl status sensu-server
+
 == Sensu server installation ==
  cat install_sensu.pp
 ```
