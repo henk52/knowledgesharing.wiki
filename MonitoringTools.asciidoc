@@ -1,5 +1,8 @@
 :TOC:
 
+= Introduction =
+
+== References ==
 * http://mashable.com/2015/11/17/network-server-tools/#cpfnafZ1zgqR
 ** Performance Co-Pilot
 ** Nagios: 
@@ -30,10 +33,14 @@
 ** xymon
 ** smokeping
 
-== Sensu ==
+= Sensu =
 * https://sensuapp.org/
+* https://sensuapp.org/docs/latest/installation/
 
+== Sensu client install ==
+The client will register with the server and run the checks related to the subscriptions in /etc/sensu/conf.d/client.json
 
+== Sensu server installation ==
  cat install_sensu.pp
 ```
 # See: https://sensuapp.org/docs/latest/install-redis-on-rhel-centos
