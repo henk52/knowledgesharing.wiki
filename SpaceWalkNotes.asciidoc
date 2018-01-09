@@ -103,6 +103,10 @@ Issues:
 
 * https://projects.theforeman.org/projects/foreman/wiki/VMware_ESXi
 
+#### Installing Solaris via foreman
+
+* http://projects.theforeman.org/projects/foreman/wiki/Solaris_Unattended_installation
+
 # SpaceWalk
 * https://fedorahosted.org/spacewalk
 * https://fedorahosted.org/spacewalk/wiki/HowToInstall
