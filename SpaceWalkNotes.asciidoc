@@ -93,12 +93,8 @@ Retrying:
     * Path: http://IP_ADDR/images/fedora27
     * OS Family: Red Hat
   . hosts -> Provisioning Templates
-  . Create Template
-    * Template : Name: FedoraDefault
-    * Template : Editor: set to 'text' and fill out pxe-boot script.
-    * Type : Type: PXELinux template
-    * Association : Applicable OS: Fedora 27 - local
-    * 
+  . Find 'Kickstart default PXELinux' and edit it
+    * Associate: Kickstart default PXELinux
   . hosts -> Operating Systems
   . Create Operating system
 
