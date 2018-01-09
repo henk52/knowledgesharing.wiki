@@ -76,6 +76,26 @@ Retrying:
 
 ### Installing a client machine
 
+### Installing Fedora via local media
+
+. cp Fedora-Workstation-Live-x86_64-27-1.6.iso to / of foreman
+. mkdir -p /var/ks/images
+. vi 25-localmedia.conf
+. systemctl restart httpd
+. mount -o loop /Fedora-Workstation-Live-x86_64-27-1.6.iso /mnt
+. mkdir /var/ks/images/fedora27
+. time cp -apv /mnt/* /var/ks/images/fedora27
+.  umount /mnt
+. On foreman
+  . hosts -> Installation Media
+  . Create media
+    * Name: Fedora27
+    * Path: http://IP_ADDR/images/fedora27
+    * OS Family: Red Hat
+
+#### Installing ESXi via foreman
+
+* https://projects.theforeman.org/projects/foreman/wiki/VMware_ESXi
 
 # SpaceWalk
 * https://fedorahosted.org/spacewalk
