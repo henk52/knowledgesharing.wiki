@@ -36,6 +36,9 @@
 # Opensource path
 
 # installing open foreman
+* https://theforeman.org/manuals/1.16/index.html#2.Quickstart
+* https://www.linuxtechi.com/install-and-configure-foreman-on-centos-7-x/
+* https://www.linuxtechi.com/bare-metal-provisioning-through-foreman-server/
 
 . sudo lxc-create -t centos -n base_centos7 -- --release 7
 . sudo lxc-copy --name base_centos7 --newname foreman
@@ -66,6 +69,13 @@ firewall-cmd --reload
 Retrying:
 * sudo lxc-stop -n foreman
 * sudo lxc-destroy -n foreman
+
+### OpenSCAP
+* https://theforeman.org/plugins/foreman_openscap/0.8/index.html
+  * 
+
+### Installing a client machine
+
 
 # SpaceWalk
 * https://fedorahosted.org/spacewalk
