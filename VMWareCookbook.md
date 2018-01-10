@@ -22,7 +22,8 @@ fin
 
 ## installation
 1. download: https://www.vmware.com/support/developer/ovf/
-2. TERM=DUMB sh ./VMware-ovftool-4.2.0-5965791-lin.x86_64.bundle --required --eulas-agreed --console
+2. sudo dnf install ncurses-compat-libs
+3. TERM=DUMB sh /VMware-ovftool-4.2.0-4586971-lin.x86_64.bundle --required --eulas-agreed --console
 
 ```
 Extracting VMware Installer...done.
