@@ -21,7 +21,7 @@ fin
 # vmtool
 
 ## installation
-1. download
+1. download: https://www.vmware.com/support/developer/ovf/
 2. TERM=DUMB sh /VMware-ovftool-4.2.0-4586971-lin.x86_64.bundle  --required --eulas-agreed --console
 
 Extracting VMware Installer...done.
