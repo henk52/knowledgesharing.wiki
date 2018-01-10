@@ -22,8 +22,9 @@ fin
 
 ## installation
 1. download: https://www.vmware.com/support/developer/ovf/
-2. TERM=DUMB sh /VMware-ovftool-4.2.0-4586971-lin.x86_64.bundle  --required --eulas-agreed --console
+2. TERM=DUMB sh ./VMware-ovftool-4.2.0-5965791-lin.x86_64.bundle --required --eulas-agreed --console
 
+```
 Extracting VMware Installer...done.
 Installing VMware Installer 2.1.0
 Copying files...
@@ -32,6 +33,12 @@ Installing VMware OVF Tool component for Linux 4.2.0
 Copying files...
 Configuring...
 Installation was successful.
+```
+
+* User interface initialization failed.  Exiting.  Check the log for details.
+  * sudo dnf install ncurses-compat-libs
+  * cat /tmp/vmware-root/vmware-vmis-19222.log
+  * https://communities.vmware.com/thread/548583
 
 #### Instantiating an OVF on an ESXi server
   ovftool --name=ESXI_NAME_OF_VM  --datastore=ESXI_STORAGE --net:cp1=ESXI_NETWORK_A --net:cp2=ESXI_NETWORK_B  --net:znm0=ESXI_NETWORK_C  /export/ocs/release/ZC-Astro-07.16.00.55-01/ZC-Astro-07.16.00.55-01/ZC-Astro-07.16.00.55-01.ovf vi://root:ESXI_ROOT_PASSWORD@ESXI_IP
