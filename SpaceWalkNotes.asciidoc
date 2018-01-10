@@ -102,6 +102,7 @@ Retrying:
 * /var/lib/tftpboot/boot
 
 Issues:
+
 * No PXELinux templates were found for this host, make sure you define at least one in your Fedora 27.0 settings or change PXE loader
   * Seems like the Kickstart default PXELinux has to be associated with the OS and the OS config then has to select it.
 * Files in /var/lib/tftpboot/boot are empty
