@@ -82,6 +82,9 @@ Issues:
 * missing foreman_scap_client
   * yum -y install http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
   * yum -y install https://yum.theforeman.org/releases/1.16/el7/x86_64/foreman-release.rpm
+* unable to install rubygem-foreman_scap_client
+  * You need the foreman-plugins/x86_64 repo.
+  * /etc/yum.repos.d/foreman-plugins.repo
 
 ### Installing a client machine
 
