@@ -49,6 +49,8 @@
 . bash
 . Install foreman: https://theforeman.org/manuals/1.16/index.html#2.Quickstart
   * foreman-installer --enable-foreman --enable-foreman-cli --enable-foreman-cli-openscap --enable-foreman-compute-libvirt --enable-foreman-compute-vmware --enable-foreman-plugin-bootdisk --enable-foreman-plugin-cockpit --enable-foreman-plugin-default-hostgroup --enable-foreman-plugin-dhcp-browser --enable-foreman-plugin-discovery --enable-foreman-plugin-docker --enable-foreman-plugin-expire-hosts --enable-foreman-plugin-hooks --enable-foreman-plugin-openscap --enable-foreman-plugin-puppetdb --enable-foreman-plugin-remote-execution --enable-foreman-plugin-tasks --enable-puppet
+  * foreman-installer --enable-foreman-plugin-remote-execution --enable-foreman-proxy-plugin-remote-execution-ssh
+    *  https://www.theforeman.org/plugins/foreman_remote_execution/1.3/index.html
 . open firewall: https://www.itzgeek.com/how-tos/linux/ubuntu-how-tos/install-foreman-on-centos-7-rhel-7-ubuntu-14-04-3.html
 ```
 firewall-cmd --permanent --add-port=53/tcp
@@ -87,6 +89,7 @@ Issues:
 * unable to install rubygem-foreman_scap_client
   * You need the foreman-plugins/x86_64 repo.
   * /etc/yum.repos.d/foreman-plugins.repo
+* Failed to initialize: Dynflow::ExecutionPlan::Steps::Error - Could not use any proxy. Consider configuring remote_execution_global_proxy, remote_execution_fallback_proxy or remote_execution_no_proxy in settings
 
 ### Installing a client machine
 
