@@ -73,6 +73,8 @@ Retrying:
 ### OpenSCAP
 * https://theforeman.org/plugins/foreman_openscap/0.8/index.html
   * 
+. foreman-installer --enable-foreman-plugin-openscap --enable-foreman-proxy-plugin-openscap
+. puppet module install theforeman-foreman_scap_client
 
 ### Installing a client machine
 
