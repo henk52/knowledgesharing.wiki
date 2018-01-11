@@ -90,6 +90,17 @@ Issues:
   * You need the foreman-plugins/x86_64 repo.
   * /etc/yum.repos.d/foreman-plugins.repo
 * Failed to initialize: Dynflow::ExecutionPlan::Steps::Error - Could not use any proxy. Consider configuring remote_execution_global_proxy, remote_execution_fallback_proxy or remote_execution_no_proxy in settings
+  * Use https://www.theforeman.org/plugins/foreman_remote_execution/1.3/index.html
+* WARNING: This content points out to the remote resources. Use `--fetch-remote-resources' option to download them.
+
+```
+DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/results.xml /var/lib/openscap/content/3e1654fd14a5352d65294db555710bfda5cad1a942209e2d787ea7940035616e.xml
+   2: WARNING: This content points out to the remote resources. Use `--fetch-remote-resources' option to download them.
+   3: WARNING: Skipping https://www.redhat.com/security/data/oval/com.redhat.rhsa-RHEL7.xml.bz2 file which is referenced from XCCDF content
+   4: DEBUG: running: /usr/bin/bzip2 /tmp/d20180111-12393-1nmncgw/results.xml
+   5: Uploading results to https://foreman.ea.mot-solutions.com:8443/compliance/arf/2
+   6: Exit status: 0
+```
 
 ### Installing a client machine
 
