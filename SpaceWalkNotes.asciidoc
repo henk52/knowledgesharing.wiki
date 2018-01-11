@@ -77,6 +77,12 @@ Retrying:
 . puppet module install theforeman-foreman_scap_client
 . foreman-rake foreman_openscap:bulk_upload:default
 
+Issues:
+
+* missing foreman_scap_client
+  * yum -y install http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+  * yum -y install https://yum.theforeman.org/releases/1.16/el7/x86_64/foreman-release.rpm
+
 ### Installing a client machine
 
 ### Installing Fedora via local media
