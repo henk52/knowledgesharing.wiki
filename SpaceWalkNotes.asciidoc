@@ -76,6 +76,8 @@ Retrying:
 . foreman-installer --enable-foreman-plugin-openscap --enable-foreman-proxy-plugin-openscap
 . puppet module install theforeman-foreman_scap_client
 . foreman-rake foreman_openscap:bulk_upload:default
+. foreman-installer --enable-foreman-plugin-remote-execution
+
 
 Issues:
 
