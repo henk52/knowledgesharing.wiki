@@ -92,6 +92,8 @@ Issues:
 * Failed to initialize: Dynflow::ExecutionPlan::Steps::Error - Could not use any proxy. Consider configuring remote_execution_global_proxy, remote_execution_fallback_proxy or remote_execution_no_proxy in settings
   * Use https://www.theforeman.org/plugins/foreman_remote_execution/1.3/index.html
 * WARNING: This content points out to the remote resources. Use `--fetch-remote-resources' option to download them.
+  * On each client: vi /usr/share/gems/gems/foreman_scap_client-0.3.0/lib/foreman_scap_client/client.rb
+  * http://projects.theforeman.org/issues/21116
 
 ```
 DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/results.xml /var/lib/openscap/content/3e1654fd14a5352d65294db555710bfda5cad1a942209e2d787ea7940035616e.xml
