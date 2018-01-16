@@ -42,7 +42,7 @@ Installation was successful.
   * https://communities.vmware.com/thread/548583
 
 #### Instantiating an OVF on an ESXi server
-  ovftool --name=ESXI_NAME_OF_VM  --datastore=ESXI_STORAGE --net:cp1=ESXI_NETWORK_A --net:cp2=ESXI_NETWORK_B  --net:znm0=ESXI_NETWORK_C  /export/ocs/release/ZC-Astro-07.16.00.55-01/ZC-Astro-07.16.00.55-01/ZC-Astro-07.16.00.55-01.ovf vi://root:ESXI_ROOT_PASSWORD@ESXI_IP
+  ovftool --name=ESXI_NAME_OF_VM  --datastore=ESXI_STORAGE --net:cp1=ESXI_NETWORK_A --net:cp2=ESXI_NETWORK_B  --net:cp3=ESXI_NETWORK_C  /export//release/SOME_OVF.ovf vi://root:ESXI_ROOT_PASSWORD@ESXI_IP
 
 * ESXI_ROOT_PASSWORD: Please note that special char like '!' and '*' etc must be provided as Hex numbers prepended by '%': 
   * E.g. '!' is "%21"
@@ -55,7 +55,7 @@ Installation was successful.
 * https://nowhere.dk/articles/moving-virtual-machines-from-kvm-to-esxi-6-0
 
 
-1. 
+
 
 # Performance analysis
 
@@ -173,8 +173,7 @@ https://pubs.vmware.com/vsphere-50/index.jsp?topic=%2Fcom.vmware.vcli.ref.doc_50
 * esxcli storage nmp device list
 * esxcli storage nmp path list
 * esxcli storage core adapter list
-* esxcli 
-* esxcli 
+
 
 # Troubleshooting
 ## troubleshooting ovftool
@@ -187,7 +186,7 @@ https://pubs.vmware.com/vsphere-50/index.jsp?topic=%2Fcom.vmware.vcli.ref.doc_50
 1. tar -xf my.ova
 1. rm my.mf
 1. vi my.ovf
-    *     change: vmware.cdrom.iso to vmware.cdrom.atapi
+    * change: vmware.cdrom.iso to vmware.cdrom.atapi
 
 #### Error: Invalid target disk adapter type: pvscsi
 
@@ -202,7 +201,7 @@ To remove the Serial Port Section:
 2. Create a backup of the templatename.ovf and templatename.mf files.
 3. Open the templatename.ovf file using a text editor.
 4.  Locate and remove the Serial Port section and save the templatename.ovf file. The Serial Port section looks similar to:
-
+```
     <Item ovf:required="false">
             <rasd:AutomaticAllocation>true</rasd:AutomaticAllocation>
             <rasd:ElementName>Serial port 1</rasd:ElementName>
@@ -211,6 +210,7 @@ To remove the Serial Port Section:
             <rasd:ResourceType>21</rasd:ResourceType>
             <vmw:Config ovf:required="false" vmw:key="yieldOnPoll" vmw:value="true" />
           </Item>
+```
 5.    Open the templatename.mf file using a text editor.
 6.  Locate the row that contains the SHA1 hash of templatename.ovf and remove this line.
 7.  Save the templatename.mf file.
