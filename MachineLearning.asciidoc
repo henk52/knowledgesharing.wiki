@@ -67,6 +67,12 @@
 ** Average
 Basically, with hierarchical clustering, you just try every combination of parameter settings that are possible, and the model that returns the most accurate results is the one you want to go with.
 
+# Python nodules
+## Pandas
+
+* Dataframe: like a spreadsheet
+* Series: Like a single coloumn or a single row.
+
 # cookbook
 
 * Put up to 2/3 of the data set into learning
