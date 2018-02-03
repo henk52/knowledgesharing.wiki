@@ -6,6 +6,14 @@
 * https://wiki.python.org/moin/PerlPhrasebook
 * https://stackoverflow.com/questions/2283034/python-for-a-perl-programmer
 
+# File 
+
+## Text file
+
+
 ## XML
 
 * https://docs.python.org/2/library/xml.etree.elementtree.html
+* https://wiki.python.org/moin/Tutorials%20on%20XML%20processing%20with%20Python
+* http://effbot.org/zone/element.htm#reading-and-writing-xml-files
+* http://effbot.org/zone/pythondoc-elementtree-ElementTree.htm#elementtree.ElementTree.ElementTree-class
