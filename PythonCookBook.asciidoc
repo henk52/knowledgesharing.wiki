@@ -4,3 +4,4 @@
 ## References
 
 * https://wiki.python.org/moin/PerlPhrasebook
+* https://stackoverflow.com/questions/2283034/python-for-a-perl-programmer
