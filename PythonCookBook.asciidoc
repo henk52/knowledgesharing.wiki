@@ -6,6 +6,11 @@
 * https://wiki.python.org/moin/PerlPhrasebook
 * https://stackoverflow.com/questions/2283034/python-for-a-perl-programmer
 
+# Basic types
+
+## String operations
+def _removeNonAscii(s): return "".join(i for i in s if ord(i)<128)
+
 # File 
 
 ## Text file
