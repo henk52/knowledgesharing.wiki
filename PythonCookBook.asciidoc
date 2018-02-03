@@ -23,3 +23,9 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 * https://wiki.python.org/moin/Tutorials%20on%20XML%20processing%20with%20Python
 * http://effbot.org/zone/element.htm#reading-and-writing-xml-files
 * http://effbot.org/zone/pythondoc-elementtree-ElementTree.htm#elementtree.ElementTree.ElementTree-class
+
+# GUI
+
+## Tkinter
+
+* https://docs.python.org/3.3/library/tkinter.html
