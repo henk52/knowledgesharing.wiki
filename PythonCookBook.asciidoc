@@ -11,6 +11,10 @@
 ## String operations
 def _removeNonAscii(s): return "".join(i for i in s if ord(i)<128)
 
+### Codecs
+
+* https://docs.python.org/2/howto/unicode.html
+
 # File 
 
 ## Text file
