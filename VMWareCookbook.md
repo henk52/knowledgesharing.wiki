@@ -55,6 +55,11 @@ Installation was successful.
 * https://nowhere.dk/articles/moving-virtual-machines-from-kvm-to-esxi-6-0
 
 
+# escli - CLI on the ESXi host
+
+*  esxcli network ip interface ipv4 get
+
+
 # vSphere
 
 * Configure physical NIC
