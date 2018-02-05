@@ -62,8 +62,20 @@ Installation was successful.
 
 # vSphere
 
+#### Add a new NIC to the kernel
+
 * Configure physical NIC
 ** https://communities.vmware.com/thread/397462
+
+1. Start vSphere
+1. Click configure
+1. Click Network
+1. Click Add
+1. Select vmkernel and click next
+1. Select the NIC you want to use and click next
+1. Click next
+1. Input the IP info and click next
+1. Clic finish
 
 # Performance analysis
 
