@@ -55,7 +55,10 @@ Installation was successful.
 * https://nowhere.dk/articles/moving-virtual-machines-from-kvm-to-esxi-6-0
 
 
+# vSphere
 
+* Configure physical NIC
+** https://communities.vmware.com/thread/397462
 
 # Performance analysis
 
