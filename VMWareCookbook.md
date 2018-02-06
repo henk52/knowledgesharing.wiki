@@ -235,3 +235,9 @@ To remove the Serial Port Section:
 6.  Locate the row that contains the SHA1 hash of templatename.ovf and remove this line.
 7.  Save the templatename.mf file.
 8.  Redeploy the virtual machine using the modified templatename.ovf.
+
+# CookBook
+
+#### Enable ssh between two ESXi hosts
+
+* https://communities.vmware.com/docs/DOC-23342
