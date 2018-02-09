@@ -39,6 +39,7 @@
 * https://theforeman.org/manuals/1.16/index.html#2.Quickstart
 * https://www.linuxtechi.com/install-and-configure-foreman-on-centos-7-x/
 * https://www.linuxtechi.com/bare-metal-provisioning-through-foreman-server/
+* http://www.thefarsideoffailure.com/blog/foreman_on_centos
 
 . sudo lxc-create -t centos -n base_centos7 -- --release 7
 . sudo lxc-copy --name base_centos7 --newname foreman
