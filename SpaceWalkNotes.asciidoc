@@ -75,6 +75,8 @@ http://projects.theforeman.org/projects/foreman/wiki/List_of_Plugins
 ** https://github.com/theforeman/foreman_discovery
 * - Displays vulnerability and compliance reports from OpenSCAP 
 ** https://github.com/OpenSCAP/foreman_openscap
+* - Adds a configurable, custom banner to the Foreman UI 
+** https://github.com/jcmcken/foreman_custom_banner
 * - Allows Foreman to cooperate with Jenkins CI 
 ** https://github.com/xprazak2/foreman-pipeline
 *  - Foreman plugin for displaying reports from Automatic Bug Reporting Tool 
@@ -89,6 +91,9 @@ http://projects.theforeman.org/projects/foreman/wiki/List_of_Plugins
 * - It helps set up provisioning in two parts using a wizard: a) helps you enter network info and then tells you how to run Foreman installer to set up DHCP and DNS management, b) sets up an OS with templates, installation media and everything you need 
 ** https://github.com/theforeman/foreman_setup
 * - A plugin to manage vmware vSphere snapshots from foreman UI 
+** https://github.com/ATIX-AG/foreman_snapshot_management
+* - Adds or removes a given interface to a VMware guest when build and removes it afterwards 
+** https://github.com/MarcGrimme/foreman_plugin_computeresource_add_remove_interface
 
 
 
