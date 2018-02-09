@@ -67,6 +67,30 @@ firewall-cmd --reload
 ```
   
 
+### Plugins
+
+http://projects.theforeman.org/projects/foreman/wiki/List_of_Plugins
+
+* - Metal-as-a-Service functionality for Foreman 
+** https://github.com/theforeman/foreman_discovery
+* - Displays vulnerability and compliance reports from OpenSCAP 
+** https://github.com/OpenSCAP/foreman_openscap
+* - Allows Foreman to cooperate with Jenkins CI 
+** https://github.com/xprazak2/foreman-pipeline
+*  - Foreman plugin for displaying reports from Automatic Bug Reporting Tool 
+** https://github.com/theforeman/foreman_abrt
+* - Show cockpit components (terminal, system, journald..) on Foreman host view. 
+** https://github.com/theforeman/foreman_cockpit
+* 
+* -  	Docker container management and provisioning 
+** https://github.com/theforeman/foreman-docker
+* - Creates iPXE-based ISO and USB boot disks to provision hosts without the need for PXE infrastructure 
+** https://github.com/theforeman/foreman_bootdisk
+* - It helps set up provisioning in two parts using a wizard: a) helps you enter network info and then tells you how to run Foreman installer to set up DHCP and DNS management, b) sets up an OS with templates, installation media and everything you need 
+** https://github.com/theforeman/foreman_setup
+* - A plugin to manage vmware vSphere snapshots from foreman UI 
+
+
 
 Retrying:
 * sudo lxc-stop -n foreman
