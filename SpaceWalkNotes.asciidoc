@@ -141,7 +141,14 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
    6: Exit status: 0
 ```
 
-### Installing a client machine
+## cookbook todo for foreman
+
+* pxe boot
+* register existing machine
+* openscap usage
+* doing openscap on isolated network
+
+## Installing a client machine under foreman
 
 ### Installing Fedora via local media
 
