@@ -168,6 +168,9 @@ Warning: Error 500 on SERVER: {"message":"Server Error: Failed to find ghostride
 
 ## Installing a client machine under foreman
 
+* https://theforeman.org/manuals/1.16/index.html#4.4Provisioning
+
+
 ### Installing Fedora via local media
 
 . cp Fedora-Workstation-Live-x86_64-27-1.6.iso to / of foreman
