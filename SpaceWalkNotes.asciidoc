@@ -148,6 +148,11 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
 * openscap usage
 * doing openscap on isolated network
 
+## Register existsing host in foreman
+
+* https://wiki.infn.it/progetti/cloud-areapd/best_practices/add_an_existing_host_to_foreman
+
+
 ## Installing a client machine under foreman
 
 ### Installing Fedora via local media
