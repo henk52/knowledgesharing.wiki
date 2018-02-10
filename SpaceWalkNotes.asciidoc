@@ -153,6 +153,19 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
 * https://wiki.infn.it/progetti/cloud-areapd/best_practices/add_an_existing_host_to_foreman
 
 
+
+### Troubleshooting registering existing hosts
+#### Exiting; no certificate found and waitforcert is disabled
+
+* https://linuxconfig.org/puppet-agent-exiting-no-certificate-found-and-waitforcert-is-disabled-solution
+
+#### Warning: Unable to fetch my node definition, but the agent run will continue:
+```
+Warning: Unable to fetch my node definition, but the agent run will continue:
+Warning: Error 500 on SERVER: {"message":"Server Error: Failed to find ghostrider via exec: Execution of '/etc/puppetlabs/puppet/node.rb ghostrider' returned 1: ","issue_kind":"RUNTIME_ERROR"}
+```
+
+
 ## Installing a client machine under foreman
 
 ### Installing Fedora via local media
