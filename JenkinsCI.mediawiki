@@ -7,6 +7,8 @@
 === References ===
 * http://www.devopsbookmarks.com
 
+* https://devopscube.com/docker-containers-as-build-slaves-jenkins/
+
 * /var/lib/jenkins/jobs
 * /var/lib/jenkins/plugins
 * /var/log/jenkins/jenkins.log
