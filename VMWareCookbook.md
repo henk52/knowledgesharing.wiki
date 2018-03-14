@@ -18,6 +18,11 @@ Clone VM in vSphere: https://www.youtube.com/watch?v=Bu0XLOA07yU
 
 
 fin
+
+## Installing vmrun
+* sh /VMware-VIX-1.15.0-2985596.x86_64.bundle --required --eulas-agreed --console
+** get at: https://www.vmware.com/support/developer/vix-api/
+
 # vmtool
 
 ## installation
