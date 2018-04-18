@@ -29,6 +29,9 @@
 ## foreman
 * https://www.youtube.com/watch?v=2dwyzPpFJYQ
 
+### Foreman deploying windows
+* https://github.com/kireevco/wimaging
+
 ## Katello
 
 * https://www.youtube.com/watch?v=ggn85eNeqSQ
