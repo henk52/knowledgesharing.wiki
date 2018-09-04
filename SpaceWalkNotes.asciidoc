@@ -44,10 +44,26 @@
 * https://www.linuxtechi.com/bare-metal-provisioning-through-foreman-server/
 * http://www.thefarsideoffailure.com/blog/foreman_on_centos
 
+## Prep an LXC
 . sudo lxc-create -t centos -n base_centos7 -- --release 7
 . sudo lxc-copy --name base_centos7 --newname foreman
 . sudo lxc-start -n foreman 
 . sudo lxc-attach -n foreman
+
+## Prepare a VM
+. create VM
+. Install from CentOS minimal
+. login
+. cd /etc/yum.repos.d
+. mkdir Disabled
+. mv *.repo Disabled
+. scp root@dm:/var/ks/mirrors/centOS.repo .
+. scp root@dm:/var/ks/mirrors/epel.repo .
+. scp root@dm:/var/ks/mirrors/foreman.repo .
+. scp dm:/var/ks/extrarepos/foreman_puppet5/foreman_puppet.repo .
+. yum -y install foreman-installer
+
+## Install foreman
 . Edit /etc/bashrc
   * PATH=${PATH}:/opt/puppetlabs/puppet/bin
 . bash
