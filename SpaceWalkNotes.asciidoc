@@ -62,8 +62,11 @@
 . scp root@dm:/var/ks/mirrors/foreman.repo .
 . scp dm:/var/ks/extrarepos/foreman_puppet5/foreman_puppet.repo .
 . yum -y install foreman-installer
+. hostnamectl --static set-hostname foreman.mylab
+. vi /etc/hosts  (add foreman.mylab)
 
 ## Install foreman
+. Ensure the repos are propperly set: centOS.repo  epel.repo  foreman_puppet.repo  foreman.repo
 . Edit /etc/bashrc
   * PATH=${PATH}:/opt/puppetlabs/puppet/bin
 . bash
