@@ -72,6 +72,8 @@
 . bash
 . Install foreman: https://theforeman.org/manuals/1.16/index.html#2.Quickstart
   * foreman-installer --enable-foreman --enable-foreman-cli --enable-foreman-cli-openscap --enable-foreman-compute-vmware --enable-foreman-plugin-bootdisk --enable-foreman-plugin-cockpit --enable-foreman-plugin-default-hostgroup --enable-foreman-plugin-dhcp-browser --enable-foreman-plugin-discovery --enable-foreman-plugin-docker  --enable-foreman-plugin-hooks --enable-foreman-plugin-openscap  --enable-foreman-plugin-remote-execution --enable-foreman-plugin-tasks --enable-puppet --foreman-configure-epel-repo=false
+  *  foreman-installer --foreman-configure-epel-rep=false --foreman-proxy-tftp --foreman-proxy-tftp-managed
+    * Maybe
   * foreman-installer --enable-foreman-plugin-remote-execution --enable-foreman-proxy-plugin-remote-execution-ssh  --foreman-configure-epel-repo=false
     *  https://www.theforeman.org/plugins/foreman_remote_execution/1.3/index.html
 . open firewall: https://www.itzgeek.com/how-tos/linux/ubuntu-how-tos/install-foreman-on-centos-7-rhel-7-ubuntu-14-04-3.html
