@@ -170,7 +170,23 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
 * openscap usage
 * doing openscap on isolated network
 
-## Register existsing host in foreman
+## Foreman cookbook set-up
+
+#### Create the subnets
+
+. Infreastructure->subnets
+. click 'Create Subnet'
+  * subnet tab
+    * Network Address: The IP addr of the machine on the NIC.
+  * Remote Execution
+    * move the 'foreman' proy to selected.
+  * Domains
+    * Move the domain to selected.
+  * Proxies tab
+    * TFTP Proxy: the foreman.
+
+
+#### Register existsing host in foreman
 
 * https://wiki.infn.it/progetti/cloud-areapd/best_practices/add_an_existing_host_to_foreman
 
