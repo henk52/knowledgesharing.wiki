@@ -179,12 +179,13 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
     * Association tab
     * Centos
     * Submit
+. Povisioning Templastes
+  * PXELinux default local boot
 . Operating system 
   * Template
     * Kickstart default
+    * PXELinux template
     * Submit
-. Povisioning Templastes
-  * PXELinux default local boot
 
 
 
@@ -335,3 +336,5 @@ enable-tftp=Y
 #### No PXELinux templates were found for this host, make sure you define at least one in your
 
 No PXELinux templates were found for this host, make sure you define at least one in your Fedora 27 settings or change PXE loader
+
+In the Edit Operating System, under the 'Templates' tab you need to select a pxelinug template.
