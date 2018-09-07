@@ -183,6 +183,8 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
   * Template
     * Kickstart default
     * Submit
+. Povisioning Templastes
+  * PXELinux default local boot
 
 
 
