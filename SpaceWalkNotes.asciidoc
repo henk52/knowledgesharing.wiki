@@ -341,3 +341,6 @@ enable-tftp=Y
 No PXELinux templates were found for this host, make sure you define at least one in your Fedora 27 settings or change PXE loader
 
 In the Edit Operating System, under the 'Templates' tab you need to select a pxelinug template.
+
+
+#### Create DHCP Settings for XXX task failed with the following error: ERF12-6899 [ProxyAPI::ProxyException]: Unable to set DHCP entry ([RestClient::Conflict]: 409 Conflict) for proxy https://foreman.mynet:8443/dhcp
