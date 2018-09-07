@@ -172,6 +172,21 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
 
 ## Foreman cookbook set-up
 
+#### Create an operating system
+
+. Provisioning templates
+  * Kickstart default
+    * Association tab
+    * Centos
+    * Submit
+. Operating system 
+  * Template
+    * Kickstart default
+    * Submit
+
+
+
+
 #### Create the subnets
 
 . Infreastructure->subnets
@@ -179,12 +194,21 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
   * subnet tab
     * Network Address: The IP addr of the machine on the NIC.
   * Remote Execution
-    * move the 'foreman' proy to selected.
+    * move the 'foreman' proxy to selected.
   * Domains
     * Move the domain to selected.
   * Proxies tab
     * TFTP Proxy: the foreman.
 
+#### Add machine for pxe-boot
+
+* Require the Operation system to be configured
+  * Click on the Operating system you want to configure
+  * Partition table: Kickstart default
+  * Installation Media: CentOS mirror
+  * Submit
+* Requires a HostGroup exists
+  * Configure -> Host Groups
 
 #### Register existsing host in foreman
 
