@@ -344,3 +344,5 @@ In the Edit Operating System, under the 'Templates' tab you need to select a pxe
 
 
 #### Create DHCP Settings for XXX task failed with the following error: ERF12-6899 [ProxyAPI::ProxyException]: Unable to set DHCP entry ([RestClient::Conflict]: 409 Conflict) for proxy https://foreman.mynet:8443/dhcp
+
+* https://access.redhat.com/solutions/2022803
