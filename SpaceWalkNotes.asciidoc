@@ -38,6 +38,11 @@
 
 # Opensource path
 
+# foreman log files
+
+* /var/log/foreman/production.log
+
+
 # installing open foreman
 * https://theforeman.org/manuals/1.16/index.html#2.Quickstart
 * https://www.linuxtechi.com/install-and-configure-foreman-on-centos-7-x/
@@ -350,3 +355,6 @@ In the Edit Operating System, under the 'Templates' tab you need to select a pxe
 Remove the offending entry from /var/lib/dhcpd/dhcpd.leases
 
 DO NOT delete the file, you will be sorry....
+
+
+#### Create DHCP Settings for XXX task failed with the following error: ERF12-6899 [ProxyAPI::ProxyException]: Unable to set DHCP entry ([RestClient::Conflict]: 409 Conflict) for proxy https://foreman.mynet:8443/dhcp
