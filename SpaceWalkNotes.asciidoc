@@ -87,6 +87,7 @@
 . open firewall: https://www.itzgeek.com/how-tos/linux/ubuntu-how-tos/install-foreman-on-centos-7-rhel-7-ubuntu-14-04-3.html
 ```
 firewall-cmd --permanent --add-port=53/tcp
+firewall-cmd --permanent --add-port=53/udp
 firewall-cmd --permanent --add-port=67-69/udp
 firewall-cmd --permanent --add-port=80/tcp
 firewall-cmd --permanent --add-port=443/tcp
@@ -99,6 +100,7 @@ firewall-cmd --permanent --add-port=8443/tcp
 firewall-cmd --reload  
 ```
   
+* Port 53: DNS
 
 ### Plugins
 
