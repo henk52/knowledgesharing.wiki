@@ -362,3 +362,17 @@ DO NOT delete the file, you will be sorry....
 
 
 #### Create DHCP Settings for XXX task failed with the following error: ERF12-6899 [ProxyAPI::ProxyException]: Unable to set DHCP entry ([RestClient::Conflict]: 409 Conflict) for proxy https://foreman.mynet:8443/dhcp
+
+## Troubleshooting registration of existing machines
+
+#### Exiting; no certificate found and waitforcert is disabled
+
+```
+Info: Creating a new SSL key for `hostname`
+Info: Caching certificate for ca
+Info: csr_attributes file loading from /etc/puppet/csr_attributes.yaml
+Info: Creating a new SSL certificate request for `hostname`
+Info: Certificate Request fingerprint (SHA256):  LONG_KEY
+Info: Caching certificate for ca
+Exiting; no certificate found and waitforcert is disabled
+```
