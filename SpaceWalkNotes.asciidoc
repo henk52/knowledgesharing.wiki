@@ -376,3 +376,24 @@ Info: Certificate Request fingerprint (SHA256):  LONG_KEY
 Info: Caching certificate for ca
 Exiting; no certificate found and waitforcert is disabled
 ```
+
+#### Error: Could not request certificate: SSL_connect returned=1 errno=0 state=error: certificate verify failed: [CRL is not yet valid for /CN=Puppet CA: FOREMAN]
+
+https://puppet.com/docs/pe/2017.3/individual_pe_component_cert_regeneration.html
+
+Didn't work
+https://ask.puppet.com/question/23292/error-could-not-request-certificate-ssl_connect-returned1-errno0-statesslv3-read-server-session-ticket-a-sslv3-alert-bad-certificate/
+
+. on the master/ca server you need to run: puppet cert clean MY_NODE
+. on the client: rm -rf /etc/puppetlabs/puppet/ssl/*
+. then on the client: puppet agent --server servername --waitforcert 60
+. if you dont have autosign enabled then on the server run puppet cert sign certname..
+
+
+```
+/opt/puppetlabs/puppet/bin/puppet agent --test
+Info: Caching certificate for MY_NODE
+Info: Caching certificate_revocation_list for ca
+Error: Could not request certificate: SSL_connect returned=1 errno=0 state=error: certificate verify failed: [CRL is not yet valid for /CN=Puppet CA: FOREMAN]
+Exiting; failed to retrieve certificate and waitforcert is disabled
+```
