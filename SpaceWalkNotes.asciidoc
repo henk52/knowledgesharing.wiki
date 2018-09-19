@@ -339,6 +339,25 @@ db-port=5432
 enable-tftp=Y
 ```
 
+
+### Puppet related
+
+#### Import Puppet class
+
+. cd /etc/puppetlabs/code/modules/jenkinsnode
+
+#### Class parameters
+
+See: https://puppet.com/docs/puppet/5.3/lang_classes.html#class-parameters-and-variables
+
+#### Foreman parameters to puppet classes
+See: https://www.theforeman.org/manuals/1.19/index.html#4.2.5ParameterizedClasses
+
+. Configure -> Classes
+. Select the Puppet class you want to configure the parameters for
+. Click the 'Smart Class Parameter' tab
+. Click the Parameter you want to affect
+. Make sure to check-mark the 'Override' box. Otherwise Foreman will not pass anything to Puppet via the ENC.
 # Troubleshooting
 
 ## Foreman
