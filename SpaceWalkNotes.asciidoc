@@ -436,3 +436,7 @@ Error: Could not retrieve catalog from remote server: SSL_connect returned=1 err
 Warning: Not using cache on failed catalog
 Error: Could not retrieve catalog; skipping run
 Error: Could not send report: SSL_connect returned=1 errno=0 state=error: certificate verify failed: [CRL is not yet valid for /CN=Puppet CA: foreman]
+
+
+#### No PXELinux templates were found for this host, make sure you define at least one in your RedHat 7.5 settings or change PXE loader
+
