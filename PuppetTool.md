@@ -161,7 +161,9 @@ See:
 * https://docs.puppet.com/puppet/latest/puppet_platform.html
 
 
-1. 
+1. sudo rpm -Uvh https://yum.puppet.com/puppet5/puppet5-release-el-7.noarch.rpm
+1. yum install -y puppet
+
 
 ### Installing the puppet agent on CentOS 6.5 ###
 
