@@ -181,6 +181,11 @@ If you’re using the logical volume manager (which I recommend highly), specify
 
 #### Creating a Fedora base container on Ubuntu 
 
+#### Creating a CentOS base container on Ubuntu 
+. sudo apt-get install yum
+. /usr/share/lxc/templates/lxc-centos --name=graphite --release=7
+. chroot /var/lib/lxc/graphite/rootfs passwd
+
 #### Creating an Ubuntu base container on Ubuntu 
 
 
@@ -315,6 +320,19 @@ mount a hierarchy containing all registered subsystems.
 
 
 # Troubleshooting 
+
+#### 'yum' command is missing
+See: https://serverfault.com/questions/641527/could-not-create-lxc-container-where-linux-distribution-is-different-than-the-li
+
+Fix: apt-get install yum
+
+```
+lxc-create -t centos -n graphite
+Host CPE ID from /etc/os-release: 
+'yum' command is missing
+lxc-create: lxccontainer.c: create_run_template: 1295 container creation template for graphite failed
+lxc-create: tools/lxc_create.c: main: 318 Error creating container graphite
+```
 
 
 #### getty@tty4.service holdoff time over, scheduling restart.
