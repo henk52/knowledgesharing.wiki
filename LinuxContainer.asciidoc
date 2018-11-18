@@ -185,8 +185,19 @@ If you’re using the logical volume manager (which I recommend highly), specify
 . sudo apt-get install yum
 . sudo /usr/share/lxc/templates/lxc-centos --name=graphite --release=7
 . sudo chroot /var/lib/lxc/graphite/rootfs passwd
+. sudo vi /var/lib/lxc/graphite/config
 . sudo lxc-start -n graphite
 . sudo lxc-attach -n graphite
+
+
+Uncomment these lines:
+
+```
+lxc.network.type = veth
+lxc.network.flags = up
+lxc.network.link = lxcbr0
+lxc.network.name = eth0
+```
 
 #### Creating an Ubuntu base container on Ubuntu 
 
