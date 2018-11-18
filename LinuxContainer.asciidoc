@@ -183,8 +183,10 @@ If you’re using the logical volume manager (which I recommend highly), specify
 
 #### Creating a CentOS base container on Ubuntu 
 . sudo apt-get install yum
-. /usr/share/lxc/templates/lxc-centos --name=graphite --release=7
-. chroot /var/lib/lxc/graphite/rootfs passwd
+. sudo /usr/share/lxc/templates/lxc-centos --name=graphite --release=7
+. sudo chroot /var/lib/lxc/graphite/rootfs passwd
+. sudo lxc-start -n graphite
+. sudo lxc-attach -n graphite
 
 #### Creating an Ubuntu base container on Ubuntu 
 
