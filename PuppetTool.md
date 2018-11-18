@@ -1,14 +1,14 @@
-#summary Puppet module cookbook
+summary Puppet module cookbook
 
 
 
-= Introduction =
+#  Introduction 
 
-== Purpose ==
+## Purpose 
 
-== Scope ==
+## Scope 
 
-== References ==
+## References 
 
 * https://groups.google.com/forum/#!topic/puppet-users/ld-6aQ9ZbCA
 Troubleshooting: 
@@ -17,7 +17,7 @@ Troubleshooting:
 * https://tobrunet.ch/2013/01/iterate-over-datastructures-in-puppet-manifests/
 * https://github.com/thias/puppet-sysctl
 
-== Acronyms ==
+## Acronyms 
 
 
 See:   
@@ -30,13 +30,13 @@ See:
 * http://docs.bcfg2.org/server/plugins/connectors/puppetenc.html
 
   
-== Combining - local combination of multiple classes ==
+## Combining - local combination of multiple classes 
 I couldn't find a way to make a module server multiple "masters", I need to have a "parent" module to rule the whole thing.
 
 So if I want to install multiple modules that all uses e.g. a web server, then the parent module needs to know what each of the modules needs of alias directories.
 
 
-== references ==
+## references 
 * https://puppetlabs.com/learn/resources
 * http://projects.puppetlabs.com/issues/5033
 * https://github.com/rodjek/librarian-puppet
@@ -81,7 +81,7 @@ So if I want to install multiple modules that all uses e.g. a web server, then t
     * http://swift.siphos.be/aglara/centralcmdb.html
 
 
-== Acronyms ==
+## Acronyms 
 * Autoloading - means that your modules will be loaded by Puppet at compile time.
     * Puppet runs -> compiles catalog -> load modules.
 * Catalog
@@ -125,7 +125,7 @@ So if I want to install multiple modules that all uses e.g. a web server, then t
 * puppet parser validate manifest/init.pp
 
 
-=== Create a custom install image ===
+### Create a custom install image 
   * http://forums.fedoraforum.org/showpost.php?p=1578216&postcount=4
   * http://magazine.redhat.com/2007/05/31/remixing-fedora-7/
   * https://fedorahosted.org/pungi/
@@ -140,22 +140,30 @@ So if I want to install multiple modules that all uses e.g. a web server, then t
   * http://wiki.sugarlabs.org/go/Build_Your_Own_Remix_with_Fedora
 
 
-=== Puppet Enterprise vs. Open source puppet ===
+### Puppet Enterprise vs. Open source puppet
 
 
-= Installation =
+# Installation
 
-== Installing puppet master ==
+## Installing puppet master 
 
-=== Installing puppet master on Ubuntu 12.04 ===
+### Installing puppet master on Ubuntu 12.04
 
 1. sudo apt-get install puppet-master
 1. 
 
 
-== Installing the puppet agent ==
+## Installing the puppet agent
 
-=== Installing the puppet agent on CentOS 6.5 ===
+### Installing the puppet agent on CentOS 7
+See:
+* https://yum.puppetlabs.com/README.txt
+* https://docs.puppet.com/puppet/latest/puppet_platform.html
+
+
+1. 
+
+### Installing the puppet agent on CentOS 6.5 ###
 
 1. Download the two DVDs DVD1 and DVD2
     * CentOS-6.5-x86_64-bin-DVD1.iso and CentOS-6.5-x86_64-bin-DVD2.iso
