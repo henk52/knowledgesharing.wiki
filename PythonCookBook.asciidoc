@@ -36,6 +36,10 @@ a,b,c = x.split(“,”)
  
 >>> a
 ‘blue’
+
+### platform
+https://docs.python.org/2/library/platform.html
+
 # File 
 
 ## Text file
