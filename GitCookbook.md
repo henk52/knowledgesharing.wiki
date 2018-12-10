@@ -13,6 +13,8 @@
   * Date
   * Log
   * Previous commit id
+  * > Every commit is unique
+  * > Every commit id is unique
 * references: Things like labels and branch names.
 
 ## Command overview
