@@ -4,6 +4,10 @@
 
 ## References
 
+## Vocabulary
+
+* references: Things like labels and branch names.
+
 ## Command overview
 
 * add: add binary? to the repository.
