@@ -8,11 +8,11 @@
 
 * branch: basically a reference?
 * commit id: is a checksum, that represents:
-** Content
-** Author
-** Date
-** Log
-** Previous commit id
+  * Content
+  * Author
+  * Date
+  * Log
+  * Previous commit id
 * references: Things like labels and branch names.
 
 ## Command overview
