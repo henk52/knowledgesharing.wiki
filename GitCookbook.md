@@ -12,6 +12,8 @@
 ## Command overview
 
 * add: add binary? to the repository.
+* branch: creates a branch with the given name
+* checkout: marks the given branch as the reference to advance/move with new commits.
 * commit: create a commit object of what has already been added.
 ** and add labels: head and master(current branch?) to it
 
