@@ -6,8 +6,14 @@
 
 ## Vocabulary
 
-* references: Things like labels and branch names.
 * branch: basically a reference?
+* commit id: represents:
+** Content
+** Author
+** Date
+** Log
+** Previous commit id
+* references: Things like labels and branch names.
 
 ## Command overview
 
