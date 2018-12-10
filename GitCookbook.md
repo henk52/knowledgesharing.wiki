@@ -28,10 +28,10 @@
 * add: add binary? to the repository.
 * branch: creates a branch with the given name
 * checkout: marks the given branch as the reference to advance/move with new commits.
-** move head to that commit id
-** and get the files related to the branch reference
+  * move head to that commit id
+  * and get the files related to the branch reference
 * commit: create a commit object of what has already been added.
-** and add labels: head and master(current branch?) to it
+  * and add labels: head and master(current branch?) to it
 * fetch
 * pull: actually a fetch + merge
 * push
@@ -50,6 +50,13 @@ output:
 * master: branch reference
 * abbd4b3: commit object?
 * 'Second commit': The commit text
+
+### merge
+
+* git merge master
+  * merge master into the current branch
+* git merge master bugfix
+  * merge master into bugfix
 
 ### reset
 
