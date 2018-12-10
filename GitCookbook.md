@@ -29,6 +29,9 @@
 ** and get the files related to the branch reference
 * commit: create a commit object of what has already been added.
 ** and add labels: head and master(current branch?) to it
+* fetch
+* pull
+* push
 * reset
 
 ### commit
