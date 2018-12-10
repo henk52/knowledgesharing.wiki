@@ -36,6 +36,7 @@
 * pull: actually a fetch + merge
 * push
 * reset
+* tag: 
 ### checkout
 
 * -b: branch + checkout
