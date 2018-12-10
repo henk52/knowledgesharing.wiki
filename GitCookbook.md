@@ -7,7 +7,7 @@
 ## Vocabulary
 
 * branch: basically a reference?
-* commit id: represents:
+* commit id: is a checksum, that represents:
 ** Content
 ** Author
 ** Date
