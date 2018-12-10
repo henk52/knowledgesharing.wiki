@@ -3,6 +3,8 @@
 * foxtrot merge
 
 ## References
+* https://www.youtube.com/watch?v=1ffBJ4sVUb4 - [Linux.conf.au 2013] - Git For Ages 4 And Up
+
 
 ## Vocabulary
 
@@ -20,7 +22,11 @@
 * origin/bugfix vs. origin bugfix
   * origin/bugfix: refers to the reference, by that name, in this repo
   * origin bugfix: refers to bugfix in the the origin repo
-* references: Things like labels and branch names.
+* references: 
+  * branch
+  * tag
+  * commit id
+  * remote branch
 * Staging area: aka index, aka cache
 
 ## Command overview
@@ -35,7 +41,9 @@
 * fetch
 * pull: actually a fetch + merge
 * push
+* rebase:
 * reset
+* reflog: 
 * tag: is a reference, it doesn't move.
 
 
