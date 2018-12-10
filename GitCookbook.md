@@ -16,6 +16,7 @@
   * > Every commit is unique
   * > Every commit id is unique
   * > Commit never changes
+* fast-forward: when no merge is required, the references (head, branch) are simply moved to the newer commit object(id)
 * references: Things like labels and branch names.
 * Staging area: aka index, aka cache
 
