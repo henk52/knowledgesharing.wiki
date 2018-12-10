@@ -15,7 +15,9 @@
   * Previous commit id
   * > Every commit is unique
   * > Every commit id is unique
+  * > Commit never changes
 * references: Things like labels and branch names.
+* Staging area: aka index, aka cache
 
 ## Command overview
 
