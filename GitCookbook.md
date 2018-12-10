@@ -7,5 +7,6 @@
 ## Command overview
 
 * add: add binary? to the repository.
+* commit: create a commit object of what has already been added.
 
 # Cookbook
