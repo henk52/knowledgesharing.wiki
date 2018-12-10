@@ -36,7 +36,9 @@
 * pull: actually a fetch + merge
 * push
 * reset
-* tag: 
+* tag: is a reference, it doesn't move.
+
+
 ### checkout
 
 * -b: branch + checkout
