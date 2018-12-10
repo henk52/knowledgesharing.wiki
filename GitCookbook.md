@@ -7,6 +7,7 @@
 ## Vocabulary
 
 * references: Things like labels and branch names.
+* branch: basically a reference?
 
 ## Command overview
 
