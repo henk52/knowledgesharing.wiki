@@ -18,4 +18,15 @@
 * commit: create a commit object of what has already been added.
 ** and add labels: head and master(current branch?) to it
 
+### commit
+
+output:
+```
+[master abbd4b3] Second commit
+ 1 file changed, 2 insertions(+)
+```
+* master: branch reference
+* abbd4b3: commit object?
+* 'Second commit': The commit text
+
 # Cookbook
