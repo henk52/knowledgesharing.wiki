@@ -16,7 +16,7 @@
   * > Every commit is unique
   * > Every commit id is unique
   * > Commit never changes
-* fast-forward: when no merge is required, the references (head, branch) are simply moved to the newer commit object(id)
+* fast-forward: when no merge is required, the references (head, branch) are simply moved to the newer commit object(id) (25:00)
 * references: Things like labels and branch names.
 * Staging area: aka index, aka cache
 
@@ -29,6 +29,7 @@
 ** and get the files related to the branch reference
 * commit: create a commit object of what has already been added.
 ** and add labels: head and master(current branch?) to it
+* reset
 
 ### commit
 
@@ -41,4 +42,8 @@ output:
 * abbd4b3: commit object?
 * 'Second commit': The commit text
 
+### reset
+
+Parameters:
+* --hard : also checkout to this
 # Cookbook
