@@ -17,6 +17,9 @@
   * > Every commit id is unique
   * > Commit never changes
 * fast-forward: when no merge is required, the references (head, branch) are simply moved to the newer commit object(id) (25:00)
+* origin/bugfix vs. origin bugfix
+  * origin/bugfix: refers to the reference, by that name, in this repo
+  * origin bugfix: refers to bugfix in the the origin repo
 * references: Things like labels and branch names.
 * Staging area: aka index, aka cache
 
