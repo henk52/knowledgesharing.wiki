@@ -69,6 +69,9 @@ output:
 * git merge master bugfix
   * merge master into bugfix
 
+* git reset --hard HEAD^
+  * go back to the commit before the head, and check it out.
+
 ### reset
 
 Parameters:
