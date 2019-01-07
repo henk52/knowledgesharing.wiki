@@ -6,8 +6,22 @@
 
 * dop18: State of DevOps 2018
 * dop17: State of DevOps 2017
+* https://12factor.net/
+* pup18: [[https://puppet.com/resources/whitepaper/state-of-devops-report][puppet - State if Devops Report 2018]]
+* https://puppet.com/2018-state-of-devops-report-full-methodology
+* https://puppet.com/resources/webinar/devops-playbook-how-start-scale-and-succeed
+* pup17b: Continuous Delivery: What It Is and How to Get Started 
+* pub17c: Continuous Delivery: What It Is and How to Get Started
+* http://www.devopsbookmarks.com - web site with list if various tools related to DevOps
+* [[https://blog.takipi.com/15-tools-to-use-when-deploying-code-to-production/?utm_source=blog&utm_medium=post-footer&utm_content=DevOpsDashboards&utm_campaign=all][15 Tools Java Developers Should Use After a Major Release]]
+
 
 ## Vocabulary
+
+* CAMS: culture, automation, measurement and sharing.
+* Continuous Delivery(CD): a set of practices that ensure code can be deployed to production at any time(pup17,6)
+* Continuous Integration(CI): the practice of integrating and testing new code against the existing code base with every change, and it’s a necessary part of the continuous delivery process(pup17,6)
+* Continuous Deployment: automatically deploying code that has successfully passed through the testing stage(pup17,6).
 
 ## Overview
 
@@ -15,6 +29,172 @@
 
 # State of Devops reports summaries
 
-## 2018 - State of devops
+## Notes from 2018 - State of devops
+---+++ Notes from State of DevOps 2018
+
+   * Stage-0: Foundation
+      * Deployment patterns for building applications and services are reused
+      * Monitoring and alerting are configurable by the team operating the service.
+         * Empowered teams that run applications and services in production can define what a good service is; how to determine whether it’s operating properly; and how they’ll find out when it’s not.
+      * Deployment patterns for building applications or services are reused.
+      * Testing patterns for building applications or services are reused.
+      * Teams contribute improvements to tooling provided by other teams.
+      * Configurations are managed by a configuration management tool.
+      * Rearchitect applications based on business needs.
+   * Stage-1: Common tech stacks -> Reduce complexity
+      * Teams deploy on a standard set of operating systems.
+      * Build on a standard set of technology.
+         * standardizing with an eye to what is optimal for all applications, not just a few applications. Use proven technologies and reliable processes for what goes into production, and provide clear processes and guidelines for adding any new technology to enable product incubations, research and experimentation.
+         * While standardizing the tech stack provides clear business benefits, rigidly adhering to standards can put a damper on learning and innovation. The key is to regularly revisit standards and build in exceptions for innovation and experimentation.
+      * Put application configurations in version control.
+         * Separating data from code is low-hanging fruit, and makes sense in these early stages. It also builds the foundation for automated deployment. With app configurations in version control, you can track who makes what changes, and roll back changes as needed.
+            * for example, etcd, ZooKeeper, and Consul.
+      * Test infrastructure changes before deploying to production.
+         * also provides the foundation for creating reusable deployment patterns, which you can’t do unless you have a standard way of testing changes.
+   * Stage-2: Standardize and reduce variability
+      * Build on a standard set of technology.
+         * The variation could be caused by
+            * Adoption of new technologies to replace many functions of older technologies; yet the older technologies never actually get removed.
+            * Homegrown products that don’t follow any common industry standards and lack common interfaces.
+            * A proliferation of tools that overlap and haven’t been rationalized.
+         * A primary anti-pattern to watch for at this stage is each team normalizing on its own standards. This will lead to a greater degree of global variance, and is exactly the wrong direction. p49
+         * %T% Work towards all teams use the same tools or concepts to deploy the apps.
+         * standardize on proven technologies, optimizing for the 80 percent cases and your global use cases. This can be done only in collaboration with other teams. p49
+         * The main benefit in this stage is reducing variables and therefore complexity, buying time for further investments in collaboration, automation, sharing, and metrics in subsequent stages.
+         * The number of variables in any process or system is directly proportional to its complexity. With fewer variables in play, it is easier to execute a process. And with fewer variables, you can also isolate them, modify them and measure the impact of each change. Next you reduce the variables to optimize flow. Then you make changes in those variables to further optimize output.
+         * Start by choosing foundational elements to normalize on — for example, you could select a single relational database management system and a single key value store. p50
+            * You can also reduce variables by normalizing your testing workflows, build, and shipping patterns. p50
+         * Ideally, teams driving better understanding of their problem domain are innovating, and with technology where warranted. 
+         * There should be a lower barrier to trying something, but the barrier should rise significantly when it comes to introducing a new piece of technology into a production lifecycle. p50
+         * The key benefits of standardizing a team’s patterns and technologies are: p50
+            * Faster delivery velocity.
+            * More flexibility for development staff to work on different applications, services or components.
+            * Reduced surface area for security vulnerabilities.
+            * Fewer moving parts to maintain, upgrade and learn.
+         * Organizations can move faster when a single operating system, or a small set of operating systems, is the standard. You save time on patching, tuning, upgrading and troubleshooting when there’s just one OS or at least a very small number in use. p51
+         * Beyond operating system standardization is the rest of the technology stack.
+            *  The owners and choosers of the technologies in play here can vary. 
+            * Standardizing across many teams on technology choices like database systems, message queues, logging aggregation utilities, monitoring/metrics instrumentation and collection, and key value stores allows for any lessons learned in supporting and maintaining those tools to be reapplied to other applications and teams.
+               * [[https://www.youtube.com/watch?v=65qlc7qbRtI][Interview with Dan McKinley - Velocity New York 2015]]
+               * [[https://www.youtube.com/watch?v=SZOeV-S-2co][Dan McKinley, Data-Driven Done Right, LSC14]]
+      * Put system configurations in version control.
+         * Keeping system configurations in version control is also one of the first steps to adopting software development practices for infrastructure. This in turn is key to automated infrastructure delivery, and a building block toward infrastructure as code. p53
+      * Teams deploy on a single standard operating system.
+      * Deployment patterns for building applications and services are reused.
+         * stronger case for unified deployment process flow, tools and patterns. Failures can be investigated and managed uniformly across different services, so the teams responsible for deployment are less likely to have to go back to service authors when a deployment fails. p57
+         * In organizations where deployment patterns are truly mastered, multiple applications use the same pipelines and jobs for deployment; only the application name and possibly a few other parameters are fed to the job as configuration. p57
+         * With deployments standardized and reused to this degree, any optimization to the deployment job or pipeline is immediately consumed by all applications, so the benefits multiply quickly. p57
+         * When each team invents its own deployment patterns, that limits agility, and the team doesn’t have time to spend on truly differentiating work. 
+         * This also makes it harder for developers and infrastructure engineers to move between teams, which further limits agility (and, by the way, makes it harder for your people to grow and develop at your organization, threatening retention).
+      * The primary goal of architecture changes is to support standardization and align with its goals — greater velocity and easier maintainability. p53
+   * Stage 3: Expand DevOps practices
+      * Infrastructure changes are tested before deploying to production.
+         * while some lend themselves to automation with a reasonable amount of effort, other changes are just too infrequent or expensive to validate in an automated fashion. p58
+         * So don’t get too locked into the method — just make sure that you validate infrastructure changes prior to a production deployment.
+         * For example, when replacing core network switches in a data center, the engineers should be sure they understand the new switch, have tested its capabilities, have a deployment plan, and know they must validate functionality. p58
+      * Individuals can do work without manual approval outside the team
+         * Empowering teams and individuals certainly supports the spirit of a DevOps evolution, in addition to getting work done more quickly. p55
+         * When someone can get work done with minimal handoffs, approvals and wait time, they’re happier and more productive. p55
+         * Mark it harder to fail.
+      * Individuals can make changes without significant wait times.
+         * It’s helpful to look at the reasons for each wait and ask what would have to change in order to eliminate it. p59
+         * When processes are simpler and consistent, they’re also easier to automate, which comes in handy as organizations progress toward self-service.p59
+      * Service changes can be made during business hours.
+         * Some organizations do maintenance only during business hours, making use of canary deployments, blue/green deployments or active/passive sides of an application. p60
+            * These architecture and deployment patterns optimize for rolling change through the system often, and allow for a relatively easy backout plan if a change goes awry. p60
+         * you need to demonstrate success in making changes reliably so the business partners and stakeholders of your service trust your abilities. p60
+      * Post-incident reviews occur and results are shared.
+         * Post-incident reviews are a blameless look back at what happened during an incident, how it happened, and what improvements could be made to shorten the duration of the incident, improve the understanding of the systems behind the incident, and prevent it from happening again.
+           * [[%ATTACHURL%/pir.pdf][Post-Incident review pdf]]
+           * http://postincidentreviews.com/pir
+         * Improvements from a well-run post-incident review can include revisiting and simplifying processes; updating communication patterns; and working from a position of empathy with other stakeholders of the application or service.
+         * Once a post-incident review is done, share the results. People who were not directly involved may be able to learn something. They may spot a flaw in an adjacent process. p61
+         * Some organizations share results with their customers publicly, while others make them available to internal customers and stakeholders. The more you share, the more collaboration and trust you’ll foster. p61
+      * Teams build on a standard set of technologies.
+         * Some organizations begin by standardizing on entry points for deployment — for example, to deploy any application, you type ./deploy &lt;environment&gt;. p56
+         * standardizing on technologies is an ongoing effort, not a single moment in time. p61
+      * Teams use continuous integration.
+         * The important things to optimize for are feedback cycle time and correctness. p61
+            * Correctness also matters, so CI systems require maintenance, adjustments and improvement over time. p61
+            * For example, if you add a new operating system or browser to your support matrix, all relevant jobs should be able to pick it up.
+         * When feedback cycle times are short, more iterations can occur, and so quality improves. p61
+            * it may make sense to run only fast tests during working hours, and wait to run slower tests at night or during a weekly window when feedback cycle time is not as critical. p61
+      * Infrastructure teams use version control.
+         * The use of version control by infrastructure teams has a significant impact on Stage 3 of DevOps evolution, and is also an associated practice for Stage 4. p61
+         * Use of version control makes it easy to recreate environments for testing and troubleshooting, boosting throughput for both Dev and Ops. p66
+            * It also reduces the time to recover if an error is identified in production. p66
+   * Stage 4: Automate infrastructure delivery - the objective driving infrastructure automation at this stage is to provide greater agility to the entire business, not just for a single team.
+      * About this stage:
+         * It often begins with teams automating for their own needs, and then begins to align with the business.
+         * infrastructure automation develops to provide uniform capabilities and services for technology delivery.
+         * The goal is to provide more reliable services and capabilities through a formal automation pipeline and workflow that couple with the services and applications built on that infrastructure. p63
+      * System configurations are automated. p64
+         * You need control over your infrastructure layer in order to achieve agility with the applications and services running on top of it. p64
+         * Once you can repeatably deal with account creation/removal, load balancer configuration changes, security patches and monitoring policy updates, you’re no longer being held back by infrastructure that lags behind changing business and application demands. p64
+         * Configurations for systems are normally built or rendered from a source of truth (version control) using an automation framework. p64
+            * either: automating all change, giving them completely repeatable, rebuildable systems
+            * or: automate the most common tasks – where the return on investment is easy for other teams and management to see; leaving the complicated or infrequent changes to be dealt with in a more ad-hoc manner.
+         * Benefits
+            * _Overall speed:_ Automated tasks should be faster than manually completed tasks.
+            * _Consistency:_ Automated tasks follow a set process and thus produce predictable results.
+            * _Documented behavior:_ Tasks now have a defined way they are supposed to work, so are easier to troubleshoot.
+            * _Portability:_ With the right automation framework, teams can use content written by others to improve velocity and maintenance of their automation library.
+         * When you begin automating infrastructure, automate items you run into with the highest frequency across the widest swath of infrastructure components. 
+            * This will have a big impact, free up your own time in meaningful ways, and buy you time to work on more complex automations.
+      * Provisioning is automated.
+         * Instead of treating each service request as a one-off, operations teams develop and offer a menu of standardized services aligned with business objectives. p65
+         * Provisioning can be the automatic creation of a resource of nearly any type. p65
+            * Most often, teams use the word when they’re talking about OS instances, network connectivity, storage, and accounts.
+         * As with system configurations, it’s best to begin with the most frequently requested item; gain some wins, consistency and time savings; and then move onto the next most frequent request
+         * As with most steps in the DevOps evolution, you want to choose tasks that will win the confidence — even gratitude — of others both inside and outside your team. p65
+         * Application configurations are in version control
+            * Application configurations should be versioned, auditable, contain history, and ideally, the reasons why they’ve been changed. p66
+      * Security policy configurations are automated.
+         * The best way to adhere to security policy is to know whether you’re compliant, and fix systems when you’re non-compliant. p67
+         * As security policy automation gets a bit more mature, the use of configuration management systems emerges. Configuration management enables policy to be enforced upon system convergence, and reports to be handled in a standard way. p67
+         * Some teams may run static analysis on code via their continuous integration pipelines. p67
+      * Resources made available via self-service.
+pipelines. p73
+   * Stage 5: Provide self-service capabilities
+      * About
+         * Application architecture moves beyond standardizing on technologies and begins to evolve towards working with and supporting cloud migration, container adoption, and proliferating microservices. p69
+         * Security policy automation moves from servicing the needs of a team to becoming the baseline for how security and compliance are measured throughout a department, or even the entire organization. p69
+         * Additionally, automated provisioning advances to provisioning of whole environments for developers, testers and other technical staff. p69
+      * Incident responses are automated.
+         * All of this means there’s a huge amount of value to be gained by automating incident response. p70
+         * Automating eliminates unnecessary distractions, improves time to remediation by reducing handoffs, and ensures that your remediation processes are consistently applied.
+         * think about your automation as being there to augment human judgement. p70
+         * Focus on the processes and systems that let you identify issues, as well as those you deploy when responding. p70
+         * Make it simple for your operators to get to whatever data they need to form a judgement, 
+            * and once they’ve done so, automate response processes — things like 
+               * adding a malicious IP to all your firewalls across your infrastructure;
+               * collating data for later forensics; 
+               * or completely isolating an infected machine.
+      * Application developers deploy testing environments on their own.
+         * Teams should build self-service systems for themselves and then their adjacent teams, next expanding outwards through the organization. p71
+            * This is exactly what the data shows successful teams do.
+      * Success metrics for projects are visible.
+      * Provisioning is automated.
+      * Stage 5, rearchitecting applications for the business means more fundamental surgery is performed: adopting the 12-factor app methodology, moving to microservices, adopting containers or replacing components with cloud services. p72
+      * Security teams are involved in technology design and deployment
+         * Testing security requirements as a part of the automated testing process. p72
+         * Creating pre-approved, easy-to-consume libraries, packages, toolchains and processes for developers and IT operations to use in their work. p72
+      * Contributors to succes in Stage5
+         * if you don’t put the work in to customize catalog items for your business, you won’t see the truly significant gains that are possible. p73
+         * Whether teams are building something themselves or deploying an off-the-shelf self-service catalog, it’s critical that the platform can truly operate as an underlying substrata for other solutions such as CI/CD 
+      * Success metrics for projects are visible p75
+         * (number of builds done, number of failed, how long was the pipeline down after a break)
+         * Once success metrics are clearly defined and visible to everyone, you'll find it's far easier to get agreement on what needs to be addressed next for the health of the business. p75
+         * 
+
+   * One or more teams automate a few key things; they reclaim time that used to be spent putting out fires; and they invest that time in further improvements, which helps to build momentum and support for change within their team.
+   * automated measurement of business objectives.
+   * focus on delivering business value rather than just technology.
+   * Our discovery that all the fundamental practices enable or rely on sharing tells us that the key to scaling DevOps success is adoption of practices that promote sharing.
+      * It makes sense: When people see something that’s going well, they want to replicate that success, and of course people want to share their successes
+   * collaboration and sharing across team boundaries. That sharing is critical to defining the problems an organization faces and coming up with solutions that work for all teams.(o44 of devops 2018)
+   * IT capabilities as a service to the business, rather than treating IT as a cost center that executes work orders. p68
+
+
 
 ## 2017 - State of devops
