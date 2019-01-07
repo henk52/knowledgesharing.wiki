@@ -30,7 +30,6 @@
 # State of Devops reports summaries
 
 ## Notes from 2018 - State of devops
----+++ Notes from State of DevOps 2018
 
    * Stage-0: Foundation
       * Deployment patterns for building applications and services are reused
