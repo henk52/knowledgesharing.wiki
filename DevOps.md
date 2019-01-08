@@ -18,6 +18,7 @@
 
 ## Vocabulary
 
+* Automation: allows you to make successful processes repeatable(pub17c,4).
 * CAMS: culture, automation, measurement and sharing.
 * Continuous Delivery(CD): a set of practices that ensure code can be deployed to production at any time(pup17,6)
 * Continuous Integration(CI): the practice of integrating and testing new code against the existing code base with every change, and it’s a necessary part of the continuous delivery process(pup17,6)
