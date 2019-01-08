@@ -38,6 +38,9 @@ development(pub17b,4).
 * configuration management lets you make sure the development, testing and production environments are closely matched, so any errors that new code could cause in production are discovered — and corrected — long before deployment(pub17b,7).
 * Continuous Integration: Deployment becomes much less stressful when changes are small and tested at every step. And if you need to, it’s easier to roll back changes to your code, changes to the environment, or more importantly, both together(pub17b,8).
 
+* Notes
+  * If there are errors, each deployment should be a small enough change that it’s easy to roll back to the last known good state(pub17b,11).
+
 # Introducing DevOps into a new team
 
 # State of Devops reports summaries
