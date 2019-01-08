@@ -18,13 +18,13 @@
 
 ## Vocabulary
 
-* Automation: allows you to make successful processes repeatable(pub17c,4).
+* Automation: allows you to make successful processes repeatable(pub17b,4).
 * CAMS: culture, automation, measurement and sharing.
-* Continuous Delivery(CD): a set of practices that ensure code can be deployed to production at any time(pup17,6)
-* Continuous Integration(CI): the practice of integrating and testing new code against the existing code base with every change, and it’s a necessary part of the continuous delivery process(pup17,6)
-* Continuous Deployment: automatically deploying code that has successfully passed through the testing stage(pup17,6)
+* Continuous Delivery(CD): a set of practices that ensure code can be deployed to production at any time(pup17b,6)
+* Continuous Integration(CI): the practice of integrating and testing new code against the existing code base with every change, and it’s a necessary part of the continuous delivery process(pup17b,6)
+* Continuous Deployment: automatically deploying code that has successfully passed through the testing stage(pup17b,6)
 * pull-based architecture: prevents you from inadvertently passing code that fails automated tests to the next stage of
-development(pub17c,4).
+development(pub17b,4).
 
 ## Overview
 
