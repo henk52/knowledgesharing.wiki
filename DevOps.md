@@ -23,6 +23,7 @@
 * Continuous Delivery(CD): a set of practices that ensure code can be deployed to production at any time(pup17b,6)
 * Continuous Integration(CI): the practice of integrating and testing new code against the existing code base with every change, and it’s a necessary part of the continuous delivery process(pup17b,6)
 * Continuous Deployment: automatically deploying code that has successfully passed through the testing stage(pup17b,6)
+  * Continuous deployment is the ultimate version of continuous delivery, in which every change that makes it through automated tests is automatically deployed to production(pub17b,10)
 * pull-based architecture: prevents you from inadvertently passing code that fails automated tests to the next stage of
 development(pub17b,4).
 
