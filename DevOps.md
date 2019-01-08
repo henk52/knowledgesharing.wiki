@@ -28,6 +28,7 @@
 development(pub17b,4).
 
 ## Overview
+Continuous delivery is not a thing — it’s a process. Getting to where you’re doing continuous delivery is itself a process. That’s because it requires changes to tooling, to processes, and most important, to how people work together, and who works together(pub17b,11).
 
 ### Purpose
 
@@ -42,6 +43,11 @@ development(pub17b,4).
   * If there are errors, each deployment should be a small enough change that it’s easy to roll back to the last known good state(pub17b,11).
 
 # Introducing DevOps into a new team
+
+1. The first real step is to follow your build process and write it all down(pub17b,12).
+2. Identify what to automate first:
+  * Which steps take the most time?
+  * Which steps are the most error-prone and/or require the most human intervention?
 
 # State of Devops reports summaries
 
