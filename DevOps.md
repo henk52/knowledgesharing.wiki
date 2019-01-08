@@ -28,6 +28,10 @@ development(pub17b,4).
 
 ## Overview
 
+The pillars of DevOps
+
+* configuration management lets you make sure the development, testing and production environments are closely matched, so any errors that new code could cause in production are discovered — and corrected — long before deployment(pub17b,7).
+
 # Introducing DevOps into a new team
 
 # State of Devops reports summaries
