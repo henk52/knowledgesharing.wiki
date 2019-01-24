@@ -202,6 +202,15 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
       * PXE: 'Kickstart default PXELinux'
       * Finish: 'Kickstart default finish'
       * Provisioning: 'Kickstart default'
+. Assign templates
+   . Hosts -> provisioning templates
+   . click on each template you need.
+   . Click the 'Association' tab 
+   . Click the applicable Operating System.
+   . Click submit
+. Create operating System
+   * assign the templates
+
 
 #### Create an operating system
 
