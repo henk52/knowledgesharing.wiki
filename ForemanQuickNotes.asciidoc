@@ -185,6 +185,24 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
 
 ## Foreman cookbook set-up
 
+
+#### Make an OS ready for deployment
+
+. Register the install media
+   . Hosts->Installation Media
+   . Click Create Medium
+   . click Submit
+. Create operating System
+   . Click 'Create Operating System'
+   . Fill out 'Operating System' tab
+   . Fill out 'Partition Table' tab
+      * 'Kickstart default'
+   . Fill out 'Installation Media' tab
+   . Fill out 'Templates' tab
+      * PXE: 'Kickstart default PXELinux'
+      * Finish: 'Kickstart default finish'
+      * Provisioning: 'Kickstart default'
+
 #### Create an operating system
 
 . Provisioning templates
