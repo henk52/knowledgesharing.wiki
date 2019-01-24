@@ -253,6 +253,15 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
 * Requires a HostGroup exists
   * Configure -> Host Groups
 
+. Hosts -> Create host
+   * Host
+      * Name:
+      * Host Group
+   * 'Operating system'
+      * Root Pass:
+      * Click 'Resolve' to ensure all three templates are there.
+
+
 #### Register existsing host in foreman
 
 * https://wiki.infn.it/progetti/cloud-areapd/best_practices/add_an_existing_host_to_foreman
