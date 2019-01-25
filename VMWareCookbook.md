@@ -199,6 +199,12 @@ https://pubs.vmware.com/vsphere-50/index.jsp?topic=%2Fcom.vmware.vcli.ref.doc_50
 * esxcli storage nmp path list
 * esxcli storage core adapter list
 
+# CookBook
+
+#### Enable ssh between two ESXi hosts
+
+* https://communities.vmware.com/docs/DOC-23342
+
 
 # Troubleshooting
 ## troubleshooting ovftool
@@ -241,8 +247,24 @@ To remove the Serial Port Section:
 7.  Save the templatename.mf file.
 8.  Redeploy the virtual machine using the modified templatename.ovf.
 
-# CookBook
+## Troubleshooting vSphere-CLI installation
 
-#### Enable ssh between two ESXi hosts
+#### /usr/bin/perl: symbol lookup error: /usr/lib64/perl5/auto/XML/LibXML/Common/Common.so: undefined symbol: Perl_Gthr_key_ptr
 
-* https://communities.vmware.com/docs/DOC-23342
+It seems the following is required:
+
+* perl-XML-LibXML
+
+#### Can't locate VMware/Vix/Simple.pm 
+Seems like it is missing:
+
+* VMware-VIX-1.15.0-2985596.x86_64.bundle
+** https://www.vmware.com/support/developer/vix-api/vix115_reference/
+
+```
+Can't locate VMware/Vix/Simple.pm in @INC (@INC contains: /usr/local/lib64/perl5 /usr/local/share/perl5 /usr/lib64/perl5/vendor_perl /usr/share/perl5/vendor_perl /usr/lib64/perl5 /usr/share/perl5 . /opt/gls_installer) at /opt/gls_installer/GLSsetup/ZClinux.pm line 42.
+BEGIN failed--compilation aborted at /opt/gls_installer/GLSsetup/ZClinux.pm line 42.
+Compilation failed in require at /opt/gls_installer/vmdeploy.pl line 35.
+BEGIN failed--compilation aborted at /opt/gls_installer/vmdeploy.pl line 35.
+```
+
