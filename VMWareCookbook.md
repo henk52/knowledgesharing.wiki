@@ -268,3 +268,40 @@ Compilation failed in require at /opt/gls_installer/vmdeploy.pl line 35.
 BEGIN failed--compilation aborted at /opt/gls_installer/vmdeploy.pl line 35.
 ```
 
+#### HostConnect() failed, 22003 The specified service provider was not found
+
+See: 
+* https://communities.vmware.com/thread/404391
+* /tmp/vmware-USER/vmware-vixWrapper-PID.log
+
+
+```
+DDD call  HostConnect(VIX_API_VERSION ...)
+Failed to get property type for 3010 on handle 16799219.
+HostConnect() failed, 22003 The specified service provider was not found
+```
+
+vmware-vixWrapper-PID.log
+```
+2019-01-29T13:45:02.600Z| vthread-1| I125: Log for VixWrapper pid=13876 version=1 build=build-6661328 option=Release
+2019-01-29T13:45:02.600Z| vthread-1| I125: The process is 64-bit.
+2019-01-29T13:45:02.600Z| vthread-1| I125: Host codepage=UTF-8 encoding=UTF-8
+2019-01-29T13:45:02.600Z| vthread-1| I125: Host is Linux 3.10.0-862.11.6.el7.x86_64 Red Hat Enterprise Linux Server release 7.5 (Maipo)
+2019-01-29T13:45:02.596Z| host-| I125: DictionaryLoad: Cannot open file "/usr/lib/vmware/settings": No such file or directory.
+2019-01-29T13:45:02.596Z| host-| I125: [msg.dictionary.load.openFailed] Cannot open file "/usr/lib/vmware/settings": No such file or directory.
+2019-01-29T13:45:02.596Z| host-| I125: PREF Optional preferences file not found at /usr/lib/vmware/settings. Using default values.
+2019-01-29T13:45:02.596Z| host-| I125: DictionaryLoad: Cannot open file "/usr/lib/vmware/config": No such file or directory.
+2019-01-29T13:45:02.596Z| host-| I125: [msg.dictionary.load.openFailed] Cannot open file "/usr/lib/vmware/config": No such file or directory.
+2019-01-29T13:45:02.596Z| host-| I125: PREF Optional preferences file not found at /usr/lib/vmware/config. Using default values.
+2019-01-29T13:45:02.596Z| host-| I125: DictionaryLoad: Cannot open file "/var/lib/jenkins/.vmware/config": No such file or directory.
+2019-01-29T13:45:02.596Z| host-| I125: [msg.dictionary.load.openFailed] Cannot open file "/var/lib/jenkins/.vmware/config": No such file or directory.
+2019-01-29T13:45:02.596Z| host-| I125: PREF Optional preferences file not found at /var/lib/jenkins/.vmware/config. Using default values.
+2019-01-29T13:45:02.596Z| host-| I125: DictionaryLoad: Cannot open file "/var/lib/jenkins/.vmware/preferences": No such file or directory.
+2019-01-29T13:45:02.596Z| host-| I125: [msg.dictionary.load.openFailed] Cannot open file "/var/lib/jenkins/.vmware/preferences": No such file or directory.
+2019-01-29T13:45:02.596Z| host-| I125: PREF Optional preferences file not found at /var/lib/jenkins/.vmware/preferences. Using default values.
+2019-01-29T13:45:02.692Z| vthread-1| I125: Error: could not open VIX wrapper config file /usr/lib/vmware/vixwrapper-product-config.txt (Could not find the file).
+2019-01-29T13:45:02.692Z| vthread-1| I125: Failed to load product wrapper configuration file '/usr/lib/vmware/vixwrapper-product-config.txt'
+2019-01-29T13:45:02.692Z| vthread-1| I125: No implementation found for service provider 10, apiVersion -1 installedVersion (null)
+2019-01-29T13:45:02.692Z| vthread-1| I125: No Vix library found for provider 10 revision -1, err 22003
+
+```
