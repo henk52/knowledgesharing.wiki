@@ -269,8 +269,12 @@ BEGIN failed--compilation aborted at /opt/gls_installer/vmdeploy.pl line 35.
 ```
 
 #### HostConnect() failed, 22003 The specified service provider was not found
+Use VIX version 1.14
+
+1.15 and 1.17 fails, both against ESXi 5.5 and ESXi 6.5
 
 See: 
+* https://communities.vmware.com/thread/233740
 * https://communities.vmware.com/thread/404391
 * /tmp/vmware-USER/vmware-vixWrapper-PID.log
 
