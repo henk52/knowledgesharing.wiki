@@ -253,7 +253,9 @@ To remove the Serial Port Section:
 
 It seems the following is required:
 
-* perl-XML-LibXML
+* perl-Crypt-SSLeay
+
+See: https://support.nagios.com/forum/viewtopic.php?f=7&t=5992
 
 #### Can't locate VMware/Vix/Simple.pm 
 Seems like it is missing:
