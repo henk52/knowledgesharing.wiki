@@ -219,3 +219,9 @@ pipelines. p73
 
 
 ## 2017 - State of devops
+
+# Telemetry
+
+* https://www.youtube.com/watch?v=cd-5ADtsTK4 - Netflix Atlas Telemetry: A Platform Begets an Ecosystem
+* https://github.com/Netflix/atlas/wiki
+   * https://github.com/Netflix/atlas/wiki/Getting-Started
