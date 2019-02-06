@@ -88,6 +88,7 @@ retentions = 10s:4h, 2m:3d, 5m:8d, 13m:32d, 1h:1y
 * https://github.com/graphite-project/graphite-web/issues/2227
 * https://django-tagging.readthedocs.io/en/develop/
 * https://github.com/graphite-project/graphite-web/issues/1727
+* https://www.tecmint.com/yum-lock-disable-blacklist-certain-package-update-version/
 
 ```
 PYTHONPATH=/usr/share/graphite/webapp django-admin syncdb --settings=graphite.settings
