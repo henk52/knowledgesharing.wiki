@@ -7,8 +7,10 @@
     * https://www.vmware.com/support/developer/vix-api/vix115_reference/
 * vSphere/ESXi
    * https://docs.vmware.com/en/VMware-vSphere/index.html
-* VIM
+* VIM - VMware Infrastructure (VI) Perl Toolkit
    * https://www.vmware.com/support/developer/viperltoolkit/doc/perl_toolkit_guide.html
+   * https://www.vmware.com/support/developer/viperltoolkit/doc/perl_toolkit_install_idx.html
+   * http://www.vmware.com/download/sdk/index.html
 
 * Downloads
    * https://my.vmware.com/web/vmware/details?downloadGroup=ESXI60U3A&productId=491&rPId=30130
