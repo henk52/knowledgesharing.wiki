@@ -8,6 +8,9 @@
 * vSphere/ESXi
    * https://docs.vmware.com/en/VMware-vSphere/index.html
 
+* Downloads
+   * https://my.vmware.com/web/vmware/details?downloadGroup=ESXI60U3A&productId=491&rPId=30130
+
 Clone VM in vSphere: https://www.youtube.com/watch?v=Bu0XLOA07yU
 
 
