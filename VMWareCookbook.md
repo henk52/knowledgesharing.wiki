@@ -7,6 +7,8 @@
     * https://www.vmware.com/support/developer/vix-api/vix115_reference/
 * vSphere/ESXi
    * https://docs.vmware.com/en/VMware-vSphere/index.html
+* VIM
+   * https://www.vmware.com/support/developer/viperltoolkit/doc/perl_toolkit_guide.html
 
 * Downloads
    * https://my.vmware.com/web/vmware/details?downloadGroup=ESXI60U3A&productId=491&rPId=30130
@@ -93,6 +95,8 @@ Installation was successful.
    * PowerCLI
       * get-vm VM-NAME | New-AdvancedSetting -Name isolation.tools.guestInitiatedUpgrade.disable -Value FALSE -Force
    * Linux
+      * ? VirtualMachine.Config.AdvancedConfig if changing values in extraConfig
+      * https://pubs.vmware.com/vi3/sdk/ReferenceGuide/vim.VirtualMachine.html#reconfigure
 
 # Performance analysis
 
