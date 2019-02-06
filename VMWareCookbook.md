@@ -87,6 +87,13 @@ Installation was successful.
 1. Input the IP info and click next
 1. Clic finish
 
+# Tools in guest
+
+* https://blogs.vmware.com/vsphere/2016/03/six-methods-for-keeping-vm-tools-up-to-date.html
+   * PowerCLI
+      * get-vm VM-NAME | New-AdvancedSetting -Name isolation.tools.guestInitiatedUpgrade.disable -Value FALSE -Force
+   * Linux
+
 # Performance analysis
 
 * https://www.vmware.com/content/dam/digitalmarketing/vmware/en/pdf/techpaper/vmware-vsphere-cpu-sched-performance-white-paper.pdf
