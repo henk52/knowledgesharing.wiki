@@ -5,6 +5,8 @@
     * https://blogs.vmware.com/vix/2008/12/managing-vm-guests-using-vmrun.html
     * https://www.vmware.com/support/developer/vix-api/
     * https://www.vmware.com/support/developer/vix-api/vix115_reference/
+* vSphere/ESXi
+   * https://docs.vmware.com/en/VMware-vSphere/index.html
 
 Clone VM in vSphere: https://www.youtube.com/watch?v=Bu0XLOA07yU
 
