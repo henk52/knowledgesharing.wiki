@@ -61,6 +61,58 @@
 === Installing on CentOS 7 ===
 * https://www.vultr.com/docs/how-to-install-and-configure-graphite-on-centos-7
 
+# add epel
+# cd /etc/pki/rpm-gpg/
+# wget http://dm/mirrors/epel/RPM-GPG-KEY-EPEL-7
+# yum install -y graphite-web python-carbon
+# vi /etc/carbon/storage-schemas.conf
+#* Add 'default'
+# systemctl enable carbon-cache
+# systemctl start carbon-cache
+# systemctl status carbon-cache
+# vi /etc/graphite-web/local_settings.py
+#* TIME_ZONE = 'Europe/CET'
+#* SECRET_KEY = 'UNSAFE_DEFAULT'
+# PYTHONPATH=/usr/share/graphite/webapp django-admin syncdb --settings=graphite.settings
+```
+[default]
+pattern = .*
+retentions = 10s:4h, 2m:3d, 5m:8d, 13m:32d, 1h:1y
+```
+
+=== Troubleshooting the Centos 7 installation ===
+
+==== ImportError: cannot import name generic ====
+
+* https://stackoverflow.com/questions/35454154/importerror-cannot-import-name-generic
+
+
+``` 
+PYTHONPATH=/usr/share/graphite/webapp django-admin syncdb --settings=graphite.settings
+Traceback (most recent call last):
+  File "/usr/bin/django-admin", line 5, in <module>
+    management.execute_from_command_line()
+  File "/usr/lib/python2.7/site-packages/django/core/management/__init__.py", line 364, in execute_from_command_line
+    utility.execute()
+  File "/usr/lib/python2.7/site-packages/django/core/management/__init__.py", line 338, in execute
+    django.setup()
+  File "/usr/lib/python2.7/site-packages/django/__init__.py", line 27, in setup
+    apps.populate(settings.INSTALLED_APPS)
+  File "/usr/lib/python2.7/site-packages/django/apps/registry.py", line 108, in populate
+    app_config.import_models()
+  File "/usr/lib/python2.7/site-packages/django/apps/config.py", line 202, in import_models
+    self.models_module = import_module(models_module_name)
+  File "/usr/lib64/python2.7/importlib/__init__.py", line 37, in import_module
+    __import__(name)
+  File "/usr/lib/python2.7/site-packages/graphite/events/models.py", line 6, in <module>
+    from tagging.managers import ModelTaggedItemManager
+  File "/usr/lib/python2.7/site-packages/tagging/managers.py", line 8, in <module>
+    from tagging.models import Tag, TaggedItem
+  File "/usr/lib/python2.7/site-packages/tagging/models.py", line 10, in <module>
+    from django.contrib.contenttypes import generic
+ImportError: cannot import name generic
+``` 
+
 
 == Puppet dwerder-graphite ==
 # Create the machine instance
