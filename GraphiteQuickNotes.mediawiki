@@ -85,9 +85,11 @@ retentions = 10s:4h, 2m:3d, 5m:8d, 13m:32d, 1h:1y
 ==== ImportError: cannot import name generic ====
 
 * https://stackoverflow.com/questions/35454154/importerror-cannot-import-name-generic
+* https://github.com/graphite-project/graphite-web/issues/2227
+* https://django-tagging.readthedocs.io/en/develop/
+* https://github.com/graphite-project/graphite-web/issues/1727
 
-
-``` 
+```
 PYTHONPATH=/usr/share/graphite/webapp django-admin syncdb --settings=graphite.settings
 Traceback (most recent call last):
   File "/usr/bin/django-admin", line 5, in <module>
@@ -111,7 +113,7 @@ Traceback (most recent call last):
   File "/usr/lib/python2.7/site-packages/tagging/models.py", line 10, in <module>
     from django.contrib.contenttypes import generic
 ImportError: cannot import name generic
-``` 
+```
 
 
 == Puppet dwerder-graphite ==
