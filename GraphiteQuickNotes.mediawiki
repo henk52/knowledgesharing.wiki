@@ -5,6 +5,7 @@
 * Graphite Web sites
 ** https://graphiteapp.org/
 ** https://github.com/graphite-project
+** https://graphite.readthedocs.io/en/latest/install.html
 
 * Installation
 ** https://forge.puppetlabs.com/dwerder/graphite
@@ -51,6 +52,15 @@
 * Installing user: https://github.com/graphite-project/graphite-web/issues/667
 
 = Installation =
+
+== Installing manually ==
+
+=== Installing on RHEL 7 ===
+* https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/8/html/red_hat_openstack_platform_operational_tools/installing_the_performance_monitoring_suite
+
+=== Installing on CentOS 7 ===
+* https://www.vultr.com/docs/how-to-install-and-configure-graphite-on-centos-7
+
 
 == Puppet dwerder-graphite ==
 # Create the machine instance
