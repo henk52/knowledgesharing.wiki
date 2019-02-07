@@ -11,6 +11,7 @@
    * https://www.vmware.com/support/developer/viperltoolkit/doc/perl_toolkit_guide.html
    * https://www.vmware.com/support/developer/viperltoolkit/doc/perl_toolkit_install_idx.html
    * http://www.vmware.com/download/sdk/index.html
+   * https://pubs.vmware.com/vi3/sdk/ReferenceGuide/
 
 * Downloads
    * https://my.vmware.com/web/vmware/details?downloadGroup=ESXI60U3A&productId=491&rPId=30130
