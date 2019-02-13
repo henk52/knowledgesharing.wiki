@@ -1460,9 +1460,9 @@ file_line { 'set_sonar_db_postgresql':
 }
 ```
 
-== Hiera ==
+## Hiera
 
-=== Configuration of Hiera ===
+### Configuration of Hiera - in puppet 3 
 From Listing 12.8 in 'Pro Puppet'
 
   # sudo mv /etc/hiera.yaml /etc/puppet/hiera.yaml
@@ -1475,7 +1475,14 @@ From Listing 12.8 in 'Pro Puppet'
     * `IpAddressForSupportingKickStart: '10.1.233.3'`
   # hiera IpAddressForSupportingKickStart
 
-==== Lookup missing values in Hiera ====
+#### Lookup missing values in Hiera
+
+### Configuration of Hiera - in puppe 5
+See: https://puppet.com/docs/puppet/5.1/hiera_quick.html
+
+e.g: /etc/puppetlabs/code/environments/production/hiera.yaml
+
+Then add you values to e.g. : /etc/puppetlabs/code/environments/production/data/common.yaml
 
 # rspec
 
