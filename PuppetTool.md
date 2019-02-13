@@ -892,9 +892,9 @@ PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 I have no idea of where the '/augeas//error' is suppose to be found.
 
 
-== hiera troubleshooting ==
+## hiera troubleshooting 
 
-==== Failed to start Hiera: Psych::SyntaxError: (/etc/hiera.yaml): found character that cannot start any token while scanning for the next token  ====
+#### Failed to start Hiera: Psych::SyntaxError: (/etc/hiera.yaml): found character that cannot start any token while scanning for the next token 
 
 See: https://bugzilla.redhat.com/show_bug.cgi?id=1015002
 
@@ -920,7 +920,7 @@ Failed to start Hiera: Psych::SyntaxError: (/etc/hiera.yaml): found character th
 ```
 
 
-==== Error: Could not set 'file' on ensure: No such file or directory -  ====
+#### Error: Could not set 'file' on ensure: No such file or directory -
 
 Turns out the 'config' dir '/usr/share/lxc/config' dir not exist.
 
@@ -935,12 +935,12 @@ No such file or directory - /usr/share/lxc/config/fedora.common.conf20140426-255
 Error: /Stage[main]/Main/File[/usr/share/lxc/config/fedora.common.conf]/ensure: change from absent to file failed: Could not set 'file' on ensure: No such file or directory - /usr/share/lxc/config/fedora.common.conf20140426-25598-fu22f4 at 67:/etc/puppet/modules/lxc/manifests/lxc_install.pp
 ```
 
-= Cookbook =
+# Cookbook
 
 
-== Modules ==
+## Modules 
 
-==== Create a new module ====
+#### Create a new module
 
 
 1. create your project on https://github.com
@@ -956,7 +956,7 @@ Error: /Stage[main]/Main/File[/usr/share/lxc/config/fedora.common.conf]/ensure: 
   # sudo mv reidmv-motd /etc/puppet/modules/motd
 
 
-==== Testing the new module ====
+#### Testing the new module 
 See: http://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-automated-tests
 
 
@@ -969,31 +969,31 @@ See: http://puppetlabs.com/blog/verifying-puppet-checking-syntax-and-writing-aut
   * `sudo puppet apply test/init.pp --noop`
 
 
-=== External modules ===
-  * MySQL: https://forge.puppetlabs.com/puppetlabs/mysql
-  * Network configuration: https://github.com/razorsedge/puppet-network
-  * PostGreSQL:  puppetlabs/postgresql 
-  * Puppetlabs stdlib: https://forge.puppetlabs.com/puppetlabs/stdlib
-  * PuppetLabs concat: https://forge.puppetlabs.com/puppetlabs/concat
+### External modules
+* MySQL: https://forge.puppetlabs.com/puppetlabs/mysql
+* Network configuration: https://github.com/razorsedge/puppet-network
+* PostGreSQL:  puppetlabs/postgresql 
+* Puppetlabs stdlib: https://forge.puppetlabs.com/puppetlabs/stdlib
+* PuppetLabs concat: https://forge.puppetlabs.com/puppetlabs/concat
 
-== rspec ==
+## rspec
   * http://rspec-puppet.com/tutorial/
   * https://rubygems.org/gems/rspec-puppet/
   * https://rubygems.org/gems/rspec
 
-=== Installing the RSPEC app ===
+### Installing the RSPEC app
   # Download rspec: https://rubygems.org/gems/rspec
   # Download rspec-puppet: https://rubygems.org/gems/rspec-puppet/
   # 
 
-=== Create the rspec structure in your module ===
+### Create the rspec structure in your module
   * See: http://rspec-puppet.com/setup/
 
   # rspec-puppet-init
 
 ==== Releasing your module ====
 
-=== Dependencies ===
+### Dependencies
 
 ==== require multiple resources ====
 http://docs.puppetlabs.com/guides/techniques.html
@@ -1048,7 +1048,7 @@ file_line { 'kickstart_dir':
 ```
 
 # Manifest operations
-== File ==
+## File
 
   * http://perlstalker.vuser.org/blog/2012/08/28/managing-etc-hosts-with-puppet/
 
