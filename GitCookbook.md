@@ -77,3 +77,9 @@ output:
 Parameters:
 * --hard : also checkout to this
 # Cookbook
+
+#### Re-add executability to a file
+
+1. git ls-files --stage
+1. git update-index --chmod=+x FILE_NAME
+1.  git ls-files --stage
