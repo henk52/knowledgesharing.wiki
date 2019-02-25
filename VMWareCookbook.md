@@ -225,6 +225,9 @@ https://pubs.vmware.com/vsphere-50/index.jsp?topic=%2Fcom.vmware.vcli.ref.doc_50
 * https://communities.vmware.com/docs/DOC-23342
 
 
+#### Rename an ESXi host
+See: https://kb.vmware.com/s/article/1010821
+
 # Troubleshooting
 ## troubleshooting ovftool
 
