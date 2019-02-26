@@ -56,6 +56,12 @@ import re
         nOffsetMaybe = arMatches.group(3)
 ```
 
+## Array operations
+See: https://docs.python.org/3.1/tutorial/datastructures.html
+
+#### Return and remove first element
+szVersionAndTimeZone = arRawHeader.pop(0)
+
 
 ### platform
 https://docs.python.org/2/library/platform.html
@@ -71,6 +77,14 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 ## CSV
 
 * https://docs.python.org/2/library/csv.html
+
+```
+        # esxtopData is an iterator
+        esxtopData = csv.reader(csvfile, quotechar='"')
+        #   https://docs.python.org/3.1/tutorial/datastructures.html
+        # Removes the first element in the list
+        arRawHeader = esxtopData.next()
+```
 
 ## XML
 
