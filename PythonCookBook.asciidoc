@@ -38,6 +38,25 @@ a,b,c = x.split(“,”)
 >>> a
 ‘blue’
 
+#### Pattern matching and extraction
+
+```
+# https://docs.python.org/2/library/re.html
+import re
+        # (PDH-CSV 4.0) (UTC)(0)
+        szVersionAndTimeZone = arRawHeader.pop(0)
+        #arMatches = re.search('\((.+?)\).*', szVersionAndTimeZone)
+        arMatches = re.search('\((.+?)\)\s+\((.+?)\)\((.+?)\)', szVersionAndTimeZone)
+        # index 0 seems to be the whole string.
+
+        # PDH-CSV 4.0
+        szEsxTopCsvVersion = arMatches.group(1)
+        # UTC
+        szTimeZone = arMatches.group(2)
+        nOffsetMaybe = arMatches.group(3)
+```
+
+
 ### platform
 https://docs.python.org/2/library/platform.html
 
