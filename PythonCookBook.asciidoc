@@ -69,6 +69,8 @@ arNiceHeaderList = []
 #### Return and remove first element
 szVersionAndTimeZone = arRawHeader.pop(0)
 
+#### Get lenght of array/list
+len(list)
 
 ### platform
 https://docs.python.org/2/library/platform.html
