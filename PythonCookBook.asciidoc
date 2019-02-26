@@ -56,6 +56,8 @@ import re
         nOffsetMaybe = arMatches.group(3)
 ```
 
+
+
 ## Array operations
 See: https://docs.python.org/3.1/tutorial/datastructures.html
 
@@ -70,6 +72,15 @@ szVersionAndTimeZone = arRawHeader.pop(0)
 
 ### platform
 https://docs.python.org/2/library/platform.html
+
+## Date/Time
+#### Convert from string to epoch
+```
+# 02/25/2019 13:31:36
+    arDateTimeMatches = re.search('(\d+)/(\d+)/(\d+)\s+(\d+):(\d+):(\d+)', szDateTime)
+    timestamp = datetime.datetime(int(arDateTimeMatches.group(3)), int(arDateTimeMatches.group(1)), int(arDateTimeMatches.group(2)), int(arDateTimeMatches.group(4)), int(arDateTimeMatches.group(5)),int(arDateTimeMatches.group(6))).strftime('%s')
+```
+
 
 # File 
 
