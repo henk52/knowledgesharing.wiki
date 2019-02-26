@@ -78,12 +78,20 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 
 * https://docs.python.org/2/library/csv.html
 
+#### Read CSV file
+
 ```
         # esxtopData is an iterator
         esxtopData = csv.reader(csvfile, quotechar='"')
         #   https://docs.python.org/3.1/tutorial/datastructures.html
         # Removes the first element in the list
         arRawHeader = esxtopData.next()
+```
+
+#### Iterate through CSV file
+```
+        for row in esxtopData:
+            print ': '.join(row)
 ```
 
 ## XML
