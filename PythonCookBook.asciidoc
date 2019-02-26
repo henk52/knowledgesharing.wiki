@@ -59,6 +59,11 @@ import re
 ## Array operations
 See: https://docs.python.org/3.1/tutorial/datastructures.html
 
+#### Initialize/create an empty array
+```
+arNiceHeaderList = []
+```
+
 #### Return and remove first element
 szVersionAndTimeZone = arRawHeader.pop(0)
 
