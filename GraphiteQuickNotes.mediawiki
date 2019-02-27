@@ -75,14 +75,23 @@
 # systemctl start carbon-cache
 # systemctl status carbon-cache
 # vi /etc/graphite-web/local_settings.py
-#* TIME_ZONE = 'Europe/CET'
+#* TIME_ZONE = 'CET'
 #* SECRET_KEY = 'UNSAFE_DEFAULT'
 # PYTHONPATH=/usr/share/graphite/webapp django-admin syncdb --settings=graphite.settings
+# echo > /etc/httpd/conf.d/welcome.conf
+# vi /etc/httpd/conf.d/graphite-web.conf
+# sudo chown apache:apache /var/lib/graphite-web/graphite.db
+# touch /var/lib/graphite-web/index
+# sudo systemctl enable httpd
+# sudo systemctl start httpd  
+# sudo systemctl status httpd  
+# sudo firewall-cmd --permanent --add-service=http
 ```
 [default]
 pattern = .*
 retentions = 10s:4h, 2m:3d, 5m:8d, 13m:32d, 1h:1y
 ```
+or: retentions = 10s:24h, 1m:14d, 5m:32d, 1h:1y
 
 === Troubleshooting the Centos 7 installation ===
 
