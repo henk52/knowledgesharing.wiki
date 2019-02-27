@@ -69,6 +69,41 @@ Installation was successful.
 
 * https://nowhere.dk/articles/moving-virtual-machines-from-kvm-to-esxi-6-0
 
+### Firewall
+* https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsphere.security.doc/GUID-8912DD42-C6EA-4299-9B10-5F3AEA52C605.html
+* https://kb.vmware.com/s/article/2008226
+
+#### Add new service port to ESXi firewall
+
+1. esxcli network firewall ruleset list
+2. cp  /etc/vmware/firewall/service.xml  /etc/vmware/firewall/service.xml.bak
+3. chmod 644 /etc/vmware/firewall/service.xml
+4. chmod +t /etc/vmware/firewall/service.xml
+5. vi /etc/vmware/firewall/service.xml
+6. chmod 444 /etc/vmware/firewall/service.xml
+7. esxcli network firewall refresh
+8. esxcli network firewall ruleset list
+
+```
+  <!-- Enable reporting to graphite host -->
+  <service id='0038'>
+    <id>graphite</id>
+    <rule id='0000'>
+      <direction>outbound</direction>
+      <protocol>tcp</protocol>
+      <porttype>dst</porttype>
+      <port>2003</port>
+    </rule>
+    <rule id='0001'>
+      <direction>outbound</direction>
+      <protocol>tcp</protocol>
+      <porttype>dst</porttype>
+      <port>2004</port>
+    </rule>
+    <enabled>true</enabled>
+    <required>false</required>
+  </service>
+```
 
 # escli - CLI on the ESXi host
 
