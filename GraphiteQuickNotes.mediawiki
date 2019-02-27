@@ -86,6 +86,8 @@
 # sudo systemctl start httpd  
 # sudo systemctl status httpd  
 # sudo firewall-cmd --permanent --add-service=http
+# sudo firewall-cmd --permanent --add-port=2003-2004/tcp
+# sudo firewall-cmd --reload
 ```
 [default]
 pattern = .*
