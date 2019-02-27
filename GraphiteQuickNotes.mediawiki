@@ -132,7 +132,25 @@ Traceback (most recent call last):
     from django.contrib.contenttypes import generic
 ImportError: cannot import name generic
 ```
+= collectd =
+* https://collectd.org/
 
+== Installing collectd ==
+* https://www.digitalocean.com/community/tutorials/how-to-configure-collectd-to-gather-system-metrics-for-graphite-on-ubuntu-14-04
+
+1.  yum install -y collectd collectd-utils
+2. 
+
+=== Troubleshooting collectd ===
+
+==== write_graphite plugin: Connecting to localhost:2003 via tcp failed. The last error was: failed to connect to remote host: Permission denied ====
+See: https://stackoverflow.com/questions/34787016/collectd-permission-denied-to-connect-to-remote-host
+
+Fix: setsebool collectd_tcp_network_connect on
+
+```
+write_graphite plugin: Connecting to localhost:2003 via tcp failed. The last error was: failed to connect to remote host: Permission denied
+```
 
 == Installing Grafana ==
 
@@ -308,3 +326,10 @@ Fix: Send your data 4 times with a 0,5,10,15 second timestamp delta, then it wil
 Must be owned by the HTTPD
 e.g.
  chown apache:apache /var/lib/graphite-web/index
+
+==== Missing metrics ====
+* https://answers.launchpad.net/graphite/+question/253462
+
+(This is not about missing datapoints, but about the metric entry missing)
+
+The metrics are sent but not created.
