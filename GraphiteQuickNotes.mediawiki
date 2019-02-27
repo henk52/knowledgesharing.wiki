@@ -138,8 +138,43 @@ ImportError: cannot import name generic
 == Installing collectd ==
 * https://www.digitalocean.com/community/tutorials/how-to-configure-collectd-to-gather-system-metrics-for-graphite-on-ubuntu-14-04
 
-1.  yum install -y collectd collectd-utils
-2. 
+1.  yum install -y collectd collectd-utils collectd-disk
+2. vi /etc/collectd.conf
+3. setsebool collectd_tcp_network_connect on
+4. systemctl enable collectd
+5. systemctl start collectd
+6. systemctl status collectd
+
+
+```
+<Plugin write_graphite>
+  <Node "graphing">
+    Host "192.168.11.9"
+    Port "2003"
+    Protocol "tcp"
+    ReconnectInterval 0
+    LogSendErrors true
+    Prefix "collectd."
+#    Postfix "collectd"
+    StoreRates true
+#    AlwaysAppendDS false
+    EscapeCharacter "_"
+#    SeparateInstances false
+#    PreserveSeparator false
+#    DropDuplicateFields false
+  </Node>
+</Plugin>
+```
+
+```
+<Plugin disk>
+        Disk "/^[hs]d[a-f][0-9]?$/"
+        IgnoreSelected false
+#       UseBSDName false
+#       UdevNameAttr "DEVNAME"
+</Plugin>
+```
+
 
 === Troubleshooting collectd ===
 
