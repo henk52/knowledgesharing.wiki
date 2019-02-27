@@ -61,9 +61,13 @@
 === Installing on CentOS 7 ===
 * https://www.vultr.com/docs/how-to-install-and-configure-graphite-on-centos-7
 
-# add epel
-# cd /etc/pki/rpm-gpg/
-# wget http://dm/mirrors/epel/RPM-GPG-KEY-EPEL-7
+# remove all references to EPEL repo(2018-02-27 the epel version fails, there should be a fix on the way)
+# Add 'opstools' to the CentOS repo file
+#* [CentOS-opstools]
+#* name=CentOS-opstools
+#* baseurl=http://dm/mirrors/CentOS/$releasever/opstools/$basearch/
+#* gpgcheck=0
+#* gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-$releasever
 # yum install -y graphite-web python-carbon
 # vi /etc/carbon/storage-schemas.conf
 #* Add 'default'
