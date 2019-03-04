@@ -158,6 +158,15 @@ Setup:
 * Declarative: You use the plugins and base language functions.
 * Scripted: You write groovy scripting of execution.
 
+
+= Telemetry =
+* https://wiki.jenkins.io/display/JENKINS/Metrics+Plugin
+
+Grafana data:
+* jenkins.job.waiting.duration.m1_rate
+* jenkins.job.queuing.duration.m1_rate
+* jenkins.plugins.withUpdate (alert when > 0)
+
 = Troubleshooting =
 
 ==== Jenkins can't access node, after IP address was changed on node ====
