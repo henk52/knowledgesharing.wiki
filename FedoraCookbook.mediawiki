@@ -15,6 +15,8 @@
 ** https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Installation_Guide/sect-making-usb-media.html
 ** https://blog.netnerds.net/2006/04/ribcl-reset-administrator-password-on-ilo/
 
+* Upgrade: https://fedoraproject.org/wiki/DNF_system_upgrade
+
 * IPMI
 ** https://www.thomas-krenn.com/en/wiki/Configuring_IPMI_under_Linux_using_ipmitool
 ** http://russell.ballestrini.net/how-to-reset-hp-ilo-lights-out-user-and-password-settings-with-ipmitools/
