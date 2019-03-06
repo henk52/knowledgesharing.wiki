@@ -69,6 +69,21 @@
 
 ## Installing the Docker host
 
+### Installing the docker-ce on Fedora 29
+See: https://docs.docker.com/install/linux/docker-ce/centos/
+
+1. sudo dnf install -y yum-utils
+2. cd /etc/yum.repos.d/
+3. wget https://download.docker.com/linux/centos/docker-ce.repo
+4. sudo dnf install -y docker-ce docker-ce-cli containerd.io
+5. sudo usermod -aG docker your-user
+6. sudo systemctl enable docker
+7. sudo systemctl start docker
+8. sudo systemctl status docker
+9. logout
+10. login again
+11. docker images
+
 #### Installing docker on Fedora 23
 * https://www.liquidweb.com/kb/how-to-install-docker-on-fedora-23/
 * http://www.techrepublic.com/article/how-to-install-docker-on-fedora-25/
