@@ -39,8 +39,10 @@
 ** sudo docker pull busybox:1.24 (Pulls a specific version).
 ** sudo docker pull registry.example.com/myapp
 *** Pulls from an alternative site. (will try http, https, ftp)
-* docker search - will list docker images found
-** sudo docker search mysql
+* docker rmi  [OPTIONS] IMAGE [IMAGE...]
+** If you get Error: Conflict, cannot delete image fd484f19954f because it is tagged in multiple repositories, use -f to force
+** Then you need to remove all repo references to that image; e.g. $ docker rmi test1:latest
+** https://docs.docker.com/engine/reference/commandline/rmi/
 * docker run [options] IMAGE [COMMAND] [ARGS]
 ** options: 
 *** -p public:container  (you can have multiple of these
@@ -58,9 +60,10 @@
 *** -t, --tty                            Allocate a pseudo-TTY
 *** --volume=[]
 *** --workdir=
-
-* sudo docker run -i -t fedora:25 /bin/bash
-** Start an interactive session
+** sudo docker run -i -t fedora:25 /bin/bash
+*** Start an interactive session
+* docker search - will list docker images found
+** sudo docker search mysql
 
 # Docker cookbook
 
