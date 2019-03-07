@@ -1,5 +1,11 @@
 # OpenShift
 
+# Introduction
+
+## References
+
+* https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
+
 # Troubleshooting
 
 #### nginx: [warn] the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:2
