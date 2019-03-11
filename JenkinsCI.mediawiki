@@ -190,3 +190,8 @@ You can set the node for manual verification and then switch to automatic afterw
 = Guidelines =
 
 * Put in breakers so that if e.g. build statistics can't be created, then it should not break the pipeline.
+
+
+= Concourse =
+
+* https://concourse-ci.org/
