@@ -147,6 +147,14 @@ WatchList
 1. docker images
 1.  docker run -d --restart=always -p 5000:5000 2ba7189700c8 --name=registry
 
+## Image info
+
+#### Get the IP address of a container
+
+https://stackoverflow.com/questions/43692961/how-to-get-ip-address-of-running-docker-container/43694284
+
+docker inspect <containerNameOrId> | grep '"IPAddress"' |
+
 ## Container best practices
 
 #### Allow a user to execute docker commands without sudo
