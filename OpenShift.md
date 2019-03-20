@@ -6,6 +6,28 @@
 
 * https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
 
+# Recipes
+
+#### Assign a pod to a node, via a label
+See: https://access.redhat.com/solutions/2178611
+and: https://docs.openshift.com/container-platform/3.11/admin_guide/manage_nodes.html
+
+1. oc get -o wide nodes
+2. Assign labels to nodes:
+  * oc label node NODE_NAME my_label=alpha
+3. on the Web:
+  * Select project
+  * select Application Console
+  * Click Overview
+  * Click the pod name (not the deployment)
+  * Click Actions -> Edit Yaml
+  * In the line after 'restartPolicy:' add:
+    * nodeSelector:
+    *    my_label: alpha
+  * Save the yaml, the pod will restart
+    * and you now increase the count and all containers should go on the same node.
+
+
 # Troubleshooting
 
 #### nginx: [warn] the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:2
