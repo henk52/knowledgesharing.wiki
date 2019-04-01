@@ -47,6 +47,41 @@
 * tag: is a reference, it doesn't move.
 
 
+### Overview
+* git branch -d PlaceInTime
+  * delete the local branch
+* git branch -d -r origin/SOMETHING
+  * delete the branch remot
+* git branch PlaceInTime eea3d0e
+  * add the branch tag to the give id
+* git checkout master
+  * Switch branch to master
+* git checkout PlaceInTime
+  * Switch branch to PlaceInTime
+* git cherry-pick --abort
+* git fetch
+* git info 45d42a3
+  * get info on the commit id
+* git merge --abort
+* git pick 12c4ee6
+* git pull
+* git push
+* git push -f feature/ALPHA
+* git push -f origin feature/BETA
+* git push origin --delete DELTA
+* git rebase --abort
+* git rebase --continue
+* git rebase master
+* git show 45d42a3
+* git show --name-only 45d42a3
+* git slog
+* git stash
+* git stash drop
+* git stash show
+* git status
+* git unstash
+
+
 ### checkout
 
 * -b: branch + checkout
