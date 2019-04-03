@@ -6,6 +6,21 @@
 
 * https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
 
+# Kubernetes
+
+* kubectl cluster-info
+* kubectl describe
+  * pod POD_NAME
+* kubectl expose pod httpd-66c6df655-8h5f4 --port=80 --name=httpd-exposed -
+-type=NodePort
+* kubectl get
+  * services
+  * pods
+  * nodes
+* kubectl run httpd --image=httpd
+
+
+
 # Recipes
 
 #### Assign a pod to a node, via a label
