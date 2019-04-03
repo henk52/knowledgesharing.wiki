@@ -9,6 +9,8 @@
 # Kubernetes
 
 * kubectl cluster-info
+* kubectl create
+  * kubectl create -f httpd-pod.yaml
 * kubectl delete
   * pod
     * kubectl delete pod httpd-8576c89d7-qjd62
@@ -36,6 +38,22 @@
 * kubectl run httpd --image=httpd
   * kubectl run httpd1 --image=httpd --labels="app=httpd-demo2"
 
+
+cat httpd-pod.yaml
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: httpd
+  namespace: default
+spec:
+  containers:
+  - name: httpd-container
+    image: httpd
+    ports:
+    - containerPort: 80
+```
 
 
 # Recipes
