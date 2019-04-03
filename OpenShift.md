@@ -16,8 +16,10 @@
 * kubectl get
   * services
   * pods
+    * kubectl get pods --selector='app=httpd-demo2'
   * nodes
 * kubectl run httpd --image=httpd
+  * kubectl run httpd1 --image=httpd --labels="app=httpd-demo2"
 
 
 
