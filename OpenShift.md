@@ -9,15 +9,30 @@
 # Kubernetes
 
 * kubectl cluster-info
+* kubectl delete
+  * pod
+    * kubectl delete pod httpd-8576c89d7-qjd62
+    * kubectl delete pod --all
+    * Thought the pods will be restarted by the resource thingy
+  * kubectl delete all --all
+    * This will delete all kubernetes resources.
 * kubectl describe
   * pod POD_NAME
 * kubectl expose pod httpd-66c6df655-8h5f4 --port=80 --name=httpd-exposed -
 -type=NodePort
+* kubectl edit
+  * deploy
+    * kubectl edit deploy httpd1
+      * This enables you to change the number of pods? for the 'httpd1' deploy
 * kubectl get
-  * services
+  * deploy
+  * events
+    * kubectl get events --sort-by=.metadata.creationTimestamp | tail -n 8
+  * nodes
   * pods
     * kubectl get pods --selector='app=httpd-demo2'
-  * nodes
+  * replicaset / rs
+  * services
 * kubectl run httpd --image=httpd
   * kubectl run httpd1 --image=httpd --labels="app=httpd-demo2"
 
