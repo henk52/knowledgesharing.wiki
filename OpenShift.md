@@ -11,6 +11,7 @@
 * kubectl cluster-info
 * kubectl create
   * kubectl create -f httpd-pod.yaml
+    * It seems this does not create the scheduler/deploy thing, so no restart etc.
 * kubectl delete
   * pod
     * kubectl delete pod httpd-8576c89d7-qjd62
@@ -27,6 +28,7 @@
     * kubectl edit deploy httpd1
       * This enables you to change the number of pods? for the 'httpd1' deploy
 * kubectl get
+  * all
   * deploy
   * events
     * kubectl get events --sort-by=.metadata.creationTimestamp | tail -n 8
