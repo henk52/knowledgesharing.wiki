@@ -6,6 +6,15 @@
 
 * https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
 
+## Command overview
+
+* oc login
+* oc project MY_PROJECT
+* oc projects
+  * list projects
+* oc status
+* oc import-image YOU_IMAGE
+
 # Kubernetes
 
 * kubectl cluster-info
