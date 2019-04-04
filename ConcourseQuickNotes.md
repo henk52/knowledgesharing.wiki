@@ -10,4 +10,11 @@
   * t, --target=              Concourse target name
     * a sort of tag for when you are authenticated against several machines or several teams?
   * -n, --team-name=       Team to authenticate with
-* fly targets
+* fly logout --target YOUR_TARGET
+  * Log out of this session.
+* fly sync --target YOUR_TARGET
+  * Get the latest version of 'fly' from the server ?
+* fly status --target YOUR_TARGET
+  * Show if you login is still valid.
+* fly targets --target YOUR_TARGET
+  * Shows that targets you have defined/used.
