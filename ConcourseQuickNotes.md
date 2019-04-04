@@ -18,6 +18,8 @@
   * -n, --team-name=       Team to authenticate with
 * fly logout --target YOUR_TARGET
   * Log out of this session.
+* fly set-pipeline --target test --config pipeline.yml --verbose --pipeline hello-world
+  * -p, --pipeline=               Pipeline to configure
 * fly sync --target YOUR_TARGET
   * Get the latest version of 'fly' from the server ?
 * fly status --target YOUR_TARGET
