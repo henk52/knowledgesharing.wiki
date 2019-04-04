@@ -8,6 +8,8 @@
 ## Commands
 * fly execute --target YOUR_TARGET --config YOUR_YAML
   * -c, --config=    The task config to execute
+  * -i, --input=NAME=PATH  An input to provide to the task (can be specified multiple times)
+    * The PATH is actually a path, though I do not know what it does
   * short cmd: 'e'
 * fly login --target YOUR_TARGET --team-name MY_TEAM  --concourse-url https://concourse.YOUR_ADDR
   * t, --target=     Concourse target name
