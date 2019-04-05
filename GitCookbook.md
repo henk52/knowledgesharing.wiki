@@ -136,6 +136,11 @@ Parameters:
 * git rebase --abort
   * As if the rebase was never started
 
+* git rebase --onto newbase upstream branch
+  * newbase: The new branch that is going to be the base.
+  * upstream: The current base branch for the feature-branch 'branch'
+  * branch: The feature branch.
+
 #### Possible process??
 1. git checkout master
 2. git refresh
