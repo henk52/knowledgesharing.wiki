@@ -118,3 +118,16 @@ Parameters:
 1. git ls-files --stage
 1. git update-index --chmod=+x FILE_NAME
 1.  git ls-files --stage
+
+
+### rebase
+* Thou shall not rebase a  public branch
+
+* git 
+
+#### Possible process??
+1. git checkout master
+2. git refresh
+3. git up
+4. git checkout FEATURE
+5. git rebase master
