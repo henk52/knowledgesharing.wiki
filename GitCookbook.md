@@ -130,6 +130,7 @@ Parameters:
 * rebase whenever you want to move commits from one branch to another.
 
 * git rebase --continue
+  * It seems you have to do this after having updated the files you wanted to update/merge.
 * git rebase --skip
   * use fully the file that the rebase branch(the one we are trying to rebase on)
 * git rebase --abort
