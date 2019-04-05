@@ -139,6 +139,7 @@ Parameters:
 * git rebase --onto newbase upstream branch
   * newbase: The new branch that is going to be the base.
   * upstream: The current base branch for the feature-branch 'branch'
+    * upstream of the feature branch.(Parent of the feature branch)
   * branch: The feature branch.
 
 #### Possible process??
