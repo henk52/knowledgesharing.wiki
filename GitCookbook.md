@@ -141,6 +141,11 @@ Parameters:
   * upstream: The current base branch for the feature-branch 'branch'
     * upstream of the feature branch.(Parent of the feature branch)
   * branch: The feature branch.
+* git reset --hard ORIG_HEAD
+  * undo a rebase operation
+* git rebase -i
+  * Interactive, we get a text file to change, where all affected commits are listed.
+
 
 #### Possible process??
 1. git checkout master
