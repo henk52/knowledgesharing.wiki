@@ -146,6 +146,8 @@ Parameters:
 * git rebase -i
   * Interactive, we get a text file to change, where all affected commits are listed.
 * git pull --rebase
+* git pull --rebase=preserve
+* git pull --rebase=interactive
   * https://www.linkedin.com/learning/git-intermediate-techniques/pull-rebase?u=2203402
 
 
