@@ -123,7 +123,17 @@ Parameters:
 ### rebase
 * Thou shall not rebase a  public branch
 
-* git 
+* merge to bring in large topic branches back into the master branch.
+* merge any time the branch is already public.
+* rebase when you want to add minor commits that are in master to a topic branch
+  * https://www.linkedin.com/learning/git-intermediate-techniques/merging-vs-rebasing?u=2203402
+* rebase whenever you want to move commits from one branch to another.
+
+* git rebase --continue
+* git rebase --skip
+  * use fully the file that the rebase branch(the one we are trying to rebase on)
+* git rebase --abort
+  * As if the rebase was never started
 
 #### Possible process??
 1. git checkout master
