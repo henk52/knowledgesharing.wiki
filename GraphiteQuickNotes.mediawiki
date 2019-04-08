@@ -132,6 +132,12 @@ Traceback (most recent call last):
     from django.contrib.contenttypes import generic
 ImportError: cannot import name generic
 ```
+
+== Tweeking carbon ==
+
+* MAX_CREATES_PER_MINUTE = 70
+  * /etc/carbon/carbon.conf
+
 = collectd =
 * https://collectd.org/
 
