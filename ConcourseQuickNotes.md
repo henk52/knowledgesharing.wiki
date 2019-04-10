@@ -4,6 +4,7 @@
 
 * https://concourse-ci.org/
 * https://concoursetutorial.com/basics/task-hello-world/
+* https://concourse-ci.org/implementing-resource-types.html
 
 ## Commands
 * fly execute --target YOUR_TARGET --config YOUR_YAML
