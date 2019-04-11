@@ -7,6 +7,8 @@
 * https://concourse-ci.org/implementing-resource-types.html
 
 ## Commands
+* fly builds --target YOUR_TARGET [--team YOUR_TEAM]
+  * Display the results for the last couple of builds for all the builds/jobs that are visible to you.
 * fly execute --target YOUR_TARGET --config YOUR_YAML
   * -c, --config=    The task config to execute
   * -i, --input=NAME=PATH  An input to provide to the task (can be specified multiple times)
