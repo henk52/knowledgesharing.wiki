@@ -28,3 +28,13 @@
   * Show if you login is still valid.
 * fly targets --target YOUR_TARGET
   * Shows that targets you have defined/used.
+
+## Pibeline Yaml
+
+* jobs: root node, holds all the jobs
+  * name: Just a descriptive node.
+  * public: true/false, public - you can see it, even if not logged in.
+  * plan:
+    * get: refers to a resource that needs to be activated.
+    * task: ?
+    * file: only yaml files? Does this mean the .yml file is now executed in this context?
