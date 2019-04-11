@@ -28,6 +28,9 @@
   * Show if you login is still valid.
 * fly targets --target YOUR_TARGET
   * Shows that targets you have defined/used.
+* fly watch --target YOUR_TARGET --job PIPELINE/JOB --build BUILD_NUMBER
+  * Show the screen log output of the job.
+
 
 ## Pibeline Yaml
 
