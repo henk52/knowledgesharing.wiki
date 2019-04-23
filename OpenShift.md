@@ -89,6 +89,15 @@ and: https://docs.openshift.com/container-platform/3.11/admin_guide/manage_nodes
     * and you now increase the count and all containers should go on the same node.
 
 
+# Install OpenShift
+
+1. sudo yum -y update
+2. sudo yum -y install git docker epel-release
+3. sudo yum -y install ansible
+4. sudo systemctl start docker
+5. sudo systemctl enable docker
+6. sudo systemctl status docker
+
 # Troubleshooting
 
 #### nginx: [warn] the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:2
