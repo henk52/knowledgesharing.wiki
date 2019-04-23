@@ -97,6 +97,16 @@ and: https://docs.openshift.com/container-platform/3.11/admin_guide/manage_nodes
 4. sudo systemctl start docker
 5. sudo systemctl enable docker
 6. sudo systemctl status docker
+7. getenforce
+  * ensure selinux is enforcing
+8. git clone https://github.com/openshift/openshift-ansible
+9. cd openshift-ansible
+10. git branch -r
+11. git checkout release-3.11
+12. sudo -i
+13. ssh-keygen
+14. cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
+15. 
 
 # Troubleshooting
 
