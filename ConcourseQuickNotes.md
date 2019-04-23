@@ -21,6 +21,8 @@
   * -n, --team-name=       Team to authenticate with
 * fly logout --target YOUR_TARGET
   * Log out of this session.
+* fly --target test rename-pipeline --old-name OLD --new-name NEW
+  * Renames the existing pipeline OLD to be named NEW.
 * fly set-pipeline --target YOUR_TARGET --config pipeline.yml --verbose --pipeline hello-world
   * -p, --pipeline=               Pipeline to configure
     * This seems to become the name of the pipeline on councourse, and seems to have no relation to names inside the pipeline yaml file
