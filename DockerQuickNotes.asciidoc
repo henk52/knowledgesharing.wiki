@@ -11,7 +11,7 @@
 * https://hub.docker.com/_/registry/
 * https://docs.docker.com/registry/#what-it-is
 * https://github.com/wsargent/docker-cheat-sheet
-* 
+* https://learnk8s.io/blog/smaller-docker-images/
 
 ## Docker vocabolary
 
