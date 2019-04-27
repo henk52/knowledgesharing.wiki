@@ -17,4 +17,6 @@
 ### Grafana 
 1. docker pull grafana/grafana
 
-### prometeus
+### prometheus
+
+1. docker pull prom/prometheus
