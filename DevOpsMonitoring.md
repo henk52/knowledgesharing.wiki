@@ -8,6 +8,7 @@
 
 * http://www.devopsbookmarks.com/
 * https://docs.docker.com/v17.09/engine/userguide/networking/default_network/binding/
+* https://devops.com/
 
 
 ## Installing and configuring
@@ -18,10 +19,21 @@
   * for the elk stack to run
   * https://github.com/docker-library/elasticsearch/issues/111
 
+
 #### Set-up forwarding to ELK
 
-1. docker run --publish-all=true docker.io/sebp/elk
+1. docker run --publish-all=true --name docker.io/sebp/elk
+2. docker ps
+  * 5601 - kibana
+  * 5044 - logstash
+  * 9200 - elasticsearch 
+  * 9300 - elasticsearch
+
+
+
 1.  docker inspect 8a57a403e858 | grep IPAddress
+
+NOT NEEDED
 2. sudo iptables -t nat -A PREROUTING -i eno1 -p tcp --dport 5601 -j DNAT --to 172.17.0.2:5601
   * eno1 - The NIC that is connected to the lan
   * 5601 - kibana
