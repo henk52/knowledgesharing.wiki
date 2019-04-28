@@ -22,12 +22,12 @@
 
 #### Set-up forwarding to ELK
 
-1. docker run --publish-all=true --name docker.io/sebp/elk
+1. docker run --publish-all=true --name elk docker.io/sebp/elk
 2. docker ps
-  * 5601 - kibana
   * 5044 - logstash
-  * 9200 - elasticsearch 
-  * 9300 - elasticsearch
+  * 5601 - kibana
+  * 9200 - elasticsearch - REST
+  * 9300 - elasticsearch - for nodes communication
 
 
 
@@ -47,6 +47,7 @@ NOT NEEDED
 
 ### Grafana 
 1. docker pull grafana/grafana
+2. docker run --publish-all=true --name grafana grafana/grafana
 
 ### prometheus
 
