@@ -49,6 +49,9 @@ NOT NEEDED
 1. docker pull grafana/grafana
 2. docker run --publish-all=true --name grafana grafana/grafana
 
+
+https://discuss.elastic.co/t/grafana-6-1-4-502-error-connecting-to-elasticsearch-7-0-0-datasource/178766/3
+
 ### prometheus
 
 1. docker pull prom/prometheus
