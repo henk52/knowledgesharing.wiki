@@ -24,6 +24,9 @@
   * 5601 - kibana
 5. sudo iptables-save 
 
+#### debugging
+* sudo tcpdump -nn  -i eno1 port 5601
+
 ### ELK
 1. docker pull sebp/elk
 
