@@ -11,6 +11,19 @@
 
 ## Installing and configuring
 
+### Set-up the host
+
+1. sudo sysctl -w vm.max_map_count=262144
+  * for the elk stack to run
+
+#### Set-up forwarding to ELK
+
+1.  docker inspect 8a57a403e858 | grep IPAddress
+2. sudo iptables -t nat -A PREROUTING -i eno1 -p tcp --dport 5601 -j DNAT --to 172.17.0.2:5601
+  * eno1 - The NIC that is connected to the lan
+  * 5601 - kibana
+5. sudo iptables-save 
+
 ### ELK
 1. docker pull sebp/elk
 
