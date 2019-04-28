@@ -16,6 +16,7 @@
 
 1. sudo sysctl -w vm.max_map_count=262144
   * for the elk stack to run
+  * https://github.com/docker-library/elasticsearch/issues/111
 
 #### Set-up forwarding to ELK
 
