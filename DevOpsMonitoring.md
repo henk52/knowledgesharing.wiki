@@ -52,7 +52,11 @@ NOT NEEDED
 4. login as admin and pw admin
 5. change the password
 
+
 #### Add elasticsearch as source to grafana
+
+* https://fabianlee.org/2017/01/15/grafana-connecting-to-an-elasticsearch-datasource/
+
 1. click add resource
 2. HTTP
   * url: http://172.17.0.2:9200
