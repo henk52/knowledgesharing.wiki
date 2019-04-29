@@ -48,6 +48,20 @@ NOT NEEDED
 ### Grafana 
 1. docker pull grafana/grafana
 2. docker run --publish-all=true --name grafana grafana/grafana
+3. connect with browser to grafane
+4. login as admin and pw admin
+5. change the password
+
+#### Add elasticsearch as source to grafana
+1. click add resource
+2. HTTP
+  * url: http://172.17.0.2:9200
+    * The 172.17.0.2 is the docker net ip address
+    * the 9200 is the actual exposed port, even if the public port is set to 32772
+  * Access: Server
+3. Elasticsearch details
+  * Index Name: [pipelineinfo-]YYYY.MM.DD
+  * Pattern: Daily
 
 
 https://discuss.elastic.co/t/grafana-6-1-4-502-error-connecting-to-elasticsearch-7-0-0-datasource/178766/3
@@ -55,3 +69,13 @@ https://discuss.elastic.co/t/grafana-6-1-4-502-error-connecting-to-elasticsearch
 ### prometheus
 
 1. docker pull prom/prometheus
+
+## Trouble shooting
+
+### Troubleshooting grafana
+
+#### Grafana getting 502 when trying to connect to elasticsearch
+
+I had to use  the IP address on the docker container net and the actual port 9200 not the one on the public network.
+
+http://172.17.0.2:9200
