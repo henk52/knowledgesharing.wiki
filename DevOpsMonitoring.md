@@ -48,6 +48,7 @@ NOT NEEDED
 ### Grafana 
 * https://fabianlee.org/2017/01/15/grafana-connecting-to-an-elasticsearch-datasource/
 * https://grafana.com/docs/features/datasources/elasticsearch/
+* https://qbox.io/blog/how-to-use-grafana-to-pull-data-from-elasticsearch
 
 
 1. docker pull grafana/grafana
