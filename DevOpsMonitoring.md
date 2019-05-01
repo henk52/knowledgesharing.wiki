@@ -22,8 +22,9 @@
 
 #### Set-up forwarding to ELK
 
-1. docker run --publish-all=true --name elk docker.io/sebp/elk
-2. docker ps
+1. sudo sysctl -w vm.max_map_count=262144
+2. docker run --publish-all=true --name elk docker.io/sebp/elk:5615
+3. docker ps
   * 5044 - logstash
   * 5601 - kibana
   * 9200 - elasticsearch - REST
