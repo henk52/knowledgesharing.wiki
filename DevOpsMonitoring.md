@@ -15,9 +15,6 @@
 
 ### Set-up the host
 
-1. sudo sysctl -w vm.max_map_count=262144
-  * for the elk stack to run
-  * https://github.com/docker-library/elasticsearch/issues/111
 
 
 #### Set-up forwarding to ELK
@@ -44,7 +41,10 @@ NOT NEEDED
 * sudo tcpdump -nn  -i eno1 port 5601
 
 ### ELK
-1. docker pull sebp/elk
+
+1. sudo vi /etc/sysctl.conf
+  * vm.max_map_count=262144
+2. docker pull sebp/elk
 
 ### Grafana 
 * https://fabianlee.org/2017/01/15/grafana-connecting-to-an-elasticsearch-datasource/
@@ -91,3 +91,12 @@ https://discuss.elastic.co/t/grafana-6-1-4-502-error-connecting-to-elasticsearch
 I had to use  the IP address on the docker container net and the actual port 9200 not the one on the public network.
 
 http://172.17.0.2:9200
+
+## Troubleshooting
+
+### ELK Troubleshooting
+
+#### vm.max_map_count
+1. sudo sysctl -w vm.max_map_count=262144
+  * for the elk stack to run
+  * https://github.com/docker-library/elasticsearch/issues/111
