@@ -63,6 +63,7 @@ https://discuss.elastic.co/t/grafana-6-1-4-502-error-connecting-to-elasticsearch
 ### Graphite
 * https://hub.docker.com/r/graphiteapp/graphite-statsd/
 
+1. docker run --publish-all=true --name graphite graphiteapp/graphite-statsd
 
 ### prometheus
 
