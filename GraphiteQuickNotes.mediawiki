@@ -143,6 +143,7 @@ ImportError: cannot import name generic
 
 == Installing collectd ==
 * https://www.digitalocean.com/community/tutorials/how-to-configure-collectd-to-gather-system-metrics-for-graphite-on-ubuntu-14-04
+* https://www.tecmint.com/install-collectd-and-collectd-web-to-monitor-server-resources-in-linux/
 
 # sudo yum install -y collectd collectd-utils collectd-disk collectd-sensors
 # sudo vi /etc/collectd.conf
