@@ -6,6 +6,21 @@
 
 * https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
 
+## Getting the OC command
+
+1. get the oc from: https://www.okd.io/
+1. sudo scp openshift-origin-client-tools-v3.11.0-0cbc58b-linux-64bit/oc /usr/local/bin
+1. oc version
+
+### Get OC on a commercial OpenShift server
+1. login to the OpenShift server
+1. click on the '?' next to your name in the top right corner
+  * You need a Red Hat account for this
+  * And your OS has to be the RedHat family.
+1. tar -xf oc-*.tar.gz
+1. sudo cp oc /usr/local/bin
+1. oc version
+
 ## Command overview
 
 * oc login
