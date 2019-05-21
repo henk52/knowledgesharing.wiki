@@ -6,6 +6,8 @@
 * https://concoursetutorial.com/basics/task-hello-world/
 * https://concourse-ci.org/implementing-resource-types.html
 
+* https://blog.scottlogic.com/2016/06/20/declarative-ci-cd-with-concourse.html
+
 ## Commands
 * fly builds --target YOUR_TARGET [--team YOUR_TEAM]
   * Display the results for the last couple of builds for all the builds/jobs that are visible to you.
