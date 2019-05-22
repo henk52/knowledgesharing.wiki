@@ -63,3 +63,12 @@ not available to task
 * $BUILD_TEAM_NAME: The team that the build belongs to.
 * $ATC_EXTERNAL_URL: The public URL for your ATC; useful for debugging.
 
+
+## Triggering
+
+### Triggering at a certain interval
+
+https://concoursetutorial.com/basics/triggers/
+
+
+
