@@ -3,6 +3,7 @@
 ## References
 
 * https://concourse-ci.org/
+* https://concoursetutorial.com/
 * https://concoursetutorial.com/basics/task-hello-world/
 * https://concourse-ci.org/implementing-resource-types.html
 
