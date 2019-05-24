@@ -119,8 +119,14 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 * http://effbot.org/zone/element.htm#reading-and-writing-xml-files
 * http://effbot.org/zone/pythondoc-elementtree-ElementTree.htm#elementtree.ElementTree.ElementTree-class
 
+# Documenting the code
+
+* https://www.python.org/dev/peps/pep-0484/
+* https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html
+
 # GUI
 
 ## Tkinter
 
 * https://docs.python.org/3.3/library/tkinter.html
+
