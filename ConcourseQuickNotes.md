@@ -70,5 +70,12 @@ not available to task
 
 https://concoursetutorial.com/basics/triggers/
 
+# Recourse
+
+## Create your own resource
+
+* https://concourse-ci.org/resources.html
+* https://concourse-ci.org/resource-types.html
+* https://concourse-ci.org/implementing-resource-types.html
 
 
