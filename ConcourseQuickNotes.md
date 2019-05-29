@@ -77,6 +77,7 @@ https://concoursetutorial.com/basics/triggers/
 * https://concourse-ci.org/resources.html
 * https://concourse-ci.org/resource-types.html
 * https://concourse-ci.org/implementing-resource-types.html
+* https://content.pivotal.io/blog/developing-a-custom-concourse-resource
 
 
 # Troubleshooting
