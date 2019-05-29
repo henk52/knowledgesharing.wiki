@@ -7,6 +7,8 @@
 * https://concoursetutorial.com/basics/task-hello-world/
 * https://concourse-ci.org/implementing-resource-types.html
 
+* https://github.com/ONSdigital/concourse-demo-pipeline
+
 * https://www.thoughtworks.com/insights/blog/modernizing-your-build-pipelines
 * https://blog.scottlogic.com/2016/06/20/declarative-ci-cd-with-concourse.html
 
