@@ -70,7 +70,7 @@ not available to task
 
 https://concoursetutorial.com/basics/triggers/
 
-# Recourse
+# Resourse
 
 ## Create your own resource
 
@@ -79,3 +79,6 @@ https://concoursetutorial.com/basics/triggers/
 * https://concourse-ci.org/implementing-resource-types.html
 
 
+# Troubleshooting
+
+* https://stackoverflow.com/questions/46483212/no-versions-of-image-available-for-docker-image
