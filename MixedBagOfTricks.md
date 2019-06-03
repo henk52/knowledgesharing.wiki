@@ -18,6 +18,7 @@
 * https://developers.google.com/api-client-library/python/start/get_started
 * https://developers.google.com/api-client-library/python/
 * https://developers.google.com/api-client-library/python/samples/samples
+* https://github.com/gsuitedevs/hangouts-chat-samples/tree/master/python
 
 pub-sub
 
