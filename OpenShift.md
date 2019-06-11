@@ -94,6 +94,10 @@ spec:
 * kube-public: Used for resources that must be publicly available even to unauthenticated users.
 * kube-system: As the name implies, it is used internally by Kubernetes itself for all system resources.
 
+## Kubernetes templates
+
+* https://kubernetes.io/blog/2018/05/29/introducing-kustomize-template-free-configuration-customization-for-kubernetes/
+
 # Recipes
 
 #### Assign a pod to a node, via a label
