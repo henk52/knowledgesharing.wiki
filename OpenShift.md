@@ -127,6 +127,9 @@ and: https://docs.openshift.com/container-platform/3.11/admin_guide/manage_nodes
 
 * https://fabianlee.org/2019/02/11/kubernetes-running-minikube-locally-on-ubuntu-using-kvm/
 
+1. install the minikube
+2. minikube dashboard
+
 # Troubleshooting
 
 #### nginx: [warn] the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:2
