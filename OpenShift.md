@@ -123,6 +123,10 @@ and: https://docs.openshift.com/container-platform/3.11/admin_guide/manage_nodes
 14. cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
 15. 
 
+# minikube
+
+* https://fabianlee.org/2019/02/11/kubernetes-running-minikube-locally-on-ubuntu-using-kvm/
+
 # Troubleshooting
 
 #### nginx: [warn] the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /etc/nginx/nginx.conf:2
