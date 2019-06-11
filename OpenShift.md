@@ -30,6 +30,13 @@
 * oc status
 * oc import-image YOU_IMAGE
 
+## minikube commands
+
+* minikube start --vm-driver kvm2
+* minikube status
+* minikube dashboard
+* minikube ssh
+
 # Kubernetes
 
 * kubectl cluster-info
