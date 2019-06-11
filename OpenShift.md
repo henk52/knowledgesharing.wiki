@@ -88,6 +88,11 @@ spec:
     - containerPort: 80
 ```
 
+### kube name spaces
+
+* default: The namespace where all resources without other namespaces are placed. It is used when the name of a namespace is not specified.
+* kube-public: Used for resources that must be publicly available even to unauthenticated users.
+* kube-system: As the name implies, it is used internally by Kubernetes itself for all system resources.
 
 # Recipes
 
