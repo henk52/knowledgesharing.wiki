@@ -40,6 +40,7 @@
 # Kubernetes
 
 * kubectl cluster-info
+* kubectl config  use-context minikube
 * kubectl create
   * kubectl create -f httpd-pod.yaml
     * It seems this does not create the scheduler/deploy thing, so no restart etc.
