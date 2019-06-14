@@ -263,3 +263,4 @@ file { '/etc/sensu/uchiwa.json':
 ## Sensu docker installation
 
 * https://www.simple.com/engineering/scaling-sensu-by-doing-less
+* https://github.com/sensu/sensu-go/blob/master/Dockerfile
