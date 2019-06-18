@@ -33,6 +33,7 @@
 * oc import-image YOU_IMAGE
 * oc  api-resources
 * oc rollout history dc/NAME
+* oc rollout history dc/filebench --revision=1
 
 
 ## minikube commands
