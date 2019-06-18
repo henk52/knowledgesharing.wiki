@@ -20,6 +20,7 @@
 1. tar -xf oc-*.tar.gz
 1. sudo cp oc /usr/local/bin
 1. oc version
+* oc  api-resources
 
 ## Command overview
 
