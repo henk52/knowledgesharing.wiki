@@ -34,7 +34,7 @@
 * oc  api-resources
 * oc rollout history dc/NAME
 * oc rollout history dc/filebench --revision=1
-
+* oc rollout undo dc/NAME
 
 ## minikube commands
 
