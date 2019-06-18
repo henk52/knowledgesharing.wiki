@@ -20,7 +20,8 @@
 1. tar -xf oc-*.tar.gz
 1. sudo cp oc /usr/local/bin
 1. oc version
-* oc  api-resources
+
+
 
 ## Command overview
 
@@ -30,6 +31,9 @@
   * list projects
 * oc status
 * oc import-image YOU_IMAGE
+* oc  api-resources
+* oc rollout history dc/NAME
+
 
 ## minikube commands
 
