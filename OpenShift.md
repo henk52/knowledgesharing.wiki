@@ -131,6 +131,8 @@ If the deployment configuration changes, a new replication controller is created
 If 'revisionHistoryLimit:' isn't set then: old replication controllers will not be cleaned up.
 https://docs.openshift.com/online/dev_guide/deployments/how_deployments_work.html#creating-a-deployment-configuration
 
+oc rollout history dc/name
+
 # Install OpenShift
 
 1. sudo yum -y update
