@@ -120,6 +120,14 @@ and: https://docs.openshift.com/container-platform/3.11/admin_guide/manage_nodes
   * Save the yaml, the pod will restart
     * and you now increase the count and all containers should go on the same node.
 
+# operating OpenShift 
+
+#### Deployment
+* https://docs.openshift.com/online/dev_guide/deployments/how_deployments_work.html
+
+
+If the deployment configuration changes, a new replication controller is created with the latest pod template, and a deployment process runs to scale down the old replication controller and scale up the new replication controller.
+
 
 # Install OpenShift
 
