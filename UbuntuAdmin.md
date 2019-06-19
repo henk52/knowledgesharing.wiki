@@ -25,6 +25,12 @@ Describe Ubuntu administrator quick notes.
 * apt-cache
 * dpkg
 
+
+#### Update
+
+1. sudo  apt-get update
+2. sudo apt-get --with-new-pkgs upgrade
+
 ## Repo Cookbook
 
 
@@ -48,7 +54,7 @@ sudo apt-get update
 sudo apt-get install --download-only jenkins
 ```
 
-#### Generate the Pakcages index file for the local repo
+#### Generate the Packages index file for the local repo
 
 #### Adding a key to the package key chain
 
