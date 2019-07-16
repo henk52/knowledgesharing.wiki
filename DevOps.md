@@ -13,7 +13,7 @@
 * pup17b: Continuous Delivery: What It Is and How to Get Started 
 * pub17c: Continuous Delivery: What It Is and How to Get Started
 * http://www.devopsbookmarks.com - web site with list if various tools related to DevOps
-* [[https://blog.takipi.com/15-tools-to-use-when-deploying-code-to-production/?utm_source=blog&utm_medium=post-footer&utm_content=DevOpsDashboards&utm_campaign=all][15 Tools Java Developers Should Use After a Major Release]]
+* [[https://blog.overops.com/15-tools-to-use-when-deploying-code-to-production/][15 Tools Java Developers Should Use After a Major Release]]
 
 
 ## Vocabulary
