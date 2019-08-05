@@ -4,6 +4,7 @@
 
 ## References
 
+* https://learn.openshift.com/
 * https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
 
 ## Getting the OC command
