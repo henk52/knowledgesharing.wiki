@@ -20,6 +20,9 @@
 * NSG - Network Security Groups
   * Max 100 NSG allowed, per region, per subscription
   * Max 200 rules per NSG
+  * You must not apply to:
+    * VPN Gateways
+    * ExpressRoute subnet
 
 #### DNS
 
