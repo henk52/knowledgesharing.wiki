@@ -8,6 +8,16 @@
 * https://microsoftcloudworkshop.com/
 * https://www.aksworkshop.io/
 
+* Azure training on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp?u=2203402 
+
 
 * az account list --output table
   * https://docs.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest
+
+
+
+#### DNS
+
+* Azure provided DNS
+  * https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp?u=2203402
+* Bringing your own DNS
