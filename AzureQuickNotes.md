@@ -17,6 +17,8 @@
 ### Vocabulary
 
 * ACL - Access Control List
+* BGP - ?
+* ExpressRoutes - 
 * NSG - Network Security Groups
   * Max 100 NSG allowed, per region, per subscription
   * Max 200 rules per NSG
@@ -36,3 +38,9 @@
 #### VPN
 
 * VNet to On-Premise via a VPN Gateway
+
+* Order of routing:
+  * User defined routes
+  * BGP routes(Express Routes)
+    * Must use force tunneling
+  * System routes
