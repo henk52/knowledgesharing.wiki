@@ -23,9 +23,16 @@
   * You must not apply to:
     * VPN Gateways
     * ExpressRoute subnet
+* VPN - Virtual Private Network
+
+## Networking
 
 #### DNS
 
 * Azure provided DNS
   * https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp?u=2203402
 * Bringing your own DNS
+
+#### VPN
+
+* VNet to On-Premise via a VPN Gateway
