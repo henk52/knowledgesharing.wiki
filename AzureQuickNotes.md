@@ -25,6 +25,8 @@
   * You must not apply to:
     * VPN Gateways
     * ExpressRoute subnet
+* UDR - User Defined Routes
+  * 
 * VPN - Virtual Private Network
 
 ## Networking
