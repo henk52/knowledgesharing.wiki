@@ -14,7 +14,9 @@
 * az account list --output table
   * https://docs.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest
 
+### Vocabulary
 
+* NSG - Network Security Groups
 
 #### DNS
 
