@@ -18,6 +18,8 @@
 
 * ACL - Access Control List
 * NSG - Network Security Groups
+  * Max 100 NSG allowed, per region, per subscription
+  * Max 200 rules per NSG
 
 #### DNS
 
