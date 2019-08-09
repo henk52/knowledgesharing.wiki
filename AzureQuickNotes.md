@@ -8,8 +8,7 @@
 * https://microsoftcloudworkshop.com/
 * https://www.aksworkshop.io/
 
-* Azure training on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp?u=2203402 
-
+* Azure training on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
 
 * az account list --output table
   * https://docs.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest
@@ -17,14 +16,20 @@
 ### Vocabulary
 
 * ACL - Access Control List
+* Availability sets - spread accrous fault domains.
 * BGP - ?
 * ExpressRoutes - 
+* Fault domain - Servers that share networking and power resources(e.g. a rack)
+* GRS - Geo-Redundant Storage. Data is replicated to another region.
+* LRS - Locally Redundant Storage. Three copies within the region.
+* Managed Disks - Placed in different storage domains.
 * NSG - Network Security Groups
   * Max 100 NSG allowed, per region, per subscription
   * Max 200 rules per NSG
   * You must not apply to:
     * VPN Gateways
     * ExpressRoute subnet
+* SLA - Service level agreement
 * UDR - User Defined Routes
   * Basically a table with your configured routes in it.
   * Must not have virtual appliance in the same subnet where the traffic originates
@@ -34,8 +39,77 @@
   * Affects all virtual machines in the subnet
   * Can assign rout table to multiple subnets
     * max 256 routes per subnet
-  * 
+* Unmanaged disks
+  * Keep VMs OS and data disks in the same storage account
+  * Create a separate storage account for each VM in an availability set.
+* Update domain - Logical group of VMs
+  * All VMs in an update domain will be rebooted together.
+  * Only one domain is rebooted at a time.
 * VPN - Virtual Private Network
+
+### Moving to Azure
+
+#### Planning
+
+* Network
+* Storage
+* Workloads
+  * Domain controllers
+  * DNS servers
+  * Line of business applications
+  * Remote Desktop Services
+  * Most Windows Server operating system and roles
+* High availability
+* Backups
+* Considerations
+  * Cost of virtual machines
+  * VMs still require update/patches
+  * Right size of virtual machines
+  * Egress charges(data going out of Azure)
+  * Bandwidth restrictions
+  * Backups
+
+  See also: https://www.linkedin.com/learning/azure-administration-deploy-and-manage-virtual-machines/availability-set-overview
+
+#### Best practices
+
+* Disks and storage
+  * Understand the limitations ot the VM, including disk limits
+  * Add a data disk
+  * ?Install apps on the data disk
+  * Virtual machine scaling (I dont understand what this is)
+  * encrypt storage
+* VM Availability
+  * Use availability
+  * Backup
+  * Monitor VMs
+    * performance issue
+* General
+  * Use secure passwords
+  * Stop the VM from the portal, not the VM.
+    * This ensures that it is dealocated and thus not billed
+  * Autoscaling requires availability set
+  * Implement NSG for VMs exposed to the internet
+  * Harden the VM
+  * Lock down the VM
+  * Patch the VM
+
+### High availability
+
+* Availability sets
+  * no resource shares the same physical component
+* Availabililty zones
+* Azure region
+* Azure vm scale sets
+  * Not HA on itself.
+
+#### HA for VMs
+
+MS SLA for VMs
+
+* for VMs with 2+ instances in 2+ Availability Zones, in the same region, at least one VM will be available 99.99% of the time
+* for VMs with 2+ instances in the same Availability set, at least one VM will be available 99.95% of the time
+* For VMs with 1 instance, using premium storage for all OS and data disks VM connectivity is at least 99.9%
 
 ## Networking
 
@@ -181,3 +255,33 @@ Differences between Load Balancers:
   * Only HTTP(S) and WebSocket.
 * Traffic Manager - DNS
   * Any protocol.
+
+## Storage
+
+### Storage components
+
+* MS Azure Storage Explorer
+
+#### Storage Account
+
+* Container blob service
+  * Unstructured files
+    * virtual machine disks
+    * backups
+    * logs
+    * media
+  * Block blobs
+    * used for media content
+    * sequential?
+  * Page blobs
+    * Optimized for random access
+    * used for VM disks
+  * Append blobs
+    * logs and auditing activities
+* File service
+  * SMB file shares
+  * Mount and manage
+* Queue service
+* Table service
+
+#### Storage
