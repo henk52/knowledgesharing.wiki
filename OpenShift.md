@@ -44,6 +44,8 @@
 * oc get serviceaccounts
 * oc get clusterrole
 * oc describe clusterrole/system:registry
+* oc adm policy add-role-to-user edit bob
+  * I think -n for project name is a good idea.
 
 ## minikube commands
 
