@@ -7,6 +7,11 @@
 * https://learn.openshift.com/
 * https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
 
+## Vocabulary
+
+* HA: High availability.
+* SSC: security context constraints.
+
 ## Getting the OC command
 
 1. get the oc from: https://www.okd.io/
@@ -46,6 +51,7 @@
 * oc describe clusterrole/system:registry
 * oc adm policy add-role-to-user edit bob
   * I think -n for project name is a good idea.
+* oc get rolebinding
 
 ## minikube commands
 
