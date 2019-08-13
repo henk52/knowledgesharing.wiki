@@ -41,6 +41,9 @@
 
 * oc create sa myserviceaccount
 * oc adm policy add-role-to-group view system:serviceaccounts -n myproject
+* oc get serviceaccounts
+* oc get clusterrole
+* oc describe clusterrole/system:registry
 
 ## minikube commands
 
