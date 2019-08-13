@@ -37,6 +37,11 @@
 * oc rollout history dc/filebench --revision=1
 * oc rollout undo dc/NAME
 
+### Administration
+
+* oc create sa myserviceaccount
+* oc adm policy add-role-to-group view system:serviceaccounts -n myproject
+
 ## minikube commands
 
 * minikube start --vm-driver kvm2
