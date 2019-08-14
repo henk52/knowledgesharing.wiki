@@ -6,6 +6,7 @@
 
 * https://learn.openshift.com/
 * https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
+* https://docs.okd.io/3.11/getting_started/administrators.html#getting-started-administrators
 
 ## Vocabulary
 
