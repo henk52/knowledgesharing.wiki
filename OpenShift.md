@@ -68,6 +68,34 @@
 
 1. sudo docker run -d --name "origin"         --privileged --pid=host  -v /:/rootfs:ro -v /var/run:/var/run:rw -v /sys:/sys -v /sys/fs/cgroup:/sys/fs/cgroup:rw         -v /var/lib/docker:/var/lib/docker:rw         -v /var/lib/origin/openshift.local.volumes:/var/lib/origin/openshift.local.volumes:rslave openshift/origin start
 
+### Troubleshooting DiD OKD
+
+#### kubelet cgroup driver: "systemd" is different from docker cgroup driver: "cgroupfs"
+
+See: https://github.com/openshift/origin/issues/18776
+
+It's fixed by adapting the line in /usr/lib/systemd/system/docker.service
+
+ExecStart=/usr/bin/dockerd \
+          --exec-opt native.cgroupdriver=systemd
+
+
+```
+kubelet cgroup driver: "systemd" is different from docker cgroup driver: "cgroupfs" 
+```
+
+#### Failed to start ContainerManager Delegation not available for unit type
+
+See: https://bugzilla.redhat.com/show_bug.cgi?id=1558425
+
+1.  cp /usr/lib/systemd/system/docker.service /etc/systemd/system/
+# sed -i 's/cgroupdriver=systemd/cgroupdriver=cgroupfs/' /etc/systemd/system/docker.service
+# sudo systemctl daemon-reload
+# sudo systemctl restart docker
+
+```
+F0814 08:30:38.019520   10322 kubelet.go:1376] Failed to start ContainerManager Delegation not available for unit type
+```
 
 # Kubernetes
 
