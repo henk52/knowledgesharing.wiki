@@ -12,6 +12,7 @@
 
 * HA: High availability.
 * istio: service mesh? - https://istio.io/docs/concepts/what-is-istio/
+  * https://blog.openshift.com/getting-started-with-istio-and-jaeger-on-your-laptop/
 * Jaeger: Front end for OpenTracing? - https://www.youtube.com/watch?v=D7XakRQaEk0
   * https://medium.com/velotio-perspectives/a-comprehensive-tutorial-to-implementing-opentracing-with-jaeger-a01752e1a8ce
 * Kiali: (Jaeger and OpenTracing) - https://www.kiali.io/documentation/architecture/
