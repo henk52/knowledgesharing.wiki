@@ -11,6 +11,11 @@
 ## Vocabulary
 
 * HA: High availability.
+* istio: service mesh? - https://istio.io/docs/concepts/what-is-istio/
+* Jaeger: Front end for OpenTracing? - https://www.youtube.com/watch?v=D7XakRQaEk0
+  * https://medium.com/velotio-perspectives/a-comprehensive-tutorial-to-implementing-opentracing-with-jaeger-a01752e1a8ce
+* Kiali: (Jaeger and OpenTracing) - https://www.kiali.io/documentation/architecture/
+* OpenTracing: Vendor-neutral APIs and instrumentation for distributed tracing - https://opentracing.io/
 * SSC: security context constraints.
 
 ## Getting the OC command
