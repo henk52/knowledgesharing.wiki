@@ -52,6 +52,9 @@
 * oc adm policy add-role-to-user edit bob
   * I think -n for project name is a good idea.
 * oc get rolebinding
+* oc get secret
+* oc export secret/registry-config
+
 
 ## minikube commands
 
