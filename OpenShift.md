@@ -62,6 +62,9 @@
 * oc get rolebinding
 * oc get secret
 * oc export secret/registry-config
+* master-restart api
+  * the master-restart seems to be for restarting the static kube pods.
+  * https://docs.openshift.com/container-platform/3.11/architecture/infrastructure_components/kubernetes_infrastructure.html
 
 
 ## minikube commands
