@@ -65,6 +65,7 @@
 * master-restart api
   * the master-restart seems to be for restarting the static kube pods.
   * https://docs.openshift.com/container-platform/3.11/architecture/infrastructure_components/kubernetes_infrastructure.html
+*  master-logs api api
 
 
 ## minikube commands
