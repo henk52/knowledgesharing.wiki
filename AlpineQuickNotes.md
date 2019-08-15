@@ -1,3 +1,28 @@
 # Alpine Linux Quick Notes
 
 
+Running scap in an Alpine docker image
+
+You need at least Alpine 3.10 to install openscap.
+
+Getting an XML file
+See: https://nvd.nist.gov/ncp/checklist/769/download/2284
+
+1. http://dl-cdn.alpinelinux.org/alpine/v3.10/main
+2. vi /etc/apk/repositories
+3. wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.33/scap-security-guide-0.1.33.zip
+4. unzip scap-security-guide-0.1.33.zip
+5. oscap oval eval --results tst.xml scap-security-guide-0.1.33/ssg-centos7-ds.xml
+
+
+```
+http://dl-cdn.alpinelinux.org/alpine/v3.10/main
+http://dl-cdn.alpinelinux.org/alpine/edge/community
+http://dl-cdn.alpinelinux.org/alpine/edge/testing
+```
+
+# Troubleshooting
+
+## OpenScap
+
+#### scap-docker
