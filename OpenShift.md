@@ -191,6 +191,14 @@ and: https://docs.openshift.com/container-platform/3.11/admin_guide/manage_nodes
   * Save the yaml, the pod will restart
     * and you now increase the count and all containers should go on the same node.
 
+# Planning
+
+In addition to configuring HA for OpenShift Container Platform, you must separately configure HA for the API 
+server load balancer. 
+To configure HA, it is much preferred to integrate an enterprise load balancer (LB) such as an F5 Big-IP™ or a Citrix Netscaler™ appliance. 
+If such solutions are not available, it is possible to run multiple HAProxy load balancers and use Keepalived to provide a floating virtual IP address for HA. However, this solution is not recommended for production instances.
+See: https://docs.openshift.com/container-platform/3.11/architecture/infrastructure_components/kubernetes_infrastructure.html
+
 # operating OpenShift 
 
 #### Deployment
