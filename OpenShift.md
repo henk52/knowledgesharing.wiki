@@ -199,6 +199,9 @@ To configure HA, it is much preferred to integrate an enterprise load balancer (
 If such solutions are not available, it is possible to run multiple HAProxy load balancers and use Keepalived to provide a floating virtual IP address for HA. However, this solution is not recommended for production instances.
 See: https://docs.openshift.com/container-platform/3.11/architecture/infrastructure_components/kubernetes_infrastructure.html
 
+ since you need at least two master services for HA, it is common to maintain a uniform odd number of hosts when collocating master services and etcd.
+Because; clustered etcd requires an odd number of hosts for quorum.
+
 # operating OpenShift 
 
 #### Deployment
