@@ -73,6 +73,7 @@
 ### commands for troubleshooting
 
 *  oc get events | grep ServiceAccount
+*  oc describe sa/proxy | grep -A5 Events
 
 ### Authorization
 
