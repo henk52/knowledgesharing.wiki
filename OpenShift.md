@@ -69,6 +69,7 @@
 *  master-logs api api
 * oc describe sa node-bootstrapper -n openshift-infra
 * oc describe clusterrolebindings system:node-bootstrapper
+* oc policy can-i --list --loglevel=8
 
 ### commands for troubleshooting
 
