@@ -75,6 +75,8 @@
 
 * https://docs.openshift.com/container-platform/3.11/architecture/additional_concepts/authentication.html#oauth-clients
 
+* oc sa get-token <serviceaccount_name>
+* oc whoami -t
 
 ## minikube commands
 
