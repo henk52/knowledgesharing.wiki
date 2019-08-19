@@ -81,6 +81,7 @@
 
 * oc sa get-token <serviceaccount_name>
 * oc whoami -t
+* You can also use the 'Code Grant' method to request a token
 
 ## minikube commands
 
