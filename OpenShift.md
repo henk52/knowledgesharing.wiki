@@ -83,6 +83,9 @@
 * oc whoami -t
 * You can also use the 'Code Grant' method to request a token
 
+and stuff
+* oc describe clusterrole.rbac admin basic-user
+
 ## minikube commands
 
 * minikube start --vm-driver kvm2
