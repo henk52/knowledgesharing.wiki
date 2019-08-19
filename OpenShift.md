@@ -71,6 +71,10 @@
 * oc describe clusterrolebindings system:node-bootstrapper
 
 
+### Authorization
+
+* https://docs.openshift.com/container-platform/3.11/architecture/additional_concepts/authentication.html#oauth-clients
+
 
 ## minikube commands
 
