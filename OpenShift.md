@@ -5,6 +5,7 @@
 ## References
 
 * https://learn.openshift.com/
+* https://access.redhat.com/documentation/en-us/openshift_container_platform/3.11/
 * https://docs.openshift.com/container-platform/3.11/architecture/index.html
 * https://docs.openshift.com/container-platform/3.11/architecture/networking/routes.html
 * https://docs.okd.io/3.11/getting_started/administrators.html#getting-started-administrators
