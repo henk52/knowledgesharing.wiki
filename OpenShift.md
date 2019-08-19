@@ -70,6 +70,9 @@
 * oc describe sa node-bootstrapper -n openshift-infra
 * oc describe clusterrolebindings system:node-bootstrapper
 
+### commands for troubleshooting
+
+*  oc get events | grep ServiceAccount
 
 ### Authorization
 
