@@ -239,6 +239,17 @@ networks:
   esnet:
 ```
 
+* https://www.docker.elastic.co/#
+
+
+* docker-compose up
+* Check elasticsearch
+  * curl -XGET 'http://localhost:9200/_cat/health?v'
+* Check logstash
+  * curl -XGET 'localhost:9600/?pretty'
+
+https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
+
 = Trouble shooting =
 
 ==== No data coming into elistisearch ====
