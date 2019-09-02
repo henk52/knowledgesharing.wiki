@@ -1,37 +1,102 @@
 # Introduction
 
-
-* BSIMM -  (leasons learned)
+* BSIMM - Building Security In Maturity Model. (leasons learned)
+* CC - The Common Criteria for information tehcnology security education
+* CLASP - Comprehensive Lghtweight Application Security Process.
+* CSA - Cloud Security Alliance
+* CWE - MITRE Common Weakness Enumeration group
+* OWASP - Open Web Application Security Project
+* PA-DSS - Payment Application Data Security Standard.
 * SAMM - Software A Maturity Model (OWASP)
+* SAR - Security Assurance Requirements
 * SDLC - Secure/Software Development Life Cycle
   * Requirements stage:
- * ID security and compliance objectives
- * Establish security standards
- * Perform risk assessments
- * Concider threat paths/ risk profile
- * Look into legal requirements.
+    * ID security and compliance objectives
+    * Establish security standards
+    * Perform risk assessments
+    * Concider threat paths/ risk profile
+    * Look into legal requirements.
   * Design
- * Analyze applications attack surface
- * perform threat modeling
- * document the applications security architecture
+    * Analyze applications attack surface
+    * perform threat modeling
+    * document the applications security architecture
   * Development
- * Address security guidelines
- * code reviews
- * static analysis
+    * Address security guidelines
+    * code reviews
+    * static analysis
   * Testing
- * perform dynamic analysis
- * review the applications attach surface
- * execute penetration tests
+    * perform dynamic analysis
+    * review the applications attach surface
+    * execute penetration tests
   * Prep for Deployment
- * performfinal security review
- * create an incident response plan
- * document compliance with the appropriate policies and standards
-* SSF Software security 
-* Threat model: 
+    * performfinal security review
+    * create an incident response plan
+    * document compliance with the appropriate policies and standards
+* SFR - Security Functional Requirements
+* SSF Software security
+* Threat model:
 
+* SSI
+* SDLC: Sw Development Lifecycle
+* Standards & Guidelines
+* SSG: Software security Group
+* Facilitate Security effort.
+* (Security version of DevOps)
+* Breath - broaden scope
+* Depth - improve level and detail of security effec
+* Efeciency - go from fix to prevent
+* OCTAVE: Operationally Critical Threat, Asset and Vulnerability Evaluation.(risk management framework)
+* CVSS: Common Vulnerability Scoring System. Standardized risk rating system.
+* STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Escalation of privilege. A risk categorization scheme used at Microsoft.
+* DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
+* CVE: (risk management framework)
 
 OWASP Top 10
 
+* A1: 2017-Injection
+* A2: 2017-Broken Authentication
+* A3: 2017-Sensistive Data Exposure
+* A4: 2017-XML External Entities(XXE)
+* A5: 2017-Broken Access Control
+* A6: 2017-Security Misconfiguration
+* A7: 2017-Cross-Site Scripting(XSS)
+* A8: 2017-Insecure Deserialization
+* A9: 2017-Using Components with Known Vulnerabilities
+* A10: 2017 Insufficient logging and Monitoring
+
+CWE/SANS Top 25
+
+PA-DSS 14
+
+* Do not retain full track data card verification code or PIN block data
+* Protect stored cardholder data
+* Provice secure authentication features
+* Log payment application acitivity
+* Develop secure payment applications
+* Protect wirelss transmissions
+* Test payment applications to address vulnerabilities and maintain payment application updates
+* Facilitate secure network implementation
+* Do not allow cardholder data to be stored on a server connected to the internt
+* Facilitate secure remote access to payment application
+* Encrypt sensitive traffic over public networks
+* Encrypt all non-console administrative access
+* Maintain a PA-DSS implementation guide for customers, resellers and integrators
+* Assign PA-DSS responsibilities for peronnel and maintain programs for peronnel, customers, reellers and integrators.
+
+CSA top 10 big security and privacy challenges
+
+* Secure computations
+* Secutiry best practices
+* Secure data storage and transaction logs
+* Endpoint input validataion/filtering
+* Real-time secutiry monitoring
+* Scalable and composable privacy-preserving data mining and analytics
+* Cryptographically enforced data-centric security
+* Granular access control
+* Grnular audites
+* Data provenance
+
+What dis?
 1. Architecture, design, and threat modeling
 2. Authentication verification requirements
 3. Session management verification requirements
@@ -51,8 +116,6 @@ OWASP Top 10
 17. Mobile verification requirements
 18. Web services verification requirements
 19. Configuration
-
-See also: CWE/SANS Top 25
 
 ## SAMM
 
@@ -75,6 +138,7 @@ See also: CWE/SANS Top 25
   * Vulnerability management
 
 ### Security best practices
+
 * Input validation
   * Document the data flow
   * keep it centralized
@@ -100,7 +164,6 @@ See also: CWE/SANS Top 25
  * Grant temporary priv and revoke upon completion
  * Have stkeholder buy in
 
-
 * Defence in depth
   * E.g.
  * Implemnet a web app firewall
@@ -115,6 +178,29 @@ See also: CWE/SANS Top 25
   * at rest
   * integrity
   * confidentiality
+
+### Software Development Process
+
+* Training
+  * Core security training
+* Requirements
+  * Establish security requirements
+  * Create quality gates/bug bars
+* Design
+  * Establish deisgn requirements
+  * Perform attach surface analysis/reduction
+* Implementation
+  * Use approved tools
+  * Deprecate unsafe functions
+* Verification
+  * Perform dynamic analysis
+  * Perform fuzz testing
+* Release
+  * Create an incident response plan
+  * Conduct final secutiry review
+* Response
+  * Execute incident response plan
+
 
 ## SW security vs network security
 
@@ -148,8 +234,429 @@ Ask the questions:
 * What are your quality-of-service requirements?
 * What data is considered confidential?
 
-# Secure programming
+### Design Stage
 
+* Early 
+* Threat models - what threats can affect your software. Classify threats and prioritize vulnerabilities.
+  * Attacker centric - anticipate what an attacker might do
+  * Software centric - identify potential attacks agains each element of the software design
+  * Asset centric - examine the assets managed by an application(seneitive information, intellectual property, etc)
+  
+* Application security principles:
+  * Attack surface reduction - turn off services that you don't use.
+  * Secure defaults - not leave unsecure defaults, but configure to most secure settings.
+    * e.g. Use encrypted instead of un-encrypted communication.
+  * Least privilege
+    * all sw can and will be compromised
+    * Apps should be designed using the minimal set of privileges required to function correctly.
+    * If higher privs are needed, then elevate at the point and and return down as soon as it is no longer needed.
+      * thus limit the impact of a malicious user compromising the application
+  * Defense in depth
+    * layring a series of defenses to form a more comprehensive defense posture.
+    * If one layer fails the others are still there.
+  * Compatemetalization
+    * trust boundaries to isolate internal components from one another
+    * To access different data/areas re-authentication or ? cna be required
+    * breach of one component does not provide access to all other components.
+  * Policy compliance
+
+## Implementation stage
+
+### Code analysis
+
+* Static
+  * Pro:
+    * Easily scales to review large amounts of code
+    * Objective and unbiased
+    * Mature technology
+    * Easier to debug identified issues
+  * Cons
+    * Language specific
+    * Produces false positives and false negatives
+    * Detects implementation flaws only
+    * Cannot detect business logic flaws.
+* Binary
+  * Pro:
+    * Easily scales to review large amounts of code
+    * More objective and unbiased than human reviers
+    * More accurate than static analysis tools
+  * Cons
+    * Less mature
+    * Difficult to fix bugs because developers must interpret compiled code
+    * Might require multiple tools
+    * Produces false positives and false negatives
+    * Detects implementation flaws only
+* Dynamic
+
+# Module 
+Can't bolt on, 
+Touch point: where security can add
+1 Code review
+2 Architecture risk analysis - Identifies and prioritizes security-related deisgn flaws inside of the software architecture.
+3 Penetration testing (Only proves the presence of problems, not their absence)
+4 Risk-based security testing - white box security testing.
+5 Abuse cases - define system behavior that must be prevented.
+6 Security operations - secure deployd software from hostile environement in which it operates.
+
+* REQ: Security req + Abuse cases
+* Design: Architecture reisk analysis
+* Implementation: Code review
+* Verification: Risk bases security tests + Penetration testing
+* Maintenance: Security operations.
+
+* User stories: Abuse cases
+* SW arch: Arch risk analysis(ARA)
+* acceptance testing and review: risk based security tests
+* refactor: code review
+
+## SSI: Software Security Intelligence
+* Attack models: capture information used to think like an attacker.
+* Security features and design: include the creation of usable security patterns for major security controls, and the building of middleware frameworks of them.
+* Standards and requirements: involve drawing out explicit security requirements form the organization.
+
+SSG Provides:
+* Secure frameworks
+* secure libraries
+
+SSI Training topics:
+* Secure coding
+* security architecture
+* Threat modeling
+* Security testing
+
+### Arch risk analysis(ARA)
+relies on threat modeling
+* findes design flaws other miss
+* Drives other activities
+* requires advanced expertise
+* time-consuming
+
+### Manual code review
+* Reveals precise location and caus of issues
+* provides insight into coding practices and programmer awareness
+* time-consuming
+
+### Static Application Security Testing(SAST) / Static analysis
+* Can be performed early on incomplete code base
+* can assess large amounts of code quickly
+* Is customizable
+* Provides consistent results
+
+* Requires significant investment in customization and fine-tuning
+* Developers question exploitability of findings.
+* Requires source or compiled code
+* Cannot detect environmental or third-party component issues.
+
+#### Dynamic application security testing(DAST)
+* scalable to large web sites
+* High confidence in exploitability of findings
+
+* Less automation available for non-web technologies
+* Requires disabling of security components.
+* Unable to pinpoint root cause problems.
+
+#### Fuzz testing
+Insert bad data to attempt to crash the code
+
+* Low-cost but effective
+
+* requires running components or system
+* requires significant investment to harness test data
+* Requires human determination of pass/fail
+* Can generate high-volume of irrelevant findings
+
+
+###+ Risk-based security testing
+(Seems like expert testing, but related to security).
+* Depth of testing provides especially relevant findings.
+
+* Occurs late in lifecycle
+* Requires running sw
+* requires highly experienced testers with business-specific expertise.
+
+#### Penetration Testing
+
+* High confidence in findings
+* Find configuration and environment issues other techniques don't
+* Does not prove absence of bugs
+* does not always identify root cause of issue
+* happens late in dev cycle.
+
+#### Interactive application security testing(IAST)
+Uses debug tools
+
+* better coverages than DAST alone
+* More accurate than SAST
+
+* Not as deep as manual dynamic testing
+* Not as full analysis as SAST
+
+# Foundations of threat modeling
+
+* Threat : unwelcome event og person/system from which an attack can originate.
+
+* Threat model: The process of decomposing a systems architecture and identifying key structural elements and system assets which are valuable resources to be protected
+  * system entry and out points
+  * data and control flows
+  * security mechanisms
+  * and potential attackers to highlight applicable risks and associated attacks against the system.
+
+* Bug: An implementation-level software problem that may exist incode but will never be executed; relatively easy to discover and to remedy.
+  * Flaw: An architectural or design-level problem that can result in serious security issues and that can be much more expensive to fix than implementation-level errors.
+
+
+Common benefits of threat modeling:
+* Think beyond canned attacks
+* Identify Top-N lists, attackers and Doomsday Scenarios.
+  * Doomsday scenrario express extreme situations that could threaten your organization or even cause it to go out of business.
+  * You should build your software to account for these situations and to avoid or mitigate them.
+* Identify where threat agents exist relative to the architecture.
+  * including insiders.
+* Identify components that need additional protection.
+  * Highlight assets, risks and flaws in your system's design.
+  * Determine which components are likely to be targeted by attackers and how they will be attacked.
+    * Put additional security in or remove the functionality.
+* Determine whether business or security objectives can be met.
+
+
+OWASP: Open web application security project.
+
+* Risk = Probability x Impact
+* Attack tree: Top-down approach for decomposing risks into detailed attacks to visualize the set of all possible scenarios enabling a given risk to be realized.
+* Attack Vector: The path through the system that an attacker will use to carry out an attack.
+
+## Input to Threat Modeling
+* Architecture diagrams
+* Deployment/configuration guides
+* Source code
+* Penetration test reports
+* Users guides
+* Interviews; with 
+  * Busines analyst
+  * Tech proj lead
+  * Architect
+  * Lead developer
+  * Application component developer
+  * Build engineer
+    * Requirements engineer
+    * QA engineer
+    * Product support engineer
+    * Network specialist
+* Requirements specifications
+* use cases
+* Actually using the running system
+
+### Step in threat modeling
+1. Learn as much as possible about the target of analysis
+2. Discuss security issues surrounding the software.
+3. Determine the likelihood of compromise.
+4. Perform impact analysis.
+5. Rank risks
+6. Develop a mitigation strategy.
+7. Report findings
+(This looks like the  tool used for rating sw issues.)
+
+Not a threat modeling methodology:
+* OCTAVE: Operationally Critical Threat, Asset and Vulnerability Evaluation.
+* CVSS: Common Vulnerability Scoring System. Standardized risk rating system.
+* STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Escalation of privilege. A risk categorization scheme used at Microsoft.
+* DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
+
+### Attack resistance analysis
+Asses the systems ability to withstand known types of attacks:
+1 Identify general categories of risks.
+2 Map Attack patterns to each of the identified risks using attack or vulberability checklists.
+3 Identify architecture elements that could be affected by these attacks.
+4 Determine if the controls placed around the identified elements are sufficient to thwart the corresponding attacks.
+
+* The Seven Pernicious Kingdoms
+  * Input Validation and Representation
+  * API Abuse
+  * Security Features
+  * Time and State
+  * Error Handling
+  * Code Quality
+  * Encapsulation
+  * + Environment
+  * http://www.datamation.com/secu/article.php/11076_3686291_6/Secure-Programming-the-Seven-Pernicious-Kingdoms.htm
+* The 24 deadly sins of software security
+  * Web application sins
+    1 SQL injection
+    2 Web server-related vulnerabilities(XSS, XSRF, response splitting)
+    3 Web client-related vulnerabilities(XSS)
+    4 Use of Magic URLs, Predictable Cookies and hidden form fields.
+   * Implementation sins
+    5 buffer overruns
+    6 Format string problems
+    7  Integer overflows
+    8 C++ catastrophes
+    9 Catching exceptions
+    10 command injection
+    11 Failure to handle errors correctly
+    12 Information leakage
+    13 Race conditions
+    14 poor usability
+    15 not updating easily
+    16 executing code with too much privilege
+    17 failure to protect stored data
+    18 The sins of mobile code
+  * Cryptographic sins
+    19 use of weak password-based systems
+    20 Weak random numbers
+    21 Using cryptography incorrectly
+  * Networking sins
+    22 Failing to protect network traffic
+    23 Improper use of PKI, especially SSL
+    24 Trusting network name resolution
+* OWASP top 10
+  * A1-Injection
+  * A2-Broken authentication and session management
+  * A3- XSS
+  * A4 - Insecre direct object references.
+  * A5-Secrity misconfiguration
+  * A6-Sensitive data exposure
+  * A7-Missing function level access control
+  * A9-Cross-site request forgery(CSRF)
+  * A10-Unvalidated redirects and forwards
+  * https://www.owasp.org/index.php/Top_10_2013-Top_10
+  * https://www.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet
+* Sans top 25
+  * https://www.sans.org/top25-software-errors/
+
+### Underlying framework weakness analysis
+1 Identify the underlying sw components used.
+2 Then ask:
+  * Are there known vuls in the component version, being used?
+  * Are there any security controls being provided by the framework that are insuffucuent for our system?
+  * Is the component secured by default or must it  be configured?
+  * Can the component be configured to be secure or must some other control be in place to use it securely?
+
+### Ambiguity analysis
+
+* trust modeling
+  * Trust zones
+* Data sensitivity modeling
+* Threat agent modeling
+
+### When to perform threat modeling
+
+* Requirements and use cases:
+  * Abuse cases
+  * Security requirements
+  * Risk analysis
+* Architecture and design
+  * Risk analysis
+  * secure architecture
+* Test plans
+  * Risk-based security tests
+* Code
+  * Code review(tools)
+* Test and test results
+  * Risk analysis
+  * Penetration testing
+* feedback from the field
+  * Penetration testing
+  * Security operations
+
+### Actors of the threat modeling process
+
+* Business stakeholder
+  * Business goals
+  * use cases
+  * reqs
+* Software architect: Informin about SW spec, arc and low-level design
+  * Spec
+  * High lvl arch
+  * Low-lvl design
+* Security architect
+  * Spec
+  * High lvl arch
+  * Low-lvl design
+  * Threat modeling/ARA
+  * Sec std
+  * Sec arc
+  * Attack patterns
+  * Vuln code
+* Dev. Lead
+  * Low-lvl design
+  * Code
+* QA. Lead
+  * Running system
+* Sec analyst
+  * Threat modeling/ARA
+  * Attack patterns
+  * Vuln code
+  * Known vuln
+  * Review code
+  * Pen testing
+  * Code
+  * Running system
+
+### Risk management framework(RMF)
+
+1 Understand the business context
+  * extract and describe business goals, priorities and circumstances
+2 Identify the business risks
+  * Business risks directly threaten one or more of a customers bsiness goals.
+  * Quantify the possibility that certain events will directly impact business goals.
+3 Identify technical risks
+  *  and map the tech risks, through business risks to business goals.
+  * a situation that runs counter to the planned desgn or implementation of the system under consideration.
+4 Synthesize and prioritize risks
+5 Define the risk mitigation strategy
+6 Fix the arifacts and validate
+7 Measure and report on risk
+
+### Tracing risk throughout the SDLC
+
+* who
+  * requirements elicitation
+  * user story elicitation
+  * use case elicitation
+  * Identify and access management
+  * access control
+* where
+  * High level arch
+  * platform def
+  * tech def
+  * design discussions
+  * Enterprise arch and integration discussions
+* what
+  * user story elicitation
+  * use case elicitation
+  * Misuse/abuse case elicitation and functional requirements
+* how
+  * security code review
+  * vul assessment
+  * external sec review
+* impact
+  * vuln management workflow
+  * risk rating and exception processes
+  * release management
+* migigation
+  * Secure design activities
+  * Vuln mgmt workflow
+  * release mgmt
+  * incident response
+
+# Foundations of Software Security Requirements
+
+### SW Sec Req
+
+   * Negative circumstances:
+      * Describes what to do when something goes wrongs, like entering a wrong password.
+   * Positive behavior
+      * Describe how to handle invalid input, not just saying: I dont want it.
+
+
+   * Recognize the value of security in the reqierements phase
+   * define the goals of sofware security reuquirements
+   * Associate security requirements with the issues they address
+   * Recognize that a software security requirement is just a type of requirement
+
+
+
+# Secure programming
 
 * Security through obscurity is a no-go
 * Formal process to handle product vulnerabilities
