@@ -5,8 +5,11 @@
 * CLASP - Comprehensive Lghtweight Application Security Process.
 * CSA - Cloud Security Alliance
 * CWE - MITRE Common Weakness Enumeration group
+* Fault injection - Compile time or Run time.
+* Fuzzing - fault injection at run time.
 * OWASP - Open Web Application Security Project
 * PA-DSS - Payment Application Data Security Standard.
+* Penetration testing - can adapt to business logic and proprietary protocols.
 * SAMM - Software A Maturity Model (OWASP)
 * SAR - Security Assurance Requirements
 * SDLC - Secure/Software Development Life Cycle
@@ -34,7 +37,9 @@
     * document compliance with the appropriate policies and standards
 * SFR - Security Functional Requirements
 * SSF Software security
+* SEIM - Security Event and Incident Management (system/solution)
 * Threat model:
+* Vaulnerability scan - pre-defined sets of scans, can scan proprietary protocols.
 
 * SSI
 * SDLC: Sw Development Lifecycle
@@ -156,13 +161,13 @@ What dis?
   * how
  * Using limited-user account context
  * removing write priv for web app users
- * conf fw toonly allow https (or HTTP)
+ * conf fw to only allow https (or HTTP)
  * Setting file permissions that prevent modification of web content files
   * methode
  * Start with nothing; 
  * Segment your application; eaysily role base thingy
  * Grant temporary priv and revoke upon completion
- * Have stkeholder buy in
+ * Have stakeholder buy in
 
 * Defence in depth
   * E.g.
@@ -178,6 +183,48 @@ What dis?
   * at rest
   * integrity
   * confidentiality
+
+* Install anti-virus and other security sw as appropriate
+* Consider using a hardening guid or tool appropriate for you app/OS
+* Ensure that the servers er physically secure
+* Disable or rename default accounts
+* establish strong password policies
+* keep app/system up to date.
+* Ensure the proper auditing and log file managment is in place
+* Propper file and directory access rights
+
+* Regularly audit the full system configuration
+* Use sw to perform regular vulnerability scans
+* Manage system conf settings with version control sw.
+* Deploy intrusion detection systems to identify any overlooked misconfigurations.
+* Monitor search  engines??? id possible info leaks
+* Utilize log analysis or event management sw to identify unusual system activity
+
+* Logging for:
+  * Recording security incidents and policy violations
+  * Maintaining evidence for legal proceedings
+  * Gathering information on app errors.
+  * Detecting and alerting to possible intrusions
+  * Measuring application performance
+  * Maintaining an audit log for investigation and forensics
+* Ensure proper log content
+  * Sanitize output
+    * Invalid characters, neuteralize executable content, markup, excessive length.
+  * Ensure integrity
+    * Least privilege
+    * RO archives
+    * Checksums and signatures
+    * transmit with encryption
+  * Maintain credibility (for legal purposes)
+    * Establish a process
+    * synchronize time
+    * correct time zones
+    * verify logging
+  * Analyze logs
+    * correlate
+    * use SEIM - Security Event and Incident Management (system/solution)
+
+
 
 ### Software Development Process
 
@@ -236,7 +283,7 @@ Ask the questions:
 
 ### Design Stage
 
-* Early 
+* Early
 * Threat models - what threats can affect your software. Classify threats and prioritize vulnerabilities.
   * Attacker centric - anticipate what an attacker might do
   * Software centric - identify potential attacks agains each element of the software design
@@ -252,7 +299,7 @@ Ask the questions:
     * If higher privs are needed, then elevate at the point and and return down as soon as it is no longer needed.
       * thus limit the impact of a malicious user compromising the application
   * Defense in depth
-    * layring a series of defenses to form a more comprehensive defense posture.
+    * layering a series of defenses to form a more comprehensive defense posture.
     * If one layer fails the others are still there.
   * Compatemetalization
     * trust boundaries to isolate internal components from one another
@@ -260,7 +307,10 @@ Ask the questions:
     * breach of one component does not provide access to all other components.
   * Policy compliance
 
+* Ensure that data ar backed up as needed. And ensure that the data can be restored in a timely manner.
+
 ## Implementation stage
+
 
 ### Code analysis
 
@@ -287,6 +337,152 @@ Ask the questions:
     * Produces false positives and false negatives
     * Detects implementation flaws only
 * Dynamic
+
+### Code review
+
+* Ensure Cached secrets cannot be disclosed.
+* Do not include private data/information in code.
+  * passwords
+  * oauth tokens
+  * ...
+
+* CWE-78 - command injections
+  * Invoke commands
+* CWE-94 - code injections
+  * Validate all input
+  * do not use 'eval()'
+* CWE-89 - SQL injection.
+* - Weak permissions
+* Canonicalization - convert the path to 'true' path
+* Privilege Escalation
+  * Inappropriately stored credentials
+  * Information Disclosure
+  * Information leakage
+  * hard-coded credentials
+  * Weak access crontrols
+  * Weak filesystem permissions
+  * Remote command execution
+  * Command injection
+* Denial of service in scripts
+  * Not cleaning up in the filesystem, e.g. after errror handling
+  * Deleting data leading to DoS
+    * rm -rf "$tmpfilenameprefix"* (where the var is empty)
+  * Allowing attacker to delete data leading to DoS
+  * Resource exhaustion
+    * Excessive resource usage
+    * Disk exhaustion - script uses up all the disk space preventing other processes from writing data.
+    * Memory Exhaustion - can cause other processes to crash.
+    * CPU Exhaustion - take up all the CPU time, which usually significatnly degrades performance for the entire system.
+    * Socket exhastion - all network sockets are open, no nnew connections can be made.
+    * Bandwidth Exhaustion
+      * Downloading large files
+      * lots of log info going out?
+    * File descriptor exhaustion - 
+* RegEx DoS
+  * E.g.
+  * validate the length of data before passing it to RegEx
+  * Avoid grouping with repition
+    * ([0-9]+)+
+
+### Fault injection
+
+* Compile time
+* Run time - e.g. fuzzing.
+
+### Security misconfiguraiton
+
+* Unpatches security flaws
+* Leaving default, backup or other unused files in app
+* Retaining default accounts and default passwords
+* Enabling lenient file and directory permissions
+* Leaving unnecessary and unused services enabled
+* Keeping administrativ aor dev features accessible to anyone
+* Revealing techinical or infrastructure details in error messages.
+
+## Verification (stage)
+
+## Deployment phase
+
+* Attack surface reduction
+* Secure defaults
+
+### Least priviledges in deployment
+
+* Deploy applications using the minimal privileges needed for the application to function.
+
+e.g. using new user instead of root, to run service.
+
+Example of OS hardening:
+
+* Only install what is necessary for your purpose.
+* strictly limit user accounts and disable or rename default accounts.
+* Establish strong password policies for the OS and all installed applications.
+* Use a packet filter or firewall to restrict access and isolate the machine on the network
+* Keep the system up-to-date with the latest operating system, web server, database and other SW patches.
+* Set file and directory permissions to the least necessary to run the required applications.
+* Review OS settings that can improve system security.
+* Ensure that proper system auditing and log file management is in place.
+* avoid installing software development and debugging tools on the server.
+* Install anti-virus and other security software as appropriate
+* Consider using a hardening guide or tool appropriate for your operating system.
+* Ensure that the server is physically secure.
+
+Example of improving the security of web servers:
+
+* Install only modules/services necessary for your application
+* Use appropriate file and dir perm.
+* Disable dir browsing
+* Review server settings that can improve platform security
+* Remove default, demo, back, temporary and other directories not appropriate for a production server.
+* Remove, renam or restrict ip addr access to administrative dirs.
+* Disable or reconfigure error reporting so useres never see detailed error messages
+* Disable or block HTTP methods not needed for your app.
+* Modify server headers to not reveal server platform nor version.
+* Review script interpreter and app framework settings to ensure that proper limits and security settings are in place.
+* Consider using a hardening guide or tool approriate for your web server and app framework.
+* Ensure that the server is physically secure.
+
+Example of improving the security of database servers
+
+* Remove ir disable unnecessary database features or services
+* Strictly limit user accounts and disable or rename default accounts
+* Use a packet filter or firewall to tightly restrict access to database ports
+* Remove any demo, testing, tranining and all other databases not necessary for the web application
+* Carefully configure user roles and permissions to strictly limit access for web application accounts. Never use DBA, root or system accounts for general db access.
+* Disable stored procedures that are not required for the appllication
+* Consider using a hardening guide or tool approriate for your web server and app framework.
+* Ensure that the server is physically secure.
+
+### Incident response plan
+
+* Incident response team members
+  * Including emergency contact information
+* Roles and responsibilities
+* Communication policies
+* Process for validating incidents and developing patches
+* Provisons to ensure compliance
+
+### Security patching process
+
+* Platform app update procedres and anticipated deltays
+  * Document the process for deploying security paches and updates on each service. include anticipated delays
+* Non-technical procedure
+  * How to contact customers
+  * How to handle extended delays during the patch approval process.
+* App security bug bar
+  * Define what severity must go into the field when.
+  * High severity - now, Low severity - later
+* Third-party code and services used by applications
+  * Document all third-party code, libraries and services used by the app.
+  * Document procedures for deploying patches for those components.
+* Alternative patch delivery methods
+  * In case traditional delivery methods cannot be used.
+  * E.g. Highly critical patches that needs to go out right now.
+* Escalation paths
+  * Document support and escalation paths, including contact info and procedures for escalation.
+* Availability of on-call support resources
+  * Document the expected availability of on-call support resources required for each type of pathc, based on severity.
+
 
 # Module 
 Can't bolt on, 
