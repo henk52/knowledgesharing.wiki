@@ -1,12 +1,17 @@
 # Introduction
 
+## Vocabulary
+
+* AES - Advanced Encryption Standard. 128, 192 and 256 bit.
 * BSIMM - Building Security In Maturity Model. (leasons learned)
 * CC - The Common Criteria for information tehcnology security education
 * CLASP - Comprehensive Lghtweight Application Security Process.
 * CSA - Cloud Security Alliance
 * CWE - MITRE Common Weakness Enumeration group
 * Fault injection - Compile time or Run time.
+* FIPS - Federal Information Processing Standard.
 * Fuzzing - fault injection at run time.
+* NIST - U.S. National Institute of Standards and Technology.
 * OWASP - Open Web Application Security Project
 * PA-DSS - Payment Application Data Security Standard.
 * Penetration testing - can adapt to business logic and proprietary protocols.
@@ -37,9 +42,12 @@
     * document compliance with the appropriate policies and standards
 * SFR - Security Functional Requirements
 * SSF Software security
+* SSL - Secure Socker Layer. Badly broken, should never be used.
 * SEIM - Security Event and Incident Management (system/solution)
 * Threat model:
+* TLS - Transport Layer Security.
 * Vaulnerability scan - pre-defined sets of scans, can scan proprietary protocols.
+* VPN - Virtual Private Network
 
 * SSI
 * SDLC: Sw Development Lifecycle
@@ -55,6 +63,9 @@
 * STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Escalation of privilege. A risk categorization scheme used at Microsoft.
 * DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
 * CVE: (risk management framework)
+
+
+## fast overview
 
 OWASP Top 10
 
@@ -122,7 +133,7 @@ What dis?
 18. Web services verification requirements
 19. Configuration
 
-## SAMM
+### SAMM
 
 * Governance
   * Strategy and metrics
@@ -224,7 +235,87 @@ What dis?
     * correlate
     * use SEIM - Security Event and Incident Management (system/solution)
 
+## Cryptography
 
+* Encoding - makes it easier to store, transmit or read binary data.
+  * Does not provide information security
+  * only provide textual representation of binary information. (e.g. base64?)
+  * Only proide trivial obfuscation.
+* Encryprion - protects the confidentiality of information.
+  * Does not detect availability loss, since no receipt is provided.
+* Hashing - allows you to verify the integrity of information.
+  * Takes a variable-length input and generates a unique fixed-length output, called a hash value.
+  * Different hashing algorithms create different hash values.
+    * SHA-1 - 140 bits
+    * SHA-224 - 224 bits
+    * SHA-256
+    * SHA-384
+    * SHA-512
+* Digital signatures - creating using both hashing and encryption. Should be used to verify the authenticity of an information source.
+* Authentic channel:
+  * Integrity of the message
+  * Authenticity of the sender
+  * Authenticity of the message
+  * Availabilty aspect
+    * send a reciept
+
+There are three types of protected communication channel:
+
+* Authentic - Tamper resistant
+* Confidential - Resistant to disclosure
+  * HTTPS - only confidential, not secure.
+* Secure - Resistant to both tamper and disclosure.
+
+* Tampering is an attack against: integrity, authenticity or availabililty
+
+### Whole disk encryption
+
+* Not encrypted when in sleep mode
+* Keep paswords separate from the machine
+* Keep key tokens away separat from machine.
+* Still encrypt sensitive files on storage, so they can't be sent out of the machine and thus compromised.
+
+Database encryption
+* HW level disk encryption
+* Whole-disk encryption
+* DBMS-based encryption
+  * Can leave data exposed to database queries
+* Server-side application-based encryption
+  * Can leave unencrypted information in the memmory
+* Client-side application-based encryption
+  * The server does not know the data is encrypted.
+  * Might create key distribution problems.
+
+* Disk or file encryption can leave backups and exported data unsecured.
+
+### Ciphers
+
+* Symmetric ciphers
+  * The secret key is used for both encryption and decryption.
+  * Block or stream.
+  * Good
+    * Faster
+  * Bad
+    * private key distribution.
+* Asymmetric ciphers
+  * Public/private keys
+
+* Ciphers
+  * Longer key
+    * Usually more secure
+    * takes longer encrypt/decrypt?
+  * With block ciphers you want you key length to be the same as the internal cipher block size.
+  * FIPS-140
+  * Two different ciphers(RC4,AES) with the same key length, will not produce the same strength encryption.
+  * Different ciphers have different performance characteristics.
+  * Some ciphers are designed for parallel processing.
+  * HW acceleration has a vast impact on performance.
+
+* Caesar ciphers - switching character x to the left or right in the alphabet.
+
+
+
+## Process
 
 ### Software Development Process
 
@@ -280,6 +371,7 @@ Ask the questions:
 * What are your compliance requirements?
 * What are your quality-of-service requirements?
 * What data is considered confidential?
+
 
 ### Design Stage
 
