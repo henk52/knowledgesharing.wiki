@@ -64,7 +64,6 @@
 * DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
 * CVE: (risk management framework)
 
-
 ## fast overview
 
 OWASP Top 10
@@ -113,6 +112,7 @@ CSA top 10 big security and privacy challenges
 * Data provenance
 
 What dis?
+
 1. Architecture, design, and threat modeling
 2. Authentication verification requirements
 3. Session management verification requirements
@@ -161,33 +161,33 @@ What dis?
   * keep it balanced (security vs user experience(e.g. dont reject input if you could handle it automatically, like removing extra spaces)
   * Use a library
   * order of validation
- * cononicalization
- * whitelist validation
- * encoding
+    * cononicalization
+    * whitelist validation
+    * encoding
 
 * Least privilege
   * what
- * Reduces the attack surface
- * Limits capability after a succesfull attack
+    * Reduces the attack surface
+    * Limits capability after a succesfull attack
   * how
- * Using limited-user account context
- * removing write priv for web app users
- * conf fw to only allow https (or HTTP)
- * Setting file permissions that prevent modification of web content files
+    * Using limited-user account context
+    * removing write priv for web app users
+    * conf fw to only allow https (or HTTP)
+    * Setting file permissions that prevent modification of web content files
   * methode
- * Start with nothing; 
- * Segment your application; eaysily role base thingy
- * Grant temporary priv and revoke upon completion
- * Have stakeholder buy in
+    * Start with nothing; 
+    * Segment your application; eaysily role base thingy
+    * Grant temporary priv and revoke upon completion
+    * Have stakeholder buy in
 
 * Defence in depth
   * E.g.
- * Implemnet a web app firewall
- * Implement web server and other platform protections
- * Hardening the server's OS
- * Properly validating all applicaation input
- * Setting database constraints to ensure proper data ormats
- * creating audit logs to track application operations
+    * Implemnet a web app firewall
+    * Implement web server and other platform protections
+    * Hardening the server's OS
+    * Properly validating all applicaation input
+    * Setting database constraints to ensure proper data ormats
+    * creating audit logs to track application operations
 
 * Cryptography
   * In transit
@@ -276,6 +276,7 @@ There are three types of protected communication channel:
 * Still encrypt sensitive files on storage, so they can't be sent out of the machine and thus compromised.
 
 Database encryption
+
 * HW level disk encryption
 * Whole-disk encryption
 * DBMS-based encryption
@@ -313,8 +314,6 @@ Database encryption
 
 * Caesar ciphers - switching character x to the left or right in the alphabet.
 
-
-
 ## Process
 
 ### Software Development Process
@@ -339,8 +338,7 @@ Database encryption
 * Response
   * Execute incident response plan
 
-
-## SW security vs network security
+### SW security vs network security
 
 * SW security
   * Propriaty protocols
@@ -348,13 +346,296 @@ Database encryption
   * FW
   * intrusion detection system
 
-### Requirements stage:
+### Architecture risk analysis and remediation
+
+#### Vulnerability focus vs. strategic risk-management approach
+
+Vulnerability focus:
+
+* Typically just automated vulnerability scanning.
+* Often looks for a pre-determined set of common vulnerabilities, but fails to address unique vulnerabilities.
+* Does not systematically prioritize security efforts.
+* Does not provide strategic insight to improve your overall application secutiry posture.
+
+Risk Management approach:
+
+* Provides a holistic view of all your applications and their risk exsposure.
+* Categorizes and prioritizes the applications you need to protect.
+* Helps focus your security budget, resources and activities on highter risk items first, most bang for the buck.
+* Ultimately reduces costs by guiding you to the most effective, well-targetd security activities and solutions.
+
+The four phases of risk management_
+
+* Asset identification
+  * List all the assets that the organization want to protect.
+  * For app security that means listing all the apps that are deployed, both 1st party and 3rd party apps.
+  * Other assets could include: Financial asssets, reputation, it infrastructure etc.
+  * Data to collect:
+    * Application name, vendor, description/purpose, internal owner and contact information, data originally implmented, last major change or update, current version, number of users
+    * Thecnical specification - OS, code base size and location, development languages, deployed environment and dependencies(such as other apps and middleware)
+    * business areas and functions supported(e.g. web service, CRM, Enterprise-wide resource management, financial transactions)
+    * Data processed or stored - e.g.  proprietary company info, payroll info, creadit card info(PCI), PPII, HIPAA, other info protected by low, other customer sensitive data, other business sensitive data.
+    * Interfaces and users - record the interfaces and types of users to which the application is exposes such as: internet-facing, intranet-facing, customer-facing, partner-facing, vendor-facing, internal/employee-facing.
+    * Application risk
+    * Risk rank, when it has been assigned.
+* Risk analysis
+  * Indentify and prioritize high-risk applications on which to conduct in-depth security assessments and risk analysis.
+  * Two important factors in risk analyzis:
+    * Impact - What are the consequences of if it happened.
+    * Probability - How likely is this to occur.
+  * Risk score = Impact x Probability
+  * Risk calculation
+    * Impact/probability matrix: Probability on the X-axis, Impact on Y-axis. Low/Medium/High on both axis.
+      * Red(first): High/High, High/Medium
+      * Yellow(second): High/Low, Medium/Medium
+      * Green(third): Low/Low, Medium/Low.
+  * Well-formed risk statements:
+    * Impact - What is the impact to the business
+      * Asset - What are you trying to protect
+        * Personal info, PCI, Authentication credentials, classified data, patented data, business-ciritcal data ...
+      * Threat - What are you afraid of happening?
+        * Negative financial impact, loss of operations, reulatory or legal action, danger of life or health, violation of internal policies or principles, damage to reputation
+    * Probability - How likely is the threat given the controls?
+      * Vulnerability - How could the threat occur?
+        * Interfaces and users (see 'asset identification' for list)
+        * Architecture
+          * Is native code executed on the client device
+          * Where will the application be deplyed
+          * Does the application implement any kind of authentication or authorization, if yoes provide additional details.
+          * Is this application a plug-in or extension for another applications, if yes, what apps will be using this plug-in
+          * Is there connectivity with other applications?
+      * Mititgation - What is currently reducing the risk?
+  * Rank the risks.
+    * Tier1: High
+      * Highly sensitive data with regulatory compliance requirements
+      * Long life span
+      * Internet facing
+      * Business critical functionality
+    * Tier 2: Medium
+      * Medium sensitivity data with no compliance requirements
+      * Medium-to-long lifespan
+      * Intranet facing
+      * Business important functionality
+    * Tier 3: Low
+      * Low sensitivity data
+      * Short lifespan
+      * No authentication or authorization required
+      * Low importance functionality
+  * Look at the policies for each risk tier, below.
+* Risk mitigation
+  * Reduce risk -
+  * Avoid risk -
+  * Transfer risk - Transfer to a third party, e.g. letting your cloud provider handle the nework DoS attack floods.
+  * Accept risk -
+* Risk monitoring
+  * Monitor the solutions over time.
+  * Ensure that changing conditions are taken into account.
+  * Ensure the risk remains manageable.
+  * Ensure that the chosne solution is still the best one.
+  * When you monitor risk, Choose an easy metric. Numeric values work best.
+
+#### Policies for risk tiers
+
+* High
+  * Security champion
+  * Full security training curriculum
+  * Security design and coding standards
+  * Threat model
+  * Design review
+  * Code review(automated and manual analuysis)
+  * Privacy review
+  * Deployment review
+* Medium
+  * Security awareness training
+  * Security design and coding standards
+  * Threat model
+  * Code review(automated scanning)
+  * Penetration test(automated scanning)
+  * Deployment review(as appropriate)
+* Low
+  * Penetration test(automated scanning)
+
+#### Risk rank
+
+1. Gather inventory informaiton about each application
+2. Define data criticality
+3. Measure application attack exposure
+4. Prioritize your resources
+
+#### TCO
+
+Total cost of ownership(TCO):
+
+* Patch management
+* downtime due to breach
+* Exposure through sw backdoors
+* loss of trust(by customers)
+* Potential liabilities related to regulations.
+
+Perimeter threats:
+
+* Sources:
+  * Blackbox attacks (script kidies)
+  * Researches
+* type
+  * worms, and other network attacks
+* defenses
+  * firewalls and intrusion detection systems
+  * Investigate the logs
+  * Track intruders when they do breach the perimiter.
+
+Internal threats:
+
+* Sources:
+  * users
+    * clueless/careless insider
+      * Social engineering
+      * Virusses through infected laoptios
+      * Stoel equipment and the loss of stored sensitive data
+    * malicious insider
+      * theft
+      * sabotage
+      * espionage
+  * malicious code
+    * infected laptop brought to work
+    * browsing malicius sites within ompany
+    * activating e-mail attachments.
+    * compromised vendors
+
+Understanding risks: Processes:
+
+* High password complexity may result in individuals relying onwriting passowrds on sticky notes to remember them.
+* Laptops may container chaced sensitive information
+* What forensic logs and monitoring are in place(are they being used)
+* Is there a centralized administration model(does any individual have full access to everything?)
+* Who watches the watchers?
+
+#### Risk remidiation
+
+* Inter-agent secure communication
+  * Access control
+  * encryption
+* Identity management
+  * User administration
+    * privision/deprovision accounts
+    * workflow automation
+    * Delegated administration
+    * Password synchonization
+    * self-service password reset
+  * Access control
+    * Policy-based access control
+    * Enterprise/legacy single sign on(SSO)
+    * Web SSO
+    * Reduced sign on[amount of times you have to login?]
+  * Directory services
+    * Identity repository
+    * Metadata replication/synchronization
+* Data-in-Transit security
+  * Privacy - protect against information exposure
+  * Integrity - protect against modification
+  * TLS, IPSec
+
+#### High availability and recovery techniques
+
+* Continuous availability
+  * No downtime
+  * Requires a great deal of redundancy
+  * Can compare results of redundant calculations to ensure integrity of results
+  * Much more difficult to scale; new systems must be built for new projects
+  * Very costly to build and maintain
+* High availability
+  * Minimal downtime
+  * Clustering used to prevent problems caused by hw and sw failures
+    * clustering is a method of distributed computing where a host can run the same services frm many different nodes or machines
+    * if one node fials, another can pick up where it failed
+  * Monitoring these clusters can show when one is going to fail, allowing the system to switch to a new cluster and avoid downtime
+  * Ususually scalable for rapidly growing systems
+  * Requires high initial expenditure.
+* Recovery
+  * databackups and archives
+  * Disk mirrors
+  * Basic recovery tools
+* Host lockdown
+  * bastille
+  * SBScan
+  * Titan - hardening tool for Solaris, works with other Unix-based systems
+
+* Security management and administration
+  * Technologies applicable
+    * Security patch analysis tools
+    * Update tools
+  * Principles involved
+    * Auditing and logging
+    * Change control
+    * Configuration
+* Secure remote admin
+  * Technologies applicable
+    * VPN
+    * Firewalls
+    * IDS
+    * Cryptography
+  * Principles involved
+    * Input validation
+    * Auditing and logging
+    * Secure the weakest lin
+    * Defense in depth
+* Inter-agent secure communication
+  * Technologies applicable
+    * Cryptography
+    * Access control
+  * Principles involved
+    * Least privilege compartemntalization
+    * Input validation
+    * Fail secure
+    * No security by obscurity
+* Identity management
+  * Technologies applicable
+    * Authentication methods
+    * Biometrics
+    * Secure devices or tokens
+    * Access control
+  * Principles involved
+    * Tunable security levels
+    * Compartementalization
+    * Auditing and logging
+* Data-in-transit security
+  * Technologies applicable
+    * Cryptography and PKI
+    * VPN
+    * Authentication methods
+  * Principles involved
+    * Don't reinvent the wheel
+    * Backwards compatibility issues
+    * No security by obscurity
+* HA and Recovery thecniques
+  * Technologies applicable
+    * Security patch analysis tools
+    * Update tools
+  * Principles involved
+    * Fail secure
+    * Auditing and logging
+    * Secure by default
+* Host lockdown
+  * Technologies applicable
+    * Hardening and lockdown tools
+    * Firewalls
+    * IDS
+    * Intrusion response systems
+    * Virus thrttling
+  * Principles involved
+    * Secure by default
+    * Least exposure
+    * Defense in depth
+    * Secure the weakest lin
+    * Policy compliance
+
+### Requirements stage
+
 * ID security and compliance objectives
 * Establish security standards
 * Perform risk assessments
 * Concider threat paths/ risk profile
 * Look into legal requirements.
-
 
 #### Legislation in the US
 
@@ -362,16 +643,16 @@ Database encryption
 * Gramm-Leach Bliley ACT(GLBA): Protect consumers' personal financial information held by financial institutions.
 * General Data Protection Regulation(GDPR): personal data protection.
 * Health Insureance Portability and Accountability Act(HIPAA)
- * Health Information Technology for Economic and Clinical Halth Act(HITECH): requirements for sec and priv of health care info.
+  * Health Information Technology for Economic and Clinical Halth Act(HITECH): requirements for sec and priv of health care info.
 * Payment Card Industry Data Security Standard(PCI-DSS)
   * Payment Aplication Data Security Standard(PA-DSS)
 
 Ask the questions:
+
 * What specific assets need to be protected?
 * What are your compliance requirements?
 * What are your quality-of-service requirements?
 * What data is considered confidential?
-
 
 ### Design Stage
 
@@ -402,7 +683,6 @@ Ask the questions:
 * Ensure that data ar backed up as needed. And ensure that the data can be restored in a timely manner.
 
 ## Implementation stage
-
 
 ### Code analysis
 
