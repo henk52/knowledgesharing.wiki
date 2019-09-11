@@ -11,6 +11,7 @@
 * Fault injection - Compile time or Run time.
 * FIPS - Federal Information Processing Standard.
 * Fuzzing - fault injection at run time.
+* NEAT - Necessary, Explained, Actionable, and Tested
 * NIST - U.S. National Institute of Standards and Technology.
 * OWASP - Open Web Application Security Project
 * PA-DSS - Payment Application Data Security Standard.
@@ -314,27 +315,34 @@ Database encryption
 
 * Caesar ciphers - switching character x to the left or right in the alphabet.
 
-## Process
+# Process
 
-### Software Development Process
+## Software Development Process
+
+Microsoft SDL
 
 * Training
   * Core security training
 * Requirements
   * Establish security requirements
   * Create quality gates/bug bars
+  * Security and privacy risk assessment
 * Design
   * Establish deisgn requirements
   * Perform attach surface analysis/reduction
+  * Threat modeling
 * Implementation
   * Use approved tools
   * Deprecate unsafe functions
+  * Static analysis
 * Verification
   * Perform dynamic analysis
   * Perform fuzz testing
+  * Attack surface review
 * Release
   * Create an incident response plan
   * Conduct final secutiry review
+  * Release archive
 * Response
   * Execute incident response plan
 
@@ -345,6 +353,43 @@ Database encryption
 * Network security
   * FW
   * intrusion detection system
+
+## Requirements stage
+
+* ID security and compliance objectives
+* Establish security standards
+* Perform risk assessments
+* Concider threat paths/ risk profile
+* Look into legal requirements.
+
+### Project inception
+
+* Identify secuty champions
+* Indentify privacy champions
+* establish Bug bar
+
+### Cost analysis
+
+* risk assessment etc.
+
+### Establish security requirements
+
+#### Legislation in the US
+
+* Sarbanes Oxley(SOX): penalties for exposing or falsifying financial data.
+* Gramm-Leach Bliley ACT(GLBA): Protect consumers' personal financial information held by financial institutions.
+* General Data Protection Regulation(GDPR): personal data protection.
+* Health Insureance Portability and Accountability Act(HIPAA)
+  * Health Information Technology for Economic and Clinical Halth Act(HITECH): requirements for sec and priv of health care info.
+* Payment Card Industry Data Security Standard(PCI-DSS)
+  * Payment Aplication Data Security Standard(PA-DSS)
+
+Ask the questions:
+
+* What specific assets need to be protected?
+* What are your compliance requirements?
+* What are your quality-of-service requirements?
+* What data is considered confidential?
 
 ### Architecture risk analysis and remediation
 
@@ -629,39 +674,43 @@ Understanding risks: Processes:
     * Secure the weakest lin
     * Policy compliance
 
-### Requirements stage
+## Design Stage
 
-* ID security and compliance objectives
-* Establish security standards
-* Perform risk assessments
-* Concider threat paths/ risk profile
-* Look into legal requirements.
-
-#### Legislation in the US
-
-* Sarbanes Oxley(SOX): penalties for exposing or falsifying financial data.
-* Gramm-Leach Bliley ACT(GLBA): Protect consumers' personal financial information held by financial institutions.
-* General Data Protection Regulation(GDPR): personal data protection.
-* Health Insureance Portability and Accountability Act(HIPAA)
-  * Health Information Technology for Economic and Clinical Halth Act(HITECH): requirements for sec and priv of health care info.
-* Payment Card Industry Data Security Standard(PCI-DSS)
-  * Payment Aplication Data Security Standard(PA-DSS)
-
-Ask the questions:
-
-* What specific assets need to be protected?
-* What are your compliance requirements?
-* What are your quality-of-service requirements?
-* What data is considered confidential?
-
-### Design Stage
-
-* Early
+* Design review - with a security advisor for any portion of the project that requires one.
+* Relying Party Suite(RPS) SDK
+* Use and follow User Account Control(UAC) best practices.
+* SDL Firewall rules and requirements
+* If the project has a Privacy Impact rating of P1, identify a compliant design based 
+* SDL Security recommendations:
+  * Functional and design specifications
+  * Security architecture document
+  * Default attack surface/least priviliges[reduce attack surfaces]
+  * Secure default installation
+  * Defense-in-depth
+  * Remove Outdated functionality
+  * Security review all sample source code
+  * Migration of unmanaged code to managed code [bringing legacy code up to standard]
+  * Keep up with security issues in the industry
+  * Educate developers on unsafe functions and coding patterns
+  * Be careful with error messages
+  * Ensure appropriate loggin enabled for forensics
+  * For online services: perform page flow integrity checking
+  * Integration-points security design review
+  * Use strong log-out and session management.
+* SDL Privacy recomendataions:
+  * P1
+    * Complete detailed privacy analysis in the SDL privacy questionaire
+    * Hold a design review with your privacy subject matter expert.
+  * P2 
+    * compliant design based on concepts, scenarios and rules in the Microsoft Privacy Guidelines for developing products and services
+    * Complete detailed privacy analysis in the SDL privacy questionaire
+  * Use FxCop to enforce design guidelines in managed code
 * Threat models - what threats can affect your software. Classify threats and prioritize vulnerabilities.
   * Attacker centric - anticipate what an attacker might do
   * Software centric - identify potential attacks agains each element of the software design
   * Asset centric - examine the assets managed by an application(seneitive information, intellectual property, etc)
-  
+  * Complete threat models for all functionality identified during the cost analysis phase
+  * Hold a design review with your privacy subject matter expert if your privacy subject matter expert has requested one, you want confirmation that design is compliant or to request and exception.
 * Application security principles:
   * Attack surface reduction - turn off services that you don't use.
   * Secure defaults - not leave unsecure defaults, but configure to most secure settings.
@@ -680,9 +729,74 @@ Ask the questions:
     * breach of one component does not provide access to all other components.
   * Policy compliance
 
-* Ensure that data ar backed up as needed. And ensure that the data can be restored in a timely manner.
+* Ensure that data are backed up as needed. And ensure that the data can be restored in a timely manner.
+
+### Threat models
+
+* Complete threat models for all functionality identified during the cost analysis phase
+* Ensure all threat models meet minimal threat model quality requirements
+* All threat model and reference mitigations must be reviewed and approved by at least one developer, one test and one program manager.
+* Confirm that threat model data and assoiciated ddocumentation is stored using a document control system.
+* The person managing threat modeling effors should complete training beforehand.
+* Any design change request(DCRs) should trigger an assement of the changes to help ensure 
+  * new threats or vulnerabilities are not introduced
+  * existing mitigations are not degraded.
+* Create an individual work item for each vulnerability list in threat models
+* Follow MS NEAT security user experience to improve security warnings
+  * <https://www.microsoft.com/security/blog/2012/10/09/necessary-explained-actionable-and-tested-neat-cards/>
+  * <https://www.sadev.co.za/content/security-hard-users-so-let-us-clean-neat-spruce>
+    * N: Necessary – Only show messages that you need. If you can take a safe action automatically or defer the message, do that!
+    * E: Explained – If you do interrupt the user, explain in everything to the user. EVERYTHING?! Yes, and the SPRUCE acronym will help explain what verything is.
+    * A: Actionable – A message should only be presented to the user if there is steps the user can take to make the right decision.
+    * T: Tested – A security message needs to be tested. TDD, Usability Testing, Visual Inspection, every test.
+    * SPRUCE:
+    * S: Source – Why are we showing this message? Did a website do something or a file or a user action? Tell the user.
+    * P: Process – Give the user the steps they need to go through to make sure they make the right decision.
+    * R: Risk – Explain what the consequences of getting the decision wrong.
+    * U: Unique – If your software knows everything, do the right thing automatically. 
+      * So if you are showing the message, it means the user has unique information that is needed to make the decision.
+      * Explain what information is needed (slightly similar to P).
+    * C: Choices – Show the user all the options and recommend the safer one.
+    * E: Evidence – Provide any additional information that the user may need to make the decision.
 
 ## Implementation stage
+
+* Security
+  * Ensure it is secure in the default installation
+  * Provide information on security changes when users change the configration of the app.
+  * Identify information
+  * Establish a plan for document user facing security documentation.
+  * Gather comments and feedback concerning challenges users faced when securing prior versions.
+  * Make information about secure configurations available
+  * Use secure methods to access database stores
+  * No EXEC in stored procedures
+  * No XML entity resolution
+  * Use safe integer arithmetic
+  * Reflection and relay attacks
+  * Coding part:
+  * Minimal Standard Annotation Language(SAL) code annotations
+  * Use HeapSetInformation
+  * Adopt appropriate codeing techniques and methodologies.
+  * Review and adopt recomended development tools
+  * Define, document and communicate best practices and policies
+  * Identify any long-lived pointer in application code
+  * Fix code flagged by /W4 compiler warnings
+  * Do not use global exception handlers
+  * Restrict database permissions
+  * NULL out freed memory pointer in new code
+  * Defend against "ClickJacking" attacks
+  * Use TLS encryption securely
+* Privacy
+  * Create deployment guides on how to protct user privacy using privacy controls or features.
+  * Create content to train users
+* Best practices
+  * Watch out for hard dependencies
+  * Minimum code generation suites and libraries
+  * SDL required compiler and linker flags
+  * Use code analysis tools
+  * Fix issues identified by code analysis tools for managed code.
+  * Do not use "ad-hoc" SQL queries.
+  * Enable Address Space Layout Randomization(ASLR) for unmanaged or native code.
 
 ### Code analysis
 
@@ -773,10 +887,97 @@ Ask the questions:
 
 ## Verification (stage)
 
+* Security and privacy testing
+  * How well are Confidentiality, Integrity and Availability maintained, with regards to both the software itself and the data processed?
+  * Identify code vulnerabilities
+  * Security requirements are:
+    * File fuzzing on code where input that crosses a trust boundary is processed by parsing code.
+    * Remote Procedure Call(RPC) endpoints must be tested for security and other issues with an RPC fuzzing tool
+    * Define and document the security bug bar for the product.
+    * Final security review
+    * Perform Application verfier tests
+    * Perform network fuzzing tests
+    * Perform binary analysis with BinScope tool if obfuscated binaries are shipped
+    * Perform penetration testing against the application
+    * Develop and use vulnerability regression tests
+    * For online services and LOB application, conduct flow testing
+    * Ensure that authentication cannot be bypassed by directly connecting to backend resources
+    * For online services and LOB applications, conduct replay testing
+    * For online services and LOB applications, conduct  input validation testing on scenarios and variants
+    * Performsecure code review.
+* Privacy
+  * For P1 and P2 include privacy testing in your master test plan.
+* Security push(improve security)
+  * Accomplish
+    * Uncover changes in code with security implications that might have occurred during development
+    * Improve security in legacy code
+    * Identify and remediate any remaining vulnerabilities.
+    * Find security vulnerabilites, not fix them
+      * Address any security issues found in security push after security push is done.
+    * Secure software cannot be developed with a security push alone
+  * Review and update Threat models
+  * all bugs that affect security against security bug bars
+  * Review and update privacy questionaire form
+  * Recommendations
+    * Security code reviews
+    * Identify development and testing owners
+    * Include and prioritize all sample code
+    * Re-avaluate the attack surface of the software
+    * Consider important componennt code reviews
+    * Review the security documentation plan
+    * Focus the entire project team on the push
+    * When evaluating the importance or severity reating of code:
+      * Critical code
+      * Important code
+      * Modrate code
+  * When prepping for a push
+    * Allocate time and resource into schedule
+    * Allocate resources appropriately
+    * Communicate security push information and resources
+    * Well-defined criteria to determine completeness
+  * What can be done in eralier stages to keep down the time spent in the push
+    * Keep threat models up to date
+    * Perform penetration testing based on threat models.
+    * Accuratly track and document attack surfaces and any changes to them
+    * Complete security code reviews for high severity code
+    * Identify and document development and testing contacts
+    * Ensure all legacy code meets current security standards
+    * Validate the security documentation plan
+
 ## Deployment phase
 
 * Attack surface reduction
 * Secure defaults
+
+* Publice release privacy testing
+  * Review and update the Privacy companion form
+  * Complete the privacy disclosure
+  * Create atlking points as suggested by the privacy advisor
+  * Review deployment guidance for enterprise programs and conduct a legal review of the deployment guide
+  * Create "quick tesxt" for support teams to address anticipated user questions.
+* Planning
+  * How to handle zero-day exploits.
+  * Provde contact information for security incident response personnel
+  * Creating and documenting a sustainable model to respond to creating immediate security patches outside sevice packs
+  * Developing a policy for security response for components that are released outside the regular product release schedule.
+  * Disabling tracking and debugging in applications prior to deployment.
+  For Privacy
+    * Id responcible personnel and add contact information
+    * Idnetify additional developmen and QA project team resources
+    * Be prepared for following the SDL privacy escalation responce framework if an incident occurs
+* Final security review(FSR)
+  * Incident responce team
+  * Key contact information
+  * Privacy escalation framework
+  * Provide all required information
+  * Security advisor signs off as completed or provides list of required changes
+  * Scrre of B or above must be attained
+  * Reperat privacy review efforts for any open issues identified
+  * Privacy advisor signs off as completed or provides list of required changes
+* Pre-release
+  * Incident response plan
+  * Key contact information
+  * Privacy escalation framework
 
 ### Least priviledges in deployment
 
@@ -854,6 +1055,8 @@ Example of improving the security of database servers
   * Document support and escalation paths, including contact info and procedures for escalation.
 * Availability of on-call support resources
   * Document the expected availability of on-call support resources required for each type of pathc, based on severity.
+
+## Response
 
 
 # Module 
