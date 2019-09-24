@@ -179,6 +179,10 @@ Def:
 
 * https://kubernetes.io/docs/concepts/services-networking/ingress/
 
+### Websocket
+
+https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
+
 # Errors troubleshooted
 
 ####  Error: container has runAsNonRoot and image will run as root
