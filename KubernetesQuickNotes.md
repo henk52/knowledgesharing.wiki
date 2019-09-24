@@ -173,6 +173,12 @@ Def:
   * RBAC: Role-based access control (recomended to be turned on)
   * Webhook (works well with third party authorization tool (e.g. AD))
 
+# kubernetes sections
+
+## ingress
+
+* https://kubernetes.io/docs/concepts/services-networking/ingress/
+
 # Errors troubleshooted
 
 ####  Error: container has runAsNonRoot and image will run as root
