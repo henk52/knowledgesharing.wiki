@@ -1,0 +1,180 @@
+# Introduction
+
+## References
+* https://www.howtoforge.com/tutorial/centos-kubernetes-docker-cluster/
+* https://github.com/kelseyhightower/kubernetes-the-hard-way
+* https://theagileadmin.com/2010/08/20/logging-for-success/
+* https://kubernetes.io/docs/home/
+* https://kubernetes.slack.com/
+* https://www.cncf.io/
+* https://www.meetup.com/pro/cncf
+* https://www.digitalocean.com/community/tutorials/an-introduction-to-helm-the-package-manager-for-kubernetes
+* Install minkube - https://kubernetes.io/docs/tasks/tools/install-minikube/
+  * https://github.com/kubernetes/minikube
+
+Kubernetes: native tools
+
+* kubectl config get-contexts
+  * https://stackoverflow.com/questions/43643463/how-to-switch-kubectl-clusters-between-gcloud-and-minikube
+* kubectl config use-context minikube
+
+TODO look at these pages:
+
+* https://docs.bitnami.com/kubernetes/get-started-kubernetes/
+* https://www.bmc.com/blogs/kubernetes-services/
+* https://kubernetes.io/docs/concepts/services-networking/service/
+* https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+* https://kubernetes.io/docs/tutorials/hello-minikube/
+* https://github.com/IBM/portieris
+* https://learnk8s.io/blog/
+* https://lightstep.com/blog/kubernetes-distribution-comparison-a-brief-overview/
+
+## Vocabulary
+
+* Dashboard
+  * Docs: https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/
+  * Project page: https://github.com/kubernetes/dashboard
+  * Dashboard Wiki: https://github.com/kubernetes/dashboard/wiki
+  * Dashboard access control: https://github.com/kubernetes/dashboard/wiki/Access-control#login-view
+* Federation - sync accross clusters
+  *  http://blog.kubernetes.io/2016/12/cluster-federation-in-kubernetes-1.5.html
+  * https://kubernetes.io/docs/tasks/federation/set-up-cluster-federation-kubefed/
+* helm - installation and management of kubernetes apploications.
+  * https://github.com/kubernetes/helm/blob/master/docs/charts.md
+  * Stable charts: https://github.com/kubernetes/charts/tree/master/stable
+* kubeadm - used for setting up single master clusters.
+* kubectl - command interface
+* Kompose - tool to convert Docker Compose files into Kubernetes objects.
+* kops - Kubernetes Operations.
+  * Allow you to create, destroy, maintain kubernetes clusters from the command line.
+* minikube - VM with a master in it, for testing out stuff.
+* terraform -
+
+#### Commands
+
+* kubectl get nodes
+* kubectl run helloworld --image=karthequian/helloworld --port=80
+* kubectl get deployments
+* kubectl get rs
+* kubectl get pods
+* kubectl expose deployment helloworld --type=NodePort
+* kubectl get services
+* minikube service hw
+* kubectl get all
+* kubectl get deployment hw -o yaml
+* kubectl get services
+* kubectl create -f helloworld-all.yml
+* kubectl scale --replicas=3 deploy/helloworld-all-deployment
+* kubectl delete deploy/hw
+* kubectl delete service/hw
+* kubectl delete deployment helloworld-all-deployment
+* kubectl delete service helloworld-all-service
+* kubectl get pods --show-labels
+* kubectl label pod helloworld app=helloworldapp --overwrite
+  * This seems to overwrite if 'app' exists not all labels.
+* kubectl label pod helloworld app-
+  * Delete the 'app' label.
+* kubectl get pods --selector env=production --show-labels
+* kubectl get pods --selector dev-lead=karthik,env=staging --show-labels
+* kubectl get pods --selector dev-lead!=karthik,env=staging --show-labels
+* kubectl get pods --selector 'release-version in (1.0,2.0)' --show-labels
+  * show for either 1.0 or 2.0
+* kubectl get pods --selector 'release-version notin (1.0,12.0)' --show-labels
+* kubectl delete pods --selector dev-lead=karthik 
+* kc get pod helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s
+* kc set image deployment navbar-deployment helloworld=karthequian/helloworld:blue
+* kc rollout history deployment navbar-deployment
+* kc rollout undo deployment navbar-deployment
+  * --to-revision
+
+basic Troubleshooting
+
+* kc describe deployment
+* kc describe pod
+* kc logs helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s
+* kc exec -it helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s /bin/bash
+* kc exec -it helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s -c helloworld /bin/bash
+  * If you have multiple containers in a pod.
+
+* minikube addons list
+* minikube dashboard
+* minikube addons enable heapster
+* kc get pods --all-namespaces
+
+* kc create configmap logger --from-literal=log_level=debug
+  * Configmap name: logger
+  * key: log_level
+  * value: debug
+* kc get configmaps
+* kc get configmap/logger -o yaml
+* kc create secret generic apikey --from-literal=api_key=123456789
+* kc get secrets
+* kc get secret apikey -o yaml
+* kc get jobs
+* kc get cronjobs
+* kc get daemonsets
+* kc get nodes --show-labels
+* kc get statefulsets
+* kc get namespaces
+* kc create namespace NAME_SPACE
+* kc get deployments -o wide
+* kc apply -f red.yaml
+* kc create URL
+* kc get pods -o wide --all-namespaces
+* kc get pods -o json --all-namespaces
+* kc get pods --sort-by=.metadata.name --all-namespaces
+* kc get pods -o=jsonpath="{..image}" -l env=staging -n cart
+  * https://kubernetes.io/docs/reference/kubectl/jsonpath/
+* kubctl delete pods -n cart --all
+* kubctl delete pods -n cart --all --grace-period=0 --force
+
+#### Deploying from private registry
+
+* https://stackoverflow.com/questions/42267164/kubectl-not-able-to-pull-the-image-from-private-repository
+
+## Monitoring
+
+### Logging
+
+Log to stdout
+
+### Health
+
+* Nodes health
+* health of kubernetes
+* Application health and metrics
+
+* cAdvisor
+* heapster - seems to indirectly collect from cAdvisor
+* Prometheus
+* Grafana
+
+
+
+## Security
+
+* Normal users:
+* Service accounts:
+
+Def:
+
+* Username
+* UID
+* Group
+* Extra fields
+
+* Authentication: Does a user have access to the system?
+  * Client certs
+  * Static token files
+  * OpenID connect
+  * Webhook mode
+* Authorization: Can the user perform an action in the system?
+  * ABAC: Attribute-based access control
+  * RBAC: Role-based access control (recomended to be turned on)
+  * Webhook (works well with third party authorization tool (e.g. AD))
+
+# Errors troubleshooted
+
+####  Error: container has runAsNonRoot and image will run as root
+
+See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67f899a6>
