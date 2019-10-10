@@ -7,6 +7,7 @@
 * https://docs.microsoft.com/en-us/learn/azure/
 * https://microsoftcloudworkshop.com/
 * https://www.aksworkshop.io/
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/build/gradle?view=azure-devops - List of modules available
 
 * Azure training on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
 
