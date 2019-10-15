@@ -286,3 +286,26 @@ Differences between Load Balancers:
 * Table service
 
 #### Storage
+
+# Troubleshooting
+
+## Troubleshooting Pipelines
+
+### Troubleshooting AzureCLI
+
+#### debconf: unable to initialize frontend: Dialog
+
+```
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+```
+
+#### WARNING: terminal is not fully functional
+
+    export TERM=xterm
+
+See: http://blog.rtwilson.com/how-to-fix-warning-terminal-is-not-fully-functional-error-on-windows-with-cygwinmsysgit/
