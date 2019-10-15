@@ -309,3 +309,18 @@ debconf: falling back to frontend: Teletype
     export TERM=xterm
 
 See: http://blog.rtwilson.com/how-to-fix-warning-terminal-is-not-fully-functional-error-on-windows-with-cygwinmsysgit/
+
+#### dpkg-preconfigure: unable to re-open stdin: No such file or directory
+
+See: https://serverfault.com/questions/500764/dpkg-reconfigure-unable-to-re-open-stdin-no-file-or-directory
+
+```
+export LANGUAGE=en_US.UTF-8
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+locale-gen en_US.UTF-8
+dpkg-reconfigure locales
+export DEBIAN_FRONTEND=noninteractive
+```
+
+The DEBIAN_FRONTEND may or may not have an effect.
