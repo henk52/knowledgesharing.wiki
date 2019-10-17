@@ -9,7 +9,9 @@
 * https://www.aksworkshop.io/
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/build/gradle?view=azure-devops - List of modules available
 
-* Azure training on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
+* Azure training 
+  * on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
+  * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
 
 * az account list --output table
   * https://docs.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest
