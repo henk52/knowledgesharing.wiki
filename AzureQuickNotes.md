@@ -25,6 +25,7 @@
   * Troubleshooting: https://docs.microsoft.com/en-us/azure/devops/pipelines/troubleshooting?view=azure-devops
   * CLI task: https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4
   * https://docs.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands?view=azure-devops&tabs=bash
+  * https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch
 * PostGreSQL
   * https://docs.microsoft.com/en-us/azure/postgresql/concepts-ssl-connection-security
   * https://docs.microsoft.com/en-us/azure/postgresql/tutorial-design-database-using-azure-cli
@@ -35,6 +36,7 @@
   * on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
   * https://docs.microsoft.com/en-us/learn/browse/?products=azure
   * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
+  * https://azuredevopslabs.com/labs/vstsextend/azurekeyvault/
 
 * az account list --output table
   * https://docs.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest
