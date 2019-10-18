@@ -9,10 +9,12 @@
 * https://www.aksworkshop.io/
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/build/gradle?view=azure-devops - List of modules available
 * Resource manager: 
+  * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-overview
   * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-keyvault-parameter
   * https://docs.microsoft.com/en-us/azure/azure-resource-manager/template-best-practices
   * https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4
   * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-register-provider-errors
+  * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-template-deploy-cli
 * Key vault: 
   * https://docs.microsoft.com/en-us/azure/key-vault/quick-create-cli
   * https://docs.microsoft.com/en-us/azure/data-factory/store-credentials-in-key-vault
@@ -20,10 +22,12 @@
 * pipelines
   * Troubleshooting: https://docs.microsoft.com/en-us/azure/devops/pipelines/troubleshooting?view=azure-devops
   * CLI task: https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4
+  * https://docs.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands?view=azure-devops&tabs=bash
 
 
 * Azure training 
   * on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
+  * https://docs.microsoft.com/en-us/learn/browse/?products=azure
   * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
 
 * az account list --output table
