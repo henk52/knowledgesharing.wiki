@@ -107,6 +107,20 @@ output:
 * git reset --hard HEAD^
   * go back to the commit before the head, and check it out.
 
+### rebase
+
+* https://willi.am/blog/2014/08/12/the-dark-side-of-the-force-push/
+* https://git-scm.com/docs/git-rebase
+
+1. git status
+  * Ensure everything is committed and pushed
+2. git checkout master
+3. git pull --ff-only
+4. git checkout MY_BRANCH
+5. git rebase master MY_BRANCH
+6. git status
+7. git push -f
+
 ### reset
 
 Parameters:
