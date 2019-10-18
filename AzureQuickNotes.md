@@ -8,6 +8,14 @@
 * https://microsoftcloudworkshop.com/
 * https://www.aksworkshop.io/
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/build/gradle?view=azure-devops - List of modules available
+* Resource manager: https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-keyvault-parameter
+  * Key vault: 
+    * https://docs.microsoft.com/en-us/azure/key-vault/quick-create-cli
+    * https://docs.microsoft.com/en-us/azure/data-factory/store-credentials-in-key-vault
+    * https://docs.microsoft.com/en-us/azure/key-vault/quick-create-cli
+* pipelines
+  * Troubleshooting: https://docs.microsoft.com/en-us/azure/devops/pipelines/troubleshooting?view=azure-devops
+
 
 * Azure training 
   * on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
