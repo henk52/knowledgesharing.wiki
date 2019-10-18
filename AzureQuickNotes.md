@@ -8,6 +8,8 @@
 * https://microsoftcloudworkshop.com/
 * https://www.aksworkshop.io/
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/build/gradle?view=azure-devops - List of modules available
+* Azure CLI
+  * https://docs.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli?view=azure-cli-latest
 * Resource manager: 
   * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-overview
   * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-keyvault-parameter
@@ -23,6 +25,10 @@
   * Troubleshooting: https://docs.microsoft.com/en-us/azure/devops/pipelines/troubleshooting?view=azure-devops
   * CLI task: https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4
   * https://docs.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands?view=azure-devops&tabs=bash
+* PostGreSQL
+  * https://docs.microsoft.com/en-us/azure/postgresql/concepts-ssl-connection-security
+  * https://docs.microsoft.com/en-us/azure/postgresql/tutorial-design-database-using-azure-cli
+  * https://www.postgresql.org/docs/11/sql-commands.html
 
 
 * Azure training 
