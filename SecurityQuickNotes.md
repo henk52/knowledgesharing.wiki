@@ -319,7 +319,9 @@ Database encryption
 
 ## Software Development Process
 
-Microsoft SDL
+### Microsoft SDL
+
+#### Microsoft SDL in Waterfall
 
 * Training
   * Core security training
@@ -345,6 +347,62 @@ Microsoft SDL
   * Release archive
 * Response
   * Execute incident response plan
+
+#### Microsoft SDL-Agile
+
+* See: <https://docs.microsoft.com/en-us/previous-versions/windows/desktop/ee790621(v=msdn.10)>
+
+There are three categories:
+
+* Every-Sprint Practices - Critical security practices that should be performed within every release
+  * Creating threat models
+  * performing static code analysis
+  * Updating threat models
+  * Fixing issues identified by code analysis tools
+  * Encoding all un-trusted web output.
+  * FSR
+    * all 'every-sprint' requirements have been completed.
+    * At least one requirement form each sub-bucket list has been completed
+    * No security bug that ranks higher than the designated sprint bug bar is open
+* Bucket Practices - security practices that are completed on a regular basis and are normally spread across the project lifetime
+  * Creating bug bars
+  * Conducting attack surface reviews
+  * Only one requirement from each bucket per sprint
+  * Product teams decide what tasks to address
+  * No requirement can be ignored
+  * Verification task
+    * Interface Fuzzing
+    * file fuzz testing
+    * Attack surface analysis
+    * Binary analysis
+  * Design review
+    * Conduct a privacy review
+    * Review crypto design
+    * Assembly naming and APTCA
+    * User Account Control
+  * planning
+    * Create privacy support documents
+    * Update security response contacts
+    * Update network down plan
+    * Define/Update security bug bar
+* One-Time Practices - security practices that are completed once at the start of an agile project
+  * Establising security requirements
+  * Performing security and privacy risk assessments
+  * Identify privacy expert
+  * Identify security expert
+  * Using the latest compiler
+
+Special areas of cosideration include:
+
+* Security education
+  * At least one security course per year
+* Tooling and automation
+* Threat modeling
+* Fuzz testing
+* Bug dense and "at-risk" code
+  * e.g. legacy code
+* Exceptions
+* Final security reviews
 
 ### SW security vs network security
 
@@ -1347,6 +1405,13 @@ Insert bad data to attempt to crash the code
 * requires significant investment to harness test data
 * Requires human determination of pass/fail
 * Can generate high-volume of irrelevant findings
+
+If you don't have a threat model:
+
+* Create a list of high-risk items
+  * Consult the SDL-Agile list of high-risk code
+* Determine relative exposure of each entry point
+* Make necessary adjustments
 
 #### Risk-based security testing
 
