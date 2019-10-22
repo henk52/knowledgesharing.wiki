@@ -10,6 +10,8 @@
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/build/gradle?view=azure-devops - List of modules available
 * Azure CLI
   * https://docs.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli?view=azure-cli-latest
+* Azure built in variables:
+  * https://docs.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops&tabs=yaml
 * Resource manager: 
   * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-overview
   * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-keyvault-parameter
