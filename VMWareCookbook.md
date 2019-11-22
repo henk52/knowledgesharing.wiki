@@ -37,7 +37,7 @@ fin
 
 ## installation
 1. download: https://www.vmware.com/support/developer/ovf/
-2. sudo dnf install ncurses-compat-libs
+2. sudo dnf install ncurses-compat-libs libnsl
 3. TERM=DUMB sh /VMware-ovftool-4.2.0-4586971-lin.x86_64.bundle --required --eulas-agreed --console
 
 ```
@@ -52,7 +52,7 @@ Installation was successful.
 ```
 
 * User interface initialization failed.  Exiting.  Check the log for details.
-  * sudo dnf install ncurses-compat-libs
+  * sudo dnf install ncurses-compat-libs libnsl
   * cat /tmp/vmware-root/vmware-vmis-19222.log
   * https://communities.vmware.com/thread/548583
 
