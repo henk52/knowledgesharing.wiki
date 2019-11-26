@@ -7,6 +7,23 @@
 * https://wiki.python.org/moin/PerlPhrasebook
 * https://stackoverflow.com/questions/2283034/python-for-a-perl-programmer
 
+## General
+
+### Hello world
+
+```python
+#!/usr/bin/env python3
+
+def main():
+  print("Hello world)
+  
+if __name__== "__main__":
+  main()
+```
+
+### Functions
+
+
 # Basic types
 
 ## String operations
