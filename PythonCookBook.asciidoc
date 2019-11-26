@@ -24,7 +24,12 @@ if __name__== "__main__":
 ### Functions
 See: https://www.tutorialspoint.com/python/python_functions.htm
 
-
+```python
+def WriteKey(filename, Oentry):
+  filehandle = open(filename, "w")
+  filehandle.write("{\n")
+  filehandle.close()
+```
 
 
 # Basic types
@@ -111,6 +116,13 @@ https://docs.python.org/2/library/platform.html
 Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 * https://stackoverflow.com/questions/6048085/writing-unicode-text-to-a-text-file
 * http://www.pythonforbeginners.com/cheatsheet/python-file-handling
+
+```python
+  filehandle = open(filename, "w")
+  filehandle.write("{\n")
+  filehandle.write("}\n")
+  filehandle.close()
+```
 
 ## CSV
 
