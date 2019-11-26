@@ -22,6 +22,9 @@ if __name__== "__main__":
 ```
 
 ### Functions
+See: https://www.tutorialspoint.com/python/python_functions.htm
+
+
 
 
 # Basic types
