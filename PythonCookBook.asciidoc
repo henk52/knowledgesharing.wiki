@@ -35,7 +35,10 @@ def WriteKey(filename, Oentry):
 # Basic types
 
 ## String operations
+
+```python
 def _removeNonAscii(s): return "".join(i for i in s if ord(i)<128)
+```
 
 ### Codecs
 
@@ -48,6 +51,10 @@ fTemp = 20.3 + float(fields[0])
 
 The number before the ':' is the zero base index to the list in the 'format()'
 temperature_message = '{0:s}.temperature {1:0.1f}C {2:0.1f}%\n'.format(szHostname, fTemp, fHumity)
+
+#### concatenate strings
+See: https://www.pythonforbeginners.com/concatenation/string-concatenation-and-formatting-in-python
+
 
 #### split string
 See: https://www.pythonforbeginners.com/dictionary/python-split
