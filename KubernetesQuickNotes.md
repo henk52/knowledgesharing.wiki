@@ -18,6 +18,10 @@ Kubernetes: native tools
   * https://stackoverflow.com/questions/43643463/how-to-switch-kubectl-clusters-between-gcloud-and-minikube
 * kubectl config use-context minikube
 
+Azure kubernetes - AKS
+* https://docs.microsoft.com/en-us/azure/aks/
+  * Also look at the 'Concepts' entry
+
 TODO look at these pages:
 
 * https://docs.bitnami.com/kubernetes/get-started-kubernetes/
