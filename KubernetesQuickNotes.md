@@ -188,6 +188,10 @@ Def:
 https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
 
 
+# High availability
+
+* https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+
 # Kubernetes the hard way
 
 * https://github.com/ivanfioravanti/kubernetes-the-hard-way-on-azure
