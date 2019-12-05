@@ -183,6 +183,12 @@ Def:
 
 https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
 
+
+# Kubernetes the hard way
+
+* https://github.com/ivanfioravanti/kubernetes-the-hard-way-on-azure
+* https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/master/docs/03-compute-resources.md
+
 # Errors troubleshooted
 
 ####  Error: container has runAsNonRoot and image will run as root
