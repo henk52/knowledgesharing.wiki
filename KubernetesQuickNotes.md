@@ -193,11 +193,17 @@ See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67
 
 * telecom
   * https://www.youtube.com/watch?v=Sb2K_b0s5W0
+  * https://www.youtube.com/watch?v=ZfKXyshy9BQ
 * Multi-cluster
   * https://www.youtube.com/watch?v=ay7NibpRAYU
   * https://www.youtube.com/watch?v=jMvuchSMCKU
   * https://www.youtube.com/watch?v=jPA6zTGg_LY
   * https://www.youtube.com/watch?v=KriEaW-Jm-g
+  * https://www.youtube.com/watch?v=nCON0U2dZ_w
+* Multi-tenant
+  * https://www.youtube.com/watch?v=m19D9vZ1QFQ
+  * https://www.youtube.com/watch?v=vvVmx0EDdkw
+  * https://www.youtube.com/watch?v=39FLsSc2P-Y
 * linkerd
   * https://www.youtube.com/watch?v=ay7NibpRAYU
 * Azure
@@ -209,6 +215,8 @@ See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67
   * https://www.youtube.com/watch?v=lEACvRW6T_U
   * https://www.youtube.com/watch?v=FlghuHDlQdM
   * https://www.youtube.com/watch?v=mC6Zt5Ga9UQ
+  * https://www.youtube.com/watch?v=m0JgWlTc60Q
+  * https://www.youtube.com/watch?v=AA8e5v43AcU
 * Performance / latency
   * https://www.youtube.com/watch?v=Mj5zgbC6YDI
   * https://www.youtube.com/watch?v=uodXrKk7I-o
@@ -218,15 +226,35 @@ See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67
   * https://www.youtube.com/watch?v=cpIO5h7EuEE
   * https://www.youtube.com/watch?v=oRyliQmdhrg
   * https://www.youtube.com/watch?v=rcJi08_sbGA
+  * https://www.youtube.com/watch?v=GPxQqxh-lII
 * DevOps
   * https://www.youtube.com/watch?v=OClSwxhsspA
   * https://www.youtube.com/watch?v=KkKSoQBp2oQ
 * Training
   * https://www.youtube.com/watch?v=KBTXBUVNF2I
+  * https://www.youtube.com/user/windowsazure/videos
+* New things
+  * https://www.youtube.com/watch?v=eFnDwwckrKU
 * Storage
   * https://www.youtube.com/watch?v=Qbfp2QJ-Png
-
-
+* Security
+  * https://www.youtube.com/watch?v=6rMGRvcjvKc
+  * https://www.youtube.com/watch?v=uzNIZcqOKd4
+  * https://www.youtube.com/watch?v=kkfrL4wAYbQ
+* HA
+  * https://www.youtube.com/watch?v=NpT9RraqKdY
+  * https://www.youtube.com/watch?v=qRPNuT080Hk
+  * https://www.youtube.com/watch?v=PLSDvFjR9HY
+  * https://www.youtube.com/watch?v=RKU7oFQser0
+  * https://www.youtube.com/watch?v=AWGSchaLnJA
+  * https://www.youtube.com/watch?v=likHm-KHGWQ
+  * https://www.youtube.com/watch?v=xIjcxDSa3lw
+  * https://www.youtube.com/watch?v=7sOMTTFJSis
+  * https://www.youtube.com/watch?v=gu3XJ5l2XxM
+  * https://www.youtube.com/watch?v=41kLGjY7c6U
+  * https://www.youtube.com/watch?v=q5iGKCkzRV8
+  * https://www.youtube.com/watch?v=ji3seKHf8m4
+  * https://www.youtube.com/watch?v=M5y92imCkh0
 
 
 
