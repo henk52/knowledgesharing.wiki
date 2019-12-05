@@ -188,3 +188,45 @@ https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
 ####  Error: container has runAsNonRoot and image will run as root
 
 See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67f899a6>
+
+# Videos to watch?
+
+* telecom
+  * https://www.youtube.com/watch?v=Sb2K_b0s5W0
+* Multi-cluster
+  * https://www.youtube.com/watch?v=ay7NibpRAYU
+  * https://www.youtube.com/watch?v=jMvuchSMCKU
+  * https://www.youtube.com/watch?v=jPA6zTGg_LY
+  * https://www.youtube.com/watch?v=KriEaW-Jm-g
+* linkerd
+  * https://www.youtube.com/watch?v=ay7NibpRAYU
+* Azure
+  * https://www.youtube.com/watch?v=oLVxxo2XR08
+* On-prem
+  * https://www.youtube.com/watch?v=vLrxOhZ6Wrg
+* Observing
+  * https://www.youtube.com/watch?v=BknenxQ_NLQ
+  * https://www.youtube.com/watch?v=lEACvRW6T_U
+  * https://www.youtube.com/watch?v=FlghuHDlQdM
+  * https://www.youtube.com/watch?v=mC6Zt5Ga9UQ
+* Performance / latency
+  * https://www.youtube.com/watch?v=Mj5zgbC6YDI
+  * https://www.youtube.com/watch?v=uodXrKk7I-o
+  * https://www.youtube.com/watch?v=R3u2CqCJkSU
+  * https://www.youtube.com/watch?v=X99X-VDzxnw
+  * https://www.youtube.com/watch?v=usHG-woLYiI
+  * https://www.youtube.com/watch?v=cpIO5h7EuEE
+  * https://www.youtube.com/watch?v=oRyliQmdhrg
+  * https://www.youtube.com/watch?v=rcJi08_sbGA
+* DevOps
+  * https://www.youtube.com/watch?v=OClSwxhsspA
+  * https://www.youtube.com/watch?v=KkKSoQBp2oQ
+* Training
+  * https://www.youtube.com/watch?v=KBTXBUVNF2I
+* Storage
+  * https://www.youtube.com/watch?v=Qbfp2QJ-Png
+
+
+
+
+
