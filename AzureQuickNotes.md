@@ -308,7 +308,7 @@ See also application gateway
 
 Probes:
 * TCP: The minimum probe interval is 5 seconds and the minimum number of unhealthy responses is 2. The total duration of all intervals cannot exceed 120 seconds.
-
+* HTTP(s): The minimum probe interval is 5 seconds. The total duration of all intervals cannot exceed 120 seconds.
 
 ## Storage
 
