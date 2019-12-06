@@ -253,7 +253,7 @@ Types:
   * ARM to classic
 
 
-#### Azure application gateway
+### Azure application gateway
 
 Provides:
 
@@ -295,6 +295,13 @@ Differences between Load Balancers:
   * Only HTTP(S) and WebSocket.
 * Traffic Manager - DNS
   * Any protocol.
+
+
+### Load balancing
+
+* https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+
+
 
 ## Storage
 
