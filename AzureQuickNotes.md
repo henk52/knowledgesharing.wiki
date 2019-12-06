@@ -306,6 +306,9 @@ See also application gateway
 * Passes everything through to the backend, including the SSL stuff
   * source IP is also unmodified
 
+Probes:
+* TCP: The minimum probe interval is 5 seconds and the minimum number of unhealthy responses is 2. The total duration of all intervals cannot exceed 120 seconds.
+
 
 ## Storage
 
