@@ -271,4 +271,5 @@ See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67
   * https://www.youtube.com/watch?v=M5y92imCkh0
 
 
+* Lightning Talk: Is Your Kubernetes Cluster's DNS Working? - Jonathan Perry, Flowmill- https://www.youtube.com/watch?v=thBCB7YeZ2g
 
