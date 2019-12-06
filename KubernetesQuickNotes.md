@@ -148,6 +148,14 @@ basic Troubleshooting
 * kube dns
 * etcd
 
+Things to add
+* Helm
+* logging
+* policies
+* metrics
+* storage
+* security
+
 ## Monitoring
 
 ### Logging
