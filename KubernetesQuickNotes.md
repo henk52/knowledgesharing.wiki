@@ -145,6 +145,8 @@ basic Troubleshooting
 * Scheduler 
 * Controller manager
 * kube proxy
+* kube dns
+* etcd
 
 ## Monitoring
 
