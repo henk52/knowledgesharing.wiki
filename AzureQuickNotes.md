@@ -258,7 +258,7 @@ Types:
 Provides:
 
 * Load balancing
-  * Only for HTTP, HTTPS and WbeSocket.
+  * Only for HTTP, HTTPS and WebSocket.
 * SSL Offload
   * GW handles SSL decryption and enpcryption, and sends the traffic as clear(HTTP) to the backends.
 * Cookie-Based Session Affinity(aka Sticky-session)
@@ -301,6 +301,10 @@ Differences between Load Balancers:
 
 * https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
 
+See also application gateway
+
+* Passes everything through to the backend, including the SSL stuff
+  * source IP is also unmodified
 
 
 ## Storage
