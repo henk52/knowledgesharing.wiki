@@ -136,6 +136,16 @@ basic Troubleshooting
 
 * https://stackoverflow.com/questions/42267164/kubectl-not-able-to-pull-the-image-from-private-repository
 
+## Overview
+
+* Keynote: Kubernetes by Kelsey Hightower, Staff Developer Advocate, Google - https://www.youtube.com/watch?v=8SvQqZNP6uo
+
+* API
+* kubelet
+* Scheduler 
+* Controller manager
+* kube proxy
+
 ## Monitoring
 
 ### Logging
