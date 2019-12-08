@@ -312,6 +312,7 @@ Probes:
 
 Load Balancer uses a distributed probing service for its internal health model. The probing service resides on each host where VMs and can be programmed on-demand to generate health probes per the customer's configuration. 
 
+Load Balancer health probes originate from the IP address 168.63.129.16 as their source. 
 
 
 ## Storage
