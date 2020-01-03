@@ -159,6 +159,7 @@ Things to add
 See also: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
 
 * Labels are key/value pairs that are attached to objects, such as pods.
+* annotations to attach arbitrary non-identifying metadata to objects.
 
 ## Monitoring
 
