@@ -156,6 +156,10 @@ Things to add
 * storage
 * security
 
+See also: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+
+* Labels are key/value pairs that are attached to objects, such as pods.
+
 ## Monitoring
 
 ### Logging
