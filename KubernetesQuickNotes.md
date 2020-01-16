@@ -141,9 +141,10 @@ basic Troubleshooting
 * Keynote: Kubernetes by Kelsey Hightower, Staff Developer Advocate, Google - https://www.youtube.com/watch?v=8SvQqZNP6uo
 
 * API
+* Cloud Controller Manager(CCM): https://kubernetes.io/docs/concepts/architecture/cloud-controller/
 * kubelet
 * Scheduler 
-* Controller manager
+* Kube Controller manager
 * kube proxy
 * kube dns
 * etcd
