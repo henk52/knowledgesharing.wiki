@@ -487,6 +487,37 @@ You also need to identify the valuable data (e.g. confidential, sensitive, regul
 
 * (Threat Modeling Cheat Sheet)[https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html]
 
+1. Create design documents
+2. Define and Evaluate your Assets
+3. Create an information flow diagram
+4. Define Trust Boundaries
+5. Identify Threat Agents
+6. Map Threat agents to application Entry points
+7. Define the Impact and Probability for each threat
+8. Rank Risks
+
+#### Define the Impact and Probability for each threat:
+
+DREAD
+DREAD, is about evaluating each existing vulnerability using a mathematical formula to retrieve the vulnerability’s corresponding risk. The DREAD formula is divided into 5 main categories:
+
+* Damage - how bad would an attack be?
+* Reproducibility - how easy it is to reproduce the attack?
+* Exploitability - how much work is it to launch the attack?
+* Affected users - how many people will be impacted?
+* Discoverability - how easy it is to discover the threat?
+
+* DREAD formula is:
+  * Risk Value = (Damage + Affected users) x (Reproducibility + Exploitability + Discoverability).
+
+#### Rank Risks
+Using risk matrix rank risks from most severe to least severe based on Means, Motive & Opportunity. Below is a sample risk matrix table, depending on your risk approach you can define different risk ranking matrix:
+
+Risk Value: 01 to 12 → Risk Level: Notice
+Risk Value: 13 to 18 → Risk Level: Low
+Risk Value: 19 to 36 → Risk Level: Medium
+Risk Value: 37 to 54 → Risk Level: High
+
 #### Creating the bug bar
 
 When a software user files a bug report, they must assign a STRIDE category to the bug, whether the bug is a client or server bug, and what scope the bug affects. Users can be software developers and QA staff. STRIDE stands for:
