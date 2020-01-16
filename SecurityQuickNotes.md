@@ -23,7 +23,7 @@
     * ID security and compliance objectives
     * Establish security standards
     * Perform risk assessments
-    * Concider threat paths/ risk profile
+    * Consider threat paths/ risk profile
     * Look into legal requirements.
   * Design
     * Analyze applications attack surface
@@ -92,7 +92,7 @@ PA-DSS 14
 * Protect wirelss transmissions
 * Test payment applications to address vulnerabilities and maintain payment application updates
 * Facilitate secure network implementation
-* Do not allow cardholder data to be stored on a server connected to the internt
+* Do not allow cardholder data thttps://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sampleo be stored on a server connected to the internt
 * Facilitate secure remote access to payment application
 * Encrypt sensitive traffic over public networks
 * Encrypt all non-console administrative access
@@ -330,7 +330,7 @@ Database encryption
   * Create quality gates/bug bars
   * Security and privacy risk assessment
 * Design
-  * Establish deisgn requirements
+  * Establish design requirements
   * Perform attach surface analysis/reduction
   * Threat modeling
 * Implementation
@@ -386,13 +386,13 @@ There are three categories:
     * Update network down plan
     * Define/Update security bug bar
 * One-Time Practices - security practices that are completed once at the start of an agile project
-  * Establising security requirements
+  * Establishing security requirements
   * Performing security and privacy risk assessments
   * Identify privacy expert
   * Identify security expert
   * Using the latest compiler
 
-Special areas of cosideration include:
+Special areas of consideration include:
 
 * Security education
   * At least one security course per year
@@ -403,6 +403,67 @@ Special areas of cosideration include:
   * e.g. legacy code
 * Exceptions
 * Final security reviews
+
+My notes:
+One-Time practices
+
+1. Core security training
+2. Establish security requirements
+3. Create bug bar
+4. Perform Security and privacy risk assessment
+5. Identify privacy expert
+6. Identify security expert
+7. Perform attach surface analysis/reduction
+8. Create Threat models
+9. Implement approved security tools
+
+* Using the latest compiler
+
+Creating threat models
+
+* (Threat Modeling Cheat Sheet)[https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html]
+
+Creating the bug bar
+
+When a software user files a bug report, they must assign a STRIDE category to the bug, whether the bug is a client or server bug, and what scope the bug affects. Users can be software developers and QA staff. STRIDE stands for:
+
+* Spoofing
+* Tampering
+* Repudiation
+* Information Disclosure
+* Denial of Service (DoS)
+* Elevation of Privilege (EoP)
+* The relevant "scope" values are
+  * Client - Spoofed trusted UI in common/default scenario
+  * Client - Spoofed trusted UI in specific other scenario
+  * Client - Spoofed UI as part of a larger attack scenario
+  * Server - Spoofed specific user or computer over secure protocol
+  * Server - Spoofed random user or computer over secure protocol
+  * Client - Tampered trusted data that persists after restart
+  * Client - Tampered data that does not persist after restart
+
+From there, a matrix is created that assigns a level of severity to each combination. 
+The possible values for level of severity are:
+
+* Critical
+* Important
+* Moderate
+* Low
+* None
+
+Example entry in matrix (there can be several such entries):
+
+* STRIDE Category: Spoofing
+* Scope: Client - Spoofed trusted UI in common/default scenario
+* Description: Ability for attacker to present a UI that is different from but visually identical to the UI that users must rely on to make valid trust decisions in a default/common scenario. A trust decision is defined as any time the user takes an action believing some information is being presented by a particular entity—either the system or some specific local or remote source.
+* Severity Level: Important
+
+See:
+* http://www.codespread.com/new-sdlc-security-development-life-cycle.html#.UyN-wz9dUlQ
+* http://msdn.microsoft.com/en-us/magazine/ee336031.aspx
+* https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2A3xt
+* https://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sample
+
 
 ### SW security vs network security
 
