@@ -1175,6 +1175,196 @@ Asses the systems ability to withstand known types of attacks:
   * Code
   * Running system
 
+### Fundamentals of threat modeling
+Eng206
+0800
+
+* Identify and evaluate application threats and vulnerabilities.
+
+Focus on the overall approach
+
+1. Scope the model
+  * use scenarios
+  * also define what is out of scope
+  * Use exsiting documentations
+  * e.g. start modeling on a whiteboard
+  * Iterative approach: Start small then add to the model as you gain more knowledge
+    * also do what-if
+    * When you make engineering decissions then revisit the model
+  * Adapt the acticities for you application
+  * Have information:
+    * protocols
+    * netowrk set-up
+    * etc
+
+1. Identify security objetives
+2. Application overview
+3. Decompose your application
+4. Identify threats
+5. Idenitfy Vulnerabilities
+
+Your document should contain:
+
+* Security objectives
+* Key scenarios
+* Protected resources
+* Threat list
+* Vulnerability list 
+
+Test should happen against vulnerabilities
+
+#### Identify Security Objectives
+
+* Confidentiality - Data can only be accessed by those with auth
+  * Encryption
+  * Authentication
+  * Authorization
+* Integrity - The gurantee that the data is in its original state, without modification
+  * Checksoms and hashes
+  * Digital signatures
+  * Encrypted transport
+* Availability - users always able to access service
+  * Server uptime
+  * Backups
+  * DoS resistance
+
+* What do you not want to happen.
+* What to protect
+* Compliance requirements
+* Quality requirements
+* Protect intangible assets
+
+e.g.
+* Prevent attacks from obtain data
+* Meet service-level agreements
+* Protect the company's credibility
+
+#### Create Application overview
+
+* Fundamentals of threat modeling
+  * Draw the end-to-end deployment scenario
+  * Identify roles
+  * Identify key usage scenarios
+  * Identify technologies
+  * Identify application security mechanisms
+* Draw the end-to-end deployment scenario
+  * Draw servers
+  * connections
+  * protocols
+  * Application stacks
+  * Clearly mark what is internet, intranet, single server etc
+  * list ports
+  * Authentications being used
+* Identify
+  * Application roles, duties and functions
+  * Identify who can do what within your application
+    * What can users do
+    * What privileged groups and roles exist?
+    * Who can perform sensitive functions?
+    * What is suppose to happen
+    * What is not suppose to happen
+* Identify key usage scenarios
+  * What are the important features of you application? What does it do?
+  * Identify the applications main functionality and usage 
+    * With a primary focus on the create, read, Update and Delete functionality
+  * Also look at several scenarios happening simultanious
+  * Identify which scenarios are out of scope
+* Identify technologies
+  * List the technologies and key features of the sw and platforms that you use
+    * Operating systems
+    * Web server software
+    * Application frameworks
+    * Database server software
+    * Development languages
+* Identify application security mechanisms
+  * Identify any key informaiton that you know about your appliation's security mechanisms
+    * Input and data validation
+    * Authentication
+    * Authorization
+    * Configuration management
+    * Session management
+    * Cryptography
+    * Sensitive data handling
+    * Parameter manipulation
+    * Exception management
+    * Auditing and blocking
+
+#### Decompose your application
+
+
+* Trust boundaries
+  * indicate where trust level change
+    * e.g. elevation required
+  * Start by defining the app outer boundaries
+  * Identify access control points or key places where access requires additional privileges or role membership
+  * Identify boundaries from a dataflow perspective
+  * For each subsystem, Consider whether you trust the upstream data flow or use case
+    * If not, consider how flow/input might be validated, authenticated and autorized.
+  * Example of boundaries
+    * Web server and db server
+    * firewall
+  * What other apps have access to the database?
+* data flows
+  * Trace the appse data as is flows throught the app
+    * Start at the highest level
+    * What data is used where
+* Entry points
+  * Entry points are also attach points
+  * App entry points
+  * Internal entry points
+* exit points
+  * Priotities the exit points where your application writes data that includes client input or includes data from untrusted sources such as shared databases
+
+#### Identify threats
+
+* Conduct informed brainstorm activities, with dev, tests, architects and security profesionals and system administrators
+  * Identify common threats, e.g.:
+    * Server 
+      * path traversal
+      * Denial of Service
+      * SQL injection
+      * XSS
+    * User
+      * Malware
+      * Brute force
+      * Spam
+    * Then idenitfy how this could apply to your application
+    * Or questionary with goal driven
+      * Server vulnerable to identity spoofing
+      * Data vlunerable to tampering
+      * Is sensitive information exposed in error messages?
+    * Examin the app layer by layer, tier by tier and feature by feature
+  * Threats along use cases
+    * Examine each use case and how someone tcoulde abuse it
+      * How can a client inject malicious input here
+      * is data written based on unvalidated input
+      * How could an attacker manipulate session data
+      * How could an attacker obtain sensitive data
+      * How could an attacker bypass authorization checks
+    * How does data flow from the front end to the back end of your application
+      * Which component call which componnet
+      * What does valid data look like
+      * How si the data constrained
+      * How is data validated against expected length, range, format and type
+      * Where is validation performed
+      * What sensitive data is passed between components and across networks
+      * How is that secured while in transit
+
+#### Idenitfy Vulnerabilities
+
+* Consider the app layer by layer
+* prefereably use existing model or checklist
+  * STRIDE - Microsoft
+    * Focuses most the threat end
+    * also useful in enumerating vulnerabilities
+  * CAPEC(Common Attack Pattern Enumeration and Classification)
+    * Comprehensive matrix of attacks
+    * useful for idnetifying vulnerabilities as well as mitigating and detecting vulnerabilities in production applications
+    * Dictionary of attack patterns
+  * ATT&CK
+    * Enumerate dozens of attacks under twelve major categories
+    * includes models for different server models
+
 ## Implementation stage
 
 * Security
@@ -1473,6 +1663,141 @@ Example of improving the security of database servers
   * Document the expected availability of on-call support resources required for each type of pathc, based on severity.
 
 ## Response
+
+
+# Course notes
+
+## Microsoft SDL Optimization Model
+
+* LOB - Line of Bunsiness
+* TAM - Threat Analysis and Modeling Tool
+
+Microsoft SDL Optimization Model
+
+Capability areas
+
+* Training, policy and Organization Capabilities
+* Requirements and Design
+* Implementation
+* Verification
+* Release and Response
+
+Maturity
+
+* Basic
+* Standardized
+* Advanced
+* Dynamic
+
+
+* Identify
+* Self-assess
+* Implement
+
+
+
+
+LOB (8.34-)
+
+* Secure design
+  * Authentication
+  * Authorization
+  * Asset handling
+  * Auditing
+  * Secure comm
+* Secure coding
+  * Integer overflow/underflow
+  * Input validation and handling
+* Regulatory compliance
+  * SOX
+  * HIPAA
+  * GLBA
+  * PCI
+
+App Risk level
+* High
+  * Design review
+  * Pen test
+  * Code review
+  * Priv review
+  * Threat model
+  * Deployment review
+* Medium
+  * Code review
+  * Priv review
+  * Threat model
+  * Deployment review
+* Low
+  * Threat model
+  * Deployment review
+
+
+Bug Bar
+
+* Critical
+  * Impact accross the enterprise and just the local LOB application/resources
+  * Exploitable vulnerability in deploymed production application
+* Important
+  * Exploitable security issue
+  * Policy or standards violation
+  * Affects local application or resources only
+  * Risk rating = High Risk
+* Moderate
+  * Difficult ot exploit
+  * Non-exploitable du to other mitigation
+  * Risk rating = Medium risk
+* Low
+  * Bad Prctice
+  * Non-exploitable
+  * Not directly exploitable, but my aid in other attacks
+  * Risk rating = minimal risk
+
+
+
+Post
+* regular host-level verification of patch mgmt
+* Compliance
+* Network scanning
+* host scanning
+* Responding to hot-fix
+* service pack releases and more
+
+
+* Training
+  * Core security training
+* Requirements
+  * Establish security req
+  * Create Quality gates/Bug bars
+  * Security and privacy risk assessment
+* Design
+  * Establish design requirements
+  * Analyze attack surface
+  * Threat modeling
+* Implementation
+  * Use approved tools
+  * Deprecate unsafe functions
+  * Static analysis
+* Verification
+  * Dynamic analysis
+  * Fuzz testing
+  * Attack Surface review
+* Release
+  * Incident reponse plan
+  * Final security review
+  * Release archive
+* Response
+  * Execute incident response plan
+
+
+
+## Implementing the MS SDL Threat modeling tool
+8:18-08:25
+ENG-195
+https://www.microsoft.com/en-us/download/details.aspx?id=49168
+
+
+
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
