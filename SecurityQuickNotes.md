@@ -65,6 +65,813 @@
 * DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
 * CVE: (risk management framework)
 
+# Process
+
+* See: <https://docs.microsoft.com/en-us/previous-versions/windows/desktop/ee790621(v=msdn.10)>
+* https://www.microsoft.com/en-us/securityengineering/sdl/practices
+
+There are three categories:
+
+* Every-Sprint Practices - Critical security practices that should be performed within every release
+* Bucket Practices - security practices that are completed on a regular basis and are normally spread across the project lifetime
+* One-Time Practices - security practices that are completed once at the start of an agile project
+
+Special areas of consideration include:
+
+* Security education
+  * At least one security course per year
+* Tooling and automation
+* Threat modeling
+* Fuzz testing
+* Bug dense and "at-risk" code
+  * e.g. legacy code
+* Exceptions
+* Final security reviews
+
+## One-Time practices - getting started
+
+1. Core security training
+2. Identify Security Objectives
+3. Establish security requirements
+4. Create bug bar
+5. Perform Security and privacy risk assessment
+6. Identify privacy expert
+7. Identify security expert
+8. Perform attack surface analysis/reduction
+9. Create Threat models
+10. Implement approved security tools
+
+* Using the latest compiler
+
+### Core security training
+
+* TODO what trainig does whom need?
+* TODO Where can we find the training?
+
+## Every sprint
+
+* Creating threat models
+* performing static code analysis
+* Updating threat models
+* Fixing issues identified by code analysis tools
+* Encoding all un-trusted web output.
+* FSR
+  * all 'every-sprint' requirements have been completed.
+  * At least one requirement form each sub-bucket list has been completed
+  * No security bug that ranks higher than the designated sprint bug bar is open
+
+## Bucket practices
+
+* Creating bug bars
+* Conducting attack surface reviews
+* Only one requirement from each bucket per sprint
+* Product teams decide what tasks to address
+* No requirement can be ignored
+* Verification task
+  * Interface Fuzzing
+  * file fuzz testing
+  * Attack surface analysis
+  * Binary analysis
+* Design review
+  * Conduct a privacy review
+  * Review crypto design
+  * Assembly naming and APTCA
+  * User Account Control
+* planning
+  * Create privacy support documents
+  * Update security response contacts
+  * Update network down plan
+  * Define/Update security bug bar
+
+# Methodologies
+
+## Create bug bar
+
+#### Creating the bug bar
+
+When a software user files a bug report, they must assign a STRIDE category to the bug, whether the bug is a client or server bug, and what scope the bug affects. Users can be software developers and QA staff. STRIDE stands for:
+
+* Spoofing
+* Tampering
+* Repudiation
+* Information Disclosure
+* Denial of Service (DoS)
+* Elevation of Privilege (EoP)
+* The relevant "scope" values are
+  * Client - Spoofed trusted UI in common/default scenario
+  * Client - Spoofed trusted UI in specific other scenario
+  * Client - Spoofed UI as part of a larger attack scenario
+  * Server - Spoofed specific user or computer over secure protocol
+  * Server - Spoofed random user or computer over secure protocol
+  * Client - Tampered trusted data that persists after restart
+  * Client - Tampered data that does not persist after restart
+
+From there, a matrix is created that assigns a level of severity to each combination. 
+The possible values for level of severity are:
+
+* Critical
+* Important
+* Moderate
+* Low
+* None
+
+* Critical
+  * Impact accross the enterprise and just the local LOB application/resources
+  * Exploitable vulnerability in deploymed production application
+* Important
+  * Exploitable security issue
+  * Policy or standards violation
+  * Affects local application or resources only
+  * Risk rating = High Risk
+* Moderate
+  * Difficult ot exploit
+  * Non-exploitable du to other mitigation
+  * Risk rating = Medium risk
+* Low
+  * Bad Prctice
+  * Non-exploitable
+  * Not directly exploitable, but my aid in other attacks
+  * Risk rating = minimal risk
+
+Example entry in matrix (there can be several such entries):
+
+* STRIDE Category: Spoofing
+* Scope: Client - Spoofed trusted UI in common/default scenario
+* Description: Ability for attacker to present a UI that is different from but visually identical to the UI that users must rely on to make valid trust decisions in a default/common scenario. A trust decision is defined as any time the user takes an action believing some information is being presented by a particular entity—either the system or some specific local or remote source.
+* Severity Level: Important
+
+See:
+* http://www.codespread.com/new-sdlc-security-development-life-cycle.html#.UyN-wz9dUlQ
+* http://msdn.microsoft.com/en-us/magazine/ee336031.aspx
+* https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2A3xt
+* https://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sample
+
+
+## Identify Security Objectives
+
+* Confidentiality - Data can only be accessed by those with auth
+  * Encryption
+  * Authentication
+  * Authorization
+* Integrity - The gurantee that the data is in its original state, without modification
+  * Checksums and hashes
+  * Digital signatures
+  * Encrypted transport
+* Availability - users always able to access service
+  * Server uptime
+  * Backups
+  * DoS resistance
+
+* What do you not want to happen.
+* What to protect
+* Protect intangible assets
+
+e.g.
+* Prevent attacks from obtain data
+* Meet service-level agreements
+* Protect the company's credibility
+
+## Establish security requirements
+
+* https://ico.org.uk/for-organisations/the-guide-to-nis/security-requirements/
+
+* TODO define? how to verify the req are being met
+
+* Compliance requirements
+* Quality requirements
+
+### Legislation in the US
+
+* Sarbanes Oxley(SOX): penalties for exposing or falsifying financial data.
+* Gramm-Leach Bliley ACT(GLBA): Protect consumers' personal financial information held by financial institutions.
+* General Data Protection Regulation(GDPR): personal data protection.
+* Health Insureance Portability and Accountability Act(HIPAA)
+  * Health Information Technology for Economic and Clinical Halth Act(HITECH): requirements for sec and priv of health care info.
+* Payment Card Industry Data Security Standard(PCI-DSS)
+  * Payment Aplication Data Security Standard(PA-DSS)
+
+Ask the questions:
+
+* What specific assets need to be protected?
+* What are your compliance requirements?
+* What are your quality-of-service requirements?
+* What data is considered confidential?
+
+## Threat modelling
+
+Implementing the MS SDL Threat modeling tool
+8:18-08:25
+ENG-195
+https://www.microsoft.com/en-us/download/details.aspx?id=49168
+
+* Threat models - what threats can affect your software. Classify threats and prioritize vulnerabilities.
+  * Attacker centric - anticipate what an attacker might do
+  * Software centric - identify potential attacks agains each element of the software design
+  * Asset centric - examine the assets managed by an application(seneitive information, intellectual property, etc)
+  * Complete threat models for all functionality identified during the cost analysis phase
+  * Hold a design review with your privacy subject matter expert if your privacy subject matter expert has requested one, you want confirmation that design is compliant or to request and exception.
+
+### Creating threat models
+
+* (Threat Modeling Cheat Sheet)[https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html]
+
+1. Create design documents
+2. Define and Evaluate your Assets
+3. Create an information flow diagram
+4. Define Trust Boundaries
+5. Identify Threat Agents
+6. Map Threat agents to application Entry points
+7. Define the Impact and Probability for each threat
+8. Rank Risks
+
+### Threat models
+
+* Complete threat models for all functionality identified during the cost analysis phase
+* Ensure all threat models meet minimal threat model quality requirements
+* All threat model and reference mitigations must be reviewed and approved by at least one developer, one test and one program manager.
+* Confirm that threat model data and assoiciated ddocumentation is stored using a document control system.
+* The person managing threat modeling effors should complete training beforehand.
+* Any design change request(DCRs) should trigger an assement of the changes to help ensure 
+  * new threats or vulnerabilities are not introduced
+  * existing mitigations are not degraded.
+* Create an individual work item for each vulnerability list in threat models
+* Follow MS NEAT security user experience to improve security warnings
+  * <https://www.microsoft.com/security/blog/2012/10/09/necessary-explained-actionable-and-tested-neat-cards/>
+  * <https://www.sadev.co.za/content/security-hard-users-so-let-us-clean-neat-spruce>
+    * N: Necessary – Only show messages that you need. If you can take a safe action automatically or defer the message, do that!
+    * E: Explained – If you do interrupt the user, explain in everything to the user. EVERYTHING?! Yes, and the SPRUCE acronym will help explain what verything is.
+    * A: Actionable – A message should only be presented to the user if there is steps the user can take to make the right decision.
+    * T: Tested – A security message needs to be tested. TDD, Usability Testing, Visual Inspection, every test.
+    * SPRUCE:
+    * S: Source – Why are we showing this message? Did a website do something or a file or a user action? Tell the user.
+    * P: Process – Give the user the steps they need to go through to make sure they make the right decision.
+    * R: Risk – Explain what the consequences of getting the decision wrong.
+    * U: Unique – If your software knows everything, do the right thing automatically. 
+      * So if you are showing the message, it means the user has unique information that is needed to make the decision.
+      * Explain what information is needed (slightly similar to P).
+    * C: Choices – Show the user all the options and recommend the safer one.
+    * E: Evidence – Provide any additional information that the user may need to make the decision.
+
+* Threat : unwelcome event og person/system from which an attack can originate.
+
+* Threat model: The process of decomposing a systems architecture and identifying key structural elements and system assets which are valuable resources to be protected
+  * system entry and out points
+  * data and control flows
+  * security mechanisms
+  * and potential attackers to highlight applicable risks and associated attacks against the system.
+
+* Bug: An implementation-level software problem that may exist incode but will never be executed; relatively easy to discover and to remedy.
+  * Flaw: An architectural or design-level problem that can result in serious security issues and that can be much more expensive to fix than implementation-level errors.
+
+Common benefits of threat modeling:
+
+* Think beyond canned attacks
+* Identify Top-N lists, attackers and Doomsday Scenarios.
+  * Doomsday scenrario express extreme situations that could threaten your organization or even cause it to go out of business.
+  * You should build your software to account for these situations and to avoid or mitigate them.
+* Identify where threat agents exist relative to the architecture.
+  * including insiders.
+* Identify components that need additional protection.
+  * Highlight assets, risks and flaws in your system's design.
+  * Determine which components are likely to be targeted by attackers and how they will be attacked.
+    * Put additional security in or remove the functionality.
+* Determine whether business or security objectives can be met.
+
+OWASP: Open web application security project.
+
+* Risk = Probability x Impact
+* Attack tree: Top-down approach for decomposing risks into detailed attacks to visualize the set of all possible scenarios enabling a given risk to be realized.
+* Attack Vector: The path through the system that an attacker will use to carry out an attack.
+
+#### Input to Threat Modeling
+
+* Architecture diagrams
+* Deployment/configuration guides
+* Source code
+* Penetration test reports
+* Users guides
+* Interviews; with 
+  * Busines analyst
+  * Tech proj lead
+  * Architect
+  * Lead developer
+  * Application component developer
+  * Build engineer
+    * Requirements engineer
+    * QA engineer
+    * Product support engineer
+    * Network specialist
+* Requirements specifications
+* use cases
+* Actually using the running system
+
+#### Step in threat modeling
+1. Learn as much as possible about the target of analysis
+2. Discuss security issues surrounding the software.
+3. Determine the likelihood of compromise.
+4. Perform impact analysis.
+5. Rank risks
+6. Develop a mitigation strategy.
+7. Report findings
+(This looks like the  tool used for rating sw issues.)
+
+Not a threat modeling methodology:
+
+* OCTAVE: Operationally Critical Threat, Asset and Vulnerability Evaluation.
+* CVSS: Common Vulnerability Scoring System. Standardized risk rating system.
+* STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Escalation of privilege. A risk categorization scheme used at Microsoft.
+* DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
+
+#### Attack resistance analysis
+
+Asses the systems ability to withstand known types of attacks:
+1 Identify general categories of risks.
+2 Map Attack patterns to each of the identified risks using attack or vulberability checklists.
+3 Identify architecture elements that could be affected by these attacks.
+4 Determine if the controls placed around the identified elements are sufficient to thwart the corresponding attacks.
+
+* The Seven Pernicious Kingdoms
+  * Input Validation and Representation
+  * API Abuse
+  * Security Features
+  * Time and State
+  * Error Handling
+  * Code Quality
+  * Encapsulation
+  * + Environment
+  * http://www.datamation.com/secu/article.php/11076_3686291_6/Secure-Programming-the-Seven-Pernicious-Kingdoms.htm
+* The 24 deadly sins of software security
+  * Web application sins
+    1 SQL injection
+    2 Web server-related vulnerabilities(XSS, XSRF, response splitting)
+    3 Web client-related vulnerabilities(XSS)
+    4 Use of Magic URLs, Predictable Cookies and hidden form fields.
+  * Implementation sins
+    5 buffer overruns
+    6 Format string problems
+    7  Integer overflows
+    8 C++ catastrophes
+    9 Catching exceptions
+    10 command injection
+    11 Failure to handle errors correctly
+    12 Information leakage
+    13 Race conditions
+    14 poor usability
+    15 not updating easily
+    16 executing code with too much privilege
+    17 failure to protect stored data
+    18 The sins of mobile code
+  * Cryptographic sins
+    19 use of weak password-based systems
+    20 Weak random numbers
+    21 Using cryptography incorrectly
+  * Networking sins
+    22 Failing to protect network traffic
+    23 Improper use of PKI, especially SSL
+    24 Trusting network name resolution
+* OWASP top 10
+  * A1-Injection
+  * A2-Broken authentication and session management
+  * A3- XSS
+  * A4 - Insecre direct object references.
+  * A5-Secrity misconfiguration
+  * A6-Sensitive data exposure
+  * A7-Missing function level access control
+  * A9-Cross-site request forgery(CSRF)
+  * A10-Unvalidated redirects and forwards
+  * https://www.owasp.org/index.php/Top_10_2013-Top_10
+  * https://www.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet
+* Sans top 25
+  * https://www.sans.org/top25-software-errors/
+
+#### Underlying framework weakness analysis
+
+1. Identify the underlying sw components used.
+2. Then ask:
+  * Are there known vuls in the component version, being used?
+  * Are there any security controls being provided by the framework that are insuffucuent for our system?
+  * Is the component secured by default or must it  be configured?
+  * Can the component be configured to be secure or must some other control be in place to use it securely?
+
+#### Ambiguity analysis
+
+* trust modeling
+  * Trust zones
+* Data sensitivity modeling
+* Threat agent modeling
+
+#### When to perform threat modeling
+
+* Requirements and use cases:
+  * Abuse cases
+  * Security requirements
+  * Risk analysis
+* Architecture and design
+  * Risk analysis
+  * secure architecture
+* Test plans
+  * Risk-based security tests
+* Code
+  * Code review(tools)
+* Test and test results
+  * Risk analysis
+  * Penetration testing
+* feedback from the field
+  * Penetration testing
+  * Security operations
+
+#### Actors of the threat modeling process
+
+* Business stakeholder
+  * Business goals
+  * use cases
+  * reqs
+* Software architect: Informin about SW spec, arc and low-level design
+  * Spec
+  * High lvl arch
+  * Low-lvl design
+* Security architect
+  * Spec
+  * High lvl arch
+  * Low-lvl design
+  * Threat modeling/ARA
+  * Sec std
+  * Sec arc
+  * Attack patterns
+  * Vuln code
+* Dev. Lead
+  * Low-lvl design
+  * Code
+* QA. Lead
+  * Running system
+* Sec analyst
+  * Threat modeling/ARA
+  * Attack patterns
+  * Vuln code
+  * Known vuln
+  * Review code
+  * Pen testing
+  * Code
+  * Running system
+
+### Fundamentals of threat modeling
+Eng206
+0800
+
+* Identify and evaluate application threats and vulnerabilities.
+
+Focus on the overall approach
+
+1. Scope the model
+  * use scenarios
+  * also define what is out of scope
+  * Use exsiting documentations
+  * e.g. start modeling on a whiteboard
+  * Iterative approach: Start small then add to the model as you gain more knowledge
+    * also do what-if
+    * When you make engineering decissions then revisit the model
+  * Adapt the acticities for you application
+  * Have information:
+    * protocols
+    * netowrk set-up
+    * etc
+
+1. Identify security objetives
+2. Application overview
+3. Decompose your application
+4. Identify threats
+5. Idenitfy Vulnerabilities
+
+Your document should contain:
+
+* Security objectives
+* Key scenarios
+* Protected resources
+* Threat list
+* Vulnerability list 
+
+Test should happen against vulnerabilities
+
+#### Create Application overview
+
+* Fundamentals of threat modeling
+  * Draw the end-to-end deployment scenario
+  * Identify roles
+  * Identify key usage scenarios
+  * Identify technologies
+  * Identify application security mechanisms
+* Draw the end-to-end deployment scenario
+  * Draw servers
+  * connections
+  * protocols
+  * Application stacks
+  * Clearly mark what is internet, intranet, single server etc
+  * list ports
+  * Authentications being used
+* Identify
+  * Application roles, duties and functions
+  * Identify who can do what within your application
+    * What can users do
+    * What privileged groups and roles exist?
+    * Who can perform sensitive functions?
+    * What is suppose to happen
+    * What is not suppose to happen
+* Identify key usage scenarios
+  * What are the important features of you application? What does it do?
+  * Identify the applications main functionality and usage 
+    * With a primary focus on the create, read, Update and Delete functionality
+  * Also look at several scenarios happening simultanious
+  * Identify which scenarios are out of scope
+* Identify technologies
+  * List the technologies and key features of the sw and platforms that you use
+    * Operating systems
+    * Web server software
+    * Application frameworks
+    * Database server software
+    * Development languages
+* Identify application security mechanisms
+  * Identify any key informaiton that you know about your appliation's security mechanisms
+    * Input and data validation
+    * Authentication
+    * Authorization
+    * Configuration management
+    * Session management
+    * Cryptography
+    * Sensitive data handling
+    * Parameter manipulation
+    * Exception management
+    * Auditing and blocking
+
+#### Decompose your application
+
+* Trust boundaries
+  * indicate where trust level change
+    * e.g. elevation required
+  * Start by defining the app outer boundaries
+  * Identify access control points or key places where access requires additional privileges or role membership
+  * Identify boundaries from a dataflow perspective
+  * For each subsystem, Consider whether you trust the upstream data flow or use case
+    * If not, consider how flow/input might be validated, authenticated and autorized.
+  * Example of boundaries
+    * Web server and db server
+    * firewall
+  * What other apps have access to the database?
+* data flows
+  * Trace the appse data as is flows throught the app
+    * Start at the highest level
+    * What data is used where
+* Entry points
+  * Entry points are also attach points
+  * App entry points
+  * Internal entry points
+* exit points
+  * Priotities the exit points where your application writes data that includes client input or includes data from untrusted sources such as shared databases
+
+#### Identify threats
+
+* Conduct informed brainstorm activities, with dev, tests, architects and security profesionals and system administrators
+  * Identify common threats, e.g.:
+    * Server 
+      * path traversal
+      * Denial of Service
+      * SQL injection
+      * XSS
+    * User
+      * Malware
+      * Brute force
+      * Spam
+    * Then idenitfy how this could apply to your application
+    * Or questionary with goal driven
+      * Server vulnerable to identity spoofing
+      * Data vlunerable to tampering
+      * Is sensitive information exposed in error messages?
+    * Examin the app layer by layer, tier by tier and feature by feature
+  * Threats along use cases
+    * Examine each use case and how someone tcoulde abuse it
+      * How can a client inject malicious input here
+      * is data written based on unvalidated input
+      * How could an attacker manipulate session data
+      * How could an attacker obtain sensitive data
+      * How could an attacker bypass authorization checks
+    * How does data flow from the front end to the back end of your application
+      * Which component call which componnet
+      * What does valid data look like
+      * How si the data constrained
+      * How is data validated against expected length, range, format and type
+      * Where is validation performed
+      * What sensitive data is passed between components and across networks
+      * How is that secured while in transit
+
+#### Idenitfy Vulnerabilities
+
+* Consider the app layer by layer
+* prefereably use existing model or checklist
+  * STRIDE - Microsoft
+    * Focuses most the threat end
+    * also useful in enumerating vulnerabilities
+  * CAPEC(Common Attack Pattern Enumeration and Classification)
+    * Comprehensive matrix of attacks
+    * useful for idnetifying vulnerabilities as well as mitigating and detecting vulnerabilities in production applications
+    * Dictionary of attack patterns
+  * ATT&CK
+    * Enumerate dozens of attacks under twelve major categories
+    * includes models for different server models
+
+
+## Perform Security and privacy risk assessment
+
+Risk Management approach:
+
+* Provides a holistic view of all your applications and their risk exsposure.
+* Categorizes and prioritizes the applications you need to protect.
+* Helps focus your security budget, resources and activities on highter risk items first, most bang for the buck.
+* Ultimately reduces costs by guiding you to the most effective, well-targetd security activities and solutions.
+
+The four phases of risk management_
+
+* Asset identification
+  * List all the assets that the organization want to protect.
+  * For app security that means listing all the apps that are deployed, both 1st party and 3rd party apps.
+  * Other assets could include: Financial asssets, reputation, it infrastructure etc.
+  * Data to collect:
+    * Application name, vendor, description/purpose, internal owner and contact information, data originally implmented, last major change or update, current version, number of users
+    * Thecnical specification - OS, code base size and location, development languages, deployed environment and dependencies(such as other apps and middleware)
+    * business areas and functions supported(e.g. web service, CRM, Enterprise-wide resource management, financial transactions)
+    * Data processed or stored - e.g.  proprietary company info, payroll info, creadit card info(PCI), PPII, HIPAA, other info protected by low, other customer sensitive data, other business sensitive data.
+    * Interfaces and users - record the interfaces and types of users to which the application is exposes such as: internet-facing, intranet-facing, customer-facing, partner-facing, vendor-facing, internal/employee-facing.
+    * Application risk
+    * Risk rank, when it has been assigned.
+* Risk analysis
+  * Indentify and prioritize high-risk applications on which to conduct in-depth security assessments and risk analysis.
+  * Two important factors in risk analyzis:
+    * Impact - What are the consequences of if it happened.
+    * Probability - How likely is this to occur.
+  * Risk score = Impact x Probability
+  * Risk calculation
+    * Impact/probability matrix: Probability on the X-axis, Impact on Y-axis. Low/Medium/High on both axis.
+      * Red(first): High/High, High/Medium
+      * Yellow(second): High/Low, Medium/Medium
+      * Green(third): Low/Low, Medium/Low.
+  * Well-formed risk statements:
+    * Impact - What is the impact to the business
+      * Asset - What are you trying to protect
+        * Personal info, PCI, Authentication credentials, classified data, patented data, business-ciritcal data ...
+      * Threat - What are you afraid of happening?
+        * Negative financial impact, loss of operations, reulatory or legal action, danger of life or health, violation of internal policies or principles, damage to reputation
+    * Probability - How likely is the threat given the controls?
+      * Vulnerability - How could the threat occur?
+        * Interfaces and users (see 'asset identification' for list)
+        * Architecture
+          * Is native code executed on the client device
+          * Where will the application be deplyed
+          * Does the application implement any kind of authentication or authorization, if yoes provide additional details.
+          * Is this application a plug-in or extension for another applications, if yes, what apps will be using this plug-in
+          * Is there connectivity with other applications?
+      * Mititgation - What is currently reducing the risk?
+  * Rank the risks.
+    * Tier1: High
+      * Highly sensitive data with regulatory compliance requirements
+      * Long life span
+      * Internet facing
+      * Business critical functionality
+    * Tier 2: Medium
+      * Medium sensitivity data with no compliance requirements
+      * Medium-to-long lifespan
+      * Intranet facing
+      * Business important functionality
+    * Tier 3: Low
+      * Low sensitivity data
+      * Short lifespan
+      * No authentication or authorization required
+      * Low importance functionality
+  * Look at the policies for each risk tier, below.
+* Risk mitigation
+  * Reduce risk -
+  * Avoid risk -
+  * Transfer risk - Transfer to a third party, e.g. letting your cloud provider handle the nework DoS attack floods.
+  * Accept risk -
+* Risk monitoring
+  * Monitor the solutions over time.
+  * Ensure that changing conditions are taken into account.
+  * Ensure the risk remains manageable.
+  * Ensure that the chosne solution is still the best one.
+  * When you monitor risk, Choose an easy metric. Numeric values work best.
+
+#### Policies for risk tiers
+
+* High
+  * Security champion
+  * Full security training curriculum
+  * Security design and coding standards
+  * Threat model
+  * Design review
+  * Code review(automated and manual analuysis)
+  * Privacy review
+  * Deployment review
+* Medium
+  * Security awareness training
+  * Security design and coding standards
+  * Threat model
+  * Code review(automated scanning)
+  * Penetration test(automated scanning)
+  * Deployment review(as appropriate)
+* Low
+  * Penetration test(automated scanning)
+
+#### Risk rank
+
+1. Gather inventory informaiton about each application
+2. Define data criticality
+3. Measure application attack exposure
+4. Prioritize your resources
+
+## Perform attack surface analysis/reduction
+
+See: https://owasp.org/www-project-cheat-sheets/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
+
+Attack Surface Analysis is about mapping out what parts of a system need to be reviewed and tested for security vulnerabilities.
+
+The point of Attack Surface Analysis is to understand the risk areas in an application, to make developers and security specialists aware of what parts of the application are open to attack, to find ways of minimizing this, and to notice when and how the Attack Surface changes and what this means from a risk perspective.
+
+Attack Surface Analysis helps you to:
+
+1. identify what functions and what parts of the system you need to review/test for security vulnerabilities
+2. identify high risk areas of code that require defense-in-depth protection - what parts of the system that you need to defend
+3. identify when you have changed the attack surface and need to do some kind of threat assessment
+
+The Attack Surface of an application is:
+
+* the sum of all paths for data/commands into and out of the application
+* the code that protects these paths (including resource connection and authentication, authorization, activity logging, data validation and encoding)
+* all valuable data used in the application, including secrets and keys, intellectual property, critical business data, personal data and PII
+* the code that protects these data (including encryption and checksums, access auditing, and data integrity and operational security controls).
+
+You overlay this model with the different types of users - roles, privilege levels - that can access the system (whether authorized or not).
+
+it is important to focus especially on the two extremes: unauthenticated, anonymous users and highly privileged admin users (e.g. database administrators, system administrators).
+
+Group each type of attack point into buckets based on 
+* risk 
+  * external-facing
+  * internal-facing
+* purpose
+* implementation
+* design
+* technology
+
+Identifying and Mapping the Attack Surface
+
+You can start building a baseline description of the Attack Surface in a picture and notes. Spend a few hours reviewing design and architecture documents from an attacker’s perspective. Read through the source code and identify different points of entry/exit:
+
+* User interface (UI) forms and fields
+* HTTP headers and cookies
+* APIs
+* Files
+* Databases
+* Other local storage
+* Email or other kinds of messages
+* Run-time arguments
+* ...Your points of entry/exit
+
+The total number of different attack points can easily add up into the thousands or more. 
+To make this manageable, break the model into different types based on function, design and technology:
+
+* Login/authentication entry points
+* Admin interfaces
+* Inquiries and search functions
+* Data entry (CRUD) forms
+* Business workflows
+* Transactional interfaces/APIs
+* Operational command and monitoring interfaces/APIs
+* Interfaces with other applications/systems
+* ...Your types
+
+You also need to identify the valuable data (e.g. confidential, sensitive, regulated) in the application, by interviewing developers and users of the system, and again by reviewing the source code.
+
+### Addressing Attack surface
+
+* Least privilege
+  * what
+    * Reduces the attack surface
+    * Limits capability after a succesfull attack
+  * how
+    * Using limited-user account context
+    * removing write priv for web app users
+    * conf fw to only allow https (or HTTP)
+    * Setting file permissions that prevent modification of web content files
+  * methode
+    * Start with nothing; 
+    * Segment your application; eaysily role base thingy
+    * Grant temporary priv and revoke upon completion
+    * Have stakeholder buy in
+
+
+# Concept and technologies
+
+-----------------------------------------------------------------------------------------------------
+
+# scratchpad
+
 ## fast overview
 
 OWASP Top 10
@@ -518,48 +1325,6 @@ Risk Value: 13 to 18 → Risk Level: Low
 Risk Value: 19 to 36 → Risk Level: Medium
 Risk Value: 37 to 54 → Risk Level: High
 
-#### Creating the bug bar
-
-When a software user files a bug report, they must assign a STRIDE category to the bug, whether the bug is a client or server bug, and what scope the bug affects. Users can be software developers and QA staff. STRIDE stands for:
-
-* Spoofing
-* Tampering
-* Repudiation
-* Information Disclosure
-* Denial of Service (DoS)
-* Elevation of Privilege (EoP)
-* The relevant "scope" values are
-  * Client - Spoofed trusted UI in common/default scenario
-  * Client - Spoofed trusted UI in specific other scenario
-  * Client - Spoofed UI as part of a larger attack scenario
-  * Server - Spoofed specific user or computer over secure protocol
-  * Server - Spoofed random user or computer over secure protocol
-  * Client - Tampered trusted data that persists after restart
-  * Client - Tampered data that does not persist after restart
-
-From there, a matrix is created that assigns a level of severity to each combination. 
-The possible values for level of severity are:
-
-* Critical
-* Important
-* Moderate
-* Low
-* None
-
-Example entry in matrix (there can be several such entries):
-
-* STRIDE Category: Spoofing
-* Scope: Client - Spoofed trusted UI in common/default scenario
-* Description: Ability for attacker to present a UI that is different from but visually identical to the UI that users must rely on to make valid trust decisions in a default/common scenario. A trust decision is defined as any time the user takes an action believing some information is being presented by a particular entity—either the system or some specific local or remote source.
-* Severity Level: Important
-
-See:
-* http://www.codespread.com/new-sdlc-security-development-life-cycle.html#.UyN-wz9dUlQ
-* http://msdn.microsoft.com/en-us/magazine/ee336031.aspx
-* https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2A3xt
-* https://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sample
-
-
 ### SW security vs network security
 
 * SW security
@@ -763,7 +1528,7 @@ Internal threats:
 
 Understanding risks: Processes:
 
-* High password complexity may result in individuals relying onwriting passowrds on sticky notes to remember them.
+* High password complexity may result in individuals relying on writing passwords on sticky notes to remember them.
 * Laptops may container chaced sensitive information
 * What forensic logs and monitoring are in place(are they being used)
 * Is there a centralized administration model(does any individual have full access to everything?)
@@ -1796,8 +2561,120 @@ ENG-195
 https://www.microsoft.com/en-us/download/details.aspx?id=49168
 
 
+## SDL model
+
+LOB - Line of Business
+TAM - Threat Analysis and Modeling Tool
+
+Microsoft SDL Optimization Model
+
+Capability areas
+
+* Training, policy and Organization Capabilities
+* Requirements and Design
+* Implementation
+* Verification
+* Release and Response
+
+Maturity
+
+* Basic
+* Standardized
+* Advanced
+* Dynamic
 
 
+* Identify
+* Self-assess
+* Implement
+
+LOB (8.34-)
+
+* Secure design
+  * Authentication
+  * Authorization
+  * Asset handling
+  * Auditing
+  * Secure comm
+* Secure coding
+  * Integer overflow/underflow
+  * Input validation and handling
+* Regulatory compliance
+  * SOX
+  * HIPAA
+  * GLBA
+  * PCI
+
+App Risk level
+* High
+  * Design review
+  * Pen test
+  * Code review
+  * Priv review
+  * Threat model
+  * Deployment review
+* Medium
+  * Code review
+  * Priv review
+  * Threat model
+  * Deployment review
+* Low
+  * Threat model
+  * Deployment review
+
+
+Bug Bar
+
+* Critical
+  * Impact accross the enterprise and just the local LOB application/resources
+  * Exploitable vulnerability in deploymed production application
+* Important
+  * Exploitable security issue
+  * Policy or standards violation
+  * Affects local application or resources only
+  * Risk rating = High Risk
+* Moderate
+  * Difficult ot exploit
+  * Non-exploitable du to other mitigation
+  * Risk rating = Medium risk
+* Low
+  * Bad Practice
+  * Non-exploitable
+  * Not directly exploitable, but my aid in other attacks
+  * Risk rating = minimal risk
+
+Post
+* regular host-level verification of patch mgmt
+* Compliance
+* Network scanning
+* host scanning
+* Responding to hot-fix
+* service pack releases and more
+
+* Training
+  * Core security training
+* Requirements
+  * Establish security req
+  * Create Quality gates/Bug bars
+  * Security and privacy risk assessment
+* Design
+  * Establish design requirements
+  * Analyze attack surface
+  * Threat modeling
+* Implementation
+  * Use approved tools
+  * Deprecate unsafe functions
+  * Static analysis
+* Verification
+  * Dynamic analysis
+  * Fuzz testing
+  * Attack Surface review
+* Release
+  * Incident reponse plan
+  * Final security review
+  * Release archive
+* Response
+  * Execute incident response plan
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -2184,3 +3061,4 @@ Cost vs. Tradeoff.
 * Will it affect performance or usability?
 * Are you enabling or mandating security policy?
 * Are you secure?
+
