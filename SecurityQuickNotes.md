@@ -3,6 +3,7 @@
 ## Vocabulary
 
 * AES - Advanced Encryption Standard. 128, 192 and 256 bit.
+* Attack Surface - Represents the number of entry points you expose to a potential attacker.
 * BSIMM - Building Security In Maturity Model. (leasons learned)
 * CC - The Common Criteria for information tehcnology security education
 * CLASP - Comprehensive Lghtweight Application Security Process.
@@ -11,6 +12,8 @@
 * Fault injection - Compile time or Run time.
 * FIPS - Federal Information Processing Standard.
 * Fuzzing - fault injection at run time.
+* IDS - Intrusion Detecion System
+* IPS - Intrusion Prevention Systems
 * NEAT - Necessary, Explained, Actionable, and Tested
 * NIST - U.S. National Institute of Standards and Technology.
 * OWASP - Open Web Application Security Project
@@ -144,6 +147,159 @@ Special areas of consideration include:
   * Define/Update security bug bar
 
 # Methodologies
+
+## Attack surface analysis and reduction
+eng311
+
+Attack surface reduction is an attack risk reduction.
+
+Measure attack surface over time.
+
+You may lower the attack surface by reducing the amount of code the untrusted users can access.
+Making it hard for them to find code they can explot.
+
+Attack surface reduction can laso limit the damage cause by an exploit.
+
+Your attack surface it tightly linked to  the entry points your systems expose.
+
+How to reduce the entry points
+* Enumerat all 
+  * All the interfaces
+  * all protocols
+  * code execution paths
+* Understand trust levels required to access each entry point
+* (All configs being loaded into the system)
+* Pay attention to btrys boundaries from which low-trust input may flow into your system.
+  * Follow the dataflow from entry point, through your code, to the final endpoint for that data.
+    * E.g. From API/UI -> App -> DB -> App2 -> UI.
+* Ideally, you should have documentation that describes all the network services that are running on all the devices on your network
+  * network scanning tools might be helpful for identifying network services.
+* By monitoring network activity, you can determine the most common attempted attack vectors against your systems over time and use that information to reduce your attack surface accordingly. 
+  * Network monitoring also helps respond to attacks in progress and thus either block live attack traffic or minimize damage in the event of successful exploits or denial of service attacks.
+
+### Reduction
+
+* Turn features off that are only used by a low percentage of users. 
+  * Off by default.
+  * Don't install by default
+  * When concidereing which features shoul be on by default, use the 80/20 rule: If 80% of your users do not use the feature, turn it off or don't install it by default.
+    * Make enabling it a conciouse choice.
+    * This way, an exploit on the typically disabled feature will most likely affect a smaller percentage of your users base.
+* manage how users obtain access to restricted features.
+* Code
+  * Disable code, by default, that are only rarely used.
+  * Remove code that are no longer used.
+* Don't give apps/code higher access privileges than required.
+* Reduce entry points accessibility to untrusted users.
+* Once you understand that data flow, determine the types of users who can gain access to the entry point. 
+  * Are you allowing anonymous users or authenticated users? * Are you allowing anyone to call your API, or is it locked
+down in some way? 
+  * If it’s possible to raise the authorization bar, do so by only allowing access to certain types of users and roles.
+* apply the Least Privilege principle to reduce the privileges of your running code.
+* Disable unused network services
+* Allow only valid traffic trhough the network perimeter
+* Encrypt network traffic
+* Reduce network visibility
+* Separate network into segments
+* you should disable any unused network services, especially ones that are facing
+untrusted networks, such as the Internet
+* Any service that is not actively used should be disabled. 
+  * If it is not possible to disable an unused network service, access to it should be blocked by other means, such as a firewall.
+* Use encryption where possible
+
+### Reduce at the OS level
+
+* Take a minimalist approach
+* Spreadsheet of necessaryy vs. unnecesarry software packages or libraries.
+* Disable unnececassary software packages or libraries
+* Create a spreadsheet of all software and code libraries installed on each system.
+  * Determine whether each software package or library is necessary for the system to function properly and remove those that are unnecessary.
+  * For each remaining software package, examine features that can be disabled, and disable the features that are unnecessary.
+* Strictly limit user accounts and disable or rename default accounts.
+* Disable all unused accounts
+* Limit user account privileges of the remaining accounts to the minimum
+necessary for job functions. Perform this task both at the operating system level and for each application that manages user accounts.
+* Configure all access control lists to provide minimum access for the system to function properly. 
+* Limit access to the minimum necessary for job functions. Perform this task both at the operating system level and for each application that implements access controls.
+* Establish strong password policies for the OS and all installed applications.
+* Use a packet filter or firewall to restrict access and isolate the machine on the network.
+* Keep the system up-to-date with the latest operating system, server, and other software patches.
+* Review OS settings that can improve system security.
+* Consider using a hardening guide or tool appropriate for your operating system.
+* Document all configuration settings required to set up each system, with an emphasis on security-sensitive features.
+* Ensure that proper system auditing and log file management is in place.
+* Review all the logging options available by both applications and the operating system and configure them as appropriate for your environment.
+* Avoid installing software development and debugging tools on the server.
+* Install anti-virus and other security software as appropriate.
+* Ensure that the server is physically secure.
+
+### Reduce attack surface of web servers
+
+* install only the modules or services necessary for your application
+* use appropriate file and directory permissions to strictly control access to web content directories, 
+* Ensure that the server is physically secure.
+* Disable directory browsing
+* review web server settings that can improve platform security.
+* Remove default, demo, backup, temporary, and other directories not appropriate for a production server.
+* Remove, rename, or restrict IP address access to administrative directories.
+* Disable or reconfigure error reporting features so that users never see detailed error messages,
+* disable or block HTTP methods not needed for your application.
+* Modify server headers to not reveal server platform and version.
+* Review script interpreter and application framework settings to ensure that proper limits and security settings are in place.
+* Consider using a hardening guide or tool appropriate for your web server and application framework.
+
+### Reduce attack surfaces for database servers
+
+* Remove or disable unnecessary database features or services.
+* Strictly limit user accounts and disable or rename default accounts.
+* Use a packet filter or firewall to tightly restrict access to database ports.
+* Remove any demo, testing, training, and all other databases not necessary for the web application.
+* Carefully configure user roles and permissions to strictly limit access for web application accounts.
+* Never use DBA, root, or system accounts for general database access.
+* Consider using a hardening guide or tool appropriate for your database platform.
+* Disable stored procedures that are not required for the application.
+* Ensure that the server is physically secure.
+
+### Reduce attack surfaces at the network level
+
+* Whitelist in the firewall rather than blacklist.
+* Prevent unnecessary access to internal services from untrusted networks
+* A server not accessible from untrusted networks should not be discoverable from untrusted networks
+* Do not expose information about your infrastructure through public records
+  * Domain name system records
+  * Information on your web sites
+  * Information in e-mail headers
+  * Any other side channels
+* To reduce attack surface using network segmentation, group hosts that legitimately need to communicate with each other into segments, and then isolate the segments from each other as much as possible.
+  * Sometimes, hosts in one segment will need to communicate with hosts in another segment.
+    * In such a situation, firewalls or other controls should be used to make sure that only valid network traffic can pass from one network segment to another, in a very similar way as firewalls are used to prevent malicious traffic from untrusted networks from entering the organization’s networks.
+* it is also possible to use network authentication services to only allow authenticated and authorized hosts to access networks. 
+* Network authentication services can also be used to only allow authenticated and authorized hosts to have any network access at all and can be used to further reduce network attack surface.
+
+#### Deep packet inspection
+
+* Deep packet inspection looks at the contents of connections to identify the protocols being used and possibly the types of data being transmitted.
+  * instead of trying to block all protocols that you are not using, configure deep packet inspection to only allow the protocols that are legitimately used by your organization.
+
+* Identify protocols
+* Blocks unused protocols
+* Allow legitimate protocols
+
+#### Malware scanning
+
+* Inspect network traffic for known malware signatures
+* Scan e-mail attachments
+* Enable frequent and automatic signature updates
+* Are often not very effective against custom targeted attacks
+  * Even with frequent updates,
+malware scanners are often not very effective against custom targeted attacks against your organization, because such attacks often employ malware and exploits that have been scrambled to avoid detection by malware scanners.
+
+#### AI enabled attack recognition
+
+* Classify network traffic to detect anomalies
+* Algorithms applied to normal traffic to train an artificial intelligence
+* AI used to monitor live traffic and generate alerts or block traffic
+* Commonly employed to identify DoS attacks
 
 ## Create bug bar
 
@@ -3061,4 +3217,3 @@ Cost vs. Tradeoff.
 * Will it affect performance or usability?
 * Are you enabling or mandating security policy?
 * Are you secure?
-
