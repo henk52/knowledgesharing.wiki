@@ -3,6 +3,7 @@
 ## Vocabulary
 
 * AES - Advanced Encryption Standard. 128, 192 and 256 bit.
+* ASM - application security maturity
 * Attack Surface - Represents the number of entry points you expose to a potential attacker.
 * BSIMM - Building Security In Maturity Model. (leasons learned)
 * CC - The Common Criteria for information tehcnology security education
@@ -83,6 +84,7 @@ Special areas of consideration include:
 
 * Security education
   * At least one security course per year
+  * (eng211) security design guidelines
 * Tooling and automation
 * Threat modeling
 * Fuzz testing
@@ -122,6 +124,7 @@ Special areas of consideration include:
   * all 'every-sprint' requirements have been completed.
   * At least one requirement form each sub-bucket list has been completed
   * No security bug that ranks higher than the designated sprint bug bar is open
+* Conduct security deployment reviews(eng211)
 
 ## Bucket practices
 
@@ -135,6 +138,7 @@ Special areas of consideration include:
   * file fuzz testing
   * Attack surface analysis
   * Binary analysis
+  * penetration testing(eng211)?
 * Design review
   * Conduct a privacy review
   * Review crypto design
@@ -145,6 +149,11 @@ Special areas of consideration include:
   * Update security response contacts
   * Update network down plan
   * Define/Update security bug bar
+* update design guidelines(eng211)
+  * Guidlines must be:
+    * Actionable - Associated with a vulnerability that can be mitigated through the guideline
+    * Relevant - Associated with a vulnerability that is known to affect real applications
+    * Impactful - Represents key engineering decisions that will have wide-ranging impact; design mistakes can have a cascading impact on your development life cycle
 
 # Methodologies
 
@@ -362,6 +371,49 @@ See:
 * https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2A3xt
 * https://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sample
 
+## Design review
+
+### Architecture and design reviews
+
+eng211
+
+The goals of performing an architecture and design review are to analyze application architecture and design from a security perspective, and to expose high-risk design decisions that have been made.
+
+Organize your reviews by common application vulnerability categories and look at the areas in which mistakes are most often made and can have the most security impact.
+
+For each vulnerability category, keep best practices in mind. Guidelines and best practices will help you discover gaps in your design or areas where mistakes are being made.
+
+Each vulnerability category should have its own set of potential problems that you can check against. These checklists represent areas where mistakes are most often made. A checklist driven approach will ensure consistent high-quality reviews over time and will give you confidence you are achieving a high degree of coverage. As you perform your reviews, the checklists can grow based on additional issues you find and knowledge you acquire along the way.
+
+The goals of performing an architecture and design review are to:
+
+* Analyze application architecture and design from a security perspective.
+* Expose high-risk design decisions that have been made.
+* All entry points and trust boundaries are identified by the design.
+* Input validation is applied whenever input is received from outside the current trust boundary.
+* The design assumes that user input is malicious.
+* Centralized input validation is used where appropriate.
+* The input validation strategy that the application adopted is modular and consistent.
+* The validation approach is to constrain, reject, and then sanitize input. Looking for known, valid, and safe input is much easier than looking for known malicious or dangerous input.
+* Data is validated for type, length, format, and range.
+* The design addresses potential canonicalization issues.
+* Input file names and file paths are avoided where possible.
+* The design addresses potential SQL injection issues.
+* The design addresses potential cross-site scripting issues.
+* The design does not rely on client-side validation.
+* The design applies defense in depth to the input validation strategy by providing input validation across tiers.
+
+create a list of questions about the security of each of the following three application components:
+
+* Deployment and infrastructure
+  * review the design of your application in relation to the target deployment environment and the associated security policies.
+    * Host, Network
+* Security frame
+  * review the critical areas in your application, such as authentication, authorization, input/data validation, exception management, and other areas.
+    * Input validation, Authentication, ...
+* Layer-by-layer
+  * Finally, walk through the logical tiers of your application, and evaluate security choices within your presentation, business, and data access layers.
+    * Presentation, Business, data
 
 ## Identify Security Objectives
 
@@ -378,6 +430,15 @@ See:
   * Backups
   * DoS resistance
 
+Use your security goals to:
+
+* Filter the set of applicable design guidelines
+* Guide threat modeling
+* Scope and guide architecture and design reviews
+* Help set code review objectives
+* Guide security test planning and execution
+* Guide deployment reviews
+
 * What do you not want to happen.
 * What to protect
 * Protect intangible assets
@@ -386,6 +447,27 @@ e.g.
 * Prevent attacks from obtain data
 * Meet service-level agreements
 * Protect the company's credibility
+
+Questions to ask(eng211):
+
+* Tangible Assets to Protect
+  * Are there user accounts and passwords to protect?
+  * Is there confidential user information (such as credit card numbers) that needs to be protected?
+  * Is there sensitive intellectual property that needs to be protected?
+  * Can this system be used as a conduit to access other corporate assets that need to be protected?
+* Intagible assets to protect
+  * Are there corporate values that could be compromised by an attack on this system?
+  * Is there potential for an attack that may be embarrassing, although not otherwise damaging?
+* Compliance requirements
+  * Are there corporate security policies that must be adhered to?
+  * Is there security legislation you must comply with?
+  * Is there privacy legislation you must comply with?
+  * Are there standards you must adhere to?
+  * Are there constraints forced upon you by your deployment environment?
+* Quality of service requirements
+  * Are there specific availability requirements you must meet?
+  * Are there specific performance requirements you must meet?
+
 
 ## Establish security requirements
 
@@ -833,7 +915,6 @@ Test should happen against vulnerabilities
     * Enumerate dozens of attacks under twelve major categories
     * includes models for different server models
 
-
 ## Perform Security and privacy risk assessment
 
 Risk Management approach:
@@ -1020,7 +1101,6 @@ You also need to identify the valuable data (e.g. confidential, sensitive, regul
     * Segment your application; eaysily role base thingy
     * Grant temporary priv and revoke upon completion
     * Have stakeholder buy in
-
 
 # Concept and technologies
 
@@ -2585,8 +2665,9 @@ Example of improving the security of database servers
 
 ## Response
 
-
 # Course notes
+
+
 
 ## Microsoft SDL Optimization Model
 
@@ -2831,6 +2912,209 @@ Post
   * Release archive
 * Response
   * Execute incident response plan
+
+## How to create application security design requirements
+eng211
+
+* ASM - application security maturity (ASM)
+
+Tools and Technology Investments:
+
+* Version control systems
+* Source code scanning tools
+* Defect management control systems
+* Test automation systems
+* Web application vulnerability scanning
+* Application-layer security mitigation, e.g., web application firewall
+
+People and Process Investments:
+
+* Secure SDLC activities for development teams
+* Staff training (technical & awareness)
+* Internal "Red Teams"
+* Third-party security reviews (at code and as-built layers)
+* Application security audit procedures for all application types
+* Integration with IRM, compliance, and governance initiatives
+
+A successful approach to security engineering involves:
+
+* Identifying security objectives
+  * Understanding the security objectives for your application early helps guide threat modeling, code design and development, code reviews, and testing.
+* Knowing the threats to your application
+* Using an iterative approach
+  * Some activities should be performed multiple times during the development process to maximize application security.
+
+Key Security Activities:
+
+* Identify security objectives
+* Apply security design guidelines
+* Conduct security architecture and design reviews
+* Create threat models
+* Perform security code reviews and penetration tests
+* Conduct security deployment reviews
+
+### Security Goals and Objectives
+
+* Availibity
+* Integrity
+* Confidentiality
+
+Use your security goals to:
+
+* Filter the set of applicable design guidelines
+* Guide threat modeling
+* Scope and guide architecture and design reviews
+* Help set code review objectives
+* Guide security test planning and execution
+* Guide deployment reviews
+
+Questions to ask:
+
+* Tangible Assets to Protect
+  * Are there user accounts and passwords to protect?
+  * Is there confidential user information (such as credit card numbers) that needs to be protected?
+  * Is there sensitive intellectual property that needs to be protected?
+  * Can this system be used as a conduit to access other corporate assets that need to be protected?
+* Intagible assets to protect
+  * Are there corporate values that could be compromised by an attack on this system?
+  * Is there potential for an attack that may be embarrassing, although not otherwise damaging?
+* Compliance requirements
+  * Are there corporate security policies that must be adhered to?
+  * Is there security legislation you must comply with?
+  * Is there privacy legislation you must comply with?
+  * Are there standards you must adhere to?
+  * Are there constraints forced upon you by your deployment environment?
+* Quality of service requirements
+  * Are there specific availability requirements you must meet?
+  * Are there specific performance requirements you must meet?
+
+Example : Matrix approach
+
+| Roles/Assets    | User creation | Permission modification | Asset creation | Asset removal | Asset read |
+| Admin           |      x        |             x           |                |               |            |
+| Content Creator |               |                         |      x         |       x       |     x      |
+| Reader          |               |                         |                |               |     x      |
+| Anonymous       |               |                         |                |               |     x      |
+
+* Original requirement: Administrator must be able to add users and change user permissions through an administrator interface.
+  * C – Protect user names and permissions from disclosure to a non-administrator.
+  * I – Restrict a non-administrator from adding users and changing user permissions.
+  * A – Application is available so that the administrator is able to add users and change user permissions.
+
+### design guidelines
+
+Guidlines must be:
+
+* Actionable - Associated with a vulnerability that can be mitigated through the guideline
+* Relevant - Associated with a vulnerability that is known to affect real applications
+* Impactful - Represents key engineering decisions that will have wide-ranging impact; design mistakes can have a cascading impact on your development life cycle
+
+Potential problems due to bad design
+Best practices
+
+* Input/Data validation
+  * e.g: Insertion of malicious strings in UI or public APIs
+  * Results can range from information disclosure to elevation of privilege and arbitrary code execution
+  * Best practices:
+    * Do not trust input;
+    * consider centralized input validation.
+    * Do not rely on client-side validation.
+    * Be careful with canonicalization issues.
+    * Constrain, reject, and sanitize input.
+    * Validate for type, length, format, and range.
+* Authentication
+  * e.g: Identity spoofing, password cracking, elevation of privileges, and unauthorized access.
+  * Best practices:
+    * Use strong passwords.
+    * Support password expiration periods and account disablement.
+    * Do not store credentials (use one-way hashes with salt).
+    * Encrypt communication channels to protect authentication tokens.
+* Authorization
+  * e.g: Access to confidential or restricted data, data tampering, and execution of unauthorized operations.
+  * Best practices:
+    * Use least-privileged accounts.
+    * Consider authorization granularity.
+    * Enforce separation of privileges.
+    * Restrict user access to system-level resources.
+* Configuration management
+  * e.g: Unauthorized access to administration interfaces, ability to update configuration data, and unauthorized access to user accounts and account profiles.
+  * Best practices:
+    * Use least-privileged process and service accounts.
+    * Do not store credentials in clear text. 
+    * Use strong authentication and authorization on administration interfaces. 
+    * Secure the communication channel for remote administration.
+* Sensitive data
+  * e.g: Confidential information disclosure and data tampering.
+  * Best practices:
+    * Avoid storing secrets.
+    * Encrypt sensitive data over the wire.
+    * Secure the communication channel.
+    * Provide strong access controls for sensitive data stores.
+* Cryptography
+  * e.g: Access to confidential data or account credentials, or both.
+  * Best practices:
+    * Do not develop your own. 
+    * Use proven and tested platform features.
+    * Keep unencrypted data close to the algorithm.
+    * Use the right algorithm and key size.
+    * Avoid key management (use DPAPI).
+    * Cycle your keys periodically.
+* Exception management
+  * e.g: Denial of service and disclosure of sensitive system-level details.
+  * Best practices:
+    * Use structured exception handling.
+    * Do not reveal sensitive application implementation details.
+    * Do not log private data such as passwords.
+    * Consider a centralized exception-management framework.
+* Auditing and logging
+  * e.g: Failure to spot the signs of intrusion, inability to prove a user's actions, and difficulties in problem diagnosis.
+  * Best practices:
+    * Identify malicious behavior.
+    * Know what good traffic looks like.
+    * Audit and log activity through all of the application tiers.
+    * Secure access to log files.
+    * Back up and regularly analyze log files
+
+### Architecture and design reviews
+
+The goals of performing an architecture and design review are to analyze application architecture and design from a security perspective, and to expose high-risk design decisions that have been made.
+
+Organize your reviews by common application vulnerability categories and look at the areas in which mistakes are most often made and can have the most security impact.
+
+For each vulnerability category, keep best practices in mind. Guidelines and best practices will help you discover gaps in your design or areas where mistakes are being made.
+
+Each vulnerability category should have its own set of potential problems that you can check against. These checklists represent areas where mistakes are most often made. A checklist driven approach will ensure consistent high-quality reviews over time and will give you confidence you are achieving a high degree of coverage. As you perform your reviews, the checklists can grow based on additional issues you find and knowledge you acquire along the way.
+
+The goals of performing an architecture and design review are to:
+
+* Analyze application architecture and design from a security perspective.
+* Expose high-risk design decisions that have been made.
+* All entry points and trust boundaries are identified by the design.
+* Input validation is applied whenever input is received from outside the current trust boundary.
+* The design assumes that user input is malicious.
+* Centralized input validation is used where appropriate.
+* The input validation strategy that the application adopted is modular and consistent.
+* The validation approach is to constrain, reject, and then sanitize input. Looking for known, valid, and safe input is much easier than looking for known malicious or dangerous input.
+* Data is validated for type, length, format, and range.
+* The design addresses potential canonicalization issues.
+* Input file names and file paths are avoided where possible.
+* The design addresses potential SQL injection issues.
+* The design addresses potential cross-site scripting issues.
+* The design does not rely on client-side validation.
+* The design applies defense in depth to the input validation strategy by providing input validation across tiers.
+
+create a list of questions about the security of each of the following three application components:
+
+* Deployment and infrastructure
+  * review the design of your application in relation to the target deployment environment and the associated security policies.
+    * Host, Network
+* Security frame
+  * review the critical areas in your application, such as authentication, authorization, input/data validation, exception management, and other areas.
+    * Input validation, Authentication, ...
+* Layer-by-layer
+  * Finally, walk through the logical tiers of your application, and evaluate security choices within your presentation, business, and data access layers.
+    * Presentation, Business, data
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -3217,3 +3501,4 @@ Cost vs. Tradeoff.
 * Will it affect performance or usability?
 * Are you enabling or mandating security policy?
 * Are you secure?
+
