@@ -10,7 +10,10 @@
 * CC - The Common Criteria for information tehcnology security education
 * CLASP - Comprehensive Lghtweight Application Security Process.
 * CSA - Cloud Security Alliance
+* CVE: (risk management framework)
+* CVSS: Common Vulnerability Scoring System. Standardized risk rating system.
 * CWE - MITRE Common Weakness Enumeration group
+* DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
 * Fault injection - Compile time or Run time.
 * FIPS - Federal Information Processing Standard.
 * Fuzzing - fault injection at run time.
@@ -19,6 +22,7 @@
 * MFA - Multifactor Authentication
 * NEAT - Necessary, Explained, Actionable, and Tested
 * NIST - U.S. National Institute of Standards and Technology.
+* OCTAVE: Operationally Critical Threat, Asset and Vulnerability Evaluation.(risk management framework)
 * OWASP - Open Web Application Security Project
 * PA-DSS - Payment Application Data Security Standard.
 * Penetration testing - can adapt to business logic and proprietary protocols.
@@ -47,29 +51,23 @@
     * performfinal security review
     * create an incident response plan
     * document compliance with the appropriate policies and standards
+* SEIM - Security Event and Incident Management (system/solution)
 * SFR - Security Functional Requirements
 * SSF Software security
+* SSG: Software security Group
+* SSI
 * SSL - Secure Socker Layer. Badly broken, should never be used.
-* SEIM - Security Event and Incident Management (system/solution)
+* Standards & Guidelines
+  * Facilitate Security effort.
+  * (Security version of DevOps)
+  * Breath - broaden scope
+  * Depth - improve level and detail of security effec
+  * Efeciency - go from fix to prevent
+* STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Escalation of privilege. A risk categorization scheme used at Microsoft.
 * Threat model:
 * TLS - Transport Layer Security.
 * Vaulnerability scan - pre-defined sets of scans, can scan proprietary protocols.
 * VPN - Virtual Private Network
-
-* SSI
-* SDLC: Sw Development Lifecycle
-* Standards & Guidelines
-* SSG: Software security Group
-* Facilitate Security effort.
-* (Security version of DevOps)
-* Breath - broaden scope
-* Depth - improve level and detail of security effec
-* Efeciency - go from fix to prevent
-* OCTAVE: Operationally Critical Threat, Asset and Vulnerability Evaluation.(risk management framework)
-* CVSS: Common Vulnerability Scoring System. Standardized risk rating system.
-* STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Escalation of privilege. A risk categorization scheme used at Microsoft.
-* DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
-* CVE: (risk management framework)
 
 # Process
 
