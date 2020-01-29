@@ -2,6 +2,7 @@
 
 ## Vocabulary
 
+* 2FA - Two factor Authentication
 * AES - Advanced Encryption Standard. 128, 192 and 256 bit.
 * ASM - application security maturity
 * Attack Surface - Represents the number of entry points you expose to a potential attacker.
@@ -15,6 +16,7 @@
 * Fuzzing - fault injection at run time.
 * IDS - Intrusion Detecion System
 * IPS - Intrusion Prevention Systems
+* MFA - Multifactor Authentication
 * NEAT - Necessary, Explained, Actionable, and Tested
 * NIST - U.S. National Institute of Standards and Technology.
 * OWASP - Open Web Application Security Project
@@ -102,9 +104,10 @@ Special areas of consideration include:
 5. Perform Security and privacy risk assessment
 6. Identify privacy expert
 7. Identify security expert
-8. Perform attack surface analysis/reduction
-9. Create Threat models
-10. Implement approved security tools
+8. Create the Architecture diagrams
+9. Perform attack surface analysis/reduction
+10. Create Threat models
+12. Implement approved security tools
 
 * Using the latest compiler
 
@@ -157,7 +160,58 @@ Special areas of consideration include:
 
 # Methodologies
 
+See also: https://www.microsoft.com/en-us/securityengineering/sdl/practices
+
+## Create the Architecture diagrams
+
+This is required for 'Attack surface analysis' and 'Threat modeling'
+
+(exception handling, this is one of the places where e.g. privilege elevatoin can happen)
+
+Diagrams:
+
+(Probably use some of the SW Arch Doc views for this)
+
+* Application components
+  * Uses style
+* How components fit into the overall product ecosystem
+  * Context diagram?
+  * Deployment diagram
+* Interaction with other sevices
+* all incomming and outgoing traffic endpoints
+  * List open ports
+* network boundaries
+
+### Application components
+
+#### Decompose your application
+
+* Trust boundaries
+  * indicate where trust level change
+    * e.g. elevation required
+  * Start by defining the app outer boundaries
+  * Identify access control points or key places where access requires additional privileges or role membership
+  * Identify boundaries from a dataflow perspective
+  * For each subsystem, Consider whether you trust the upstream data flow or use case
+    * If not, consider how flow/input might be validated, authenticated and autorized.
+  * Example of boundaries
+    * Web server and db server
+    * firewall
+  * What other apps have access to the database?
+* data flows
+  * Trace the appse data as is flows throught the app
+    * Start at the highest level
+    * What data is used where
+* Entry points
+  * Entry points are also attach points
+  * App entry points
+  * Internal entry points
+* exit points
+  * Priotities the exit points where your application writes data that includes client input or includes data from untrusted sources such as shared databases
+
+
 ## Attack surface analysis and reduction
+
 eng311
 
 Attack surface reduction is an attack risk reduction.
@@ -312,7 +366,7 @@ malware scanners are often not very effective against custom targeted attacks ag
 
 ## Create bug bar
 
-#### Creating the bug bar
+### Creating the bug bar
 
 When a software user files a bug report, they must assign a STRIDE category to the bug, whether the bug is a client or server bug, and what scope the bug affects. Users can be software developers and QA staff. STRIDE stands for:
 
@@ -418,17 +472,36 @@ create a list of questions about the security of each of the following three app
 ## Identify Security Objectives
 
 * Confidentiality - Data can only be accessed by those with auth
-  * Encryption
-  * Authentication
-  * Authorization
+  * What
+  * How
+    * Encryption - making the data or transmission of data unreadable to unauthorized users.
+    * Authentication - limiting access to resources on a ‘need to know’ basis, generally implemented as privilege
+      * Authentication involves knowing who your users are. They need to prove who they are: using 
+        * something they know,
+        * something they have,
+        * or something they are.
+    * Authorization - limiting access to resources on a ‘need to know’ basis, generally implemented as privilege
 * Integrity - The gurantee that the data is in its original state, without modification
-  * Checksums and hashes
-  * Digital signatures
-  * Encrypted transport
+  * How
+    * Checksums and hashes
+    * Digital signatures
+    * Encrypted transport
+    * Validate
+      * data - that the data has not been changed inappropriately, either accidentally or deliberately.
+      * source - who sent the data and where the data came from. This would require a system be in place that allows me to validate that data chain.
+  * What(eng150)
+    * Consistency
+    * Accuracy
+    * Trustworthiness
+    * Validity
 * Availability - users always able to access service
-  * Server uptime
-  * Backups
-  * DoS resistance
+  * What
+    * Available
+      * Server uptime
+    * Secure
+      * DoS resistance
+    * Redundant
+      * Backups
 
 Use your security goals to:
 
@@ -448,6 +521,56 @@ e.g.
 * Meet service-level agreements
 * Protect the company's credibility
 
+ENG150
+
+### Integrety
+
+Data pedigree is a record of the ancestry of data items as well as metrics of their estimated reliability and confidence.
+
+Meeting integrity requirements:
+
+* Prevent authorized users from making improper or unauthorized modifications
+* Prevent unauthorized users from making modifications to data or programs
+* Maintain internal and external consistency of data and programs
+* Did the data actually come from the person or entity you think it did?
+* How easy is it to fake data pedigree?
+
+Sarbanes-Oxley (commonly called SOX)
+
+### Availabilty
+
+* Component redundancy
+* Resistance to denial-of-service (DoS) attacks
+* Fault-tolerant and failure-tolerant software
+* Software patching / upgrading
+* Communication Bandwidth
+* Hardware maintenance
+
+### Confidentiality
+
+Privacy = Confidentiality + Anonymity
+
+* How much information
+* How logging system works
+* How access controls handled
+
+the importance of controlling 
+* how an asset is stored,
+* who can access an asset,
+* under what circumstances.
+
+confidentiality is achieved by limiting information access and disclosure to only authorized users and preventing access by or disclosure to unauthorized users.
+
+
+## Establish security requirements
+
+* https://ico.org.uk/for-organisations/the-guide-to-nis/security-requirements/
+
+* TODO define? how to verify the req are being met
+
+* Compliance requirements
+* Quality requirements
+
 Questions to ask(eng211):
 
 * Tangible Assets to Protect
@@ -455,7 +578,7 @@ Questions to ask(eng211):
   * Is there confidential user information (such as credit card numbers) that needs to be protected?
   * Is there sensitive intellectual property that needs to be protected?
   * Can this system be used as a conduit to access other corporate assets that need to be protected?
-* Intagible assets to protect
+* Intangible assets to protect
   * Are there corporate values that could be compromised by an attack on this system?
   * Is there potential for an attack that may be embarrassing, although not otherwise damaging?
 * Compliance requirements
@@ -467,16 +590,6 @@ Questions to ask(eng211):
 * Quality of service requirements
   * Are there specific availability requirements you must meet?
   * Are there specific performance requirements you must meet?
-
-
-## Establish security requirements
-
-* https://ico.org.uk/for-organisations/the-guide-to-nis/security-requirements/
-
-* TODO define? how to verify the req are being met
-
-* Compliance requirements
-* Quality requirements
 
 ### Legislation in the US
 
@@ -604,6 +717,7 @@ OWASP: Open web application security project.
 * Actually using the running system
 
 #### Step in threat modeling
+
 1. Learn as much as possible about the target of analysis
 2. Discuss security issues surrounding the software.
 3. Determine the likelihood of compromise.
@@ -753,8 +867,8 @@ Asses the systems ability to withstand known types of attacks:
   * Running system
 
 ### Fundamentals of threat modeling
+
 Eng206
-0800
 
 * Identify and evaluate application threats and vulnerabilities.
 
@@ -786,7 +900,7 @@ Your document should contain:
 * Key scenarios
 * Protected resources
 * Threat list
-* Vulnerability list 
+* Vulnerability list
 
 Test should happen against vulnerabilities
 
@@ -839,31 +953,6 @@ Test should happen against vulnerabilities
     * Parameter manipulation
     * Exception management
     * Auditing and blocking
-
-#### Decompose your application
-
-* Trust boundaries
-  * indicate where trust level change
-    * e.g. elevation required
-  * Start by defining the app outer boundaries
-  * Identify access control points or key places where access requires additional privileges or role membership
-  * Identify boundaries from a dataflow perspective
-  * For each subsystem, Consider whether you trust the upstream data flow or use case
-    * If not, consider how flow/input might be validated, authenticated and autorized.
-  * Example of boundaries
-    * Web server and db server
-    * firewall
-  * What other apps have access to the database?
-* data flows
-  * Trace the appse data as is flows throught the app
-    * Start at the highest level
-    * What data is used where
-* Entry points
-  * Entry points are also attach points
-  * App entry points
-  * Internal entry points
-* exit points
-  * Priotities the exit points where your application writes data that includes client input or includes data from untrusted sources such as shared databases
 
 #### Identify threats
 
@@ -1103,6 +1192,29 @@ You also need to identify the valuable data (e.g. confidential, sensitive, regul
     * Have stakeholder buy in
 
 # Concept and technologies
+
+# Tools
+
+* Vulnerability scans
+  * API
+  * Preprogrammed to known SW
+  * No findings isn't the same as your application is free of any issues
+* Penetration testing - you attack an application to identify and exploit its vulnerabilities.
+  * Penetration tests are performed by actual security experts who use both custom and off-the-shelf tools and techniques.
+  * Unlike vulnerability scanners, penetration testers can adapt to custom protocols and business logic.
+* Static analysis tools
+  * Pros
+  * Cons
+    * Detect implementation flaws only
+    *
+* Code review
+  * Pros
+  * Cons
+    * Time consuming
+    * Fateque
+    * Different reviews, different areas of expertice.
+
+Where does Fuzzing fit in?
 
 -----------------------------------------------------------------------------------------------------
 
@@ -3115,6 +3227,41 @@ create a list of questions about the security of each of the following three app
   * Finally, walk through the logical tiers of your application, and evaluate security choices within your presentation, business, and data access layers.
     * Presentation, Business, data
 
+## Security testing fundamentals
+
+tst101
+
+#### Threat model
+
+Three main approaches to threat modelling:
+
+* Attack-centric - anticipate what an attacker might do, and derive risks based on that perspective
+* Software-centric - identify potential attacks against each element of the software design.
+  * Service
+* Asset-centric - examine the assets managed by an application, such as sensitive information, or intellectual property, and derive risks based on potential threats to those assets.
+  * Sensisitve data
+
+### Tools
+
+* Vulnerability scans
+  * API
+  * Preprogrammed to known SW
+  * No findings isn't the same as your application is free of any issues
+* Penetration testing - you attack an application to identify and exploit its vulnerabilities.
+  * Penetration tests are performed by actual security experts who use both custom and off-the-shelf tools and techniques.
+  * Unlike vulnerability scanners, penetration testers can adapt to custom protocols and business logic.
+* Static analysis tools
+  * Pros
+  * Cons
+    * Detect implementation flaws only
+    *
+* Code review
+  * Pros
+  * Cons
+    * Time consuming
+    * Fateque
+    * Different reviews, different areas of expertice.
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -3501,4 +3648,3 @@ Cost vs. Tradeoff.
 * Will it affect performance or usability?
 * Are you enabling or mandating security policy?
 * Are you secure?
-
