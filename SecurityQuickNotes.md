@@ -171,7 +171,11 @@ Diagrams:
 (Probably use some of the SW Arch Doc views for this)
 
 * Application components
-  * Uses style
+  * Purpose
+    * Get an overview
+  * how
+    * Uses style
+      * use twopi from graphviz.
 * How components fit into the overall product ecosystem
   * Context diagram?
   * Deployment diagram
@@ -179,6 +183,85 @@ Diagrams:
 * all incomming and outgoing traffic endpoints
   * List open ports
 * network boundaries
+* security boundaries
+* Delivery pipeline
+  * What does the pipeline deliver, where and how
+  * Who has access and how
+  * (Deployment diagram)?
+
+#### Create Application overview
+
+* Fundamentals of threat modeling
+  * Draw the end-to-end deployment scenario
+  * Identify roles
+  * Identify key usage scenarios
+  * Identify technologies
+  * Identify application security mechanisms
+* Draw the end-to-end deployment scenario
+  * Draw servers
+  * connections
+  * protocols
+  * Application stacks
+  * Clearly mark what is internet, intranet, single server etc
+  * list ports
+  * Authentications being used
+* Identify
+  * Application roles, duties and functions
+  * Identify who can do what within your application
+    * What can users do
+    * What privileged groups and roles exist?
+    * Who can perform sensitive functions?
+    * What is suppose to happen
+    * What is not suppose to happen
+* Identify key usage scenarios
+  * What are the important features of you application? What does it do?
+  * Identify the applications main functionality and usage 
+    * With a primary focus on the create, read, Update and Delete functionality
+  * Also look at several scenarios happening simultanious
+  * Identify which scenarios are out of scope
+* Identify technologies
+  * List the technologies and key features of the sw and platforms that you use
+    * Operating systems
+    * Web server software
+    * Application frameworks
+    * Database server software
+    * Development languages
+* Identify application security mechanisms
+  * Identify any key informaiton that you know about your appliation's security mechanisms
+    * Input and data validation
+    * Authentication
+    * Authorization
+    * Configuration management
+    * Session management
+    * Cryptography
+    * Sensitive data handling
+    * Parameter manipulation
+    * Exception management
+    * Auditing and blocking
+
+#### Where to start
+
+ENG301
+
+* Start with an overview.
+  * The overview diagram should accurately depict the application with just a few components. 
+* Start with an external entity which drives the system.
+* Add the main components they interact with and the primary data store.
+* Connect components with appropriately labeled data flows.
+* Draw trust boundaries.
+* Once the overview diagram is created, add trust boundaries.
+* Iterate into detail as needed. As you diagram the security aspects of your application, you will often need to split a process in two in order to properly place a trust boundary or decompose a complicated process.
+* Document your assumptions.
+
+
+* Your diagrams should not be as detailed as a flowchart, class diagram, or call graph.
+* Each diagram should contain at least one trust boundary. Otherwise why are you drawing it?
+* Are items in the diagram numbered? If not, it's easy to miss some as you transfer the data to other documents.
+* Does data flow magically between databases? There needs to be a process in between.
+* Does data magically appear? Data originates from external actors, not from data stores.
+* Are there data sinks? Data is placed in a data store for a reason. Either the data is used by external actors or it's wasting disk space.
+* Are all elements on the diagram clearly labeled?
+* Are any data flows labeled with generic terms such as “read”, “write”, or “query”? If so, give them a more descriptive name.
 
 ### Application components
 
@@ -197,7 +280,7 @@ Diagrams:
     * firewall
   * What other apps have access to the database?
 * data flows
-  * Trace the appse data as is flows throught the app
+  * Trace the apps data as is flows throught the app
     * Start at the highest level
     * What data is used where
 * Entry points
@@ -207,40 +290,42 @@ Diagrams:
 * exit points
   * Priotities the exit points where your application writes data that includes client input or includes data from untrusted sources such as shared databases
 
-
 ## Attack surface analysis and reduction
 
 eng311
+
+https://owasp.org/www-project-cheat-sheets/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
 
 Attack surface reduction is an attack risk reduction.
 
 Measure attack surface over time.
 
 You may lower the attack surface by reducing the amount of code the untrusted users can access.
-Making it hard for them to find code they can explot.
+Making it hard for them to find code they can exploit.
 
-Attack surface reduction can laso limit the damage cause by an exploit.
+Attack surface reduction can also limit the damage cause by an exploit.
 
-Your attack surface it tightly linked to  the entry points your systems expose.
+Your attack surface it tightly linked to the entry points your systems expose.
 
 How to reduce the entry points
-* Enumerat all 
+
+* Enumerat all
   * All the interfaces
   * all protocols
   * code execution paths
 * Understand trust levels required to access each entry point
 * (All configs being loaded into the system)
-* Pay attention to btrys boundaries from which low-trust input may flow into your system.
+* Pay attention to trust boundaries from which low-trust input may flow into your system.
   * Follow the dataflow from entry point, through your code, to the final endpoint for that data.
     * E.g. From API/UI -> App -> DB -> App2 -> UI.
 * Ideally, you should have documentation that describes all the network services that are running on all the devices on your network
   * network scanning tools might be helpful for identifying network services.
-* By monitoring network activity, you can determine the most common attempted attack vectors against your systems over time and use that information to reduce your attack surface accordingly. 
+* By monitoring network activity, you can determine the most common attempted attack vectors against your systems over time and use that information to reduce your attack surface accordingly.
   * Network monitoring also helps respond to attacks in progress and thus either block live attack traffic or minimize damage in the event of successful exploits or denial of service attacks.
 
 ### Reduction
 
-* Turn features off that are only used by a low percentage of users. 
+* Turn features off that are only used by a low percentage of users.
   * Off by default.
   * Don't install by default
   * When concidereing which features shoul be on by default, use the 80/20 rule: If 80% of your users do not use the feature, turn it off or don't install it by default.
@@ -252,9 +337,9 @@ How to reduce the entry points
   * Remove code that are no longer used.
 * Don't give apps/code higher access privileges than required.
 * Reduce entry points accessibility to untrusted users.
-* Once you understand that data flow, determine the types of users who can gain access to the entry point. 
+* Once you understand that data flow, determine the types of users who can gain access to the entry point.
   * Are you allowing anonymous users or authenticated users? * Are you allowing anyone to call your API, or is it locked
-down in some way? 
+down in some way?
   * If it’s possible to raise the authorization bar, do so by only allowing access to certain types of users and roles.
 * apply the Least Privilege principle to reduce the privileges of your running code.
 * Disable unused network services
@@ -383,7 +468,7 @@ When a software user files a bug report, they must assign a STRIDE category to t
   * Client - Tampered trusted data that persists after restart
   * Client - Tampered data that does not persist after restart
 
-From there, a matrix is created that assigns a level of severity to each combination. 
+From there, a matrix is created that assigns a level of severity to each combination.
 The possible values for level of severity are:
 
 * Critical
@@ -422,6 +507,28 @@ See:
 * http://msdn.microsoft.com/en-us/magazine/ee336031.aspx
 * https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2A3xt
 * https://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sample
+
+#### recognize when to accept risk
+ENG301
+
+* Critical:
+  * [E] Remote elevation of privilege by anonymous users.
+  * [E] Remote execution of arbitrary code by anonymous users.
+* Important:
+  * [D] Remote denial of service that can be easily exploited by anonymous users.
+  * [E] Remote elevation of privilege by authenticated users.
+  * [E] Remote execution of arbitrary code by authenticated users.
+  * [I] Information disclosure that allows attackers to obtain information from anywhere in the system.
+  * [S] Spoofing of a specific computer or user.
+  * [T] Permanent modification of any user data or data used in making security decisions in a common or default scenario. Such modification is to persist after a restart of the system
+* Moderate:
+  * [D] Denial of service that requires extensive efforts by anonymous or authenticated users
+  * [I] Information disclosure that allows attackers to obtain information from known locations in the system. Such locations are not intended to be exposed.
+  * [S] Spoofing of a random computer or user.
+  * [T] Permanent modification of any user data or data used in making security decisions in a specific scenario. Such modification is to persist after a restart of the system.
+* Low:
+  * [I] Information disclosure that exposes random data to an attacker.
+  * [T] Temporary modification of data in a specific scenario. Such modification does not persist after a restart of the system.
 
 ## Design review
 
@@ -515,6 +622,7 @@ Use your security goals to:
 * Protect intangible assets
 
 e.g.
+
 * Prevent attacks from obtain data
 * Meet service-level agreements
 * Protect the company's credibility
@@ -552,13 +660,13 @@ Privacy = Confidentiality + Anonymity
 * How logging system works
 * How access controls handled
 
-the importance of controlling 
+the importance of controlling
+
 * how an asset is stored,
 * who can access an asset,
 * under what circumstances.
 
 confidentiality is achieved by limiting information access and disclosure to only authorized users and preventing access by or disclosure to unauthorized users.
-
 
 ## Establish security requirements
 
@@ -582,7 +690,7 @@ Questions to ask(eng211):
 * Compliance requirements
   * Are there corporate security policies that must be adhered to?
   * Is there security legislation you must comply with?
-  * Is there privacy legislation you must comply with?
+  * Is there privacy legislation you mu* st comply with?
   * Are there standards you must adhere to?
   * Are there constraints forced upon you by your deployment environment?
 * Quality of service requirements
@@ -608,8 +716,10 @@ Ask the questions:
 
 ## Threat modelling
 
+* https://teammentor.net/angular/user/index#load:ea854894-8e16-46c8-9c61-737ef46d7e82
+
 Implementing the MS SDL Threat modeling tool
-8:18-08:25
+
 ENG-195
 https://www.microsoft.com/en-us/download/details.aspx?id=49168
 
@@ -619,6 +729,16 @@ https://www.microsoft.com/en-us/download/details.aspx?id=49168
   * Asset centric - examine the assets managed by an application(seneitive information, intellectual property, etc)
   * Complete threat models for all functionality identified during the cost analysis phase
   * Hold a design review with your privacy subject matter expert if your privacy subject matter expert has requested one, you want confirmation that design is compliant or to request and exception.
+
+### Purpose of threat modeling
+
+* Produce software that is secure by design.
+* Think about and discuss product security in a structured way.
+* Allow the development team to predictably and effectively define security problems early in the process.
+* Document and share application security knowledge.
+* Get a new perspective in order to overcome “creator blindness”.
+* Inform the secure development process.
+* Heighten awareness of the customer’s security perspective.
 
 ### Creating threat models
 
@@ -902,56 +1022,6 @@ Your document should contain:
 
 Test should happen against vulnerabilities
 
-#### Create Application overview
-
-* Fundamentals of threat modeling
-  * Draw the end-to-end deployment scenario
-  * Identify roles
-  * Identify key usage scenarios
-  * Identify technologies
-  * Identify application security mechanisms
-* Draw the end-to-end deployment scenario
-  * Draw servers
-  * connections
-  * protocols
-  * Application stacks
-  * Clearly mark what is internet, intranet, single server etc
-  * list ports
-  * Authentications being used
-* Identify
-  * Application roles, duties and functions
-  * Identify who can do what within your application
-    * What can users do
-    * What privileged groups and roles exist?
-    * Who can perform sensitive functions?
-    * What is suppose to happen
-    * What is not suppose to happen
-* Identify key usage scenarios
-  * What are the important features of you application? What does it do?
-  * Identify the applications main functionality and usage 
-    * With a primary focus on the create, read, Update and Delete functionality
-  * Also look at several scenarios happening simultanious
-  * Identify which scenarios are out of scope
-* Identify technologies
-  * List the technologies and key features of the sw and platforms that you use
-    * Operating systems
-    * Web server software
-    * Application frameworks
-    * Database server software
-    * Development languages
-* Identify application security mechanisms
-  * Identify any key informaiton that you know about your appliation's security mechanisms
-    * Input and data validation
-    * Authentication
-    * Authorization
-    * Configuration management
-    * Session management
-    * Cryptography
-    * Sensitive data handling
-    * Parameter manipulation
-    * Exception management
-    * Auditing and blocking
-
 #### Identify threats
 
 * Conduct informed brainstorm activities, with dev, tests, architects and security profesionals and system administrators
@@ -1001,6 +1071,318 @@ Test should happen against vulnerabilities
   * ATT&CK
     * Enumerate dozens of attacks under twelve major categories
     * includes models for different server models
+
+### How to create an app sec threat model
+
+ENG301
+
+* Design
+  * Complete the Threat Models:
+    * Complete the threat models for the entire appication, including all new functionality.
+  * File Bugs:
+    * File bugs for threats that have insufficient or no mitigations.
+  * Document Mitigations:
+    * Document the mitigations to the identified threats in functional and/or design specs, as appropriate.
+  * Conduct Threat Model Reviews:
+    * Conduct threat model reviews to ensure wide dissemination of the threats within the product team.
+
+  Overview of the process
+
+  1. vision - how the app can be used and abused.
+    * (this seems to be the objectives, requirements etc)
+    * Defining Guarantees Defining Guarantees will help identify a set of baseline requirements for your application that should be kept in mind throughout its development.
+    * Developing Scenarios Developing Scenarios will help identify the environments your application will be used in and the audience that will be using it.
+      * Understanding these environments and audiences is crucial to understanding the threats the application might face.
+    * Identifying Security Features and Properties Identifying Security Features and Properties will help identify both use cases and abuse cases for various features of the application.
+  2. model - describes the applications functionality
+    * Entities
+      * Processes (circle)
+      * data flows (lines)
+        * Function call
+        * Network traffic
+      * data stores (parallel horizontal lines)
+        * Database
+        * File
+        * Registry
+        * Shared Memory
+        * Queue
+        * Stack
+      * external entities (box/square)
+        * people
+        * other systems
+        * data feeds
+        * events
+        * notficitations
+      * trust boundaries (dotted lines)
+        * User mode to kernel mode transitions
+        * Integrity level transitions
+        * Computer-to-computer communications
+        * Inter-process communications
+        * COM interfaces
+        * Calls to external APIs
+  3. threat identification - use the model to iudentify potential threats to the application and the assets it uses.
+    * For each entity/attack surface, think through what part of the STRIDE model is relevant for the entity
+    * Common STRIDE part relevant to elements/entity-types
+      * External entity: Spoofing, Repudiation
+      * Process: STRIDE
+      * Data store: T(R)ID
+      * Dataflow: Tampering, Information Disclosure, Denial of Service
+    * Once threats have been identified using the STRIDE model, these threats should be further investigated in order to determine all the necessary conditions that would turn them into successful attacks.
+    * Using threat trees has proven to be very successful at doing that. A high level threat is listed at the tree root, and then child nodes are added based upon what events or conditions would enable that threat.
+  4. mitigation - for each threat document existing mitigations ad identify gaps where controls or mitigations are weak or non-existing
+  5. validation - validate the accuracy of the model, threats and mitigations
+
+Who is involved when?
+
+* Developers are involved during the Model, Mitigate, and Validate phases.
+  * They use their detailed knowledge of coding and software implementation to discuss mitigations and end up with a better understanding of specific threats their code faces.
+* Testers are involved during the Model, Identify Threats, Mitigate and Validate phases.
+  * They use their understanding of the application's environment to guide threat development and end up with a better understanding of how to test based on these threats.
+* Program Managers are involved throughout the threat modeling process and typically drive it.
+  * They ensure completion and accuracy of the threat model deliverables and drive their usage throughout the software development life cycle.
+* Architects are involved in the Vision phase where their background on the  application domain helps identify general threats and issues.
+* Security Advisors are involved mainly during the Validate phase, but also participate during the Mitigate phase.
+  * As a security expert, the security advisor is the authority who signs off on the threat model, threats, and corresponding mitigations.
+
+All applications, components, and services should be threat modeled. The objective is to model the application or system as a whole,
+including:
+
+* Application security-relevant features.
+* Privacy-related features.
+* Features where a failure would result in an application security concern.
+* Features that interact with external or un-trusted processes.
+
+#### threat identification
+
+Once threats have been identified using the STRIDE model, these threats should be further investigated in order to determine all the
+necessary conditions that would turn them into successful attacks. Using threat trees has proven to be very successful at doing that. A
+high level threat is listed at the tree root, and then child nodes are added based upon what events or conditions would enable that threat.
+
+To construct a threat tree, first start out by listing a high level threat. Next ask what specific sub-threats or conditions could enable that
+threat and list them as child nodes to that threat. Repeat this process for each of the new nodes. Stop when sufficient detail is provided for
+a threat, or when a particular threat can no longer be dissected.
+
+e.g.
+
+* Tampering with process
+  * Corrupt state
+    * input validation failure
+    * Access to memory
+  * Tampering with subprocess
+  * provide false credentials
+    * Failure to check call chain
+      * callers
+      * callees
+    * spoofing external entity
+
+#### Mitigate
+
+There are four basic mitigation methods to address threats. Listed in order of preference, they are:
+1. Redesign the code or application to eliminate the threat (the threat no longer applies).
+  * Redesigning is a good place to start the threat mitigation process as it is the only way to truly eliminate a threat.
+  * Start by asking yourself whether particular functionalities are really necessary. If not, remove them. If so, design them with security as a guiding principle.
+2. Implement well-understood threat mitigation techniques.
+  * Choose a design known to mitigate most threats. For every problem you struggle with, chances are many thousands of other engineers have struggled with it too.
+  * talk to your security advisor; 
+  * Investigate what other applications have done in similar situations;
+  * use the Microsoft SDL Threat Modeling Tool and consider the recommendations made by this tool.
+3. Invent new threat mitigation techniques.
+  *  This is an inherently risky and time-consuming alternative which can easily affect other properties of an application, such as performance or scalability.
+  * This alternative should primarily be used for new types of problems for which there are no pre-existing mitigation techniques or when the application design or specific requirements prohibit the use of standard mitigation techniques.
+  * Proceed with caution and ensure the work gets checked by the security advisor assigned to your project.
+4. Do nothing and accept the risk.
+  * consult the bug bar
+
+MS SDL default mitigations
+
+* Spoofing-Authentication:
+  * To authenticate principals (users or machines):
+    * Basic authentication
+    * Digest authentication
+    * Cookie authentication
+    * Kerberos authentication
+    * Public Key Infrastructure PKI systems such as TLS and certificates
+    * IPSec
+    * Digitally signed packets
+  * To authenticate code or data:
+    * Digital signatures
+    * Message authentication codes
+    * Hashes
+* Tampering-Integrity:
+  * Windows Mandatory Integrity Controls
+  *  Access Control Lists (ACLs)
+  *  Digital signatures
+  *  Message Authentication Codes (MACs)
+* Repudiation-Non repudiation:
+  *  Strong Authentication
+  *  Security logging and auditing
+  *  Digital Signatures
+  *  Secure time stamps
+  * Trusted third parties
+* Information Disclosure-Confidentiality:
+  * Encryption
+  *  ACLs
+* Denial of Service-Availability:
+  *  ACLs
+  *  Filtering
+  *  Quotas
+  *  Authorization
+  *  High availability design
+* Elevation of Privilege-Authorization:
+  *  ACLs
+  *  Group or role membership
+  *  Privilege ownership
+  *  Permissions
+  *  Input validation
+
+#### Validating the threat model
+
+* Validating the Model:
+  * To validate the threat model, you must ensure that it fully describes the application and that it accurately portrays potential threats.
+  * The set of diagrams composing the threat model should be signed off by development leads, test leads and program managers.
+  * Diagrams should adhere to certain guidelines; for example, Your diagrams should not be as detailed as a flowchart, class diagram, or call graph.
+  * Each diagram should contain at least one trust boundary. Otherwise why are you drawing it?
+  * Are items in the diagram numbered? If not, it's easy to miss some as you transfer the data to other documents.
+  * Does data flow magically between databases? There needs to be a process in between. Does data magically appear? Data originates from external actors, not from data stores.
+  * Are there data sinks? Data is placed in a data store for a reason. Either the data is used by external actors or it's wasting disk space.
+  * Are all elements on the diagram clearly labeled? Are any data flows labeled with generic terms such as “read”, “write”, or “query”? If so, give them a more descriptive name.
+* Validating the Threats:
+  *  Ensure that for each element on the threat diagram, there is a corresponding set of threats.
+  * Does each process element have an associated threat? Does each data store element have at least one threat for each of T, R, I, and D?
+  * Adding numbers to the threat diagram can be very helpful here, especially when there are numerous threats for a given element.
+* Validating the Mitigations:
+  *  For each mitigation, note whether it is a standard or custom-made mitigation.
+  * For all custom-made mitigations, document why a standard mitigation was not used. This will allow effort to be focused on whether the custom-made mitigation works as intended.
+  * Each mitigation should be tracked with the project's issue/bug tracking system.
+  * It is recommended to have developers investigate the design of each mitigation, then hand it off to test, and finally close the item when the design has been correctly implemented and tested.
+  * Tags can be used to track issues identified by threat modeling. 
+  * All trust boundaries should be evaluated for suitability for fuzz testing.
+  * Testers should parse the threat models carefully looking for areas where other such tests make sense.
+  * Testers should also focus on disconnects between specified behavior and actual behavior as this is often where security issues are found.
+  * Consider what assumptions are being made in the specifications, as well as in the product.
+  * Testers should create test cases to validate all documented assumptions since bad assumptions can lead to vulnerabilities.
+  * Once all identified threats and mitigations have been properly tested, there should be no remaining paths of attack.
+  * At this point, it is useful to re-check for any new threats that might not have been originally identified.
+* Validating Dependencies and Assumptions:
+  *  Throughout the threat modeling process, consider what assumptions are being made regarding external modules.
+    * A hypothetical assumption might be “HTTP.sys protects against cross-site scripting”. This assumption is actually false; HTTP.sys does not protect against cross-site scripting.
+  * A good way to validate assumptions is to talk with the owners of each module pertaining to the assumption, for example the owner of HTTP.sys.
+  * A good way to start the discussion is by asking for their threat models and to provide them with your assumptions.
+
+#### Updating the threat model
+
+Threat models will need to be updated for two main reasons: the application changes, or knowledge about a threat changes.
+Significant application changes are considered to occur when the attack surface changes, when the specifications or use-scenarios change, or when the
+code no longer matches the threat model diagram.
+
+### Threat modeling Document
+
+Threat model documentation not only provides your team with a thorough understanding of external threats facing your application, but also provides a basis for penetration testing activity, code review and even end-user education.
+SDLC Final Security Reviews (FSRs) tend to go much more smoothly when there are good threat model documents available.
+
+* Required Sections
+  * Threat model information
+  * Diagrams
+  * Threats and mitigations
+  * Dependencies
+  * Assumptions
+  * External security notes
+* Optional Sections
+  * Scenarios
+  * Protected resources or assets
+
+#### Threats and Mitigations
+
+It is important to remember that threats are often permanent, and may continue to be present even if you have mitigated them.
+Documenting the threats that affect the application and how they have been mitigated will improve the threat modeling process in future revisions of the application.
+The threats and mitigations section consists of a series of tables with one threat and mitigation per table. 
+Each of the tables should include the following items:
+
+* An ID number for the threat.
+* The name of the threat.
+* The name of the element that is impacted and on what diagram(s) it appears.
+* Description of the threat.
+* The STRIDE type.
+* Whether or not the threat is mitigated.
+* Explanation of the mitigation. Explain what the mitigation is and why it works.
+* Investigation notes. Include things you learned while investigating.
+* Entry points that are impacted. This may be “see description” to reduce redundancy.
+* Protected resources for which access is affected by particular mitigations. This might be in the form of "see description" to minimize redundancy.
+
+#### Dependencies
+
+The goal of the dependencies section is to enumerate your application's dependencies, explain why they are necessary, and to provide
+any security notes that were produced while selecting them.
+Dependencies should be listed when:
+
+* A failure in the dependency can lead to a security flaw.
+* There is a choice between dependencies. Explain how and why a specific dependency was chosen.
+* Each entry in the dependencies section requires the following items:
+  * An ID for the item.
+  * The name of the dependency.
+  * An explanation of how and why the dependency was chosen.
+
+#### Assumptions
+
+The purpose of the assumptions section is to identify any security assumptions that have been made while gathering requirements and creating diagrams. Keeping track of security assumptions provides additional information for determining whether a threat has been successfully mitigated.
+
+* Each entry in the assumptions section requires the following items:
+  * An ID for the item.
+  * The name of the assumption.
+  * A description of the assumption.
+
+#### External Security Notes
+
+External security notes are necessary for customers to know how to use an  application safely. Use this field to record anything you think will help any external evaluator to understand the threat models.
+
+* Each entry in the External Security Notes section requires the following items:
+  * An ID for the item.
+  * The name of the security note.
+  * The contents of the security note.
+
+Note: This is information should be propagated to the person or team in charge of creating the documentation for the application or service.
+
+#### Scenarios
+
+The scenarios section is an optional place to enumerate important security scenarios. The value of this section is to serve as a reminder to threat model each scenario's unique features and to help others, who have not had prior introduction to the application, understand its key functionality.
+
+* Each entry in the scenarios section requires the following items:
+  * An ID for the scenario.
+  * A brief name for the scenario.
+  * A description of the scenario.
+
+Note: Try to avoid referring to other documents in the scenarios unless those documents will be easily available to other teams. In such cases it is still preferred to include a brief description. Remember the scenarios section is
+optional and may be omitted.
+
+#### Protected Resources or Assets
+
+There are two ways in which this optional section can be used.
+
+* Protected resources are aspects of the system whose protection is critical, such as the SAM or the TPM keys.
+* Assets are things which an attacker has reason to steal or deny access to, such as a customer database, source code of your application, or network connectivity.
+
+* Each entry in the Protected Resources or Assets section requires the following items:
+  * An ID for the item.
+  * The name of the asset or resource.
+  * A description of how the asset or resource can be compromised or misused by an adversary.
+
+Note: Remember the Protected Resources or Assets section is optional and may be omitted.
+
+## Emergency response
+
+ENG301
+
+* Consider the highest priority tasks
+  * consulting your Emergency Response or Crisis Management Plan; 
+  * contacting the “on-call” marketing and engineering security team;
+  * and diagnosing and triaging the vulnerability.
+* Then consider the high priority tasks
+  * creating and testing the fix;
+  * ensuring that the fix does not affect other features of the application; 
+  * distributing and propagating the fix;
+  * and monitoring that the fix is working.
+* Then the follow-on tasks would include
+  * determining what went wrong and changing the process so similar issues can be prevented in the future.
 
 ## Perform Security and privacy risk assessment
 
