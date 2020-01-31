@@ -170,15 +170,21 @@ Diagrams:
 
 (Probably use some of the SW Arch Doc views for this)
 
-* Application components
-  * Purpose
-    * Get an overview
-  * how
-    * Uses style
+* Providing the overview
+  * Application components
+    * Purpose
+      * Get an overview
+    * how
+      * Uses style
+        * use twopi from graphviz.
+  * How components fit into the overall product ecosystem
+    * Context diagram
       * use twopi from graphviz.
-* How components fit into the overall product ecosystem
-  * Context diagram?
-  * Deployment diagram
+    * Deployment diagram
+      * Allocation deployment style
+        * use: PlantUML Component
+* Enumerate all the interfaces
+
 * Interaction with other sevices
 * all incomming and outgoing traffic endpoints
   * List open ports
@@ -191,12 +197,6 @@ Diagrams:
 
 #### Create Application overview
 
-* Fundamentals of threat modeling
-  * Draw the end-to-end deployment scenario
-  * Identify roles
-  * Identify key usage scenarios
-  * Identify technologies
-  * Identify application security mechanisms
 * Draw the end-to-end deployment scenario
   * Draw servers
   * connections
@@ -205,7 +205,7 @@ Diagrams:
   * Clearly mark what is internet, intranet, single server etc
   * list ports
   * Authentications being used
-* Identify
+* Identify roles
   * Application roles, duties and functions
   * Identify who can do what within your application
     * What can users do
@@ -244,7 +244,7 @@ Diagrams:
 ENG301
 
 * Start with an overview.
-  * The overview diagram should accurately depict the application with just a few components. 
+  * The overview diagram should accurately depict the application with just a few components.
 * Start with an external entity which drives the system.
 * Add the main components they interact with and the primary data store.
 * Connect components with appropriately labeled data flows.
@@ -252,7 +252,6 @@ ENG301
 * Once the overview diagram is created, add trust boundaries.
 * Iterate into detail as needed. As you diagram the security aspects of your application, you will often need to split a process in two in order to properly place a trust boundary or decompose a complicated process.
 * Document your assumptions.
-
 
 * Your diagrams should not be as detailed as a flowchart, class diagram, or call graph.
 * Each diagram should contain at least one trust boundary. Otherwise why are you drawing it?
@@ -3642,6 +3641,79 @@ Three main approaches to threat modelling:
     * Fateque
     * Different reviews, different areas of expertice.
 
+## Fundamentals of secure architecture
+
+DES101
+
+Please visit the NIST homepage for the most current versions of the NIST 800-53 controls referenced in this
+course
+https://csrc.nist.gov
+
+
+
+
+Produce design specifications that:
+* Support organization’s security architecture
+* Describe security functionality
+* Use security controls
+* Explains security functions, mechanisms, and services
+* Formal policy
+  * The SA-17(1) Formal Policy Model is a relevant NIST 800-53 control, which requires developers to produce a security development process that integrates a formal policy model that describes the organizational security policy.
+  * Describes security-defined elements of the organizational security policy
+  * Proves the formal policy model enforces these elements
+
+
+Security-relevant components are any hardware, software, or firmware vulnerable to malicious attacks.
+(I asume this is what the threat model covers?)
+
+TLS - Top Level Specification
+
+The purpose of formal correspondence is to:
+* Produce a formal top-level specification
+* Demonstrate consistency with the formal policy model
+* Describe security-relevant components
+* Explain why security-relevant components not addressed
+
+The purpose of Informal correspondence is to:
+* Implement exceptions, error messages, and effects
+* Demonstrate the informal top-level specification is consistent with the formal policy model
+* Describe security relevant components in top-level specification
+* Informally demonstrate or explain why security-relevant components are not addressed
+
+SA-17(5) Conceptually Simple Design as the relevant NIST 800-53 control
+Conceptually Simple Design
+* Conceptual design created by company
+* Design using simple protection mechanisms
+* Internal structure with regard for these mechanisms
+
+#### Testing
+
+Testing should be structured based on the organization’s testing criteria. This criterion will use test cases, reports, both static and automated testing that includes testing tools for the application,
+system, and network resources and hardware. SA-17(6) Structure for Testing is a relevant NIST 800-53 control.
+
+* Penetration Testing – Network and Hardware: use Wireshark.
+* SAST – Application testing: using Fortify static analyzer.
+* DAST – Application testing: There is Checkmarx for this.
+* UAT testing: the company should use Black Duck
+
+How to structure testing...
+* Structure testing based on security-relevant components
+* Facilitate testing using Agile testing methodology
+
+Least Privilege is all about controlling access of network access and the resources of the organization. It is making sure that only people who need access have that access and SA-17(7) Structure for Least Privilege is a relevant NIST 800-53 control.
+
+There should be a Structure for Least Privilege or a "Least Privilege" policy or Acceptable Use Policy (AUP) in place and should be used when assigning permissions.”
+
+Use the Principle of Least Privilege (POLP). It states that every program and
+every user of the system should operate using the least set of privileges necessary to complete the job.
+
+SA-17(7): Structure for Least Privilege
+Least Privilege requires organizations to:
+
+* Implement control over network access and resources
+* Establish the Acceptance User Policy (AUP) with employees
+
+START_NEW_ENTRY_ABOVE
 
 ----------------------------------------------------------------------------------------------------------------------
 
