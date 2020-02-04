@@ -306,6 +306,59 @@ Attack surface reduction can also limit the damage cause by an exploit.
 
 Your attack surface it tightly linked to the entry points your systems expose.
 
+The Attack Surface of an application is:
+
+* the sum of all paths for data/commands into and out of the application
+* the code that protects these paths (including resource connection and authentication, authorization, activity logging, data validation and encoding)
+* all valuable data used in the application, including secrets and keys, intellectual property, critical business data, personal data and PII
+* the code that protects these data (including encryption and checksums, access auditing, and data integrity and operational security controls).
+
+You overlay this model with the different types of users - roles, privilege levels - that can access the system (whether authorized or not).
+
+it is important to focus especially on the two extremes: unauthenticated, anonymous users and highly privileged admin users (e.g. database administrators, system administrators).
+
+Go through every component of the solution and indentify the interface for
+
+* Information going in
+* Information going out
+  * This could leak data
+  * or be used of DOS?
+
+Write the information in a sheet with the following coloumns:
+
+* Component name
+* Interface tag
+* Interface type
+* Protocol
+* Comm type
+* Primary direction
+* Port
+* Information type
+* Source of discovery
+
+Type of data being store: Confidential, sensitive, regulated etc.
+
+How to find interfaces:
+
+* Dockerfile export
+* k8s deploy ports
+* k8s service ports
+* k8s ingress ports
+* What other apps are on the container
+  * What do those apps have of open ports.
+  * Start the container and run netstat
+
+Group each type of attack point into buckets based on
+
+* risk
+  * external-facing
+  * internal-facing
+* purpose
+* implementation
+* design
+* technology
+
+
 How to reduce the entry points
 
 * Enumerat all
@@ -759,7 +812,7 @@ https://www.microsoft.com/en-us/download/details.aspx?id=49168
 * All threat model and reference mitigations must be reviewed and approved by at least one developer, one test and one program manager.
 * Confirm that threat model data and assoiciated ddocumentation is stored using a document control system.
 * The person managing threat modeling effors should complete training beforehand.
-* Any design change request(DCRs) should trigger an assement of the changes to help ensure 
+* Any design change request(DCRs) should trigger an assement of the changes to help ensure
   * new threats or vulnerabilities are not introduced
   * existing mitigations are not degraded.
 * Create an individual work item for each vulnerability list in threat models
@@ -818,7 +871,7 @@ OWASP: Open web application security project.
 * Source code
 * Penetration test reports
 * Users guides
-* Interviews; with 
+* Interviews; with
   * Busines analyst
   * Tech proj lead
   * Architect
@@ -1002,7 +1055,7 @@ Focus on the overall approach
   * Adapt the acticities for you application
   * Have information:
     * protocols
-    * netowrk set-up
+    * network set-up
     * etc
 
 1. Identify security objetives
@@ -1025,7 +1078,7 @@ Test should happen against vulnerabilities
 
 * Conduct informed brainstorm activities, with dev, tests, architects and security profesionals and system administrators
   * Identify common threats, e.g.:
-    * Server 
+    * Server
       * path traversal
       * Denial of Service
       * SQL injection
@@ -1089,10 +1142,10 @@ ENG301
 
   1. vision - how the app can be used and abused.
     * (this seems to be the objectives, requirements etc)
-    * Defining Guarantees Defining Guarantees will help identify a set of baseline requirements for your application that should be kept in mind throughout its development.
-    * Developing Scenarios Developing Scenarios will help identify the environments your application will be used in and the audience that will be using it.
+    * Defining Guarantees - will help identify a set of baseline requirements for your application that should be kept in mind throughout its development.
+    * Developing Scenarios - will help identify the environments your application will be used in and the audience that will be using it.
       * Understanding these environments and audiences is crucial to understanding the threats the application might face.
-    * Identifying Security Features and Properties Identifying Security Features and Properties will help identify both use cases and abuse cases for various features of the application.
+    * Identifying Security Features and Properties - will help identify both use cases and abuse cases for various features of the application.
   2. model - describes the applications functionality
     * Entities
       * Processes (circle)
@@ -1119,7 +1172,7 @@ ENG301
         * Inter-process communications
         * COM interfaces
         * Calls to external APIs
-  3. threat identification - use the model to iudentify potential threats to the application and the assets it uses.
+  3. threat identification - use the model to identify potential threats to the application and the assets it uses.
     * For each entity/attack surface, think through what part of the STRIDE model is relevant for the entity
     * Common STRIDE part relevant to elements/entity-types
       * External entity: Spoofing, Repudiation
@@ -1538,7 +1591,7 @@ You can start building a baseline description of the Attack Surface in a picture
 * Run-time arguments
 * ...Your points of entry/exit
 
-The total number of different attack points can easily add up into the thousands or more. 
+The total number of different attack points can easily add up into the thousands or more.
 To make this manageable, break the model into different types based on function, design and technology:
 
 * Login/authentication entry points
@@ -3281,13 +3334,10 @@ Post
 * Response
   * Execute incident response plan
 
-
-
 ## Implementing the MS SDL Threat modeling tool
-8:18-08:25
+
 ENG-195
 https://www.microsoft.com/en-us/download/details.aspx?id=49168
-
 
 ## SDL model
 
@@ -3649,9 +3699,6 @@ Please visit the NIST homepage for the most current versions of the NIST 800-53 
 course
 https://csrc.nist.gov
 
-
-
-
 Produce design specifications that:
 * Support organization’s security architecture
 * Describe security functionality
@@ -3713,7 +3760,242 @@ Least Privilege requires organizations to:
 * Implement control over network access and resources
 * Establish the Acceptance User Policy (AUP) with employees
 
-START_NEW_ENTRY_ABOVE
+## Secure cloud instances
+
+DES216
+
+The Cloud Security Alliance (CSA) recently conducted research to identify the top threats to cloud to computing.
+
+These threats include:
+
+1. Data Breaches
+2. Insufficient Identity, Credential and Access Management
+3. Insecure Interfaces and APIs
+4. System Vulnerabilities
+5. Account Hijacking
+6. Malicious Insiders
+7. Advanced Persistent Threats
+8. Data Loss
+9. Insufficient Due Diligence
+10. Abuse and Nefarious Use of Cloud Services
+11. Denial of Service
+12. Shared Technology Issues
+
+Let’s take a look now at the web-based threats and vulnerabilities most relevant to AWS Application
+Developers.
+The threats include:
+* Sensitive Data Exposure
+* Broken Authentication
+* Insufficient Identity and Access Management
+* Account Hijacking
+* Reliance on Untrusted Components
+* Advanced Persistent Threats
+* Abuse and Nefarious Use of Cloud Services
+* Denial of Service Attacks
+* Shared Technology Issues
+
+Top threats to user privacy include:
+* Leaking sensitive information stored in the web browser
+* Allowing others to intercept unencrypted web traffic
+* Exposing sensitive data, such as passwords, through minor security breaches
+* Revealing user identities or other personal information
+
+What factors should we consider when storing data?
+Strong encryption is a fundamental and vital part of protecting sensitive data.
+In terms of storing data, there are two key considerations—using symmetric encryption algorithms such
+as AES to securely store data,
+and requiring a specific key—or password—to retrieve the data;
+and using iterative one-way hashing algorithms such as PBKDF2 or bcrypt to store hashes used to
+verify user passwords.
+
+Strong encryption is a fundamental and vital part of protecting sensitive data.
+In terms of storing data, there are two key considerations:
+
+### Key Management: Best Practices
+When using symmetric encryption, follow best practices for protecting the encryption keys:
+
+* Do not hard-code encryption keys in your application
+* Plan file system permissions carefully to protect files that contain encryption keys
+* Store encryption keys outside of the web content directories
+* Build the application to support periodic key changes and establish a regular schedule for changing
+keys
+* Do not include encryption keys in backups
+
+### Protecting Sensitive Data in Transit
+
+TLS
+
+### web - Preventing Data Leakage
+
+* Encrypt Communications Channels
+  * Always send user credentials and session tokens over secure encrypted channels, even for private internal communications
+  * Implement HTTP Strict Transport Security (HSTS) at the Web server to instruct compliant browsers to only communicate over Transport Layer Security (TLS) to your application
+* Do Not Disclose Information Via URLs
+  * Although content sent via Transport Layer Security (TLS) is encrypted, the URL is not
+  * Never reveal sensitive information via URLs
+* Use Trusted Certificates
+  * For private intranet applications, always use certificates signed by an organization certificate authority
+  * For public applications, always use certificates signed by a recognized and trusted certificate authority for public applications
+  * Never use self-signed certificates, not even for internal applications
+
+### Risks of Weak Authentication
+
+* Weak authentication is a gateway to system control.
+* Consequences of weak authentication can include:
+  * Unauthorized modification of device settings
+  * Disruption of service
+  * Access to critical system controls
+    * Elevation of Privilege vulnerabilities may result in an attacker gaining unauthorized access to data or programs
+
+Require Multiple Levels of Authentication
+To avoid the risks of weak authentication, follow these best practices:
+
+* Require multiple authenticators
+* Define roles: Create anonymous, normal, privileged, and administrative areas and identify which ones require a proven user identity
+* Perform security checks on both the client and server: Ensure that any authentication checks
+performed on the client side are duplicated on the server side
+* Protect communication channels: Ensure that all communication channels are protected
+
+### Sources of Untrusted Inputs
+
+All input is untrustworthy and has the potential to cause harm. You should be skeptical of every
+
+interface, including GUI, API, file system, network, and other third-party software.
+If you accept input, do not process it until it is validated. Check for the following when validating input:
+
+* Look for valid input instead of guessing what bad data may look like - use a whitelist instead of a blacklist
+* You can improve system performance by moving the primary responsibility for strict input validation to the trust boundary
+
+Input can come from many untrusted sources, such as:
+
+* Command-line parameters
+* User files
+* User input
+* Data from external components or systems
+* Databases
+* Network components
+* Libraries or services
+* Third-party data repositories
+
+Internal Directory and File Paths
+
+* Applications often store files and other resources in specific locations in a file system. Unless absolutely
+necessary, these file paths should never be exposed.
+
+User Names of Other Users
+
+* Application user names should never be exposed unless required. Doing so gives malicious users valid
+account names that they can use to compromise the application.
+
+Abuse and Nefarious Use of Cloud Computing
+Highly available cloud resources are now commonplace. The conveniences these services provide to
+users include ease of access, relative anonymity, and robust sharing capabilities.
+However, these same features also result in vulnerabilities that are very attractive to hackers. Common
+attack scenarios can include:
+
+* Botnets
+* Distributed denial of service (DDoS) attacks
+* Downloadable malware
+* Hijacking of network traffic
+* Theft of credentials
+* Spam messages
+* Automated click fraud
+* Hosting malicious content
+
+To mitigate these threats:
+
+* Ensure that rigorous registration requirements are in place
+* Monitor network communications for potential exploits
+* Implement strong authentication
+
+### Insecure Application Programming Interfaces (APIs)
+Application programming interfaces (APIs) from cloud service providers may have security
+vulnerabilities including:
+
+* Easily exploited API keys used by web and cloud services to identify third-party applications
+* Anonymous access, or reusable tokens or passwords
+* Allowing clear-text authentication or transmission of content
+* Rigid access controls that cannot be easily customized
+* Difficult-to-monitor logs and exception reports, which reduce the likelihood that problems will be detected before they become exploits
+
+### Shared Technology Issues
+
+The cloud computing infrastructure is shared among many users. Hackers constantly seek to penetrate and exploit systems within this shared framework.
+
+This calls for a “defense-in-depth” approach to security that relies on both you and your Cloud Service
+
+Provider (CSP) playing active roles with clearly defined responsibilities.
+In many service models, the CSP is assigned primary responsibility for the outer layers of security, which often include the following:
+* Data Center Security (Protecting physical locations of cloud servers)
+* Network Security (Perimeter firewalls, intrusion detection systems, and TLS)
+* Infrastructure Security (RAID, dedicated routers, and backup)
+However, keep in mind that you, and not the CSP, are ultimately responsible for ensuring that your organization’s security requirements are met.
+
+
+## Creating secure application architecture
+
+### Simplicity
+
+* Encapsulation - aka data hiding
+* Abstraction - All members and methods of a class should be hidden except ones that must be exposed to the code outside of
+the class for the class to be used as intended.
+* Modularization - a programming paradigm that means implementing the code as a set of reusable modules
+rather than as a single monolithic structure.
+  * e.g. use crytographic modules
+* Layering - makes it simpler to implement and make changes to enterprise applications. 
+  * From a security perspective, layering provides clear boundaries for implementing validation and authorization checks.
+  * Each layer can perform validation checks on data it receives from the other layers as a first line of defense in order to filter out exploitation attempts.
+  * Each layer can also perform authorization checks to make sure that the functionality that is requested from another layer is allowed.
+
+### Defense in depth
+
+* Defense in Depth - is the practice of layering defenses and provides added protection to your system. Using this
+information security principle, you construct as many barriers as possible between the attacker and your
+business‐critical resources.
+* Principle of least privilege - you give your principal only those privileges that it needs to satisfy its requirements.
+  * A principal can be a user, an application, a network host, or some other type of entity that performs actions within your information system.
+* Compartmentalization - helps ensure that a breach of one component does not mean a breach of the entire system or network. As you access different components, you can require re‐authentication, or that data be revalidated.
+* secure by default - you should not depend on users to create a secure install. Instead, you should provide them with one. In general, many users do not change default settings, which has led to security issues in the past. Remember, your defaults are likely to become a standard that others will use.
+* fail secure - An application must fail securely on any error or exception, including out of memory, full disk, and so on. When you write exception handlers, you should also think about the state the application could be in at the time of the exception.
+  * What happens when the application is in a failure state
+  * what happens when a user enters invalid data?
+  * This means not only what the software should do, but also what it should not do, and which data needs to be cleaned up, including temporary files, sensitive data in memory or media, and information in memory dumps and debug logs.
+* Psychological Acceptability - security controls should be implemented in a way that does not adversely affect the user experience.
+  * Usability requires additional development to provide a polished interface and satisfactory user experience while addressing security challenges and issues. If a security control is unnecessarily intrusive, then it is not an appropriate security control.
+* Avoid security by obscurity
+  * Reverse engineering an application can expose some of its weaker areas, allowing an attacker to compromise the application more easily.
+  * Attackers can reconstruct source from a binary by using a number of different tools. 
+  * Social engineering can yield useful information to an attacker that you don’t want them to have.
+  * Obscurity should never be considered to contribute significantly as a line of defense, but it could bolster otherwise well‐designed security. It should be approached as part of an overall strategy, not a primary method to prevent attacks.
+* Don't reinvent the wheel
+  * Reusing code can make development easier and improve security, while reinventing code incurs additional cost, increases development time, and is likely to introduce bugs.
+  * Custom implementations of existing standard algorithms and protocols may contain subtle bugs.
+* Protect the weakest link
+  * Generally, attackers will spend the least amount of effort to penetrate the system.
+* Reduce attack surfaces
+* Input validation
+  * All input should be considered untrustworthy and as having the potential to cause harm.
+    * Use whitelisting on data validation filtering - Only pass data through if it is on you whitelist and drop all else
+  * When you receive input, do not process it until after it is validated. You should validate all of your input data using the whitelisting technique, where you specify what valid data is like, rather than attempting to define bad data.
+* Auditing and logging
+  * support common logging formats and log the right information.
+  * make the amount of data we log configurable, to enable multiple levels of logging.
+  * should also be able to audit all the security‐related operations and provide reports.
+  * If the application crashes, we should log the state of the application, and any corresponding user input, which may help determine the specific reason for the crash.
+  * you may want to support logging off‐host through the platform framework (such as syslog).
+  * Information that should always be logged includes authentication, file reads and writes, and application starts and stops.
+  * This data provides forensic and compliance information.
+  * you must be careful when logging sensitive information, including user data, memory dumps, and transaction information.
+  * Auditing can be a difficult exercise, but it can help you track down bugs, identify attack patterns over time, and identify weaknesses in your application.
+  * failed attempts may help identify the attacker. 
+    * If you don’t audit your logs, you remain oblivious to all your security compromises and will not be able to assess your current security issues.
+* Learn from your mistakes
+  * to avoid repeating your mistakes, you can perform a root‐cause analysis (RCA) for every discovered security bug.
+    * When bugs are submitted by testers or from the field, you should look at the bug and determine the vulnerability in your source code that caused the issue. Then, you can think of the test that you could have performed to find that issue. Once you’ve identified the issue, you can also find it during code review. By using code reviews and regression testing, you should be able to remove the bug so that users never see it again.
+
+----------------------------------------------------------------------------------------------------------------------
+
+CONTINUE
 
 ----------------------------------------------------------------------------------------------------------------------
 
