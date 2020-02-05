@@ -51,7 +51,7 @@
     * performfinal security review
     * create an incident response plan
     * document compliance with the appropriate policies and standards
-* SEIM - Security Event and Incident Management (system/solution)
+* SEIM - Security Event and Incident Management (system/solutSpoofion)
 * SFR - Security Functional Requirements
 * SSF Software security
 * SSG: Software security Group
@@ -63,7 +63,13 @@
   * Breath - broaden scope
   * Depth - improve level and detail of security effec
   * Efeciency - go from fix to prevent
-* STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Escalation of privilege. A risk categorization scheme used at Microsoft.
+* STRIDE: A risk categorization scheme used at Microsoft.
+  * Spoofing - Can an attacker gain access using a false identity?
+  * Tampering - Can an attacker modify data as it flows through the application?
+  * Repudiation - Can an attacker erase proof of what happened. (Gaining deniability, or reducing the chance for someone to see something has happened, that should not. Like whether or not you can identify if a lock has been picked)
+  * Information disclosure - Can an attacler gain access ot private or potentially injourious data?
+  * Denial of service - Can an attacker crash or reduce the availability of the solution?
+  * Escalation of privilege - Can an attacker assume/gain the identity of a privileged user?
 * Threat model:
 * TLS - Transport Layer Security.
 * Vaulnerability scan - pre-defined sets of scans, can scan proprietary protocols.
@@ -105,7 +111,7 @@ Special areas of consideration include:
 8. Create the Architecture diagrams
 9. Perform attack surface analysis/reduction
 10. Create Threat models
-12. Implement approved security tools
+11. Implement approved security tools
 
 * Using the latest compiler
 
@@ -358,7 +364,6 @@ Group each type of attack point into buckets based on
 * design
 * technology
 
-
 How to reduce the entry points
 
 * Enumerat all
@@ -374,130 +379,6 @@ How to reduce the entry points
   * network scanning tools might be helpful for identifying network services.
 * By monitoring network activity, you can determine the most common attempted attack vectors against your systems over time and use that information to reduce your attack surface accordingly.
   * Network monitoring also helps respond to attacks in progress and thus either block live attack traffic or minimize damage in the event of successful exploits or denial of service attacks.
-
-### Reduction
-
-* Turn features off that are only used by a low percentage of users.
-  * Off by default.
-  * Don't install by default
-  * When concidereing which features shoul be on by default, use the 80/20 rule: If 80% of your users do not use the feature, turn it off or don't install it by default.
-    * Make enabling it a conciouse choice.
-    * This way, an exploit on the typically disabled feature will most likely affect a smaller percentage of your users base.
-* manage how users obtain access to restricted features.
-* Code
-  * Disable code, by default, that are only rarely used.
-  * Remove code that are no longer used.
-* Don't give apps/code higher access privileges than required.
-* Reduce entry points accessibility to untrusted users.
-* Once you understand that data flow, determine the types of users who can gain access to the entry point.
-  * Are you allowing anonymous users or authenticated users? * Are you allowing anyone to call your API, or is it locked
-down in some way?
-  * If it’s possible to raise the authorization bar, do so by only allowing access to certain types of users and roles.
-* apply the Least Privilege principle to reduce the privileges of your running code.
-* Disable unused network services
-* Allow only valid traffic trhough the network perimeter
-* Encrypt network traffic
-* Reduce network visibility
-* Separate network into segments
-* you should disable any unused network services, especially ones that are facing
-untrusted networks, such as the Internet
-* Any service that is not actively used should be disabled. 
-  * If it is not possible to disable an unused network service, access to it should be blocked by other means, such as a firewall.
-* Use encryption where possible
-
-### Reduce at the OS level
-
-* Take a minimalist approach
-* Spreadsheet of necessaryy vs. unnecesarry software packages or libraries.
-* Disable unnececassary software packages or libraries
-* Create a spreadsheet of all software and code libraries installed on each system.
-  * Determine whether each software package or library is necessary for the system to function properly and remove those that are unnecessary.
-  * For each remaining software package, examine features that can be disabled, and disable the features that are unnecessary.
-* Strictly limit user accounts and disable or rename default accounts.
-* Disable all unused accounts
-* Limit user account privileges of the remaining accounts to the minimum
-necessary for job functions. Perform this task both at the operating system level and for each application that manages user accounts.
-* Configure all access control lists to provide minimum access for the system to function properly. 
-* Limit access to the minimum necessary for job functions. Perform this task both at the operating system level and for each application that implements access controls.
-* Establish strong password policies for the OS and all installed applications.
-* Use a packet filter or firewall to restrict access and isolate the machine on the network.
-* Keep the system up-to-date with the latest operating system, server, and other software patches.
-* Review OS settings that can improve system security.
-* Consider using a hardening guide or tool appropriate for your operating system.
-* Document all configuration settings required to set up each system, with an emphasis on security-sensitive features.
-* Ensure that proper system auditing and log file management is in place.
-* Review all the logging options available by both applications and the operating system and configure them as appropriate for your environment.
-* Avoid installing software development and debugging tools on the server.
-* Install anti-virus and other security software as appropriate.
-* Ensure that the server is physically secure.
-
-### Reduce attack surface of web servers
-
-* install only the modules or services necessary for your application
-* use appropriate file and directory permissions to strictly control access to web content directories, 
-* Ensure that the server is physically secure.
-* Disable directory browsing
-* review web server settings that can improve platform security.
-* Remove default, demo, backup, temporary, and other directories not appropriate for a production server.
-* Remove, rename, or restrict IP address access to administrative directories.
-* Disable or reconfigure error reporting features so that users never see detailed error messages,
-* disable or block HTTP methods not needed for your application.
-* Modify server headers to not reveal server platform and version.
-* Review script interpreter and application framework settings to ensure that proper limits and security settings are in place.
-* Consider using a hardening guide or tool appropriate for your web server and application framework.
-
-### Reduce attack surfaces for database servers
-
-* Remove or disable unnecessary database features or services.
-* Strictly limit user accounts and disable or rename default accounts.
-* Use a packet filter or firewall to tightly restrict access to database ports.
-* Remove any demo, testing, training, and all other databases not necessary for the web application.
-* Carefully configure user roles and permissions to strictly limit access for web application accounts.
-* Never use DBA, root, or system accounts for general database access.
-* Consider using a hardening guide or tool appropriate for your database platform.
-* Disable stored procedures that are not required for the application.
-* Ensure that the server is physically secure.
-
-### Reduce attack surfaces at the network level
-
-* Whitelist in the firewall rather than blacklist.
-* Prevent unnecessary access to internal services from untrusted networks
-* A server not accessible from untrusted networks should not be discoverable from untrusted networks
-* Do not expose information about your infrastructure through public records
-  * Domain name system records
-  * Information on your web sites
-  * Information in e-mail headers
-  * Any other side channels
-* To reduce attack surface using network segmentation, group hosts that legitimately need to communicate with each other into segments, and then isolate the segments from each other as much as possible.
-  * Sometimes, hosts in one segment will need to communicate with hosts in another segment.
-    * In such a situation, firewalls or other controls should be used to make sure that only valid network traffic can pass from one network segment to another, in a very similar way as firewalls are used to prevent malicious traffic from untrusted networks from entering the organization’s networks.
-* it is also possible to use network authentication services to only allow authenticated and authorized hosts to access networks. 
-* Network authentication services can also be used to only allow authenticated and authorized hosts to have any network access at all and can be used to further reduce network attack surface.
-
-#### Deep packet inspection
-
-* Deep packet inspection looks at the contents of connections to identify the protocols being used and possibly the types of data being transmitted.
-  * instead of trying to block all protocols that you are not using, configure deep packet inspection to only allow the protocols that are legitimately used by your organization.
-
-* Identify protocols
-* Blocks unused protocols
-* Allow legitimate protocols
-
-#### Malware scanning
-
-* Inspect network traffic for known malware signatures
-* Scan e-mail attachments
-* Enable frequent and automatic signature updates
-* Are often not very effective against custom targeted attacks
-  * Even with frequent updates,
-malware scanners are often not very effective against custom targeted attacks against your organization, because such attacks often employ malware and exploits that have been scrambled to avoid detection by malware scanners.
-
-#### AI enabled attack recognition
-
-* Classify network traffic to detect anomalies
-* Algorithms applied to normal traffic to train an artificial intelligence
-* AI used to monitor live traffic and generate alerts or block traffic
-* Commonly employed to identify DoS attacks
 
 ## Create bug bar
 
@@ -681,7 +562,7 @@ e.g.
 
 ENG150
 
-### Integrety
+### Integrity
 
 Data pedigree is a record of the ancestry of data items as well as metrics of their estimated reliability and confidence.
 
@@ -782,6 +663,15 @@ https://www.microsoft.com/en-us/download/details.aspx?id=49168
   * Complete threat models for all functionality identified during the cost analysis phase
   * Hold a design review with your privacy subject matter expert if your privacy subject matter expert has requested one, you want confirmation that design is compliant or to request and exception.
 
+* Threat model: The process of decomposing a systems architecture and identifying key structural elements and system assets which are valuable resources to be protected
+  * system entry and out points
+  * data and control flows
+  * security mechanisms
+  * and potential attackers to highlight applicable risks and associated attacks against the system.
+
+* Attack tree: Top-down approach for decomposing risks into detailed attacks to visualize the set of all possible scenarios enabling a given risk to be realized.
+* Attack Vector: The path through the system that an attacker will use to carry out an attack.
+
 ### Purpose of threat modeling
 
 * Produce software that is secure by design.
@@ -792,7 +682,159 @@ https://www.microsoft.com/en-us/download/details.aspx?id=49168
 * Inform the secure development process.
 * Heighten awareness of the customer’s security perspective.
 
+Common benefits of threat modeling:
+
+* Think beyond canned attacks
+* Identify Top-N lists, attackers and Doomsday Scenarios.
+  * Doomsday scenrario express extreme situations that could threaten your organization or even cause it to go out of business.
+  * You should build your software to account for these situations and to avoid or mitigate them.
+* Identify where threat agents exist relative to the architecture.
+  * including insiders.
+* Identify components that need additional protection.
+  * Highlight assets, risks and flaws in your system's design.
+  * Determine which components are likely to be targeted by attackers and how they will be attacked.
+    * Put additional security in or remove the functionality.
+* Determine whether business or security objectives can be met.
+
+### Threat model sheet
+
+Should containe:
+
+* Tag - An ID number for the threat.
+* Title - Short descriptive title to sum up the issue.
+* Reference to attack surface
+* Description of the threat.
+* Agent - what type of agent could execute this threat.
+* Category - STRIDE category.
+* Objective affected - What objecte/entity/component is affected.
+* Outcome - what can happen in case this threat is successfully executed.
+  * This can be a list of multiple things.
+* Vulnerabilities? - (saw it in a sheet on the internet)
+* Controls? - (saw it in a sheet on the internet)
+* Ticket - tag or reference to the ticket system used for tracking these issues.
+* Status
+  * New - Arrived and no one has looked at it.
+  * Backlog - when priority has been assigned.
+  * Open - being investigated.
+  * Blocked - Waiting for external response.
+  * In review - 
+  * Closed - Addressed or dropped.
+  * Ignored? - wont fix?
+* Risk - See DREAD calculations below.
+* Dread - https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+  * https://docs.microsoft.com/en-us/archive/blogs/david_leblanc/dreadful
+  * Damage - how bad would an attack be?
+    * This has to be judged in the context of your app. For a server app, any sort of crash is probably a bad thing, whereas if notepad crashes non-exploitably, that's an anklebiter attack, not really a vuln.
+    * Impact?
+    * Rating:
+      * High:
+        * Loss of audio? availability(How many it affects is defined in 'Affected users')
+        * Exposing of customer data(confidentiality)
+        * False radio transmissions can be sent to valid customers(integrity)
+        * Loss of rights to operate.
+        * Loss of X% of yearly income.
+      * Medium:
+        * Loss of registration ability <2s
+        * Loss of Y% of yearly income.
+      * Low:
+        * Loss of Z% of yearly income.
+  * Reproducibility - how easy it is to reproduce the attack?
+    * This has to be judged in the context of your app. For a server app, any sort of crash is probably a bad thing, whereas if notepad crashes non-exploitably, that's an anklebiter attack, not really a vuln.
+    * Rating:
+      * High:
+        * Easy to reproduce, can be described in less than two pages of instructions.
+      * Medium:
+      * Low:
+        * It takes more than 10 pages to describe how to reproduce it.
+  * Exploitability - how much work is it to launch the attack?
+    * Worst case is anonymous access, and it can be scripted.
+      * Such things can be turned into worms.
+    * Best case is that it requires a fairly high level of access, such as authenticating as user, or it requires a special configuration, or maybe an information leak.
+      * Maybe you have to guess a certain web page's path and name, and then launch it.
+      * I've seen exploits that took a penetration tester an hour or more to set up by hand.
+    * Rating:
+      * High:
+        * No access or priviledge needed.
+      * Medium:
+        * You have to be member of a small(10-15?) group.
+      * Low:
+        * It has to occure on in a short(5s) timing window that occurs randomly less than every 2 months.
+  * Affected users - how many people will be impacted?
+    * Rating:
+      * High:
+        * More than 15% of our customers.
+      * Medium:
+        * 1-15% of our customers
+      * Low:
+        * Less than 1% of our customers.
+  * Discoverability - how easy it is to discover the threat?
+    * perhaps the most controversial component, but good information to have.
+    * My advice is to not take comfort if something is low discoverability, but to get really alarmed if it is high.
+    * Rating:
+      * High:
+        * Something that's highly discoverable is publicly known, or very similar to something that is publicly known.No access or priviledge needed.
+      * Medium:
+        * Dev or admin has access to the knowledge.
+      * Low:
+        * Low discoverability is that it takes intimate knowledge of the internal workings of your app to sort out.
+          * This one is really risky, since what you thought was hard to sort out could get published on BUGTRAQ tomorrow.
+* mitigation
+  * Explanation of the mitigation. Explain what the mitigation is and why it works.
+* Validation?
+* Investigation notes - Include things you learned while investigating.
+* Entry points that are impacted? -  This may be "see description" to reduce redundancy.
+* Protected resources? -  for which access is affected by particular mitigations. This might be in the form of "see description" to minimize redundancy.
+
+DREAD calculations
+
+Rate all entries:
+
+* 1 - low
+* 2 - medium
+* 3 - high
+
+Base severity(1-5) = Damage + RA_Bonus
+RA_Bonus:
+  2: R+A > 4
+  1: R+A > 3
+  0: otherwise
+
+Explore and Discovery addition.
+4: E = 3 and Di = 3
+3: E = 3, Di = 2
+3: E = 2, Di = 3
+2: E = 3, Di = 1
+2: E = 1, Di = 3
+1: E = 2, Di = 2
+0: rest
+
+* Base severity: =I2+IF((J2+L2)>4,2,IF((J2+L2)>3,1,0))
+* ExDi: =IF(AND(R2=3,V2=3),4,IF(AND(R2=3,V2=2),3,IF(AND(R2=2,V2=3),3,IF(AND(R2=3,V2=1),2,IF(AND(R2=1,V2=3),2,IF(AND(R2=2,V2=2),1,0))))))
+
+https://owasp.org/www-project-top-ten/OWASP_Top_Ten_2017/Top_10-2017_Note_About_Risks.html
+Vector	Prevalence	Detectability	Impact	Probability	Rating
+
 ### Creating threat models
+
+1. For each entry in the 'Attack surface' document think through what part of the STRIDE model is relevant for the entity
+  * Common STRIDE part relevant to elements/entity-types
+    * External entity: SR
+      * Spoofing, Repudiation
+    * Process: STRIDE
+      * Spoofing - Can an attacker gain access using a false identity?
+      * Tampering - Can an attacker modify data as it flows through the application?
+      * Repudiation - Can an attacker erase proof of what happened. (Gaining deniability, or reducing the chance for someone to see something has happened, that should not. Like whether or not you can identify if a lock has been picked)
+      * Information disclosure - Can an attacler gain access ot private or potentially injourious data?
+      * Denial of service - Can an attacker crash or reduce the availability of the solution?
+      * Escalation of privilege - Can an attacker assume/gain the identity of a privileged user?
+    * Data store: T(R)ID
+    * Dataflow: TID
+      * Tampering, Information disclosure, Denial of Service
+  * Once threats have been identified using the STRIDE model, these threats should be further investigated in order to determine all the necessary conditions that would turn them into successful attacks.
+2. Create attack trees for relevant threat models.
+  * https://en.wikipedia.org/wiki/Attack_tree
+
+### draft
 
 * (Threat Modeling Cheat Sheet)[https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html]
 
@@ -811,11 +853,12 @@ https://www.microsoft.com/en-us/download/details.aspx?id=49168
 * Ensure all threat models meet minimal threat model quality requirements
 * All threat model and reference mitigations must be reviewed and approved by at least one developer, one test and one program manager.
 * Confirm that threat model data and assoiciated ddocumentation is stored using a document control system.
-* The person managing threat modeling effors should complete training beforehand.
+* The person managing threat modeling efforts should complete training beforehand.
 * Any design change request(DCRs) should trigger an assement of the changes to help ensure
   * new threats or vulnerabilities are not introduced
   * existing mitigations are not degraded.
 * Create an individual work item for each vulnerability list in threat models
+
 * Follow MS NEAT security user experience to improve security warnings
   * <https://www.microsoft.com/security/blog/2012/10/09/necessary-explained-actionable-and-tested-neat-cards/>
   * <https://www.sadev.co.za/content/security-hard-users-so-let-us-clean-neat-spruce>
@@ -827,7 +870,7 @@ https://www.microsoft.com/en-us/download/details.aspx?id=49168
     * S: Source – Why are we showing this message? Did a website do something or a file or a user action? Tell the user.
     * P: Process – Give the user the steps they need to go through to make sure they make the right decision.
     * R: Risk – Explain what the consequences of getting the decision wrong.
-    * U: Unique – If your software knows everything, do the right thing automatically. 
+    * U: Unique – If your software knows everything, do the right thing automatically.
       * So if you are showing the message, it means the user has unique information that is needed to make the decision.
       * Explain what information is needed (slightly similar to P).
     * C: Choices – Show the user all the options and recommend the safer one.
@@ -835,34 +878,10 @@ https://www.microsoft.com/en-us/download/details.aspx?id=49168
 
 * Threat : unwelcome event og person/system from which an attack can originate.
 
-* Threat model: The process of decomposing a systems architecture and identifying key structural elements and system assets which are valuable resources to be protected
-  * system entry and out points
-  * data and control flows
-  * security mechanisms
-  * and potential attackers to highlight applicable risks and associated attacks against the system.
-
 * Bug: An implementation-level software problem that may exist incode but will never be executed; relatively easy to discover and to remedy.
-  * Flaw: An architectural or design-level problem that can result in serious security issues and that can be much more expensive to fix than implementation-level errors.
-
-Common benefits of threat modeling:
-
-* Think beyond canned attacks
-* Identify Top-N lists, attackers and Doomsday Scenarios.
-  * Doomsday scenrario express extreme situations that could threaten your organization or even cause it to go out of business.
-  * You should build your software to account for these situations and to avoid or mitigate them.
-* Identify where threat agents exist relative to the architecture.
-  * including insiders.
-* Identify components that need additional protection.
-  * Highlight assets, risks and flaws in your system's design.
-  * Determine which components are likely to be targeted by attackers and how they will be attacked.
-    * Put additional security in or remove the functionality.
-* Determine whether business or security objectives can be met.
+* Flaw: An architectural or design-level problem that can result in serious security issues and that can be much more expensive to fix than implementation-level errors.
 
 OWASP: Open web application security project.
-
-* Risk = Probability x Impact
-* Attack tree: Top-down approach for decomposing risks into detailed attacks to visualize the set of all possible scenarios enabling a given risk to be realized.
-* Attack Vector: The path through the system that an attacker will use to carry out an attack.
 
 #### Input to Threat Modeling
 
@@ -907,10 +926,11 @@ Not a threat modeling methodology:
 #### Attack resistance analysis
 
 Asses the systems ability to withstand known types of attacks:
-1 Identify general categories of risks.
-2 Map Attack patterns to each of the identified risks using attack or vulberability checklists.
-3 Identify architecture elements that could be affected by these attacks.
-4 Determine if the controls placed around the identified elements are sufficient to thwart the corresponding attacks.
+
+1. Identify general categories of risks.
+2. Map Attack patterns to each of the identified risks using attack or vulberability checklists.
+3. Identify architecture elements that could be affected by these attacks.
+4. Determine if the controls placed around the identified elements are sufficient to thwart the corresponding attacks.
 
 * The Seven Pernicious Kingdoms
   * Input Validation and Representation
@@ -1130,7 +1150,7 @@ ENG301
 
 * Design
   * Complete the Threat Models:
-    * Complete the threat models for the entire appication, including all new functionality.
+    * Complete the threat models for the entire application, including all new functionality.
   * File Bugs:
     * File bugs for threats that have insufficient or no mitigations.
   * Document Mitigations:
@@ -1206,9 +1226,7 @@ including:
 
 #### threat identification
 
-Once threats have been identified using the STRIDE model, these threats should be further investigated in order to determine all the
-necessary conditions that would turn them into successful attacks. Using threat trees has proven to be very successful at doing that. A
-high level threat is listed at the tree root, and then child nodes are added based upon what events or conditions would enable that threat.
+Once threats have been identified using the STRIDE model, these threats should be further investigated in order to determine all the necessary conditions that would turn them into successful attacks. Using threat trees has proven to be very successful at doing that. A high level threat is listed at the tree root, and then child nodes are added based upon what events or conditions would enable that threat.
 
 To construct a threat tree, first start out by listing a high level threat. Next ask what specific sub-threats or conditions could enable that
 threat and list them as child nodes to that threat. Repeat this process for each of the new nodes. Stop when sufficient detail is provided for
@@ -1347,7 +1365,7 @@ SDLC Final Security Reviews (FSRs) tend to go much more smoothly when there are 
 
 It is important to remember that threats are often permanent, and may continue to be present even if you have mitigated them.
 Documenting the threats that affect the application and how they have been mitigated will improve the threat modeling process in future revisions of the application.
-The threats and mitigations section consists of a series of tables with one threat and mitigation per table. 
+The threats and mitigations section consists of a series of tables with one threat and mitigation per table.
 Each of the tables should include the following items:
 
 * An ID number for the threat.
@@ -1358,7 +1376,7 @@ Each of the tables should include the following items:
 * Whether or not the threat is mitigated.
 * Explanation of the mitigation. Explain what the mitigation is and why it works.
 * Investigation notes. Include things you learned while investigating.
-* Entry points that are impacted. This may be “see description” to reduce redundancy.
+* Entry points that are impacted. This may be "see description" to reduce redundancy.
 * Protected resources for which access is affected by particular mitigations. This might be in the form of "see description" to minimize redundancy.
 
 #### Dependencies
@@ -1647,6 +1665,197 @@ You also need to identify the valuable data (e.g. confidential, sensitive, regul
     * Different reviews, different areas of expertice.
 
 Where does Fuzzing fit in?
+
+# Practical processes
+
+## Creating secure application architecture
+
+DES311
+
+### Simplicity
+
+* Encapsulation - aka data hiding
+* Abstraction - All members and methods of a class should be hidden except ones that must be exposed to the code outside of
+the class for the class to be used as intended.
+* Modularization - a programming paradigm that means implementing the code as a set of reusable modules
+rather than as a single monolithic structure.
+  * e.g. use crytographic modules
+* Layering - makes it simpler to implement and make changes to enterprise applications. 
+  * From a security perspective, layering provides clear boundaries for implementing validation and authorization checks.
+  * Each layer can perform validation checks on data it receives from the other layers as a first line of defense in order to filter out exploitation attempts.
+  * Each layer can also perform authorization checks to make sure that the functionality that is requested from another layer is allowed.
+
+
+* Defense in Depth - is the practice of layering defenses and provides added protection to your system. Using this
+information security principle, you construct as many barriers as possible between the attacker and your
+business‐critical resources.
+* Principle of least privilege - you give your principal only those privileges that it needs to satisfy its requirements.
+  * A principal can be a user, an application, a network host, or some other type of entity that performs actions within your information system.
+* Compartmentalization - helps ensure that a breach of one component does not mean a breach of the entire system or network. As you access different components, you can require re‐authentication, or that data be revalidated.
+* secure by default - you should not depend on users to create a secure install. Instead, you should provide them with one. In general, many users do not change default settings, which has led to security issues in the past. Remember, your defaults are likely to become a standard that others will use.
+* fail secure - An application must fail securely on any error or exception, including out of memory, full disk, and so on. When you write exception handlers, you should also think about the state the application could be in at the time of the exception.
+  * What happens when the application is in a failure state
+  * what happens when a user enters invalid data?
+  * This means not only what the software should do, but also what it should not do, and which data needs to be cleaned up, including temporary files, sensitive data in memory or media, and information in memory dumps and debug logs.
+* Psychological Acceptability - security controls should be implemented in a way that does not adversely affect the user experience.
+  * Usability requires additional development to provide a polished interface and satisfactory user experience while addressing security challenges and issues. If a security control is unnecessarily intrusive, then it is not an appropriate security control.
+* Avoid security by obscurity
+  * Reverse engineering an application can expose some of its weaker areas, allowing an attacker to compromise the application more easily.
+  * Attackers can reconstruct source from a binary by using a number of different tools. 
+  * Social engineering can yield useful information to an attacker that you don’t want them to have.
+  * Obscurity should never be considered to contribute significantly as a line of defense, but it could bolster otherwise well‐designed security. It should be approached as part of an overall strategy, not a primary method to prevent attacks.
+* Don't reinvent the wheel
+  * Reusing code can make development easier and improve security, while reinventing code incurs additional cost, increases development time, and is likely to introduce bugs.
+  * Custom implementations of existing standard algorithms and protocols may contain subtle bugs.
+* Protect the weakest link
+  * Generally, attackers will spend the least amount of effort to penetrate the system.
+* Reduce attack surfaces
+* Input validation
+  * All input should be considered untrustworthy and as having the potential to cause harm.
+    * Use whitelisting on data validation filtering - Only pass data through if it is on you whitelist and drop all else
+  * When you receive input, do not process it until after it is validated. You should validate all of your input data using the whitelisting technique, where you specify what valid data is like, rather than attempting to define bad data.
+* Auditing and logging
+  * support common logging formats and log the right information.
+  * make the amount of data we log configurable, to enable multiple levels of logging.
+  * should also be able to audit all the security‐related operations and provide reports.
+  * If the application crashes, we should log the state of the application, and any corresponding user input, which may help determine the specific reason for the crash.
+  * you may want to support logging off‐host through the platform framework (such as syslog).
+  * Information that should always be logged includes authentication, file reads and writes, and application starts and stops.
+  * This data provides forensic and compliance information.
+  * you must be careful when logging sensitive information, including user data, memory dumps, and transaction information.
+  * Auditing can be a difficult exercise, but it can help you track down bugs, identify attack patterns over time, and identify weaknesses in your application.
+  * failed attempts may help identify the attacker. 
+    * If you don’t audit your logs, you remain oblivious to all your security compromises and will not be able to assess your current security issues.
+* Learn from your mistakes
+  * to avoid repeating your mistakes, you can perform a root‐cause analysis (RCA) for every discovered security bug.
+    * When bugs are submitted by testers or from the field, you should look at the bug and determine the vulnerability in your source code that caused the issue. Then, you can think of the test that you could have performed to find that issue. Once you’ve identified the issue, you can also find it during code review. By using code reviews and regression testing, you should be able to remove the bug so that users never see it again.
+
+
+## Attack surface reduction
+
+### Reduction
+
+* Turn features off that are only used by a low percentage of users.
+  * Off by default.
+  * Don't install by default
+  * When concidereing which features shoul be on by default, use the 80/20 rule: If 80% of your users do not use the feature, turn it off or don't install it by default.
+    * Make enabling it a conciouse choice.
+    * This way, an exploit on the typically disabled feature will most likely affect a smaller percentage of your users base.
+* manage how users obtain access to restricted features.
+* Code
+  * Disable code, by default, that are only rarely used.
+  * Remove code that are no longer used.
+* Don't give apps/code higher access privileges than required.
+* Reduce entry points accessibility to untrusted users.
+* Once you understand that data flow, determine the types of users who can gain access to the entry point.
+  * Are you allowing anonymous users or authenticated users? 
+  * Are you allowing anyone to call your API, or is it locked down in some way?
+  * If it’s possible to raise the authorization bar, do so by only allowing access to certain types of users and roles.
+* apply the Least Privilege principle to reduce the privileges of your running code.
+* Disable unused network services
+* Allow only valid traffic trhough the network perimeter
+* Encrypt network traffic
+* Reduce network visibility
+* Separate network into segments
+* you should disable any unused network services, especially ones that are facing
+untrusted networks, such as the Internet
+* Any service that is not actively used should be disabled. 
+  * If it is not possible to disable an unused network service, access to it should be blocked by other means, such as a firewall.
+* Use encryption where possible
+
+### Reduce at the OS level
+
+* Take a minimalist approach
+* Spreadsheet of necessaryy vs. unnecesarry software packages or libraries.
+* Disable unnececassary software packages or libraries
+* Create a spreadsheet of all software and code libraries installed on each system.
+  * Determine whether each software package or library is necessary for the system to function properly and remove those that are unnecessary.
+  * For each remaining software package, examine features that can be disabled, and disable the features that are unnecessary.
+* Strictly limit user accounts and disable or rename default accounts.
+* Disable all unused accounts
+* Limit user account privileges of the remaining accounts to the minimum
+necessary for job functions. Perform this task both at the operating system level and for each application that manages user accounts.
+* Configure all access control lists to provide minimum access for the system to function properly. 
+* Limit access to the minimum necessary for job functions. Perform this task both at the operating system level and for each application that implements access controls.
+* Establish strong password policies for the OS and all installed applications.
+* Use a packet filter or firewall to restrict access and isolate the machine on the network.
+* Keep the system up-to-date with the latest operating system, server, and other software patches.
+* Review OS settings that can improve system security.
+* Consider using a hardening guide or tool appropriate for your operating system.
+* Document all configuration settings required to set up each system, with an emphasis on security-sensitive features.
+* Ensure that proper system auditing and log file management is in place.
+* Review all the logging options available by both applications and the operating system and configure them as appropriate for your environment.
+* Avoid installing software development and debugging tools on the server.
+* Install anti-virus and other security software as appropriate.
+* Ensure that the server is physically secure.
+
+### Reduce attack surface of web servers
+
+* install only the modules or services necessary for your application
+* use appropriate file and directory permissions to strictly control access to web content directories, 
+* Ensure that the server is physically secure.
+* Disable directory browsing
+* review web server settings that can improve platform security.
+* Remove default, demo, backup, temporary, and other directories not appropriate for a production server.
+* Remove, rename, or restrict IP address access to administrative directories.
+* Disable or reconfigure error reporting features so that users never see detailed error messages,
+* disable or block HTTP methods not needed for your application.
+* Modify server headers to not reveal server platform and version.
+* Review script interpreter and application framework settings to ensure that proper limits and security settings are in place.
+* Consider using a hardening guide or tool appropriate for your web server and application framework.
+
+### Reduce attack surfaces for database servers
+
+* Remove or disable unnecessary database features or services.
+* Strictly limit user accounts and disable or rename default accounts.
+* Use a packet filter or firewall to tightly restrict access to database ports.
+* Remove any demo, testing, training, and all other databases not necessary for the web application.
+* Carefully configure user roles and permissions to strictly limit access for web application accounts.
+* Never use DBA, root, or system accounts for general database access.
+* Consider using a hardening guide or tool appropriate for your database platform.
+* Disable stored procedures that are not required for the application.
+* Ensure that the server is physically secure.
+
+### Reduce attack surfaces at the network level
+
+* Whitelist in the firewall rather than blacklist.
+* Prevent unnecessary access to internal services from untrusted networks
+* A server not accessible from untrusted networks should not be discoverable from untrusted networks
+* Do not expose information about your infrastructure through public records
+  * Domain name system records
+  * Information on your web sites
+  * Information in e-mail headers
+  * Any other side channels
+* To reduce attack surface using network segmentation, group hosts that legitimately need to communicate with each other into segments, and then isolate the segments from each other as much as possible.
+  * Sometimes, hosts in one segment will need to communicate with hosts in another segment.
+    * In such a situation, firewalls or other controls should be used to make sure that only valid network traffic can pass from one network segment to another, in a very similar way as firewalls are used to prevent malicious traffic from untrusted networks from entering the organization’s networks.
+* it is also possible to use network authentication services to only allow authenticated and authorized hosts to access networks. 
+* Network authentication services can also be used to only allow authenticated and authorized hosts to have any network access at all and can be used to further reduce network attack surface.
+
+#### Deep packet inspection
+
+* Deep packet inspection looks at the contents of connections to identify the protocols being used and possibly the types of data being transmitted.
+  * instead of trying to block all protocols that you are not using, configure deep packet inspection to only allow the protocols that are legitimately used by your organization.
+
+* Identify protocols
+* Blocks unused protocols
+* Allow legitimate protocols
+
+#### Malware scanning
+
+* Inspect network traffic for known malware signatures
+* Scan e-mail attachments
+* Enable frequent and automatic signature updates
+* Are often not very effective against custom targeted attacks
+  * Even with frequent updates,
+malware scanners are often not very effective against custom targeted attacks against your organization, because such attacks often employ malware and exploits that have been scrambled to avoid detection by malware scanners.
+
+#### AI enabled attack recognition
+
+* Classify network traffic to detect anomalies
+* Algorithms applied to normal traffic to train an artificial intelligence
+* AI used to monitor live traffic and generate alerts or block traffic
+* Commonly employed to identify DoS attacks
 
 -----------------------------------------------------------------------------------------------------
 
@@ -3932,67 +4141,6 @@ In many service models, the CSP is assigned primary responsibility for the outer
 However, keep in mind that you, and not the CSP, are ultimately responsible for ensuring that your organization’s security requirements are met.
 
 
-## Creating secure application architecture
-
-### Simplicity
-
-* Encapsulation - aka data hiding
-* Abstraction - All members and methods of a class should be hidden except ones that must be exposed to the code outside of
-the class for the class to be used as intended.
-* Modularization - a programming paradigm that means implementing the code as a set of reusable modules
-rather than as a single monolithic structure.
-  * e.g. use crytographic modules
-* Layering - makes it simpler to implement and make changes to enterprise applications. 
-  * From a security perspective, layering provides clear boundaries for implementing validation and authorization checks.
-  * Each layer can perform validation checks on data it receives from the other layers as a first line of defense in order to filter out exploitation attempts.
-  * Each layer can also perform authorization checks to make sure that the functionality that is requested from another layer is allowed.
-
-### Defense in depth
-
-* Defense in Depth - is the practice of layering defenses and provides added protection to your system. Using this
-information security principle, you construct as many barriers as possible between the attacker and your
-business‐critical resources.
-* Principle of least privilege - you give your principal only those privileges that it needs to satisfy its requirements.
-  * A principal can be a user, an application, a network host, or some other type of entity that performs actions within your information system.
-* Compartmentalization - helps ensure that a breach of one component does not mean a breach of the entire system or network. As you access different components, you can require re‐authentication, or that data be revalidated.
-* secure by default - you should not depend on users to create a secure install. Instead, you should provide them with one. In general, many users do not change default settings, which has led to security issues in the past. Remember, your defaults are likely to become a standard that others will use.
-* fail secure - An application must fail securely on any error or exception, including out of memory, full disk, and so on. When you write exception handlers, you should also think about the state the application could be in at the time of the exception.
-  * What happens when the application is in a failure state
-  * what happens when a user enters invalid data?
-  * This means not only what the software should do, but also what it should not do, and which data needs to be cleaned up, including temporary files, sensitive data in memory or media, and information in memory dumps and debug logs.
-* Psychological Acceptability - security controls should be implemented in a way that does not adversely affect the user experience.
-  * Usability requires additional development to provide a polished interface and satisfactory user experience while addressing security challenges and issues. If a security control is unnecessarily intrusive, then it is not an appropriate security control.
-* Avoid security by obscurity
-  * Reverse engineering an application can expose some of its weaker areas, allowing an attacker to compromise the application more easily.
-  * Attackers can reconstruct source from a binary by using a number of different tools. 
-  * Social engineering can yield useful information to an attacker that you don’t want them to have.
-  * Obscurity should never be considered to contribute significantly as a line of defense, but it could bolster otherwise well‐designed security. It should be approached as part of an overall strategy, not a primary method to prevent attacks.
-* Don't reinvent the wheel
-  * Reusing code can make development easier and improve security, while reinventing code incurs additional cost, increases development time, and is likely to introduce bugs.
-  * Custom implementations of existing standard algorithms and protocols may contain subtle bugs.
-* Protect the weakest link
-  * Generally, attackers will spend the least amount of effort to penetrate the system.
-* Reduce attack surfaces
-* Input validation
-  * All input should be considered untrustworthy and as having the potential to cause harm.
-    * Use whitelisting on data validation filtering - Only pass data through if it is on you whitelist and drop all else
-  * When you receive input, do not process it until after it is validated. You should validate all of your input data using the whitelisting technique, where you specify what valid data is like, rather than attempting to define bad data.
-* Auditing and logging
-  * support common logging formats and log the right information.
-  * make the amount of data we log configurable, to enable multiple levels of logging.
-  * should also be able to audit all the security‐related operations and provide reports.
-  * If the application crashes, we should log the state of the application, and any corresponding user input, which may help determine the specific reason for the crash.
-  * you may want to support logging off‐host through the platform framework (such as syslog).
-  * Information that should always be logged includes authentication, file reads and writes, and application starts and stops.
-  * This data provides forensic and compliance information.
-  * you must be careful when logging sensitive information, including user data, memory dumps, and transaction information.
-  * Auditing can be a difficult exercise, but it can help you track down bugs, identify attack patterns over time, and identify weaknesses in your application.
-  * failed attempts may help identify the attacker. 
-    * If you don’t audit your logs, you remain oblivious to all your security compromises and will not be able to assess your current security issues.
-* Learn from your mistakes
-  * to avoid repeating your mistakes, you can perform a root‐cause analysis (RCA) for every discovered security bug.
-    * When bugs are submitted by testers or from the field, you should look at the bug and determine the vulnerability in your source code that caused the issue. Then, you can think of the test that you could have performed to find that issue. Once you’ve identified the issue, you can also find it during code review. By using code reviews and regression testing, you should be able to remove the bug so that users never see it again.
-
 ----------------------------------------------------------------------------------------------------------------------
 
 CONTINUE
@@ -4001,7 +4149,7 @@ CONTINUE
 
 # Module 
 
-Can't bolt on, 
+Can't bolt on,
 Touch point: where security can add
 1 Code review
 2 Architecture risk analysis - Identifies and prioritizes security-related deisgn flaws inside of the software architecture.
