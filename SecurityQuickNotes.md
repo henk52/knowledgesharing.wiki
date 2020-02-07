@@ -730,18 +730,16 @@ Should containe:
     * Impact?
     * Rating:
       * High:
-        * Loss of audio? availability(How many it affects is defined in 'Affected users')
+        * Loss of service availability(How many it affects is defined in 'Affected users')
         * Exposing of customer data(confidentiality)
-        * False radio transmissions can be sent to valid customers(integrity)
-        * Loss of rights to operate.
+        * False information can be sent to valid customers(integrity)
         * Loss of X% of yearly income.
       * Medium:
-        * Loss of registration ability <2s
+        * Loss of login ability <2s
         * Loss of Y% of yearly income.
       * Low:
         * Loss of Z% of yearly income.
   * Reproducibility - how easy it is to reproduce the attack?
-    * This has to be judged in the context of your app. For a server app, any sort of crash is probably a bad thing, whereas if notepad crashes non-exploitably, that's an anklebiter attack, not really a vuln.
     * Rating:
       * High:
         * Easy to reproduce, can be described in less than two pages of instructions.
@@ -760,7 +758,7 @@ Should containe:
       * Medium:
         * You have to be member of a small(10-15?) group.
       * Low:
-        * It has to occure on in a short(5s) timing window that occurs randomly less than every 2 months.
+        * It has to occur on in a short(5s) timing window that occurs randomly less than every 2 months.
   * Affected users - how many people will be impacted?
     * Rating:
       * High:
@@ -821,7 +819,8 @@ Vector	Prevalence	Detectability	Impact	Probability	Rating
 1. For each entry in the 'Attack surface' document think through what part of the STRIDE model is relevant for the entity
   * Common STRIDE part relevant to elements/entity-types
     * External entity: SR
-      * Spoofing, Repudiation
+      * Spoofing
+      * Repudiation
     * Process: STRIDE
       * Spoofing - Can an attacker gain access using a false identity?
       * Tampering - Can an attacker modify data as it flows through the application?
@@ -831,7 +830,11 @@ Vector	Prevalence	Detectability	Impact	Probability	Rating
       * Escalation of privilege - Can an attacker assume/gain the identity of a privileged user?
     * Data store: T(R)ID
     * Dataflow: TID
-      * Tampering, Information disclosure, Denial of Service
+      * Tampering
+        * An attacker that modified a TCP stream by predicting the sequence numbers would be tampering with that data flows.
+        * https://docs.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride
+      * Information disclosure
+      * Denial of Service
   * Once threats have been identified using the STRIDE model, these threats should be further investigated in order to determine all the necessary conditions that would turn them into successful attacks.
 2. Create attack trees for relevant threat models.
   * https://en.wikipedia.org/wiki/Attack_tree
@@ -976,8 +979,8 @@ Asses the systems ability to withstand known types of attacks:
 * OWASP top 10
   * A1-Injection
   * A2-Broken authentication and session management
-  * A3- XSS
-  * A4 - Insecre direct object references.
+  * A3-XSS
+  * A4-Insecre direct object references.
   * A5-Secrity misconfiguration
   * A6-Sensitive data exposure
   * A7-Missing function level access control
@@ -1439,6 +1442,12 @@ There are two ways in which this optional section can be used.
   * A description of how the asset or resource can be compromised or misused by an adversary.
 
 Note: Remember the Protected Resources or Assets section is optional and may be omitted.
+
+## STRIDE
+
+https://docs.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride
+
+
 
 ## Emergency response
 
