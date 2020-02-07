@@ -13,6 +13,7 @@
 * CVE: (risk management framework)
 * CVSS: Common Vulnerability Scoring System. Standardized risk rating system.
 * CWE - MITRE Common Weakness Enumeration group
+* DAST - Dynamic Application Security Testing.
 * DREAD: Damage potential, Reproducibility, Exploitability, Affected users, Discoverability. Risk rating scheme by Microsoft.
 * Fault injection - Compile time or Run time.
 * FIPS - Federal Information Processing Standard.
@@ -28,6 +29,7 @@
 * Penetration testing - can adapt to business logic and proprietary protocols.
 * SAMM - Software A Maturity Model (OWASP)
 * SAR - Security Assurance Requirements
+* SATS - Static Application Security Testing.
 * SDLC - Secure/Software Development Life Cycle
   * Requirements stage:
     * ID security and compliance objectives
@@ -824,7 +826,7 @@ Vector	Prevalence	Detectability	Impact	Probability	Rating
       * Spoofing - Can an attacker gain access using a false identity?
       * Tampering - Can an attacker modify data as it flows through the application?
       * Repudiation - Can an attacker erase proof of what happened. (Gaining deniability, or reducing the chance for someone to see something has happened, that should not. Like whether or not you can identify if a lock has been picked)
-      * Information disclosure - Can an attacler gain access ot private or potentially injourious data?
+      * Information disclosure - Can an attacker gain access to private or potentially injourious data?
       * Denial of service - Can an attacker crash or reduce the availability of the solution?
       * Escalation of privilege - Can an attacker assume/gain the identity of a privileged user?
     * Data store: T(R)ID
@@ -1666,13 +1668,25 @@ You also need to identify the valuable data (e.g. confidential, sensitive, regul
 
 Where does Fuzzing fit in?
 
+#### OWASP ZAP
+
+See: https://www.zaproxy.org/getting-started/
+
+1. docker run -u zap -p 8080:8080 -p 8090:8090 -i owasp/zap2docker-stable zap-webswing.sh
+  * Start the container.
+2. Start the container/app you want to scan
+3. Browse to: http://localhost:8080/zap/
+4. Enter the URL of your app in the Quick Start tab.
+
 # Practical processes
 
-## Creating secure application architecture
+## Design practical processes
+
+### Creating secure application architecture
 
 DES311
 
-### Simplicity
+#### Simplicity
 
 * Encapsulation - aka data hiding
 * Abstraction - All members and methods of a class should be hidden except ones that must be exposed to the code outside of
@@ -1730,10 +1744,11 @@ business‐critical resources.
   * to avoid repeating your mistakes, you can perform a root‐cause analysis (RCA) for every discovered security bug.
     * When bugs are submitted by testers or from the field, you should look at the bug and determine the vulnerability in your source code that caused the issue. Then, you can think of the test that you could have performed to find that issue. Once you’ve identified the issue, you can also find it during code review. By using code reviews and regression testing, you should be able to remove the bug so that users never see it again.
 
+## Enhancing security
 
-## Attack surface reduction
+### Attack surface reduction
 
-### Reduction
+#### Reduction
 
 * Turn features off that are only used by a low percentage of users.
   * Off by default.
@@ -1763,7 +1778,7 @@ untrusted networks, such as the Internet
   * If it is not possible to disable an unused network service, access to it should be blocked by other means, such as a firewall.
 * Use encryption where possible
 
-### Reduce at the OS level
+### Reduce Attack Surface at the OS level
 
 * Take a minimalist approach
 * Spreadsheet of necessaryy vs. unnecesarry software packages or libraries.
@@ -1856,6 +1871,122 @@ malware scanners are often not very effective against custom targeted attacks ag
 * Algorithms applied to normal traffic to train an artificial intelligence
 * AI used to monitor live traffic and generate alerts or block traffic
 * Commonly employed to identify DoS attacks
+
+## Coding practicces
+
+### Coding practices with Databases
+
+COD141
+
+* Give each app its own user account
+* Each user must have a unique account.
+* Handle the default accounts, securely.
+
+  * Views and stored procedures
+  * Data masking
+  * coloumn-level security
+  * row-level security
+  * Network isolation
+* Database hardening
+  * Always follow best practices for account access, passwords, and permissions.
+  * Keep both the operating system and database application up to date with the latest security fixes.
+  * Disable all unnecessary or unused services.
+  * Remove any demo or example database tables, code, or other objects that might be installed by default.
+  * Disable sensitive stored procedures that may allow for command execution.
+  * Ensure that both the operating system and database application have proper audit controls and threat detection facilities.
+* Transparent encryption - Transparent data encryption (TDE)
+  * Automatically provides at-rest encryption for your data. It’s called transparent because once set up, your applications don’t have to deal with encrypting or unencrypting data—the database takes care of everything.
+* Cloud databases
+  * Cloud databases can take advantage of robust identity and access management (IAM) features
+  * Cloud platforms often provide extensive facilities for managing encryption, encryption keys, and other secrets
+  * The virtualized nature of cloud infrastructure and easily configured virtual private networks allows for easy database isolation
+  * Encrypted tunnels and other secure communications are often an intrinsic part of a cloud infrastructure that extends to the database
+  * Cloud platforms providers work hard to ensure compliance with various regulatory security and privacy standards
+
+* Database Authentication and Access Control
+  * The primary threat to a DBMS is unauthorized access. Proper database authentication and access control is required. Things to consider are:
+  * How does the database platform handle authentication?
+  * Which authentication methods & protocols you will make available?
+  * Which users and roles require database access?
+  * What default accounts does the DBMS create?
+* Database Privileges and Limiting Data Access
+  * How does the database platform handle authentication?
+  * Which authentication methods & protocols you will make available?
+  * Which users and roles require database access?
+  * What default accounts does the DBMS create?
+* Concealing Data and Data Security
+* Protecting Your Database through Hardening and Network Isolation
+  * Databases are often the primary target for network intruders. Protect the database from any unauthorized type of network access by Network Isolation and Database hardening.
+* Encryption and Cloud Databases
+
+### Securing Ruby scripting
+
+COD266
+
+* Generel
+  * Validate command-line parameters
+  * Use quotation marks correctly
+  * Discuss techniques for handling return codes and exceptions
+  * Apply umask to set default file permissions
+  * Canonicalize paths to identify the correct files
+  * Identify dangerous functions to avoid
+  * Apply techniques for preventing or mitigating injection vulnerabilities
+  * Recognize that regular expressions must be handled carefully
+  * Describe techniques to protect sensitive data
+* Secure temporary files
+  * Create a separate directory and secure it with filesystem permissions. Use this directory for temporary files.
+  * Generate (pseudo-)random strings and use them for temporary file or directory names to assure that it is difficult for an attacker to predict the names of the temporary files.
+  * Remove the temporary files before the script exits.
+    * Add programmatic checks to the script to make sure that only the intended temporary files are deleted.
+* Canonicalizing file paths
+  * Canonicalization is a technical term for writing out file names and paths in full without using any links, periods, or extra slashes. If a file path is not canonicalized, then an attacker might use special characters to access resources outside of what is allowed by the application.
+  * Canonicalizing file paths before validating them helps prevent unauthorized access.
+  * Once a file name or path has been converted to its canonical form, it can be reliably validated.
+  * Once you canonicalize the path, you must continue to use the canonicalized value, and NOT the value originally provided by the user.
+  * If the script follows malicious symlinks, it might contain path traversal or privilege escalation vulnerabilities.
+  * By using relative paths or alternative character encodings, operating systems can address the same filesystem object via many different strings.
+    * While convenient, this functionality has been historically abused by attackers to gain unauthorized access to systems by passing to applications paths to objects that they should not be able to access. This vulnerability is usually called path traversal.
+* Format string vulnerabilities
+  * do not place untrusted data into format strings—use static format strings instead.
+  * An attacker that can control the contents of a format string might be able to cause a Denial of Service condition, information leaks and/or change the value of script variables.
+  * Search for code that uses formatted input-output functions; that is, for printf and sprintf functions.
+    * Make a spreadsheet referencing these uses including the line numbers so that this code is easy to find in later code review.
+    * Review each piece of this code and rewrite it to not use sprintf or printf.
+    * If this is not a realistic option, then at least rewrite the code to use static format strings that do not include untrusted data.
+* SQL Injection
+  * SQL Injection (SQLi) vulnerabilities are created whenever applications concatenate untrusted input with SQL syntax to form SQL queries.
+  * All input should be validated for length, range, type, and format before being processed by the application as the first line of defense.
+    * While strong input validation will prevent most exploit code from being used by the application altogether, input validation should be used as a defense-in-depth measure, not as a complete defense by itself.
+  * validate input to filter out metacharacters from untrusted data.
+  * to use functions that explicitly separate command names and arguments to prevent concatenation of malicious data into command structures.
+    * query = client.prepare(”SELECT id,username FROM users WHERE username=?”)
+    * results = query.execute(username)
+* Command injection
+  * is one of the most dangerous and common vulnerability types. It is easy to find and exploit; its severity cannot be overstated.
+  * CWE-78
+  * Validating input is a defense-in-depth measure that makes it more difficult to pass exploit code to the application.
+  * Certain functions can be used to prevent concatenating untrusted data into names of shell commands to be executed. Using these functions is the main method for preventing command injection vulnerabilities.
+    * It is not enough to just use such functions—they must be used to separate untrusted data from any string that is used to determine what commands are being executed, and other arguments.
+  * Use built-in functions and libs instead of shell commands, where possible.
+  * Validate all input
+  * Use functions that separate command names and arguments.
+* Code injections.
+  * CWE-94
+  * Code Injection gives the attacker full control of the application.
+  * To prevent Code Injection vulnerabilities, validate all input and avoid using dangerous functions, such as eval().
+  * Do not use 'eval()'
+    * The danger of using these functions is that, under certain conditions, an attacker might be able to supply malicious code that will then be executed as a part of the application.
+* Using encoding or escaping as an application security control is notoriously challenging.
+  * Preventing concatenation using functions that explicitly separate syntax and data is always superior to encoding.
+  * A poorly written encoding routine is better than nothing, but it is better not to concatenate data into sensitive contexts than to encode with weak routines.
+* RegEx DoS
+  * Regular expression denial of service attacks result in the vulnerable application taking up a lot of CPU time and/or memory and potentially causing the system to become unresponsive.
+  * To prevent regular expression denial of service attacks caused by malformed data passed to RegEx, validate the length of data before passing it to regular expressions. It is of course better to write regular expressions that are not vulnerable to DoS, but there is no simple way to identify all such regular expressions. An expression that might not be vulnerable on one engine will be vulnerable on another.
+  * One clear thing to avoid, however, is grouping with repetition. Grouping with repetition looks like (regex1)regex2, where regex1 is any regular expression pattern that matches strings of variable length, and regex2 is any wildcard or repetition operator.
+* Protect sensitive data in transit
+  * To protect sensitive data in transit, developers should ensure that sensitive data is protected end to end during transmission by using Transport Layer Security (TLS)-ncrypted communications.
+    * Use only the latest TLS version
+    * Use only known, valid certificates.
 
 -----------------------------------------------------------------------------------------------------
 
