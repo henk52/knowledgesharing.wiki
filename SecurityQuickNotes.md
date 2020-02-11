@@ -2237,6 +2237,7 @@ Database encryption
     * private key distribution.
 * Asymmetric ciphers
   * Public/private keys
+  * Make is easy to have many people share information, each using their own
 
 * Ciphers
   * Longer key
@@ -2250,6 +2251,124 @@ Database encryption
   * HW acceleration has a vast impact on performance.
 
 * Caesar ciphers - switching character x to the left or right in the alphabet.
+
+
+
+### Randomness
+
+The rest is from DES203
+
+randomness applies to any number of tasks, including generating keys and making two
+identical messages encrypted with identical keys result in two completely different encrypted messages or ciphertext. These two completely different ciphertexts decrypt to the same value or plaintext.
+
+For cryptography to be effective, you need a source of random numbers to use as input to cryptographic processes.
+The numbers in a sequence of random numbers are uniform and independent. That is, they are statistically uniformly distributed, and the value of one number in the sequence has no dependence on its predecessor and no influence on its successor.
+
+
+* Entropy - is a measure of the disorder (randomness) in a system.
+* RNG - Pseudo Random Number Generator.
+* PRNG - Pseudo Random Number Generator.
+
+* Hash - hash functions take arbitrarily-sized input and produce a shorter, fixed-length output. There are many types of hash functions used throughout computing, but, whenever we talk about hash functions in this course, we are referring to cryptographically secure hash functions.
+* Ciphers - encryption and decryption
+Encoders transform information from one representational format to another and are used by most
+* cryptographic systems to convert binary information into textual representations.
+
+### Certificates
+
+From DES203
+
+Public key distribution presents a challenge because it requires a means of distributing public keys that provides a high degree of trust in the validity of the origin of the public key.
+
+The two most common means of distributing verified public keys are out-of-band distribution of public key fingerprints, and digital certificates.
+
+A public key fingerprint is a short sequence of characters used to authenticate a public key. It is usually a hash of the public key and associated identity information and is created by the key owner.
+
+The fingerprint is distributed by out-of-band methods; that is, it is distributed by a method separate and distinct from the key distribution method.
+
+Asymmetric key-based cryptographic solutions are often used to provide e-mail
+security. The sender of an e-mail uploads their public key to one of several widely recognized public key servers.
+They will then include a fingerprint of their public key in the e-mail’s signature, so anyone wanting to verify their public key has its fingerprint readily available.
+
+If the recipient does not trust that fingerprint, they can use other means to verify it, such as a phone call or instant messaging (IM). These other means are considered out-of-band verification methods – they are separate from the distribution method of the key and are independent of the key itself.
+
+A digital certificate is an electronic document used to prove ownership of a public and private key pair. The certificate is usually created by a trusted third party based on information submitted by the key owner.
+
+The information contained within the digital certificate typically includes: the public key, the owner’s verified identity, the issuer’s identity, an expiration date, and an issuer-created digital signature that validates the integrity of the certificate and the authenticity of its issuer.
+
+The distribution method is usually context-specific. For example, the main certificates of widely recognized issuers are often included with an operating system and/or browser.
+
+* Registrars are companies that verify identities and sign digital certificates.
+
+* Certificate Signing Request (CSR)
+
+Process for generating a certificate:
+
+1. Generate private/public key pair
+2. Begin CSR process
+  1. Provide public key
+  2. Details such as og, country etc.
+  3. For companys: always use a e-mail address, that is monitored and will not be removed. This is where you will receive experation date information.
+
+Types of certificates:
+
+* Single server: tied to a single fully qualified domain name, such as www.example.com.
+  * NOT SSL.
+* Unified Communication(UC)/Subject Alternative Name(SAN)
+  * tied to multiple fully qualified domain names within a single domain name, such as www.example.com, www2.example.com, and secure.example.com. A registrar typically limits the number of names attached to a single certificate to between 20 and 30.
+* Wildcard:
+  * tied to a base fully qualified domain name. For example, *.example.com would match all names that end in example.com.
+* EV : some sort of extention to single server
+  * a variation on single server, Unified Communications, and wildcard
+certificates, where “extended validation” indicates that the registrar has done extensive verification of the identity of the certificate owner and warrants that the certificate guarantees that you are accessing a resource (such as a website) under the control of that owner.
+* Personal
+  * asserts the owner’s identity. There are many types and uses for personal certificates. The two most common ones are for e-mail signing and encrypting, and for smart cards such as employee badges, national identity cards, and credit cards.
+* Software-Signing
+  * used to digitally sign software. These are usually issued by operating system vendors, such as Apple and Microsoft.
+* Hardware Identity:
+  * installed on electronic devices by the manufacturer. They usually contain make, model, and serial number information. They may also contain other manufacturer-specific information, such as place and date of manufacture, and device-specific information, such as the device’s media access control (MAC) address.
+  * As these certificates are signed by the manufacturer, they are effective against counterfeiting.
+* Certificate signing:
+  * allows the holder to issue and sign certificates within a given scope.
+  * For example, if the scope on the signing certificate is example.com, example.net, example.org, and example.info, then the signing certificate can be used to create and sign certificates for any of these domains.
+* Root:
+  * a special signing certificate that allows its holder to sign certificates for any scope.
+  * Although anyone can create a root certificate, for the certificate to be considered valid, it must be installed on all systems that need to recognize it. 
+  * Root certificates are installed by operating system and browser vendors, who rigorously validate and tightly control which root certificates they accept and install.
+* Self-Signed
+  * is signed by its creator; that is, it does not have a recognized root certificate as its signer.
+  * Self-signed certificates are useful in small organizations that want to avoid the expense and complexity of establishing an in-house facility to issue and manage unimportant certificates, such as those used for software testing or internal host identification.
+
+* PKI - Public Key Infrastructure.
+  * supports issuance, maintenance, and revocation of digital certificates.
+  * PKI has many components, including people, processes, and technology.
+  * has some significant security flaws. It is built on trust, and you can count on that trust being violated.
+  * Despite its flaws, there is no replacement for our current PKI.
+  * Security flaws
+    * User failure
+    * Software bugs
+    * Protocol attacks
+    * Compromise of root certificates
+* CA - Certificate authority.
+  * creates digital certificates
+  * maintains a database of all certificates it has issued along with the status of those certificates.
+  * The status is listed as either "good" or "revoked".
+    * The revoked status includes expired certificates, certificates revoked due to a revocation request, and any other status that would indicate an invalid certificate.
+* RA - Registration Authority.
+  * validates the identity of the certificate requester.
+  * requests certificates from the CA and distributes them to the requester.
+  * processes revocation requests
+  * informs the CA of validated requests.
+
+#### Certificate revocation
+
+* CRL - Certificate Revocation List
+* OCSP - Online Certificate Status Protocol.
+  * OCSP recognizes three status values:
+    * "good" indicates that the certificate is believed to be valid;
+    * "revoked" indicates that the certificate is not valid;
+    * "unknown" indicates that the queried CA has no information regarding the certificate
+      * usually means that the wrong CA was queried for the certificate's status.
 
 # Process
 
