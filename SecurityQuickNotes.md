@@ -1997,6 +1997,66 @@ COD266
     * Use only the latest TLS version
     * Use only known, valid certificates.
 
+### Perform security code review
+
+ENG312
+
+1. identify the objectives to determine the scope and focus of the review
+  * Find out what areas are relevant for the code under review:
+    * See also: https://owasp.org/www-project-top-ten/
+    * Injection - Untrusted data is sent to an interpreter as part of a command or query. DBs
+    * Authentication - allowing assuming other users id or compromise passwords, keys or session tokens.
+    * Exposing sensitive data.
+    * Access control - Restrictions on what authenticated users are allowed to do are often not properly enforced.
+    * Security misconfiguration - commonly a result of insecure default configurations, incomplete or ad hoc configurations
+    * Cross-site scripting(XSS) - occur whenever an application includes untrusted data in a new web page without proper validation or escaping, or updates an existing web page with  user-supplied data using a browser API that can create HTML or JavaScript.
+    * Insecure deserialization.
+    * Using components with known vulnerabilities - (hopefully this is addressed with TWistlock and WhiteSource)
+    * Insufficient logging and monitoring - Allows attacker do get further before being detected.
+  * identify the scope of the code review
+    * This identifies what is rele
+  * Make sure that you know what you are looking for and what you are not looking for.
+  * E.g. only looke for SQL injection if you are using SQL DBs.
+  * Consider the types of problems
+  * Consider vulnerability types related
+  * If you have a threat model then find the threats that are relevant to the code under review.
+2. a preliminary scan
+  * Finding the first vulnerabilities, using static analysis tools.
+  * then reviewing hotspots closely to find additional vulnerabilities.
+3. Update 'Attack Surfaces' list, if relevant
+4. Update 'Threat models' list, if relevant
+5. Review for common security issues
+  * use the code review objectives developed in step one to drive the review and help you find vulnerabilities more effectively.
+  * first focus on the hotspots discovered in the preliminary scan in step two.
+  * Look at the threat model to see if there are any code vulnerabilities.
+  * Use data flow analysis to trace data from source to sink in your application, and then analyze the trust boundaries.
+    * The starting point for data flow analysis is to enumerate all the sources of input. (This you should have found in the attack surface step)
+    * Input sources can include public interfaces, users, APIs, user interfaces, and trusted and shared databases. Input sources can also include open sockets, files, and pipes.
+  * Use control flow analysis to review code execution paths.
+    * Step through the logic of the code
+6. Review for vulnerabilities that are unique to the application’s design
+  * Consider what is unique about your application and what types of vulnerabilities may exist.
+  * If you have a threat model, you can review for unique vulnerabilities based on the documented threats as well as mitigations in the design or implementation.
+  * Look for custom security code, code that uses cryptography, and review your authentication and authorization models.
+    * Unlike other areas of the product, a functional bug here is very likely to result in a security vulnerability.
+  * If you’ve written code to solve a security problem, any mistake in that code is likely to cause security issues.
+7. Post-review activities include:
+  * Prioritize vulnerabilities
+  * Learn from mistakes
+    * Update your best practices as needed
+
+* identify the scope of the code review.
+* Always break your code review into manageable chunks
+* Always remember it is more effective to review code iteratively.
+  * Review your code continuously, as often as possible, and make code reviews a part of the development process.
+* Setting time limits so you can move on makes a security code review much more effective.
+* You should ensure that you review only for security during the security code review.
+  * Attempting a standard functional code review simultaneously won’t be as effective; you should focus on security.
+* in addition to creating the list of inspection questions, you should also identify patterns of problems that occur repeatedly in your code.
+  * It is a good idea to conduct training relevant to addressing the types of vulnerabilities that are discovered repeatedly to make sure that all team members can effectively prevent these types of issues in the future.
+* create coding standards to address these problems, and make sure that you update them regularly.
+  * Your development team can use these standards to prevent problems in the code before they occur.
+
 -----------------------------------------------------------------------------------------------------
 
 # scratchpad
@@ -2112,18 +2172,18 @@ What dis?
     * conf fw to only allow https (or HTTP)
     * Setting file permissions that prevent modification of web content files
   * methode
-    * Start with nothing; 
+    * Start with nothing;
     * Segment your application; eaysily role base thingy
     * Grant temporary priv and revoke upon completion
     * Have stakeholder buy in
 
-* Defence in depth
+* Defense in depth
   * E.g.
-    * Implemnet a web app firewall
+    * Implement a web app firewall
     * Implement web server and other platform protections
     * Hardening the server's OS
-    * Properly validating all applicaation input
-    * Setting database constraints to ensure proper data ormats
+    * Properly validating all application input
+    * Setting database constraints to ensure proper data formats
     * creating audit logs to track application operations
 
 * Cryptography
@@ -2139,7 +2199,7 @@ What dis?
 * establish strong password policies
 * keep app/system up to date.
 * Ensure the proper auditing and log file managment is in place
-* Propper file and directory access rights
+* Proper file and directory access rights
 
 * Regularly audit the full system configuration
 * Use sw to perform regular vulnerability scans
@@ -2157,7 +2217,7 @@ What dis?
   * Maintaining an audit log for investigation and forensics
 * Ensure proper log content
   * Sanitize output
-    * Invalid characters, neuteralize executable content, markup, excessive length.
+    * Invalid characters, neutralize executable content, markup, excessive length.
   * Ensure integrity
     * Least privilege
     * RO archives
@@ -2251,8 +2311,6 @@ Database encryption
   * HW acceleration has a vast impact on performance.
 
 * Caesar ciphers - switching character x to the left or right in the alphabet.
-
-
 
 ### Randomness
 
@@ -2370,6 +2428,17 @@ certificates, where “extended validation” indicates that the registrar has d
     * "unknown" indicates that the queried CA has no information regarding the certificate
       * usually means that the wrong CA was queried for the certificate's status.
 
+### Message Integrity Cryptographic Functions
+
+DES205
+
+
+|               | Key     | Authenticity | Integrity | Non-Repudiation |
+| ------------- | ------- | ------------ | --------- | --------------- |
+| Hash          | No key  |              |      x    |                 |
+| Message Authentication Code | Symmetric  |       x       |      x    |                 |
+| Digital signature  | Asymetric  |      x        |      x    |     x            |
+
 # Process
 
 ## Software Development Process
@@ -2473,7 +2542,6 @@ One-Time practices
 9. Implement approved security tools
 
 * Using the latest compiler
-
 
 #### Attack surface analysis
 
@@ -4399,6 +4467,67 @@ In many service models, the CSP is assigned primary responsibility for the outer
 * Infrastructure Security (RAID, dedicated routers, and backup)
 However, keep in mind that you, and not the CSP, are ultimately responsible for ensuring that your organization’s security requirements are met.
 
+## Securing network access
+
+DES214
+
+* access requester  - is the device soliciting access to one or more resources on the network. This is typically a user's computer, but it can be any device attempting to access network resources.
+* Policy Enforcement Point - is the component within the network that enforces the network access controls. This can be a programmable switch, a router, a firewall, or any device in the network that allows or denies access to resources.
+* Policy Decision Point - is the component tasked with deciding what access is to be granted to the access requester based on some information.
+
+## Access control
+
+DES217
+
+* Information access control
+* Logical access control - enforce the restrictions on the resources that users are permitted to access.
+* Separation of duties
+  * It is good to have duties separated so that separate entities are assigned to carry out, approve, and monitor an action. 
+    * For example, a common scenario for separation of duties involves financial transactions.
+  * To reduce the risk of financial fraud, two people may be required to approve transactions of certain sizes or types.
+    * Organizations also frequently employ maker/checker processes to ensure that developers who write code have their code reviewed by another person before it goes live. This helps reduce errors and helps to catch potentially malicious behavior.
+* Access control to program source code libraries
+  * if proprietary business rules are revealed by a disclosure of source libraries, this can have an adverse impact on business and can provide an advantage to competitors.
+  * Access to all such source libraries should be restricted based on a need-to-know and need-to-access basis. 
+  * Authorized development team members must access source libraries through the version control systems.
+  * If developers change teams, permissions should be updated according to the new privilege needs.
+  * A properly implemented change control mechanism ensures that all change requests are initiated by relevant business personnel and approved by the appropriate authorities before any change is made in the application. Once the business requirement for change is processed and approved, the application change process must also follow a logical and secure path.
+  * All changes should be made in the development environment by authorized development team members using the version control system. All access and changes to code made must be audited and monitored.
+* Unique IDs for tasks
+  * E.g single use credit cared.
+  * A unique, task-based ID lessens the likelihood that a particular user account will be attacked because the attacker cannot track a specific user.
+  * Must be random, so it can't be predicted.
+* Sensitive system isolation
+  * Common examples of such critical systems are database servers, centralized log servers,
+or encryption key escrow servers.
+  * Isolation of sensitive systems must be physical, as well as digital.
+* Operationl procedures
+  * specify particular actions that implement policies, standards, and guidelines. 
+  * Procedures specify what actions people must take as part of the overall strategy for the entire organization.
+* Change control
+  * Change control procedures specify precisely what must be done at any time when a change is to be made to an environment.
+  * Different environments have different needs, and therefore, different change control procedures.
+  * Effective change control relies on key concepts like the maker/checker principle, separation of duties, and separation of environments.
+* Incident response
+  * Incident response procedures must provide detailed instructions for what the incident response team should do for each type of incident that may occur.
+  * This includes who to notify, when to notify them, and what information may be shared.
+  * Four stages:
+    * dentify
+      * In the identification stage the procedures must specify the steps required to identify the particulars of the incident and how to document them.
+      * The procedures must also specify where that information should go, and how it should be transmitted.
+    * contain
+      * Once the incident has been sufficiently identified, the procedures need to specify what must be done to contain the damage.
+      * During containment, any system backups of sensitive data must be performed. This ensures that any critical data has been saved before the potential evidence has been wiped or eradicated.
+    * eradicate
+      * This stage happens only after the procedures for identification and containment have been met.
+    * recover
+      * In this stage the procedures must specify how the environment can be properly restored to the working environment that existed before the incident occurred.
+* Daily operations
+  * specify what actions should be taken as part of normal daily operations. These include changing backup media, handling of restore requests, and various other tasks such as creating new accounts and resetting passwords.
+* Formal allocation control procedures
+* Authorization approvers
+* Review of users access rights
+* ID removal procedure
 
 ----------------------------------------------------------------------------------------------------------------------
 
