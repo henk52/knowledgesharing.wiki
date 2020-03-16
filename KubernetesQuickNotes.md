@@ -22,6 +22,11 @@ Azure kubernetes - AKS
 * https://docs.microsoft.com/en-us/azure/aks/
   * Also look at the 'Concepts' entry
 
+Network
+* https://mamchenkov.net/wordpress/2020/03/11/google-chrome-tab-groups/
+* https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat
+
+
 TODO look at these pages:
 
 * https://docs.bitnami.com/kubernetes/get-started-kubernetes/
