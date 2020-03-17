@@ -26,6 +26,8 @@ Network
 * https://matthewpalmer.net/kubernetes-app-developer/articles/kubernetes-networking-guide-beginners.html
 * https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat
 
+Security:
+* https://kubesec.io/
 
 TODO look at these pages:
 
