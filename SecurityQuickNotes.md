@@ -7,6 +7,7 @@
 * ASM - application security maturity
 * Attack Surface - Represents the number of entry points you expose to a potential attacker.
 * BSIMM - Building Security In Maturity Model. (leasons learned)
+* CAPTCHA - Completely Automated Public Turing test to tell Computers and Humans Apart
 * CC - The Common Criteria for information tehcnology security education
 * CLASP - Comprehensive Lghtweight Application Security Process.
 * CSA - Cloud Security Alliance
@@ -4918,3 +4919,65 @@ Cost vs. Tradeoff.
 * Will it affect performance or usability?
 * Are you enabling or mandating security policy?
 * Are you secure?
+
+# Practical stuff
+
+## Authentication
+
+### Mitigating broken authentication
+
+DES223
+
+Broken authentication and session management vulnerabilities are those in which an attacker exploits flaws to
+impersonate other users either through session hijacking, session manipulation, or credential discovery.
+
+These flaws are usually the result of poor session control and isolation, weak password recovery and account
+management functions, and inadequately secured transmission or storage of user credentials.
+
+#### Forgotten password functionality
+
+#### Dos
+
+* Always use TLS-encrypted forms for user login
+* Validate form input to help users avoid mistakes
+* consider countermeasures for handling brute-force attacks and credential harvesting
+* consider supporting third-party authentication providers (e.g. Google or Facebook.)
+* Use generic error messages, as too much information can be used by attackers.
+* Always provide users with a logout button to manually terminate a session.
+* A set of strong password policies will help secure your users’ passwords and data. 
+  * Implement strong yet usable and practical password complexity requirements, including fixed but reasonable expiration dates.
+  * Always notify users of password changes via email or SMS, but never send the actual passwords.
+  * Always ask for the previous password when setting a new password, to ensure that not just anybody can reset a user’s password.
+  * Expiring all current sessions after changing passwords can help with this.
+  * Finally, provide two-factor authentication features for sensitive applications.
+    * Hardware devices, software tokens, or SMS one-time-passwords greatly enhance account security.
+* Session tokens are another potential avenue for attack, and should be secured.
+  * Store session identifiers in a generic variable that does not allow fingerprinting or profiling.
+  * Ensure that the session ID is sufficiently long and is created using strong random number generators, as this makes it harder to brute force or simply guess for an attacker.
+  * The session ID should only contain a single session identifier and never contain any other identifying information.
+  * Always store session identifiers in cookies and never rely on sending session IDs via URL parameters, hidden form fields, or custom HTTP headers.
+  * Generate new session identifiers:
+    * after user login,
+    * immediately after privilege escalation or role change
+    * after sensitive operations such as password changes.
+  * Always set both absolute and relative time limits on session identifiers to ensure proper session expiration.
+  * use well-tested framework or built-in platform session management features instead of implementing your own.
+  * Only store session identifiers in session cookies.
+  * Always set the Secure cookie attribute to ensure that the application always transmits cookies over secure connections.
+  * Always set the HttpOnly cookie attribute to ensure that scripts cannot access cookies via the DOM document.cookie object.
+  * Always send user credentials and session tokens over secure encrypted channels, even for private internal communications.
+  * Always use certificates signed by an organizational certificate authority for private intranet applications and by a recognized and trusted certificate authority for public applications.
+  * Familiarize yourself with regulations and standards required for your organization and industry.
+
+#### Dont's
+
+* Avoid pop-up windows that do not show the address bar and TLS validation icon.
+* never use hidden form fields for storing authentication-related information.
+* avoid using the remember me functionality with high-value applications, 
+* Do not automatically assign temporary passwords.
+* Never accept user-provided session identifiers if the application did not generate that ID for the user.
+* Never transmit session-related content over non-TLS connections, including creative assets such as style sheets and graphics.
+* Never store session-related values in persistent cookies.
+* never reveal sensitive information in URL. Although TLS content is encrypted, the URL itself is not, and it should never reveal sensitive information.
+* Never use self-signed certificates, even for internal applications.
+* Do not mix secure and non-secure content in secure areas of the application.
