@@ -43,6 +43,9 @@
   * https://docs.microsoft.com/en-us/azure/postgresql/howto-manage-firewall-using-portal
 
 * Azure training 
+  * Certificates
+    * https://docs.microsoft.com/en-us/learn/certifications/exams/az-400
+    * https://docs.microsoft.com/en-us/learn/certifications/exams/az-400
   * on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
   * https://docs.microsoft.com/en-us/learn/browse/?products=azure
   * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
