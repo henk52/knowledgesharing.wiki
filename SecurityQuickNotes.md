@@ -56,6 +56,7 @@
     * document compliance with the appropriate policies and standards
 * SEIM - Security Event and Incident Management (system/solutSpoofion)
 * SFR - Security Functional Requirements
+* SHA - Security Hashing Algorithm
 * SSF Software security
 * SSG: Software security Group
 * SSI
@@ -2235,18 +2236,20 @@ What dis?
 
 ## Cryptography
 
+https://www.thesslstore.com/blog/difference-encryption-hashing-salting/
+
 * Encoding - makes it easier to store, transmit or read binary data.
   * Does not provide information security
   * only provide textual representation of binary information. (e.g. base64?)
   * Only proide trivial obfuscation.
-* Encryprion - protects the confidentiality of information.
+* Encryption - protects the confidentiality of information.
   * Does not detect availability loss, since no receipt is provided.
-* Hashing - allows you to verify the integrity of information.
+* Hashing - allows you to verify the integrity of information, that it is unaltered.
   * Takes a variable-length input and generates a unique fixed-length output, called a hash value.
   * Different hashing algorithms create different hash values.
-    * SHA-1 - 140 bits
+    * SHA-1 - 140 bits (Security Hashing Algorithm)
     * SHA-224 - 224 bits
-    * SHA-256
+    * SHA-256 - AKA SHA-2
     * SHA-384
     * SHA-512
 * Digital signatures - creating using both hashing and encryption. Should be used to verify the authenticity of an information source.
@@ -2265,6 +2268,25 @@ There are three types of protected communication channel:
 * Secure - Resistant to both tamper and disclosure.
 
 * Tampering is an attack against: integrity, authenticity or availabililty
+
+### Hashing
+
+#### Salting a hash
+
+https://www.thesslstore.com/blog/difference-encryption-hashing-salting/
+
+Salting is a concept that typically pertains to password hashing. 
+Essentially, it’s a unique value that can be added to the end of the password to create a different hash value.
+
+The idea is that by adding a salt to the end of a password and then hashing it, you’ve essentially complicated the password cracking process.
+
+* Say the password I want to salt looks like this:
+  * 7X57CKG72JVNSSS9
+* Your salt is just the word SALT
+  * Before hashing, you add SALT to the end of the data. So, it would look like this:
+* 7X57CKG72JVNSSS9SALT
+
+Now, if a brute force attacker knows your salt, it’s essentially worthless. They can just add it to the end of every password variation they’re attempting and eventually find it. That why the salt for each password should be different – to protect against rainbow table attacks [h/t Jon’s suggestion in the comments].
 
 ### Whole disk encryption
 
@@ -4981,3 +5003,76 @@ management functions, and inadequately secured transmission or storage of user c
 * never reveal sensitive information in URL. Although TLS content is encrypted, the URL itself is not, and it should never reveal sensitive information.
 * Never use self-signed certificates, even for internal applications.
 * Do not mix secure and non-secure content in secure areas of the application.
+
+### Sensistive data exposure
+
+DES224
+
+* Key derivation functions increase the size and entropy of a password before hashing to accomplish:
+  * These algorithms perform cryptographic functions over many hundreds of thousands of iterations, applying a salt or master key in each iteration.
+      * Note that key derivation functions do not compensate for weak passwords.
+  * Hinder brute-force attacks by increasing the cost in both CPU cycles and memory overhead
+  * Increase the bit length and entropy of short passwords
+  * Reduce exposure to cryptanalytic and timing attacks by working from keys of standard length and high entropy
+  * Add additional salt and optionally a master key or password
+  * https://en.wikipedia.org/wiki/Key_derivation_function
+
+#### Dos
+
+* Encrypt sensitive data.
+* Use up-to-date strong algorithms.
+* Use sufficient key lengths.
+* Use salt with password hashes, and poor key management.
+* Use good key management.
+* Best practices for protection of the encryption keys.
+  * Never hard-code encryption keys in your application.
+  * Carefully plan file system permissions to protect files that contain encryption keys.
+  * If possible, store encryption keys outside of the web content directories.
+  * Build the application to support periodic key changes and establish a regular schedule for changing keys.
+  * Do not include encryption keys in backups; instead, back up and store them separately.
+* Use TLS v1.2+, not SSL.
+* Use TLS for all communication, even internal
+  * Disable HTTP and implement HSTS
+  * Disable SSL, only allow TLS and disable TLS 1.0.
+  * Disable TLS compression and renegotiation initiated by client
+  * Use the Secure flag on all authentication cookies
+  * Keep session tokens off the URL
+  * Use vulnerability scanners
+* Use X.509 certificates with an RSA or DSA key with more than 2048 bits.
+* Store private keys in a secure location, never on the server itself.
+* Keep certificates up-to-date and include all applicable domain names so that the user is never presented with a certificate error.
+* Use extended validation (EV) certificates if appropriate for your organization. Consider using HSTS, HTTP Public Key Pinning, and OCSP Stapling.
+* Use HSTS, HTTP Public Key Pinning, and OCSP Stapling
+
+#### Dont's
+
+* Don't use homegrown algorithms.
+* Dont use weak, out-of-date algorithms.
+* Dont use weak random number generation.
+* Never use a cipher suite with NULL encryption as these do not encrypt the TLS traffic.
+* Never use a cipher suite with Anon as these do not verify certificates.
+* Never use a cipher suite with an EXPORT-grade cipher as these only provide 40- or 56- bit security.
+* Never use a cipher suite that includes RC4, MD5, DES, or 3DES.
+* Never use self-signed certificates. They provide little security over non-encrypted communications and provide a false sense of security.
+* Do not use X.509 certificates signed using MD5 hash, due to known collision attacks.
+
+#### Cipher suites
+
+A server and client will negotiate a cipher suite that both ends can support and have enabled.
+
+* A cipher suite is composed of four algorithms:
+  * a handshake or key exchange algorithm
+    * used to exchange the symmetric encryption key and is based on public key cryptography.
+    * Out of the ephemeral handshake algorithms, the Elliptic Curve Diffie–Hellman Ephemeral (ECDHE) implementation provides the best performance, especially when combined with the Elliptic Curve Digital Signature Algorithm (ECDSA) for authentication.
+      * Beware of performance hits.
+    * Handshaking Algorithms with perfect forward secrecy: ECDHE, DHE
+    * Handshake algorithms without perfect forward secrecy: ECDH, DH
+  * an authentication algorithm
+    * used to verify the certificates.
+    * There are two main choices for authentication algorithms: Elliptic Curve Digital Signature Algorithm (ECDSA) and RSA. This choice is largely dictated by the Certificate Authority that issues the certificates.
+  * an encryption algorithm
+    * a symmetric encryption algorithm that is used to encrypt the communication itself.
+    * The AES in Galois Counter Mode (AESGCM) is strongly recommended, but AES-256 and even AES-128 are currently acceptable.
+  * a hashing algorithm.
+    * hash messages to assure integrity by preventing tampering.
+    * The recommended algorithms are SHA256, SHA384, and SHA512.
