@@ -43,8 +43,18 @@
   * https://docs.microsoft.com/en-us/azure/postgresql/howto-manage-firewall-using-portal
 
 * Azure training 
-  * Certificates
+  * https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2PjDI
+  * Certificates path to deveops
+    * AZ-103: Microsoft Azure Administrator - https://docs.microsoft.com/en-us/learn/certifications/exams/az-103?WT.mc_id=certposter_poster-wwl
+    * AZ-204: Developing Solutions for Microsoft Azure - https://docs.microsoft.com/en-us/learn/certifications/exams/az-204?WT.mc_id=certposter_poster-wwl
+    * AZ-400: Microsoft Azure DevOps Solutions - https://docs.microsoft.com/en-us/learn/certifications/exams/az-400?WT.mc_id=certposter_poster-wwl
+    * AZ-500: Microsoft Azure Security Technologies - https://docs.microsoft.com/en-us/learn/certifications/exams/az-500?WT.mc_id=certposter_poster-wwl
+    * AZ-300: Microsoft Azure Architect Technologies - https://docs.microsoft.com/en-us/learn/certifications/exams/az-300?WT.mc_id=certposter_poster-wwl
+      * Will become AZ-303
+    * AZ-301: Microsoft Azure Architect Design - https://docs.microsoft.com/en-us/learn/certifications/exams/az-301?WT.mc_id=certposter_poster-wwl
+      * Will become AZ-304
     * Devops: https://docs.microsoft.com/en-us/learn/certifications/roles/devops-engineer
+
       * https://docs.microsoft.com/en-us/learn/certifications/exams/az-400
       * https://docs.microsoft.com/en-us/learn/certifications/exams/az-400
   * on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
