@@ -47,7 +47,7 @@
   * Certificates path to deveops
     * AZ-103: Microsoft Azure Administrator - https://docs.microsoft.com/en-us/learn/certifications/exams/az-103?WT.mc_id=certposter_poster-wwl
     * AZ-204: Developing Solutions for Microsoft Azure - https://docs.microsoft.com/en-us/learn/certifications/exams/az-204?WT.mc_id=certposter_poster-wwl
-    * AZ-400: Microsoft Azure DevOps Solutions - https://docs.microsoft.com/en-us/learn/certifications/exams/az-400?WT.mc_id=certposter_poster-wwl
+    * 26h - AZ-400: Microsoft Azure DevOps Solutions - https://docs.microsoft.com/en-us/learn/certifications/exams/az-400?WT.mc_id=certposter_poster-wwl
       * 2h - https://docs.microsoft.com/en-us/learn/paths/evolve-your-devops-practices/
       * 9h - https://docs.microsoft.com/en-us/learn/paths/build-applications-with-azure-devops/
       * 7h - https://docs.microsoft.com/en-us/learn/paths/deploy-applications-with-azure-devops/
