@@ -45,7 +45,19 @@
 * Azure training 
   * https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2PjDI
   * Certificates path to deveops
-    * AZ-103: Microsoft Azure Administrator - https://docs.microsoft.com/en-us/learn/certifications/exams/az-103?WT.mc_id=certposter_poster-wwl
+    * 73h - AZ-103: Microsoft Azure Administrator - https://docs.microsoft.com/en-us/learn/certifications/exams/az-103?WT.mc_id=certposter_poster-wwl
+      * 11h - https://docs.microsoft.com/en-us/learn/paths/administer-infrastructure-resources-in-azure/
+      * 6h - https://docs.microsoft.com/en-us/learn/paths/architect-storage-infrastructure/
+      * 9h - https://docs.microsoft.com/en-us/learn/paths/architect-network-infrastructure/
+      * 4h - https://docs.microsoft.com/en-us/learn/paths/architect-infrastructure-operations/
+      * 7h - https://docs.microsoft.com/en-us/learn/paths/architect-compute-infrastructure/
+      * 7h - https://docs.microsoft.com/en-us/learn/paths/architect-migration-bcdr/
+      * 5h - https://docs.microsoft.com/en-us/learn/paths/manage-resources-in-azure/
+      * 6h - https://docs.microsoft.com/en-us/learn/paths/manage-identity-and-access/
+      * 7h - https://docs.microsoft.com/en-us/learn/paths/manage-security-operations/
+      * 5h - https://docs.microsoft.com/en-us/learn/paths/implement-resource-mgmt-security/
+      * 5h - https://docs.microsoft.com/en-us/learn/paths/administer-containers-in-azure/
+      * h - 
     * AZ-204: Developing Solutions for Microsoft Azure - https://docs.microsoft.com/en-us/learn/certifications/exams/az-204?WT.mc_id=certposter_poster-wwl
     * 26h - AZ-400: Microsoft Azure DevOps Solutions - https://docs.microsoft.com/en-us/learn/certifications/exams/az-400?WT.mc_id=certposter_poster-wwl
       * 2h - https://docs.microsoft.com/en-us/learn/paths/evolve-your-devops-practices/
