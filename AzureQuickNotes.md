@@ -53,15 +53,18 @@
       * 7h - https://docs.microsoft.com/en-us/learn/paths/deploy-applications-with-azure-devops/
       * 4h - https://docs.microsoft.com/en-us/learn/paths/automate-deployments-azure-devops/
       * 2h - https://docs.microsoft.com/en-us/learn/paths/capture-feedback-monitoring/
-    * AZ-500: Microsoft Azure Security Technologies - https://docs.microsoft.com/en-us/learn/certifications/exams/az-500?WT.mc_id=certposter_poster-wwl
+    * 36h - AZ-500: Microsoft Azure Security Technologies - https://docs.microsoft.com/en-us/learn/certifications/exams/az-500?WT.mc_id=certposter_poster-wwl
+      * 6h - https://docs.microsoft.com/en-us/learn/paths/secure-your-cloud-apps/
+      * 5h - https://docs.microsoft.com/en-us/learn/paths/implement-resource-mgmt-security/
+      * 6h - https://docs.microsoft.com/en-us/learn/paths/implement-network-security/
+      * 6h - https://docs.microsoft.com/en-us/learn/paths/implement-host-security/
+      * 6h - https://docs.microsoft.com/en-us/learn/paths/manage-identity-and-access/
+      * 7h - https://docs.microsoft.com/en-us/learn/paths/manage-security-operations/
     * AZ-300: Microsoft Azure Architect Technologies - https://docs.microsoft.com/en-us/learn/certifications/exams/az-300?WT.mc_id=certposter_poster-wwl
       * Will become AZ-303
     * AZ-301: Microsoft Azure Architect Design - https://docs.microsoft.com/en-us/learn/certifications/exams/az-301?WT.mc_id=certposter_poster-wwl
       * Will become AZ-304
-    * Devops: https://docs.microsoft.com/en-us/learn/certifications/roles/devops-engineer
 
-      * https://docs.microsoft.com/en-us/learn/certifications/exams/az-400
-      * https://docs.microsoft.com/en-us/learn/certifications/exams/az-400
   * on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
   * https://docs.microsoft.com/en-us/learn/browse/?products=azure
   * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
