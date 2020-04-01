@@ -416,3 +416,7 @@ export DEBIAN_FRONTEND=noninteractive
 ```
 
 The DEBIAN_FRONTEND may or may not have an effect.
+
+# Azure Devops
+
+* https://docs.microsoft.com/en-us/learn/modules/assess-your-development-process/5-summary
