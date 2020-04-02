@@ -14,12 +14,16 @@
 ```python
 #!/usr/bin/env python3
 
+"""This script will ..."""
+
+import json
+
 def main():
-  print("Hello world")
+    """Main function"""
+    print("Hello world")
   
 if __name__== "__main__":
-  main()
-```
+  main()```
 
 ### Functions
 See: https://www.tutorialspoint.com/python/python_functions.htm
@@ -160,6 +164,7 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 
 # Documenting the code
 
+* https://realpython.com/documenting-python-code/
 * https://www.python.org/dev/peps/pep-0484/
 * https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html
 
