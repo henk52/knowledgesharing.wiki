@@ -124,7 +124,17 @@ import time
 ts = calendar.timegm(time.gmtime())
 ```
 
+
 #### Convert from string to epoch
+
+```
+timestampString = data['timestamp']
+# https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+# 2020-04-01 10:11:48.462247
+datetime_object = datetime.strptime(timestampString, '%Y-%m-%d %H:%M:%S.%f')
+print(round(datetime_object.timestamp()))
+```
+
 ```
 # 02/25/2019 13:31:36
     arDateTimeMatches = re.search('(\d+)/(\d+)/(\d+)\s+(\d+):(\d+):(\d+)', szDateTime)
