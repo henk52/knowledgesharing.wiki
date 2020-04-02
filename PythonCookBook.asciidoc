@@ -23,7 +23,8 @@ def main():
     print("Hello world")
   
 if __name__== "__main__":
-  main()```
+  main()
+```
 
 ### Functions
 See: https://www.tutorialspoint.com/python/python_functions.htm
@@ -35,6 +36,9 @@ def WriteKey(filename, Oentry):
   filehandle.close()
 ```
 
+### Command line parameters
+
+https://docs.python.org/3.3/library/argparse.html
 
 # Basic types
 
