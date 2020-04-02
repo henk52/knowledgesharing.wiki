@@ -105,13 +105,25 @@ arNiceHeaderList = []
 #### Return and remove first element
 szVersionAndTimeZone = arRawHeader.pop(0)
 
-#### Get lenght of array/list
+#### Get length of array/list
 len(list)
 
 ### platform
 https://docs.python.org/2/library/platform.html
 
 ## Date/Time
+
+#### get epoch
+
+* https://timestamp.online/article/how-to-get-current-timestamp-in-python
+* https://docs.python.org/3/library/time.html
+
+```
+import calendar
+import time
+ts = calendar.timegm(time.gmtime())
+```
+
 #### Convert from string to epoch
 ```
 # 02/25/2019 13:31:36
