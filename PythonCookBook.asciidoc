@@ -188,6 +188,9 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 
 * https://docs.python.org/3/library/json.html
 
+# Web
+
+* https://requests.readthedocs.io/en/master/user/quickstart/#make-a-request
 
 # GUI
 
