@@ -15,7 +15,7 @@
 #!/usr/bin/env python3
 
 def main():
-  print("Hello world)
+  print("Hello world")
   
 if __name__== "__main__":
   main()
@@ -162,6 +162,11 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 
 * https://www.python.org/dev/peps/pep-0484/
 * https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html
+
+## Json
+
+* https://docs.python.org/3/library/json.html
+
 
 # GUI
 
