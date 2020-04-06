@@ -419,6 +419,8 @@ The DEBIAN_FRONTEND may or may not have an effect.
 
 # Azure Devops
 
+* https://www.azuredevopslabs.com/
+
 * Evolve your DevOps practices: https://docs.microsoft.com/en-us/learn/paths/evolve-your-devops-practices/
   * https://docs.microsoft.com/en-us/learn/modules/assess-your-development-process/5-summary
   * https://docs.microsoft.com/en-us/learn/modules/get-started-with-devops/5-summary
