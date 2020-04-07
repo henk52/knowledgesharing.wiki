@@ -78,6 +78,7 @@
 * TLS - Transport Layer Security.
 * Vaulnerability scan - pre-defined sets of scans, can scan proprietary protocols.
 * VPN - Virtual Private Network
+* XSS - Cross site scripting
 
 # Process
 
@@ -2058,6 +2059,94 @@ ENG312
   * It is a good idea to conduct training relevant to addressing the types of vulnerabilities that are discovered repeatedly to make sure that all team members can effectively prevent these types of issues in the future.
 * create coding standards to address these problems, and make sure that you update them regularly.
   * Your development team can use these standards to prevent problems in the code before they occur.
+
+#### Preventing XSS
+
+COD361
+
+You can mitigate XSS with two steps:
+* validating input
+  * Bear in mind that there is no safe way to place untrusted data in some web application contexts, such as directly within script tags or Hypertext Markup Language (HTML) comments.
+  * To validate input, use whitelist validation to only allow matching data.
+    * Blacklist validation can only be used as a supplementary measure to detect specific evasion techniques.
+* encoding output correctly for the context.
+  * To encode output for the correct context,
+    * first identify the context that untrusted data will appear in,
+    * then use trusted encoding libraries to convert special characters in output to their appropriate safe representations.
+
+There are several types of XSS vulnerabilities, such as Reflected, Stored and DOM-based, but the mitigations for
+these types are the same – validating input and encoding data correctly for the output context in which it will
+appear.
+
+One of the greatest threats affecting HTML5 applications is cross-site scripting (XSS).
+Cross-site scripting is a widespread type of injection attack that exploits the trust of a web application in order to
+harm users.
+In an XSS attack, an attacker injects scripts and other malicious content into pages that others can view.
+
+This attack might occur if an application fails to filter user input and properly encode the application’s output.
+Using a cross-site scripting attack, an attacker can access and modify the structure, appearance, and behavior of
+browser content. It might also transparently redirect the user to a completely different site that contains similar,
+but malicious content.
+
+With cross-site scripting, an attacker can execute client-side scripts, perform actions on a site on the client’s
+behalf, and access sensitive session and cookie information. An attacker can also access private client
+information and spy on actions that users perform on your web site.
+What makes cross-site scripting particularly dangerous in the context of HTML5-capable browsers is that it
+allows an attacker to inject HTML5 code into any web application or modify existing HTML5 code, taking
+advantage of HTML5’s advanced features and potentially bypassing other security measures.
+
+#### Preventing cross-site request forgery(CSRF)
+
+COD361
+
+Mitigating CSRF vulnerabilities is accomplished by employing one of several common programming patterns
+
+* most notably the synchronizer token pattern
+  * The synchronizer token pattern means storing a unique token in the user session on the server-side and placing this token in pages displayed to the user.
+    * When valid requests are sent by the user, the token is included in the requests sent by the user’s browser and compared to the value stored in the server-side session.
+    * If the values match, that means that the request is legitimate. If the values do not match, it means that the request is not valid and should be considered a potential attack.
+* One alternative to the synchronizer token pattern is the double-submit cookie pattern.
+  * The double-submit cookie pattern is an alternative to the synchronizer token pattern that is used for situations in which storing a token in the server-side session is for some reason impractical.
+    * Such situations are rare in practice.
+    * The pattern itself relies on storing a token in a browser cookie and sending this value in request parameters.
+    * The server then validates that the value in the cookie and the value in the request parameter are the same.
+    * If they are not the same, then the request is forged and should be considered an attack.
+
+The tokens used in both the synchronizer pattern and the double-submit cookie pattern should be cryptographically strong so that attackers cannot guess them.
+
+Mitigating CSRF vulnerabilities is accomplished by employing one of several common programming patterns, most notably the synchronizer token pattern. One alternative to the
+synchronizer token pattern is the double-submit cookie pattern.
+
+vulnerability called cross-site request forgery or CSRF causes a user to submit a malicious request under their
+own authenticated user context.
+With CSRF, rather than trying to steal your session token, attackers attempt to trick your browser into
+performing some action for them. The additional interactivity provided by HTML5 applications provides
+additional venues of attack for attackers to attempt to generate requests on your behalf within the application.
+A cross-site request forgery attack involves an attacker directing the victim’s browser to send a request to a site
+where the victim is currently logged in, in order to perform an action on the site on the behalf of the victim.
+One common attack vector is to embed the exploit URL into HTML content, such as the source attribute of an
+image tag.
+
+For example, an attacker could redirect your browser to a form-submission page and change the email address
+on your home-banking account to an address under their control.
+Cross-site request forgery attacks result from the stateless nature of the protocol used by web applications,
+Hypertext Transfer Protocol (HTTP).
+
+#### Preventing Clickjacking
+
+COD361
+
+To prevent clickjacking attacks, you should use sandboxing with iframes, and implement Content Security Policy (CSP) to define available features.
+
+You should also use the X-Frame-Options HTTP header to indicate to browsers not to display your content in frames.
+
+A clickjacking attack, sometimes called a UI redress attack, hijacks user clicks on a web page.
+
+In clickjacking, an attacker overlays a transparent button, link, or other web element over the original button or link on a web page.
+
+This overlay intercepts any clicks intended for the original user interface.
+The interactivity features provided by HTML5 allow attackers to craft stealthier clickjacking attacks.
+With an innocent click, a user may unknowingly change privacy or security settings, initiate a financial transaction, enable a webcam or microphone, or send a malicious post or message to spread malware.
 
 -----------------------------------------------------------------------------------------------------
 
