@@ -2148,6 +2148,96 @@ This overlay intercepts any clicks intended for the original user interface.
 The interactivity features provided by HTML5 allow attackers to craft stealthier clickjacking attacks.
 With an innocent click, a user may unknowingly change privacy or security settings, initiate a financial transaction, enable a webcam or microphone, or send a malicious post or message to spread malware.
 
+### Securing HTML5 data
+
+COD363
+
+HTML5 Form Tampering: 
+
+#### Securing HTML5 forms
+
+* You should use a form ID attribute only if it is specifically required for your code, and never allow user input to
+include JavaScript or HTML5 form elements.
+* Consider using sandboxed iframes or shadow roots to isolate user-submitted content.
+* You should also design your site to create a visual distinction between the site content and user-submitted
+content.
+* Never rely on client-side validation for security. Consider it only a user convenience.
+
+#### Securing HTML5 local data storage
+
+SOP - Same Origin Policy.
+
+Features:
+
+* Quotas to mitigate abuse of local storage space and bandwidth
+* Same-Origin Policy (SOP) to limit file access to a single domain,
+* a sandboxed file system to prevent access to arbitrary local files,
+* restricting files with executable extensions and not setting the execute bit (if applicable to the system).
+
+* Local storage security can be compromised by
+  * web browser bugs or poor implementations,
+  * man-in-the-middle (MitM) attacks
+  * Address Resolution Protocol (ARP) spoofing,
+  * Domain Name System (DNS) spoofing,
+  * cross-site scripting,
+  * cross-site request forgery (CSRF) attacks.
+  * by multiple separate applications on the same domain and local file modification.
+* If local storage is compromised to include malicious code, that code can persist in the user’s browser, and it can be difficult for the web application to detect it.
+
+Best practices to mitigate local storage attacks include:
+
+* Securing the entire application against possible cross-site scripting and cross-site request forgery attacks is vital.
+* Use local storage only for public, non-confidential information, and never store sensitive, private, or authentication-related data in local storage.
+* Use cookies with the HTTP Only and Secure flags set for session tokens; never use local storage.
+* Treat all data retrieved from local storage as untrusted user input, and always validate it.
+* Consider same-origin policies and use Transport Layer Security (TLS) as an additional layer of server
+authentication and Securing HTML5 Data.
+* Don't use local storage with applications that store content from multiple users on the same domain.
+* Isolate locally stored static content by using a unique domain separate from the main application.
+* Regularly refresh stored content with trusted content from the server, and clear offline storage values that are
+no longer needed.
+* Ask for user approval before storing data locally and consider providing a method for users to
+clear all local storage for your application.
+
+Never store sensitive, private or authentication-related data in local storagge.
+
+#### HTML5 History API
+
+The History API works with session history and browsing contexts. Web developers previously had the ability to
+navigate the user through the browser history via JavaScript.
+
+Now, with the History API, HTML5 allows manipulation of history entries, including the ability to add new entries
+and overwrite existing ones.
+Although the History API is limited by same-origin policy, if a site is vulnerable to cross-site scripting, an attacker
+could potentially perform a cross-site-request-forgery attack by inserting specific URLs into the history stack.
+Then, with just a click of the back button, the user may unknowingly perform an action on behalf of the attacker.
+There is also potential for embarrassing the user by placing URLs that the user hasn’t visited into their history.
+
+#### HTML5 Geolocation API
+
+The Geolocation API allows applications to query the user’s physical location.
+Although any website can approximate the user’s location based on the IP address, the Geolocation API provides
+precise location tracking if the user agent can provide it.
+For example, a mobile device that contains GPS hardware can be used for location tracking.
+The specification enables one-time access to the current location, continuous access to the current location, and
+access to previously cached locations.
+
+#### HTML5 Drag and drop API
+
+HTML5 elements can be turned into draggable elements by adding the draggable=“true” attribute. Text
+selections, images, and hyperlinks are all draggable by default.
+The greatest security concern with the Drag and Drop API is the potential for users to be tricked into performing
+actions on behalf of an attacker.
+Through clickjacking or simple persuasion, an attacker might be able to get a user to reveal private information
+in remote iframes or inject malicious content into the current page.
+Always set a specific acceptable Multipurpose Internet Mail Extensions (MIME) type for the copy, move, and link
+values of the dropzone attribute.
+Use the dragenter, dragover, and dragleave events to provide the user with clear, visual feedback of drag and
+drop operations.
+Never trust the origin of dropped data, and always validate it.
+
+
+
 -----------------------------------------------------------------------------------------------------
 
 # scratchpad
