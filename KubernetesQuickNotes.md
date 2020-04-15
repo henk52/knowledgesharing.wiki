@@ -221,6 +221,13 @@ Def:
 
 https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
 
+# K8s networking
+
+## network policies
+
+* https://kubernetes.io/docs/concepts/services-networking/network-policies/
+* https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#networkpolicy-v1-networking-k8s-io
+* Mastering kubernetes, 2nd edition.
 
 # High availability
 
