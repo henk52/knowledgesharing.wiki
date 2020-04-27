@@ -428,3 +428,20 @@ The DEBIAN_FRONTEND may or may not have an effect.
   * https://docs.microsoft.com/en-us/learn/modules/get-started-with-devops/5-summary
   * https://docs.microsoft.com/en-us/learn/modules/choose-an-agile-approach/5-summary
   * https://docs.microsoft.com/en-us/learn/modules/manage-delivery-plans/7-summary
+
+
+# Azure devops
+
+## Azure pipelines
+
+* https://docs.microsoft.com/en-us/learn/modules/implement-code-workflow/4-create-pull-request
+
+```
+trigger:
+  branches:
+    include:
+    - '*'     # build all branches
+  paths:
+    exclude:
+    - docs/*  # exclude the docs folder
+```
