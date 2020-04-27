@@ -445,3 +445,6 @@ trigger:
     exclude:
     - docs/*  # exclude the docs folder
 ```
+
+* A continuous integration (CI) build is a build that runs when you push a change to a branch.
+* A pull request (PR) build is a build that runs when you open a pull request or when you push additional changes to an existing pull request.
