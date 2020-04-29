@@ -483,6 +483,9 @@ Full job syntax:
   * steps: [ script | bash | pwsh | powershell | checkout | task | templateReference ]
   * services: { string: string | container } # container resources to run as a service container
 
+* Each agent can run only one job at a time. To run multiple jobs in parallel you must configure multiple agents. You also need sufficient parallel jobs.
+
+
 ### Variables in Azure pipelines
 
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch
