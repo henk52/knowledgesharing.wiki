@@ -458,9 +458,9 @@ Hierarchy:
 * stages:
   * stage:
     * jobs:
-      * job:
+      * job | deployment :
         * steps:
-          * bash | checkout | powershell | pwsh | script | task | templateReference
+          * bash | checkout | powershell | pwsh | script | task | templateReference :
 
 Full job syntax:
 
