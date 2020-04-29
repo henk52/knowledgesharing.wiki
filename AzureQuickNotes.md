@@ -449,6 +449,40 @@ trigger:
 * A continuous integration (CI) build is a build that runs when you push a change to a branch.
 * A pull request (PR) build is a build that runs when you open a pull request or when you push additional changes to an existing pull request.
 
+### Stage, jobs etc
+
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/process/phases?view=azure-devops&tabs=yaml
+
+Hierarchy:
+
+* stages:
+  * stage:
+    * jobs:
+      * job:
+        * steps:
+          * bash | checkout | powershell | pwsh | script | task | templateReference
+
+Full job syntax:
+
+* - job: string  # name of the job, A-Z, a-z, 0-9, and underscore
+  * displayName: string  # friendly name to display in the UI
+  * dependsOn: string | [ string ]
+  * condition: string
+  * strategy:
+    * parallel: # parallel strategy
+    * matrix: # matrix strategy
+    * maxParallel: number # maximum number simultaneous matrix legs to run
+  * continueOnError: boolean  # 'true' if future jobs should run even if this job fails; defaults to 'false'
+  * pool: pool # see pool schema
+  * workspace:
+    * clean: outputs | resources | all # what to clean up before the job runs
+  * container: containerReference # container to run this job inside
+  * timeoutInMinutes: number # how long to run the job before automatically cancelling
+  * cancelTimeoutInMinutes: number # how much time to give 'run always even if cancelled tasks' before killing them
+  * variables: { string: string } | [ variable | variableReference ] 
+  * steps: [ script | bash | pwsh | powershell | checkout | task | templateReference ]
+  * services: { string: string | container } # container resources to run as a service container
+
 ### Variables in Azure pipelines
 
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch
