@@ -10,7 +10,9 @@
 * CAPTCHA - Completely Automated Public Turing test to tell Computers and Humans Apart
 * CC - The Common Criteria for information tehcnology security education
 * CLASP - Comprehensive Lghtweight Application Security Process.
+* CORS- Cross-Origin Resource Sharing.
 * CSA - Cloud Security Alliance
+* CSP - Content Security Policy
 * CVE: (risk management framework)
 * CVSS: Common Vulnerability Scoring System. Standardized risk rating system.
 * CWE - MITRE Common Weakness Enumeration group
@@ -57,6 +59,7 @@
 * SEIM - Security Event and Incident Management (system/solutSpoofion)
 * SFR - Security Functional Requirements
 * SHA - Security Hashing Algorithm
+* SOP - Same-origin Policy
 * SSF Software security
 * SSG: Software security Group
 * SSI
@@ -79,6 +82,10 @@
 * Vaulnerability scan - pre-defined sets of scans, can scan proprietary protocols.
 * VPN - Virtual Private Network
 * XSS - Cross site scripting
+
+## References
+
+* Python Security: Top 5 Best Practices: https://dev.to/leahfb/python-security-top-5-best-practices-2of3
 
 # Process
 
@@ -2152,7 +2159,7 @@ With an innocent click, a user may unknowingly change privacy or security settin
 
 COD363
 
-HTML5 Form Tampering: 
+HTML5 Form Tampering:
 
 #### Securing HTML5 forms
 
@@ -2236,7 +2243,126 @@ Use the dragenter, dragover, and dragleave events to provide the user with clear
 drop operations.
 Never trust the origin of dropped data, and always validate it.
 
+### HTML5 Built-in security features
 
+COD362
+
+#### HTML5 Same-Origin Policy (SOP)
+
+Same-Origin Policy sets security boundaries based on the protocol scheme, host name, and port of origin.
+
+* Same origin:
+  * https://example.com
+  * https://example.com/data
+  * https://example.com/user.htm
+* Different origin:
+  * http://example.com - uses http, instead of https.
+  * https://api.example.com - uses the 'api.' sub-domain
+  * https://example.com:800 - uses a different port.
+
+One exception to same-origin policy (SOP) is when a page includes scripts from other origins, such as a content
+delivery network (CDN) or hosted library.
+
+For example, to improve performance you might want to include, using the script tag, jQuery libraries from
+googleapis.com, CloudFlare, or directly from code.jquery.com.
+
+Normally, SOP would prevent these scripts from interacting with the web page, which would not allow the
+scripts to perform any useful functions.
+For that reason, any script that you include directly from a web page will run within the same security context, as
+if it had come from the same origin, giving it full access to all content on the page.
+Because included scripts bypass all SOP restrictions, any script you include must come from a trusted and reliable
+source.
+On the other hand, scripts you include via iframes still have full isolation via SOP.
+These scripts cannot access anything on the originating page, although they do have full access to the content
+within the iframe.
+
+Beware:
+
+Although same-origin policy (SOP) is an important security mechanism, as we have seen with included scripts,
+there are some limitations.
+Inconsistent, limited, or buggy web browser implementations leave gaps in coverage, and the complexity and
+embedded nature of HTML5 content leaves much room for the future discovery of vulnerabilities.
+Furthermore, same-origin policies are ineffective against cross-site scripting (XSS) attacks originating from the
+same domain, and against Domain Name System (DNS) spoofing attacks.
+Finally, poor development practices can easily negate the benefits of same-origin policies.
+
+#### HTML5 Content Security Policy (CSP)
+
+COD362
+
+CSP provides finer-grained control over web content from any origin, than SOP.
+
+CSP, based on a least-privilege whitelist approach, 
+
+* helps detect and prevent cross-site scripting attacks
+* mitigates clickjacking attacks
+* helps to enforce HTTPS connections for all content.
+
+CSP allows for setting origin policies for the
+
+* XMLHttpRequest
+* WebSocket
+* EventSource APIs
+* Fetch APIs;
+
+setting iframe sandbox policies to allow or restrict form-submission and scripts, and to allow or restrict treatment of iframe content as coming from the same origin and loading of content from the containing page into an iframe.
+
+CSP by default blocks the eval function, inline scripts, inline Cascading Style Sheets (CSS) styles, and data URIs, all
+of which are common cross-site scripting vectors.
+
+You can configure it to report policy violations back to the server to identify potential attacks.
+
+Because verbose whitelists can get complicated and therefore prone to errors, and the unsafe-inline setting can
+be too permissive, another option is to use a nonce or hash so that only inline scripts that include the nonce or
+hash will execute.
+
+you can use the strict-dynamic setting so that trust from any scripts with a nonce or hash will propagate
+to any child scripts launched from them.
+
+#### HTML5 Content security policy(CSP)
+
+* Use Transport Layer Security (TLS) whenever possible to prevent tampering of CSP headers.
+* Do not disable protections by using any of the allowsEval, allowsInlineScript, or allowsInlineStyle directives.
+* Be as specific as possible with origins for each resource type; never use a single asterisk to match all values.
+* Always provide a default source directive to ensure that all policies have a default setting if one is not specified;
+set the default source to none to start with the most restrictive default policy and add per-resource policies as needed.
+* You should never include unsafe-inline or data: as origins because both allow cross-site scripting code to be
+included in the document itself.
+* When using violation reports, use nonces to verify their authenticity.
+
+#### Cross-Origin Resource Sharing (CORS)
+
+Cross-Origin Resource Sharing (CORS) allows the browser to make HTTP requests to access resources across
+different domains, which would normally be blocked by same-origin policy.
+
+* Check the Origin, Host, and Referer headers, but be aware that headers can be spoofed, so always implement
+further access controls, as necessary.
+* For requests that might modify data, will include cookies, or have other significance, require a nonce field to
+protect from Cross-Site Request Forgery (CSRF) attacks.
+* Never allow GET or OPTIONS requests to modify or otherwise affect data.
+* Add the Access-Control-Allow-Origin headers on a per-resource basis, rather than for the entire domain.
+* Only use Access-Control-Allow-Origin: * for publicly accessible static resources that do not include sensitive
+information or modify data; never use the wildcard (*) with internal or intranet sites.
+* Finally, when limiting access to specific origins, use a whitelist for validation; do not just echo back the submitted
+origin in the response headers.
+
+#### IFrame best practices
+
+* You should use the sandbox attribute with iframes for untrusted content, even content that originates from your
+own site.
+Only enable the minimal number of required features for each iframe.
+Avoid using the seamless attribute for untrusted content, as it not only makes the frame look as if it were part of
+the containing document, but also largely treats content as if it were part of the parent document.
+Never use allow-scripts and allow-same-origin when the embedded document has the same origin as the parent
+document. Doing so allows the script to remove the sandbox attribute.
+Use the iframe srcdoc attribute to treat inline Hypertext Markup Language (HTML) as if it were untrusted iframe
+content.
+When serving content intended for use only in an iframe, use the text/html-sandboxed Multipurpose Internet
+Mail Extensions (MIME) type, which tells browsers not to render the content outside of an iframe.
+Note that sandboxed iframes disable scripts in embedded content by default. Many sites, however, use
+JavaScript to break out of frames to prevent clickjacking attacks.
+Because JavaScript is no longer the recommended solution for breaking out of frames, you should use the X-
+Frame-Options HTTP headers for content that should never appear in a frame.
 
 -----------------------------------------------------------------------------------------------------
 
