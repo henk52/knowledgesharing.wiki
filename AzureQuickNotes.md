@@ -493,5 +493,11 @@ Full job syntax:
 * https://medium.com/microsoftazure/how-to-pass-variables-in-azure-pipelines-yaml-tasks-5c81c5d31763
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch#share-variables-across-pipelines
 
+### Log investigation in Azure pipelines
+
+* https://docs.microsoft.com/en-us/rest/api/azure/devops/release/releases/get%20task%20log?view=azure-devops-rest-5.1
+* https://stackoverflow.com/questions/60004185/easily-catch-error-from-maven-install-task-in-build-pipeline-in-azure-devops
+* https://stackoverflow.com/questions/60210743/using-azure-build-pipeline-log-within-build
+
 ## Creating tasks
 https://github.com/microsoft/azure-pipelines-tasks/issues/3822
