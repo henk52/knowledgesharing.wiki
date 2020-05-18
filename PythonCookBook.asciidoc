@@ -198,6 +198,8 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 
 ## XML
 
+* Built in XML lib: https://docs.python.org/3/library/xml.etree.elementtree.html
+
 * https://docs.python.org/2/library/xml.etree.elementtree.html
 * https://wiki.python.org/moin/Tutorials%20on%20XML%20processing%20with%20Python
 * http://effbot.org/zone/element.htm#reading-and-writing-xml-files
