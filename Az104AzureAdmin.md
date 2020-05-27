@@ -39,4 +39,11 @@ A good convention is to include the following information in the name:
 | Product or Service |	service | Identifies the product, application, or service that the resource supports |
 | Role |	sql, web, messaging | Identifies the role of the associated resource |
 
+For example, devusc-webvm01 might represent the first development web server hosted in the US South Central location.
+
+#### VM Location
+
+* place your VMs as close as possible to your users to improve performance and to meet any legal, compliance, or tax requirements.
+* the location can limit your available options.
+  *  Each region has different hardware available and some configurations are not available in all regions. * there are price differences between locations.
 
