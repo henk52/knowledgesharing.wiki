@@ -47,3 +47,26 @@ For example, devusc-webvm01 might represent the first development web server hos
 * the location can limit your available options.
   *  Each region has different hardware available and some configurations are not available in all regions. * there are price differences between locations.
 
+#### VM size
+
+* Be careful about resizing production VMs - they will be rebooted automatically which can cause a temporary outage and change some configuration settings such as the IP address.
+
+The VM size can be changed while the VM is running, as long as the new size is available in the current hardware cluster the VM is running on. 
+
+The Azure portal makes this obvious by only showing you available size choices.
+
+ The command line tools will report an error if you attempt to resize a VM to an unavailable size. Changing a running VM size will automatically reboot the machine to complete the request.
+
+### Pricing
+
+* Compute costs - Compute expenses are priced on a per-hour basis but billed on a per-minute basis.
+  * TODO There is something about stopped vs de-allocated
+  * There are two ways:
+    *  pay-as-you-go option, you pay for compute capacity by the second, with no long-term commitment or upfront payments
+      * Prefer this option if you run applications with short-term or unpredictable workloads that cannot be interrupted.
+    * Reserved Virtual Machine Instances (RI) option is an advance purchase of a virtual machine for one or three years in a specified region. 
+      * The commitment is made up front, and in return, you get up to 72% price savings compared to pay-as-you-go pricing. 
+      * RIs are flexible and can easily be exchanged or returned for an early termination fee.
+      * Prefer this option if the VM has to run continuously, or you need budget predictability, and you can commit to using the VM for at least a year.
+* Storage costs - You are charged separately for the storage the VM uses. 
+  * The status of the VM has no relation to the storage charges that will be incurred; even if the VM is stopped/deallocated and you aren’t billed for the running VM, you will be charged for the storage used by the disks.
