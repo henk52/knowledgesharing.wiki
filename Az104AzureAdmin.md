@@ -57,7 +57,7 @@ The Azure portal makes this obvious by only showing you available size choices.
 
  The command line tools will report an error if you attempt to resize a VM to an unavailable size. Changing a running VM size will automatically reboot the machine to complete the request.
 
-### Pricing
+#### VM Pricing
 
 * Compute costs - Compute expenses are priced on a per-hour basis but billed on a per-minute basis.
   * TODO There is something about stopped vs de-allocated
@@ -70,3 +70,18 @@ The Azure portal makes this obvious by only showing you available size choices.
       * Prefer this option if the VM has to run continuously, or you need budget predictability, and you can commit to using the VM for at least a year.
 * Storage costs - You are charged separately for the storage the VM uses. 
   * The status of the VM has no relation to the storage charges that will be incurred; even if the VM is stopped/deallocated and you aren’t billed for the running VM, you will be charged for the storage used by the disks.
+
+#### VM Storage
+
+All Azure virtual machines will have at least two virtual hard disks (VHDs). 
+* The first disk stores the operating system, 
+* the second is used as temporary storage.
+
+You can add additional disks to store application data;
+* the maximum number is determined by the VM size selection (typically two per CPU).
+
+It's common to create one or more data disks, particularly since the OS disk tends to be quite small. Also, separating out the data to different VHDs allows you to manage the security, reliability, and performance of the disk independently.
+
+The data for each VHD is held in Azure Storage as page blobs, which allows Azure to allocate space only for the storage you use. It's also how your storage cost is measured; you pay for the storage you are consuming.
+
+
