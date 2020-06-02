@@ -78,10 +78,19 @@ temperature_message = '{0:s}.temperature {1:0.1f}C {2:0.1f}%\n'.format(szHostnam
 #### concatenate strings
 See: https://www.pythonforbeginners.com/concatenation/string-concatenation-and-formatting-in-python
 
+#### get substring
+
+```
+# Start text at 7th char and end 2 before end
+# [TEST] some string..
+# test = 'some string'
+test = line[7:-2]
+```
 
 #### split string
 See: https://www.pythonforbeginners.com/dictionary/python-split
 
+```
 x = ‘blue,red,green’
 x.split(“,”)
 
@@ -92,6 +101,7 @@ a,b,c = x.split(“,”)
  
 >>> a
 ‘blue’
+```
 
 #### Pattern matching and extraction
 
@@ -173,6 +183,13 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
   filehandle = open(filename, "w")
   filehandle.write("{\n")
   filehandle.write("}\n")
+  filehandle.close()
+```
+
+
+```python
+  filehandle = open(filename, "r")
+  line = filehandle.readline()
   filehandle.close()
 ```
 
