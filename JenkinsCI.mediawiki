@@ -167,6 +167,24 @@ Grafana data:
 * jenkins.job.queuing.duration.m1_rate
 * jenkins.plugins.withUpdate (alert when > 0)
 
+= Junit output =
+
+```
+<?xml version="1.0" ?>
+<testsuites>
+    <testsuite errors="0" failures="0" name="first test suite" tests="1">
+        <testcase classname="some.class.name" name="Test1" time="123.456000">
+            <system-out>
+                standard out of the test run
+            </system-out>
+            <system-err>
+                standard error of the test run
+            </system-err>
+        </testcase>
+    </testsuite>
+</testsuites>
+```
+
 = Troubleshooting =
 
 ==== Jenkins can't access node, after IP address was changed on node ====
