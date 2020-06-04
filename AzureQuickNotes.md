@@ -501,3 +501,12 @@ Full job syntax:
 
 ## Creating tasks
 https://github.com/microsoft/azure-pipelines-tasks/issues/3822
+
+
+
+#### Message: Unable to edit or replace deployment 'vm-template': previous deployment from  is still active
+
+See: https://github.com/Azure/service-fabric-mesh-preview/issues/257
+
+If you browse the resource group in the portal,  at the upper part of the main list , it will state '1 deploying,...'
+Click that link and cancel the vm-template ongoing deployment.
