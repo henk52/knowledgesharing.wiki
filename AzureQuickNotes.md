@@ -355,7 +355,22 @@ Load Balancer health probes originate from the IP address 168.63.129.16 as their
 
 * MS Azure Storage Explorer
 
+#### Azure storage
+
+* Supports 'almost any' type of data
+* Provides security
+* Provides redundancy
+* scalable access
+
 #### Storage Account
+
+provides access to objects in Azure storage for a specific subscription.
+
+VMs always have one or more storage accounts to hold each attached virtual disk.
+
+
+* A single storage account has a fixed-rate limit of 20,000 I/O operations/sec
+  * This means that a storage account is capable of supporting 40 standard virtual hard disks at full utilization.
 
 * Container blob service
   * Unstructured files
@@ -378,6 +393,15 @@ Load Balancer health probes originate from the IP address 168.63.129.16 as their
 * Table service
 
 #### Storage
+
+The data for the VHD' is held in Azure Storage as page blobs
+
+* Unmanaged disks: you are responsible for the storage accounts that are used to hold the VHDs that correspond to your VM disks.
+* Managed disks: putting the burden of managing the storage accounts onto Azure. You specify the size of the disk, up to 4 TB, and Azure creates and manages both the disk and the storage. You don't have to worry about storage account limits, which makes managed disks easier to scale out.
+
+#### Types of storage
+
+* Blob
 
 # Troubleshooting
 
