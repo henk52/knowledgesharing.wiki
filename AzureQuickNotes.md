@@ -95,6 +95,7 @@
 * ExpressRoutes - 
 * Fault domain - Servers that share networking and power resources(e.g. a rack)
 * GRS - Geo-Redundant Storage. Data is replicated to another region.
+* IAC - Infrastructure as code.
 * LRS - Locally Redundant Storage. Three copies within the region.
 * Managed Disks - Placed in different storage domains.
 * NSG - Network Security Groups
