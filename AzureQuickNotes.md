@@ -42,6 +42,9 @@
   * https://docs.microsoft.com/en-us/azure/postgresql/concepts-firewall-rules
   * https://docs.microsoft.com/en-us/azure/postgresql/howto-manage-firewall-using-portal
 
+* Powershell
+  * https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-core-on-linux?view=powershell-7
+
 * Azure training 
   * https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2PjDI
   * Certificates path to deveops
