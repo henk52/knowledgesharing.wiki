@@ -24,3 +24,17 @@ See: https://github.com/troglobit/pimd/issues/39
 
  sudo mrouted -r
 
+/usr/src/linux-headers-4.15.0-99/include/uapi/linux/mroute.h:#define MAXVIFS
+
+mrouted repo: ./src/config.c
+```
+        /*
+         * If there is room in the uvifs array, install this interface.
+         */
+        if (numvifs == MAXVIFS) {
+            logit(LOG_WARNING, 0, "too many vifs, ignoring %s", ifa->ifa_name);
+            continue;
+        }
+```
+
+
