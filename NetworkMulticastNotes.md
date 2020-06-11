@@ -17,3 +17,8 @@ mrouted: 06:50:32.883 warning - Cannot join group 224.0.0.2 on interface 10.1.2.
 mrouted: 06:50:32.883 warning - Cannot join group 224.0.0.4 on interface 10.1.3.254: No buffer space available
 mrouted: 06:50:32.883 warning - Cannot join group 224.0.0.2 on interface 10.1.4.254: No buffer space available
 ```
+
+#### mrouted: 06:56:38.500 warning - too many vifs, ignoring catapultb1.26
+
+See: https://github.com/troglobit/pimd/issues/39
+
