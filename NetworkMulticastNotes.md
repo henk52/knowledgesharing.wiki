@@ -22,3 +22,5 @@ mrouted: 06:50:32.883 warning - Cannot join group 224.0.0.2 on interface 10.1.4.
 
 See: https://github.com/troglobit/pimd/issues/39
 
+ sudo mrouted -r
+
