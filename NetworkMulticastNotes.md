@@ -1,5 +1,10 @@
 # Network multicast notes
 
+## Virtual bridge
+
+* https://goyalankit.com/blog/linux-bridge
+* https://troglobit.com/howto/multicast/
+
 
 ## Troubleshooting
 
