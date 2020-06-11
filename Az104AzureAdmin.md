@@ -2,6 +2,13 @@
 
 * https://docs.microsoft.com/en-us/learn/modules/intro-to-azure-virtual-machines/2-compile-a-checklist-for-creating-a-vm
 
+## Tools
+
+#### Installing power shell on Linux
+
+1. c
+2. https://docs.microsoft.com/en-us/powershell/azure/install-az-ps?view=azps-4.2.0
+
 ## Network
 
 * VNet
