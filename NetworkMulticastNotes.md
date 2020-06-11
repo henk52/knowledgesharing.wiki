@@ -37,7 +37,8 @@ mrouted repo: ./src/config.c
         }
 ```
 
-https://stackoverflow.com/questions/35039954/change-maximum-number-of-virtual-interfaces-in-kernel
-
+* https://stackoverflow.com/questions/35039954/change-maximum-number-of-virtual-interfaces-in-kernel
+  * https://help.ubuntu.com/community/Kernel/Compile
+  * https://help.ubuntu.com/community/Kernel/Compile
 
 
