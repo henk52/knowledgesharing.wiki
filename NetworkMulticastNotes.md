@@ -4,6 +4,7 @@
 
 * https://goyalankit.com/blog/linux-bridge
 * https://troglobit.com/howto/multicast/
+* https://wiki.aalto.fi/download/attachments/70789083/linux_bridging_final.pdf
 
 
 1. brctl addbr br1
