@@ -6,6 +6,10 @@
 * https://troglobit.com/howto/multicast/
 
 
+1. brctl addbr br1
+2. brctl addif br0 veth0
+
+
 ## Troubleshooting
 
 #### mrouted warning - Cannot join group 224.0.0.4 on interface 10.1.1.254: No buffer space available
