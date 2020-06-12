@@ -10,6 +10,22 @@
 1. brctl addbr br1
 2. brctl addif br0 veth0
 
+## mrouted
+
+* https://github.com/troglobit/mrouted
+
+### Testing mrouted
+
+* https://github.com/troglobit/mcjoin/
+
+1. sudo ./mrouted
+2. ./mcjoin -s
+3. ./mcjoin
+4. sudo mroutectl show igmp groups
+5. ^C the client to get how packages where received
+
+It seem like running mcjoin server and client on the same machine without mrouted works.
+
 
 ## Troubleshooting
 ### Troubleshooting mrouted
