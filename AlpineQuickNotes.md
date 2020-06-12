@@ -56,3 +56,8 @@ apk add g++
 
 See: https://unix.stackexchange.com/questions/367465/c-compiler-cannot-create-executables-when-installing-gcc-and-binutils
 
+### mjoin
+
+#### No interface (eth0), or no IPv6 address yet, rc 0: Interrupted system call
+
+
