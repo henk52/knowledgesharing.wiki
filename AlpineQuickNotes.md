@@ -20,6 +20,27 @@ http://dl-cdn.alpinelinux.org/alpine/edge/community
 http://dl-cdn.alpinelinux.org/alpine/edge/testing
 ```
 
+
+## Building
+
+### mcjoing
+
+#### Building mcjoin
+
+1. get the tar
+2. docker run -it alpine sh
+3. docker cp mcjoin-2.6.tar.xz pedantic_saha:/artifacts
+4. in docker
+5. apk add g++
+6. tar -xf mcjoin-2.6.tar.xz 
+7. cd mcjoin-2.6
+8. ./configure --prefix=/usr
+9. make -j5
+10. outside:
+11. docker cp pedantic_saha:/artifacts/mcjoin-2.6/src/mcjoin .
+
+
+
 ## Troubleshooting
 
 ### OpenScap
