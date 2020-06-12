@@ -26,6 +26,7 @@
 
 It seem like running mcjoin server and client on the same machine without mrouted works.
 
+See alpine notes to see how to build mcjoin on alpine
 
 ## Troubleshooting
 ### Troubleshooting mrouted
