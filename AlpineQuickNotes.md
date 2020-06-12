@@ -23,7 +23,7 @@ http://dl-cdn.alpinelinux.org/alpine/edge/testing
 
 ## Building
 
-### mcjoing
+### mcjoin
 
 #### Building mcjoin
 
@@ -55,3 +55,4 @@ apk add g++
 
 
 See: https://unix.stackexchange.com/questions/367465/c-compiler-cannot-create-executables-when-installing-gcc-and-binutils
+
