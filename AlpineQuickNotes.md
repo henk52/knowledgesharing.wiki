@@ -1,7 +1,6 @@
 # Alpine Linux Quick Notes
 
-
-Running scap in an Alpine docker image
+#### Running scap in an Alpine docker image
 
 You need at least Alpine 3.10 to install openscap.
 
@@ -21,8 +20,17 @@ http://dl-cdn.alpinelinux.org/alpine/edge/community
 http://dl-cdn.alpinelinux.org/alpine/edge/testing
 ```
 
-# Troubleshooting
+## Troubleshooting
 
-## OpenScap
+### OpenScap
 
 #### scap-docker
+
+### Compiling
+
+#### configure: error: C compiler cannot create executables
+
+apk add g++
+
+
+See: https://unix.stackexchange.com/questions/367465/c-compiler-cannot-create-executables-when-installing-gcc-and-binutils
