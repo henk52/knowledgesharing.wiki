@@ -67,6 +67,11 @@
 
 # Docker cookbook
 
+## docker cookbook
+
+* override entry points in images
+  * docker run -it --entrypoint sh container
+
 ## Installing the Docker host
 
 ### Installing the docker-ce on Fedora 29
