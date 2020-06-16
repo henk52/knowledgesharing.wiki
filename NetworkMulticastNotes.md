@@ -28,6 +28,12 @@ It seem like running mcjoin server and client on the same machine without mroute
 
 See alpine notes to see how to build mcjoin on alpine
 
+## Docker and multicasting
+
+* https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c/docs/sources/articles/networking.md
+* https://docs.docker.com/network/bridge/
+* http://blog.thestateofme.com/2014/06/08/connecting-docker-containers-between-vms-with-vxlan/
+
 ## Troubleshooting
 ### Troubleshooting mrouted
 
