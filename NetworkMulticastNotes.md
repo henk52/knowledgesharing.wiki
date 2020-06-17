@@ -33,6 +33,8 @@ See alpine notes to see how to build mcjoin on alpine
 * https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c/docs/sources/articles/networking.md
 * https://docs.docker.com/network/bridge/
 * http://blog.thestateofme.com/2014/06/08/connecting-docker-containers-between-vms-with-vxlan/
+* https://man7.org/linux/man-pages/man4/veth.4.html
+
 
 ## Troubleshooting
 ### Troubleshooting mrouted
@@ -78,4 +80,18 @@ mrouted repo: ./src/config.c
 
 #### mrouted.conf: Invalid interface name br1 near line 1
 
+#### mrouted warning - ignoring vnic0, same subnet as docker0
+
+```
+mrouted: 08:53:40.989 warning - ignoring vnic0, same subnet as docker0
+mrouted: 08:53:40.989 warning - ignoring vnic1, same subnet as docker0
+mrouted: 08:53:40.989 warning - mrouted.conf:2: phyint vnic1 not available, continuing ...
+mrouted: 08:53:40.989 Cannot forward: only one enabled vif
+```
+
+```
+no phyint
+phyint vnic1 enable
+phyint enp0s31f6 enable
+```
 
