@@ -40,6 +40,8 @@ See alpine notes to see how to build mcjoin on alpine
 | ------------- |:-------------:| -----:|
 | col 3 is      | right-aligned | $1600 |
 
+#### Test 1 - std docker0 bridge
+
 * Test 1
   * container1 on docker0
   * container1 on docker0 : yes
@@ -56,6 +58,7 @@ From: https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c
 3. sudo ip link set dev bridge0 up
 4. ip addr show bridge0
 
+1. docker run -it multicast sh
 
 ## Troubleshooting
 ### Troubleshooting mrouted
