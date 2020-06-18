@@ -44,7 +44,7 @@ See alpine notes to see how to build mcjoin on alpine
 
 * Test 1
   * container1 on docker0
-  * container1 on docker0 : yes
+  * container2 on docker0 : yes
   * host client: no
   * wireshark of docker0 : yes
 
@@ -59,6 +59,27 @@ From: https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c
 4. ip addr show bridge0
 
 1. docker run -it multicast sh
+2. docker ps
+3. ./fix_network.sh
+4. 
+
+* Test 2
+  * container1 on bridge0
+  * container1 on bridge0 : not run
+  * host client: no
+  * wireshark of bridge0 : yes
+
+
+#### test 3 - peer connection between two bridges
+
+requires test2 set-up as well
+
+1. sudo brctl addbr bridge1
+2. sudo ip addr add 192.168.55.1/24 dev bridge1
+3. sudo ip link set dev bridge1 up
+4. ip addr show bridge1
+
+
 
 ## Troubleshooting
 ### Troubleshooting mrouted
