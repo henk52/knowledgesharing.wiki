@@ -44,7 +44,7 @@ See alpine notes to see how to build mcjoin on alpine
   * container1 on docker0
   * container1 on docker0 : yes
   * host client: no
-  * wireshark of docker0 : 
+  * wireshark of docker0 : yes
 
 ## Troubleshooting
 ### Troubleshooting mrouted
