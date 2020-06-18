@@ -46,6 +46,17 @@ See alpine notes to see how to build mcjoin on alpine
   * host client: no
   * wireshark of docker0 : yes
 
+
+#### Test 2 - Linux std bridge
+
+From: https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c/docs/sources/articles/networking.md
+
+1. sudo brctl addbr bridge0
+2. sudo ip addr add 192.168.5.1/24 dev bridge0
+3. sudo ip link set dev bridge0 up
+4. ip addr show bridge0
+
+
 ## Troubleshooting
 ### Troubleshooting mrouted
 
