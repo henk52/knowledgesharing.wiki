@@ -66,6 +66,7 @@ From: https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c
   * container1 on bridge0 : not run
   * host client: no
   * wireshark of bridge0 : yes
+  * mrouted can see container2 join: yes
 
 
 #### test 3 - peer connection between two bridges
