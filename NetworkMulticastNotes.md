@@ -91,6 +91,17 @@ requires test2 set-up as well
   * ping container1 to container2: yes
 
 
+
+#### Test 4 - peer-link the bridges
+
+Start test 3
+
+1. sudo ip link add X5 type veth peer name X55
+2. sudo brctl addif bridge5 X5
+3. sudo ip link set X5 up
+4. sudo brctl addif bridge55 X55
+5. sudo ip link set X55 up
+
 ## Troubleshooting
 ### Troubleshooting mrouted
 
