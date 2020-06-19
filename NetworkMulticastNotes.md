@@ -57,11 +57,9 @@ From: https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c
 2. sudo ip addr add 192.168.5.1/24 dev bridge0
 3. sudo ip link set dev bridge0 up
 4. ip addr show bridge0
-
-1. docker run -it multicast sh
-2. docker ps
-3. ./fix_network.sh
-4. 
+5. docker run -it multicast sh
+6. docker ps
+7. ./fix_network.sh ecstatic_diffie
 
 * Test 2
   * container1 on bridge0
@@ -78,6 +76,9 @@ requires test2 set-up as well
 2. sudo ip addr add 192.168.55.1/24 dev bridge1
 3. sudo ip link set dev bridge1 up
 4. ip addr show bridge1
+5. docker run -it multicast sh
+6. docker ps
+7. ./fix_network.sh ecstatic_diffie
 
 
 
