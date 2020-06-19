@@ -22,7 +22,7 @@
 2. ./mcjoin -s
 3. ./mcjoin
 4. sudo mroutectl show igmp groups
-5. ^C the client to get how packages where received
+5. '^C' the client to get how packages where received
 
 It seem like running mcjoin server and client on the same machine without mrouted works.
 
@@ -57,7 +57,7 @@ From: https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c
 2. sudo ip addr add 192.168.5.1/24 dev bridge0
 3. sudo ip link set dev bridge0 up
 4. ip addr show bridge0
-5. docker run -it multicast sh
+5. docker run -it --net=none multicast sh
 6. docker ps
 7. ./fix_network.sh ecstatic_diffie
 
@@ -76,7 +76,7 @@ requires test2 set-up as well
 2. sudo ip addr add 192.168.55.1/24 dev bridge1
 3. sudo ip link set dev bridge1 up
 4. ip addr show bridge1
-5. docker run -it multicast sh
+5. docker run -it --net=none multicast sh
 6. docker ps
 7. ./fix_network.sh ecstatic_diffie
 
