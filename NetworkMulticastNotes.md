@@ -81,6 +81,14 @@ requires test2 set-up as well
 7. ./fix_network.sh ecstatic_diffie
 
 
+* Test 3
+  * container1 on bridge5
+  * container2 on bridge55 : no
+  * host client: no
+  * wireshark of bridge5 : yes
+  * wireshark of bridge55 : no
+  * ping container1 to container2: yes
+
 
 ## Troubleshooting
 ### Troubleshooting mrouted
