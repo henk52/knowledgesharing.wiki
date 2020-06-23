@@ -74,6 +74,10 @@
 * https://docs.docker.com/network/bridge/
 * https://docs.docker.com/config/containers/container-networking/
 
+https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
+
+Docker secures the network by managing rules that block connectivity between different Docker networks.
+
 # Docker cookbook
 
 ## docker cookbook
