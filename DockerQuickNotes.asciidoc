@@ -76,7 +76,8 @@
 
 https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
 
-Docker secures the network by managing rules that block connectivity between different Docker networks.
+* Docker secures the network by managing rules that block connectivity between different Docker networks.
+* Behind the scenes, the Docker Engine creates the necessary Linux bridges, internal interfaces, iptables rules, and host routes to make this connectivity possible. 
 
 # Docker cookbook
 
