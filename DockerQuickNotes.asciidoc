@@ -65,6 +65,15 @@
 * docker search - will list docker images found
 ** sudo docker search mysql
 
+## Docker networking
+
+* https://thenewstack.io/container-networking-breakdown-explanation-analysis/
+* https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c/docs/sources/articles/networking.md
+* https://github.com/brandon-rhodes/fopnp/tree/m/playground
+* https://github.com/moby/moby/tree/d3ff00948fe28e40cd876159b92a3026c15d1f2c
+* https://docs.docker.com/network/bridge/
+* https://docs.docker.com/config/containers/container-networking/
+
 # Docker cookbook
 
 ## docker cookbook
