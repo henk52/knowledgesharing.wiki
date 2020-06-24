@@ -79,6 +79,15 @@ https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
 * Docker secures the network by managing rules that block connectivity between different Docker networks.
 * Behind the scenes, the Docker Engine creates the necessary Linux bridges, internal interfaces, iptables rules, and host routes to make this connectivity possible. 
 
+### IPtables and docker
+
+* https://docs.docker.com/network/iptables/
+
+* All of Docker’s iptables rules are added to the DOCKER chain.
+  * Do not manipulate this chain manually.
+* If you need to add rules which load before Docker’s rules, add them to the DOCKER-USER chain.
+  * These rules are applied before any rules Docker creates automatically.
+
 # Docker cookbook
 
 ## docker cookbook
