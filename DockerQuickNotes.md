@@ -82,6 +82,7 @@ https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
 ### IPtables and docker
 
 * https://docs.docker.com/network/iptables/
+* https://www.netfilter.org/documentation/HOWTO/NAT-HOWTO.html
 
 * All of Docker’s iptables rules are added to the DOCKER chain.
   * Do not manipulate this chain manually.
