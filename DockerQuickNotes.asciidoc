@@ -13,7 +13,7 @@
 * https://github.com/wsargent/docker-cheat-sheet
 * https://learnk8s.io/blog/smaller-docker-images/
 
-## Docker vocabolary
+## Docker vocabulary
 
 * Docker hub: docker repository. Default: index.docker.io 
 * Docker image: A collection of all the files that make up an executable software application.
@@ -23,7 +23,7 @@
 * Base image: Bottom layer image, that only holds the base necessities to provide an operational entity, no kernel nor device drivers.
 * Docker Registry: a place where Docker images can be stored in order to be publicly or privately found, accessed, and used.
 ** You can have multiple versions of an image in the registry and use tags on those versions.
-** You can prepende the image name with a contributer path like: docker pull happycontributor/newimage
+** You can prepend the image name with a contributor path like: docker pull happycontributor/newimage
 
 ## docker Commands
 
@@ -90,6 +90,20 @@ https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
 * Rules added to the FORWARD chain -- either manually, or by another iptables-based firewall -- are evaluated after these chains.
   * This means that if you expose a port through Docker, this port gets exposed no matter what rules your firewall has configured.
   * If you want those rules to apply even when a port gets exposed through Docker, you must add these rules to the DOCKER-USER chain.
+
+TODO:
+* What are chains
+* Syntax:
+  * :DOCKER-ISOLATION-STAGE-1
+  * -A FORWARD -j DOCKER-USER
+  * -A FORWARD -o catapultb2 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+  * -A FORWARD -o catapultb2 -j DOCKER
+  * -A FORWARD -i catapultb2 ! -o catapultb2 -j ACCEPT
+  * -A FORWARD -i catapultb2 -o catapultb2 -j ACCEPT
+  * -A DOCKER -i catapultb2 -j RETURN
+
+
+
 
 # Docker cookbook
 
