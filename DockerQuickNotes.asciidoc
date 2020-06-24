@@ -87,6 +87,9 @@ https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
   * Do not manipulate this chain manually.
 * If you need to add rules which load before Docker’s rules, add them to the DOCKER-USER chain.
   * These rules are applied before any rules Docker creates automatically.
+* Rules added to the FORWARD chain -- either manually, or by another iptables-based firewall -- are evaluated after these chains.
+  * This means that if you expose a port through Docker, this port gets exposed no matter what rules your firewall has configured.
+  * If you want those rules to apply even when a port gets exposed through Docker, you must add these rules to the DOCKER-USER chain.
 
 # Docker cookbook
 
