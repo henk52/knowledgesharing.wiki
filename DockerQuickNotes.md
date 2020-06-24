@@ -95,6 +95,7 @@ https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
 TODO:
 * What are chains
 * Syntax:
+  * :FORWARD DROP [0:0] - What does it mean? should it be removed?
   * :DOCKER-ISOLATION-STAGE-1
   * -A FORWARD -j DOCKER-USER
   * -A FORWARD -o catapultb2 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
