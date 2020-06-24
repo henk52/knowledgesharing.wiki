@@ -104,6 +104,12 @@ TODO:
   * -A FORWARD -i catapultb2 -o catapultb2 -j ACCEPT
   * -A DOCKER -i catapultb2 -j RETURN
 
+#### IPtables commands
+
+* sudo iptables -L
+* sudo iptables-save
+
+
 
 
 
