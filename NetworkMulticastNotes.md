@@ -102,6 +102,11 @@ Start test 3
 4. sudo brctl addif bridge55 X55
 5. sudo ip link set X55 up
 
+
+#### Ohter
+
+* https://blog.sdn.clinic/2018/12/vlan-aware-bridges-on-linux/
+
 ## Troubleshooting
 ### Troubleshooting mrouted
 
