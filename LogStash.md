@@ -1,63 +1,64 @@
-= LogStash =
+# LogStash
 
-== References ==
+## References
 
 * https://www.elastic.co/guide/en/logstash/current/command-line-flags.html
 * https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html
 * https://www.elastic.co/blog/found-crash-elasticsearch
 
 * Videos
-** Kibana
-*** https://www.youtube.com/watch?v=96og3aIgyrc&list=PLhLSfisesZIvA8ad1J2DSdLWnTPtzWSfI
-*** https://www.youtube.com/watch?v=96og3aIgyrc
-** Time series
-*** https://www.youtube.com/watch?v=d9l2-3QeDTs#t=3.884807
-** Elasticsearch
-*** https://www.youtube.com/watch?v=PpX7J-G2PEo - Elasticsearch from the bottom up
+  * Kibana
+    * https://www.youtube.com/watch?v=96og3aIgyrc&list=PLhLSfisesZIvA8ad1J2DSdLWnTPtzWSfI
+    * https://www.youtube.com/watch?v=96og3aIgyrc
+  * Time series
+    * https://www.youtube.com/watch?v=d9l2-3QeDTs#t=3.884807
+  * Elasticsearch
+    * https://www.youtube.com/watch?v=PpX7J-G2PEo - Elasticsearch from the bottom up
 
 
 
 * https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html#plugins-filters-date-match
 
-=== Trying it out ===
+### Trying it out
 
-# local logs
-# filebeat, with fixed time stamps
-# syslog plugin: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-syslog.html
-# snmptrap: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-snmptrap.html
-# topbeat: https://www.elastic.co/downloads/beats/topbeat
+1. local logs
+2. filebeat, with fixed time stamps
+3. syslog plugin: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-syslog.html
+4. snmptrap: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-snmptrap.html
+5.  topbeat: https://www.elastic.co/downloads/beats/topbeat
 
-= Installation =
+# Installation
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
 
-=== install logstash plugins ===
+### install logstash plugins
    * 
 
-# /opt/logstash/bin/logstash-plugin install  /root/logstash-filter-range-master/logstash-filter-range-2.0.4.gem 
-# /opt/logstash/bin/logstash-plugin list | grep range
-# /opt/logstash/bin/logstash -e 'filter {range {}}'
+1. /opt/logstash/bin/logstash-plugin install  /root/logstash-filter-range-master/logstash-filter-range-2.0.4.gem 
+2. /opt/logstash/bin/logstash-plugin list | grep range
+3. /opt/logstash/bin/logstash -e 'filter {range {}}'
 
 * https://www.elastic.co/guide/en/logstash/current/working-with-plugins.html
 * https://github.com/logstash-plugins/logstash-filter-range
 
 
-= New filters =
+## New filters
 
 * https://www.elastic.co/guide/en/logstash/current/first-event.html
 
-==== Filter for how long something took ====
+#### Filter for how long something took
 * https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-elapsed.html
 
-==== Filtering Json data ====
+#### Filtering Json data
+
 * https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-json.html
 
 
-= Extracting data =
+## Extracting data
 
 
-=== Filebeat ===
+### Filebeat
 
-==== filebeat configuration ====
+#### filebeat configuration
 https://www.elastic.co/guide/en/beats/filebeat/current/config-filebeat-logstash.html
 
 ./filebeat -e -c filebeat.yml -d "publish"
@@ -146,28 +147,29 @@ output {
     }
 
 
-= elasticsearch =
+## elasticsearch
 
-== elasticsearch api ==
+### elasticsearch api
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/date-math-index-names.html
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/common-options.html
 * https://www.elastic.co/guide/en/elasticsearch/guide/current/_who_should_read_this_book.html
 
-=== Elasitcsearch PERL API ===
+#### Elasitcsearch PERL API
 * https://www.elastic.co/guide/en/elasticsearch/client/index.html
 
 
-== elasticsearch cookbook ==
+### elasticsearch cookbook
+
 * Get list of templates: curl -XGET localhost:9200/_template/?pretty
 * Get list of indices: curl 'localhost:9200/_cat/indices?v'
 * Put new template: curl -XPUT 'http://localhost:9200/_template/topbeat' -d@/opt/filebeat-1.2.2-x86_64/filebeat.template.json
 
 
-= Kibana =
+## Kibana
 * https://discuss.elastic.co/t/how-to-save-dashboard-as-json-file/24561
 * https://www.elastic.co/guide/en/beats/libbeat/current/load-kibana-dashboards.html
 
-= Other log handling tools =
+## Other log handling tools
 
 * logstash: http://www.logwatch.org
 * petit: http://crunchtools.com/software/petit/
@@ -180,7 +182,7 @@ output {
 * http://blog.takipi.com/the-7-log-management-tools-you-need-to-know/
 
 
-= Docker run =
+## Docker run
 
 ```
 version: '2.2'
@@ -250,16 +252,21 @@ networks:
 
 https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
 
-= Trouble shooting =
+## Trouble shooting
 
-==== No data coming into elistisearch ====
+To look for parsing failures:
+
+1. Go to kibana
+2. In discovery click on the Tag entry
+3. Click filter on '_grokparsefailure'
+
+#### No data coming into elasticsearch
 
 Solution?: 
 
 Date on logstash server was behind the date on the servers providing the logs.
 
-==== No data shown in logstash-web ====
-
+#### No data shown in logstash-web
 
 Fix:
 <verbatim>
