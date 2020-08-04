@@ -9,6 +9,8 @@
 * http://www.devopsbookmarks.com/
 * https://docs.docker.com/v17.09/engine/userguide/networking/default_network/binding/
 * https://devops.com/
+* Data
+  * https://towardsdatascience.com/what-is-data-observability-40b337971e3e
 
 
 ## Installing and configuring
