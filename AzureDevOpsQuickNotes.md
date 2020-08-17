@@ -9,3 +9,8 @@
 1. az login
 2. az artifacts universal publish --organization "https://dev.azure.com/ORG/" --feed "FEED_NAME" --name "ARTIFACT_NAME" --path . --version "1.2.3"
 
+
+#### Installing an Azure agent on an Ubuntu machine
+
+See: https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux#installation
+
