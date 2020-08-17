@@ -15,6 +15,7 @@
 See:
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
 * https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux#installation
+* https://github.com/Azure/WALinuxAgent
 
 1. sudo apt install puppet
 2. systemctl status walinuxagent
