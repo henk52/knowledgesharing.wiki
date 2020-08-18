@@ -14,7 +14,8 @@
    * https://pubs.vmware.com/vi3/sdk/ReferenceGuide/
 
 * Downloads
-   * https://my.vmware.com/web/vmware/details?downloadGroup=ESXI60U3A&productId=491&rPId=30130
+  * https://my.vmware.com/web/vmware/details?downloadGroup=ESXI60U3A&productId=491&rPId=30130
+  * OVFTOOL: https://my.vmware.com/group/vmware/downloads/details?downloadGroup=OVFTOOL440&productId=967
 
 Clone VM in vSphere: https://www.youtube.com/watch?v=Bu0XLOA07yU
 
