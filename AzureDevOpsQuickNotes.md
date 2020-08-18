@@ -27,6 +27,20 @@
       * Agent Pools: Read & manage
       * Build: Read & execute
       * Click 'Create' button at the bottom.
+2. cd ~/Downloads
+3. wget https://vstsagentpackage.azureedge.net/agent/2.173.0/vsts-agent-linux-x64-2.173.0.tar.gz
+4. mkdir ~/myagent
+5. cd ~/myagent
+6. tar zxvf ~/Downloads/vsts-agent-linux-x64-*.tar.gz
+7. export AZP_URL="https://dev.azure.com/YOUR_ORG"
+8. sudo ./config.sh --unattended \
+  --agent "$(hostname)" \
+  --url "$AZP_URL" \
+  --auth PAT \
+  --token "PAT_TOKEN" \
+  --pool "POOL_NAME" \
+  --replace \
+  --acceptTeeEula
 
 walinuxagent, didn't get it to work
 See:
