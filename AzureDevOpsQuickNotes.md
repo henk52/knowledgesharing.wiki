@@ -13,7 +13,7 @@
 #### Installing an Azure agent on an Ubuntu machine
 
 * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent
-* https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
 * https://docs.microsoft.com/en-us/azure/devops/server/admin/websitesettings?view=azure-devops-2020
 
 1. Create PAT
