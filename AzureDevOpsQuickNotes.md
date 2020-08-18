@@ -16,6 +16,11 @@
 * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
 * https://docs.microsoft.com/en-us/azure/devops/server/admin/websitesettings?view=azure-devops-2020
 
+1. Create PAT
+  a. See: https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/prepare-permissions?view=azure-devops
+  b. login to https://dev.azure.com/
+  c. d
+
 walinuxagent, didn't get it to work
 See:
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
