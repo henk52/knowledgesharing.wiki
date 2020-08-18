@@ -34,6 +34,8 @@
 6. tar zxvf ~/Downloads/vsts-agent-linux-x64-*.tar.gz
 7. export AZP_URL="https://dev.azure.com/YOUR_ORG"
 8. ./config.sh --unattended --agent "$(hostname)" --url "$AZP_URL" --auth PAT --token "PAT_TOKEN" --pool "POOL_NAME" --replace --acceptTeeEula
+9. sudo ./svc.sh install
+10. sudo ./svc.sh start
 
 walinuxagent, didn't get it to work
 See:
