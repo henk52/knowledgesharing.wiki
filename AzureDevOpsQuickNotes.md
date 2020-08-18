@@ -18,8 +18,15 @@
 
 1. Create PAT
    1. See: https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/prepare-permissions?view=azure-devops
-   2. login to https://dev.azure.com/
-   3. d
+      * and/or 'Create a personal access token' in https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent
+   2. login to https://dev.azure.com/YOUR_ORG
+   3. Click on the 'User Setting' icon in the top right corner
+   4. Click 'Personal Access Token'
+      * Click: 'Show all scopes' at the bottom of the PAT window.
+      * Name: build-agent
+      * Agent Pools: Read & manage
+      * Build: Read & execute
+      * Click 'Create' button at the bottom.
 
 walinuxagent, didn't get it to work
 See:
