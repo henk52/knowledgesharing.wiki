@@ -12,6 +12,9 @@
 
 #### Installing an Azure agent on an Ubuntu machine
 
+* https://docs.microsoft.com/en-us/azure/devops/server/admin/websitesettings?view=azure-devops-2020
+
+walinuxagent, didn't get it to work
 See:
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
 * https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux#installation
