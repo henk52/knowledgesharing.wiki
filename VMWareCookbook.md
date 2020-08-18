@@ -369,3 +369,12 @@ vmware-vixWrapper-PID.log
 2019-01-29T13:45:02.692Z| vthread-1| I125: No Vix library found for provider 10 revision -1, err 22003
 
 ```
+
+#### Failed to deploy OVF package: Invalid configuratoin for device '0'
+
+Use ovftool for deployment to get a more descriptive error message.
+(This was an issue with video card RAM size and 3D being enabled)
+
+####  Invalid VM configuration. Reason: 'Invalid configuration for device '0'.' for property 'VirtualVideoCard.videoRamSizeInKB'
+
+Change the Video RAM size from 256Kb to 4KB and it worked.
