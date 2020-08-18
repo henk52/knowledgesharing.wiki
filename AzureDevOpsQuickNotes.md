@@ -17,9 +17,9 @@
 * https://docs.microsoft.com/en-us/azure/devops/server/admin/websitesettings?view=azure-devops-2020
 
 1. Create PAT
-  i. See: https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/prepare-permissions?view=azure-devops
-  ii. login to https://dev.azure.com/
-  iii. d
+  1. See: https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/prepare-permissions?view=azure-devops
+  2. login to https://dev.azure.com/
+  3. d
 
 walinuxagent, didn't get it to work
 See:
