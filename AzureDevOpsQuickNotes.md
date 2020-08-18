@@ -36,6 +36,7 @@
 8. ./config.sh --unattended --agent "$(hostname)" --url "$AZP_URL" --auth PAT --token "PAT_TOKEN" --pool "POOL_NAME" --replace --acceptTeeEula
 9. sudo ./svc.sh install
 10. sudo ./svc.sh start
+11. go to the agent pool and ensure the agent is now marked as 'online'
 
 walinuxagent, didn't get it to work
 See:
