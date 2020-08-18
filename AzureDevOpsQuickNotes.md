@@ -33,7 +33,7 @@
 5. cd ~/myagent
 6. tar zxvf ~/Downloads/vsts-agent-linux-x64-*.tar.gz
 7. export AZP_URL="https://dev.azure.com/YOUR_ORG"
-8. sudo ./config.sh --unattended --agent "$(hostname)" --url "$AZP_URL" --auth PAT --token "PAT_TOKEN" --pool "POOL_NAME" --replace --acceptTeeEula
+8. ./config.sh --unattended --agent "$(hostname)" --url "$AZP_URL" --auth PAT --token "PAT_TOKEN" --pool "POOL_NAME" --replace --acceptTeeEula
 
 walinuxagent, didn't get it to work
 See:
