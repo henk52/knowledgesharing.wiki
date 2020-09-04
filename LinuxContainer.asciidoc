@@ -77,10 +77,12 @@ The first time 'lxc-create' runs it will download the files to:
 Please note, once the cache has been populated, then it will not be downloaded again.
 
 ### LXC commands
+https://ubuntu.com/server/docs/containers-lxc
 
 * lxc-copy - Copy base to a new container. E.g. lxc-copy --name f24 --newname f24_graphite
 * lxc-create - 
   * sudo lxc-create -t centos -n base_centos7 -- --release 7
+  * sudo lxc-create --template  download --name myubuntu -- --dist ubuntu --release focal --arch amd64
 * lxc-start - 
 * lxc-stop - 
 * lxc-execute - 
