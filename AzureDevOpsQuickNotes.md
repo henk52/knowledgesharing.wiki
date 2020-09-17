@@ -46,3 +46,97 @@ See:
 
 1. sudo apt install puppet
 2. systemctl status walinuxagent
+
+# Azure Devops
+
+* https://www.azuredevopslabs.com/
+* https://docs.microsoft.com/en-us/learn/browse/?products=azure-devops&resource_type=learning%20path
+
+
+* Evolve your DevOps practices: https://docs.microsoft.com/en-us/learn/paths/evolve-your-devops-practices/
+  * https://docs.microsoft.com/en-us/learn/modules/assess-your-development-process/5-summary
+  * https://docs.microsoft.com/en-us/learn/modules/get-started-with-devops/5-summary
+  * https://docs.microsoft.com/en-us/learn/modules/choose-an-agile-approach/5-summary
+  * https://docs.microsoft.com/en-us/learn/modules/manage-delivery-plans/7-summary
+
+
+# Azure devops
+
+## Azure pipelines
+
+* https://docs.microsoft.com/en-us/learn/modules/implement-code-workflow/4-create-pull-request
+
+```
+trigger:
+  branches:
+    include:
+    - '*'     # build all branches
+  paths:
+    exclude:
+    - docs/*  # exclude the docs folder
+```
+
+* A continuous integration (CI) build is a build that runs when you push a change to a branch.
+* A pull request (PR) build is a build that runs when you open a pull request or when you push additional changes to an existing pull request.
+
+### Stage, jobs etc
+
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/process/phases?view=azure-devops&tabs=yaml
+
+Hierarchy:
+
+* stages:
+  * stage:
+    * jobs:
+      * job | deployment :
+        * steps:
+          * bash | checkout | powershell | pwsh | script | task | templateReference :
+
+Full job syntax:
+
+* - job: string  # name of the job, A-Z, a-z, 0-9, and underscore
+  * displayName: string  # friendly name to display in the UI
+  * dependsOn: string | [ string ]
+  * condition: string
+  * strategy:
+    * parallel: # parallel strategy
+    * matrix: # matrix strategy
+    * maxParallel: number # maximum number simultaneous matrix legs to run
+  * continueOnError: boolean  # 'true' if future jobs should run even if this job fails; defaults to 'false'
+  * pool: pool # see pool schema
+  * workspace:
+    * clean: outputs | resources | all # what to clean up before the job runs
+  * container: containerReference # container to run this job inside
+  * timeoutInMinutes: number # how long to run the job before automatically cancelling
+  * cancelTimeoutInMinutes: number # how much time to give 'run always even if cancelled tasks' before killing them
+  * variables: { string: string } | [ variable | variableReference ] 
+  * steps: [ script | bash | pwsh | powershell | checkout | task | templateReference ]
+  * services: { string: string | container } # container resources to run as a service container
+
+* Each agent can run only one job at a time. To run multiple jobs in parallel you must configure multiple agents. You also need sufficient parallel jobs.
+
+
+### Variables in Azure pipelines
+
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands?view=azure-devops&tabs=bash
+* https://medium.com/microsoftazure/how-to-pass-variables-in-azure-pipelines-yaml-tasks-5c81c5d31763
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch#share-variables-across-pipelines
+
+### Log investigation in Azure pipelines
+
+* https://docs.microsoft.com/en-us/rest/api/azure/devops/release/releases/get%20task%20log?view=azure-devops-rest-5.1
+* https://stackoverflow.com/questions/60004185/easily-catch-error-from-maven-install-task-in-build-pipeline-in-azure-devops
+* https://stackoverflow.com/questions/60210743/using-azure-build-pipeline-log-within-build
+
+## Creating tasks
+https://github.com/microsoft/azure-pipelines-tasks/issues/3822
+
+
+
+#### Message: Unable to edit or replace deployment 'vm-template': previous deployment from  is still active
+
+See: https://github.com/Azure/service-fabric-mesh-preview/issues/257
+
+If you browse the resource group in the portal,  at the upper part of the main list , it will state '1 deploying,...'
+Click that link and cancel the vm-template ongoing deployment.
