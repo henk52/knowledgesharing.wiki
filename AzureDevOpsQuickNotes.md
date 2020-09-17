@@ -1,54 +1,9 @@
 # Azure devops quick notes
 
-## Introduction
+# Introduction
 
-## Artifacts
+## References
 
-* https://docs.microsoft.com/en-us/cli/azure/ext/azure-devops/artifacts/universal?view=azure-cli-latest#ext-azure-devops-az-artifacts-universal-publish
-
-1. az login
-2. az artifacts universal publish --organization "https://dev.azure.com/ORG/" --feed "FEED_NAME" --name "ARTIFACT_NAME" --path . --version "1.2.3"
-
-
-#### Installing an Azure agent on an Ubuntu machine
-
-* https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent
-* https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
-* https://docs.microsoft.com/en-us/azure/devops/server/admin/websitesettings?view=azure-devops-2020
-
-1. Create PAT
-   1. See: https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/prepare-permissions?view=azure-devops
-      * and/or 'Create a personal access token' in https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent
-   2. login to https://dev.azure.com/YOUR_ORG
-   3. Click on the 'User Setting' icon in the top right corner
-   4. Click 'Personal Access Token'
-   5. Click 'New Token' and fill out
-      * Name: SOME_NAME
-      * Click: 'Show all scopes' at the bottom of the PAT window.
-      * Agent Pools: Read & manage
-      * Build: Read & execute
-      * Click 'Create' button at the bottom.
-2. cd ~/Downloads
-3. wget https://vstsagentpackage.azureedge.net/agent/2.173.0/vsts-agent-linux-x64-2.173.0.tar.gz
-4. mkdir ~/myagent
-5. cd ~/myagent
-6. tar zxvf ~/Downloads/vsts-agent-linux-x64-*.tar.gz
-7. export AZP_URL="https://dev.azure.com/YOUR_ORG"
-8. ./config.sh --unattended --agent "$(hostname)" --url "$AZP_URL" --auth PAT --token "PAT_TOKEN" --pool "POOL_NAME" --replace --acceptTeeEula
-9. sudo ./svc.sh install
-10. sudo ./svc.sh start
-11. go to the agent pool and ensure the agent is now marked as 'online'
-
-walinuxagent, didn't get it to work
-See:
-* https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
-* https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux#installation
-* https://github.com/Azure/WALinuxAgent
-
-1. sudo apt install puppet
-2. systemctl status walinuxagent
-
-# Azure Devops
 
 * https://www.azuredevopslabs.com/
 * https://docs.microsoft.com/en-us/learn/browse/?products=azure-devops&resource_type=learning%20path
@@ -61,9 +16,16 @@ See:
   * https://docs.microsoft.com/en-us/learn/modules/manage-delivery-plans/7-summary
 
 
-# Azure devops
 
-## Azure pipelines
+# Artifacts
+
+* https://docs.microsoft.com/en-us/cli/azure/ext/azure-devops/artifacts/universal?view=azure-cli-latest#ext-azure-devops-az-artifacts-universal-publish
+
+1. az login
+2. az artifacts universal publish --organization "https://dev.azure.com/ORG/" --feed "FEED_NAME" --name "ARTIFACT_NAME" --path . --version "1.2.3"
+
+
+# Azure pipelines
 
 * https://docs.microsoft.com/en-us/learn/modules/implement-code-workflow/4-create-pull-request
 
@@ -79,6 +41,23 @@ trigger:
 
 * A continuous integration (CI) build is a build that runs when you push a change to a branch.
 * A pull request (PR) build is a build that runs when you open a pull request or when you push additional changes to an existing pull request.
+
+## Pools
+
+### Referencing pools
+
+#### Referencing pool by image
+
+#### Referencing pool by name
+
+```
+pool:
+      name: ngcp-integration-stage
+```
+
+#### Create a pool
+
+## rest of pipeline
 
 ### Stage, jobs etc
 
@@ -133,7 +112,49 @@ Full job syntax:
 ## Creating tasks
 https://github.com/microsoft/azure-pipelines-tasks/issues/3822
 
+#### Installing an Azure agent on an Ubuntu machine
 
+* https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
+* https://docs.microsoft.com/en-us/azure/devops/server/admin/websitesettings?view=azure-devops-2020
+
+1. Create PAT
+   1. See: https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/prepare-permissions?view=azure-devops
+      * and/or 'Create a personal access token' in https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent
+   2. login to https://dev.azure.com/YOUR_ORG
+   3. Click on the 'User Setting' icon in the top right corner
+   4. Click 'Personal Access Token'
+   5. Click 'New Token' and fill out
+      * Name: SOME_NAME
+      * Click: 'Show all scopes' at the bottom of the PAT window.
+      * Agent Pools: Read & manage
+      * Build: Read & execute
+      * Click 'Create' button at the bottom.
+2. cd ~/Downloads
+3. wget https://vstsagentpackage.azureedge.net/agent/2.173.0/vsts-agent-linux-x64-2.173.0.tar.gz
+4. mkdir ~/myagent
+5. cd ~/myagent
+6. tar zxvf ~/Downloads/vsts-agent-linux-x64-*.tar.gz
+7. export AZP_URL="https://dev.azure.com/YOUR_ORG"
+8. ./config.sh --unattended --agent "$(hostname)" --url "$AZP_URL" --auth PAT --token "PAT_TOKEN" --pool "POOL_NAME" --replace --acceptTeeEula
+9. sudo ./svc.sh install
+10. sudo ./svc.sh start
+11. go to the agent pool and ensure the agent is now marked as 'online'
+
+walinuxagent, didn't get it to work
+See:
+* https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
+* https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux#installation
+* https://github.com/Azure/WALinuxAgent
+
+1. sudo apt install puppet
+2. systemctl status walinuxagent
+
+
+
+
+
+# Trouble shooting
 
 #### Message: Unable to edit or replace deployment 'vm-template': previous deployment from  is still active
 
