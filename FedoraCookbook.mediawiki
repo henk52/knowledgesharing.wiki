@@ -460,6 +460,19 @@ WantedBy=multi-user.target
 * http://www.mono-project.com/download/#download-lin-centos
 
 
+
+= Installation =
+
+== Installation on bare metal ==
+
+== Installation in VM ==
+
+== Upgrade ==
+
+* https://fedoramagazine.org/upgrading-fedora-31-to-fedora-32/
+* https://unix.stackexchange.com/questions/579184/upgrade-from-fedora-30-to-31-cannot-enable-multiple-streams-for-module-ant
+
+
 = Trouble shooting =
 
 == Installation ==
