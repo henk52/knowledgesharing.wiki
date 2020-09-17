@@ -472,6 +472,14 @@ WantedBy=multi-user.target
 * https://fedoramagazine.org/upgrading-fedora-31-to-fedora-32/
 * https://unix.stackexchange.com/questions/579184/upgrade-from-fedora-30-to-31-cannot-enable-multiple-streams-for-module-ant
 
+* I has to disable the vscode repo, otherwise it kept failing
+
+# sudo dnf upgrade --refresh
+# sudo dnf install dnf-plugin-system-upgrade
+# sudo dnf system-upgrade download --releasever=32
+# sudo dnf system-upgrade reboot
+
+
 
 = Trouble shooting =
 
