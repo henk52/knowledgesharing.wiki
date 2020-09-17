@@ -55,7 +55,16 @@ pool:
       name: ngcp-integration-stage
 ```
 
-#### Create a pool
+#### Create a self-hosted pool
+
+1. login to https://dev.azure.com/YOUR_ORG
+2. Click your project
+3. Click on 'Setting' gear at the bottom left
+4. Click on Agent pools, under Pipelines, in the left panel
+5. Click 'Add pool'
+  * Pool to link: New
+  * Pool type: self-hosted
+
 
 ## rest of pipeline
 
@@ -113,6 +122,8 @@ Full job syntax:
 https://github.com/microsoft/azure-pipelines-tasks/issues/3822
 
 #### Installing an Azure agent on an Ubuntu machine
+
+See: Create a self-hosted pool
 
 * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops
