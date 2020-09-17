@@ -64,6 +64,11 @@
 *** Start an interactive session
 * docker search - will list docker images found
 ** sudo docker search mysql
+## Docker volumes
+
+### Making a host directory available in a container
+
+* docker run --detach --volume /home/myuser/subdir:/opengrok/src opengrok-dev
 
 ## Docker networking
 
