@@ -1,6 +1,6 @@
 # Azure devops quick notes
 
-# ?
+## Introduction
 
 ## Artifacts
 
@@ -22,8 +22,9 @@
    2. login to https://dev.azure.com/YOUR_ORG
    3. Click on the 'User Setting' icon in the top right corner
    4. Click 'Personal Access Token'
+   5. Click 'New Token' and fill out
+      * Name: SOME_NAME
       * Click: 'Show all scopes' at the bottom of the PAT window.
-      * Name: build-agent
       * Agent Pools: Read & manage
       * Build: Read & execute
       * Click 'Create' button at the bottom.
