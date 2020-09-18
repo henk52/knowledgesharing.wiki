@@ -173,3 +173,13 @@ See: https://github.com/Azure/service-fabric-mesh-preview/issues/257
 
 If you browse the resource group in the portal,  at the upper part of the main list , it will state '1 deploying,...'
 Click that link and cancel the vm-template ongoing deployment.
+
+## Troubleshooting piplines
+
+### troublseshooting pipeline execution on ubuntu
+
+#### sudo: no tty present and no askpass program specified
+
+Fix: 
+1. sudo visudo
+  * %sudo	ALL=(ALL:ALL) NOPASSWD: ALL
