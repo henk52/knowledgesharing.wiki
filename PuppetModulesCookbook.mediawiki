@@ -375,10 +375,23 @@ service { 'xinetd': ensure => running, enabled => true, }
 ==== Installation ====
 Multiple packages Grab a file from an external source
 
-exec { 'get_VBoxLinuxAdditions_run': creates => '/var/puppetextras/VBoxLinuxAdditions.run', command => '/usr/bin/wget --directory-prefix=/var/puppetextras http://10.1.233.3:/storage/puppet/VBoxLinuxAdditions.run', require => File [ '/var/puppetextras' ], }
+```
+exec { 'get_VBoxLinuxAdditions_run': 
+  creates => '/var/puppetextras/VBoxLinuxAdditions.run', 
+  command => '/usr/bin/wget --directory-prefix=/var/puppetextras http://10.1.233.3:/storage/puppet/VBoxLinuxAdditions.run', 
+  require => File [ '/var/puppetextras' ], 
+}
+```
+
 Install a special application package
 
-exec { 'install_VirtualBoxAdditions': creates => '/opt/VBoxGuestAdditions-4.3.18', command => '/var/puppetextras/VBoxLinuxAdditions.run', require => File [ '/var/puppetextras/VBoxLinuxAdditions.run' ], }
+```
+exec { 'install_VirtualBoxAdditions': 
+  creates => '/opt/VBoxGuestAdditions-4.3.18', 
+  command => '/var/puppetextras/VBoxLinuxAdditions.run', 
+  require => File [ '/var/puppetextras/VBoxLinuxAdditions.run' ], 
+}
+
 user
 generate a password thingy
 host ops
@@ -386,10 +399,17 @@ Change the host name and domain
 
 See: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-hostname.html
 
-file_line { 'hostname': path => '/etc/sysconfig/network', line => 'HOSTNAME=host.domain', match => '^HOSTNAME=*', }
+```
+file_line { 'hostname': 
+  path => '/etc/sysconfig/network', 
+  line => 'HOSTNAME=host.domain', 
+  match => '^HOSTNAME=*', 
+}
+
 Class
 
 See: * puppet class parameters * http://docs.puppetlabs.com/puppet/latest/reference/lang_classes.html
+
 ==== Class parameters ====
 Creating a Class with parameters
 Class with a single parameter
