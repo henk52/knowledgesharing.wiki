@@ -23,7 +23,18 @@ http://dl-cdn.alpinelinux.org/alpine/edge/testing
 
 ## Building
 
-### mcjoin
+### multicast
+
+#### Building mrouted
+
+1. wget https://github.com/troglobit/mrouted/releases/download/4.0/mrouted-4.0.tar.gz
+2. wget https://github.com/troglobit/mrouted/releases/download/4.0/mrouted-4.0.tar.gz.md5
+3. https://github.com/troglobit/mrouted/releases/download/4.0/mrouted-4.0.tar.gz.md5
+4. tar -xf mrouted-4.0.tar.gz
+5. cd mrouted-4.0
+6. ./configure --prefix=/usr
+7. make -j5
+
 
 #### Building mcjoin
 
