@@ -67,6 +67,8 @@ See: https://wiki.alpinelinux.org/wiki/Installation
 
 1. apk add vlan
   * See: https://wiki.alpinelinux.org/wiki/Vlan
+2. modprobe 8021q
+  * See: https://wiki.alpinelinux.org/wiki/Fault_Tolerant_Routing_with_Alpine_Linux
 
 # Troubleshooting
 
