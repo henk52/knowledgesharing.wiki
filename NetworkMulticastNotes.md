@@ -18,7 +18,7 @@
 
 * https://github.com/troglobit/mcjoin/
 
-1. sudo ./mrouted
+1. sudo ./mrouted --foreground --loglevel=info
 2. ./mcjoin -s
 3. ./mcjoin
 4. sudo mroutectl show igmp groups
