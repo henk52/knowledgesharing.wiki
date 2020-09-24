@@ -68,7 +68,17 @@ See: https://wiki.alpinelinux.org/wiki/Installation
 1. apk add vlan
   * See: https://wiki.alpinelinux.org/wiki/Vlan
 
-## Troubleshooting
+# Troubleshooting
+
+## Troubleshooting networking
+
+### Troubleshooting networking interfaces
+
+#### nic does not come up after running service networking restart
+
+It turns out there has to be an 'auto INTERFACE' in the /etc/networking/interfaces
+e.g.
+auto eth1
 
 ### OpenScap
 
