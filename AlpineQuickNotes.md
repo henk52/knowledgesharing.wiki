@@ -63,6 +63,11 @@ See: https://wiki.alpinelinux.org/wiki/Installation
    * sys
 
 
+## Installing a router
+
+1. apk add vlan
+  * See: https://wiki.alpinelinux.org/wiki/Vlan
+
 ## Troubleshooting
 
 ### OpenScap
