@@ -39,6 +39,17 @@ http://dl-cdn.alpinelinux.org/alpine/edge/testing
 10. outside:
 11. docker cp pedantic_saha:/artifacts/mcjoin-2.6/src/mcjoin .
 
+# Installation
+
+## Installing alpine in a VM
+See: https://wiki.alpinelinux.org/wiki/Installation
+
+1. Boot from cd-rom
+2. login as root
+3. run: setup-alpine
+  * disk:
+   * sda
+   * sys
 
 
 ## Troubleshooting
