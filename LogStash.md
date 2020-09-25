@@ -52,6 +52,11 @@
 
 * https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-json.html
 
+### Index Lifecycle Management
+
+* See: https://www.elastic.co/guide/en/kibana/7.3/index-lifecycle-policies.html
+
+
 
 ## Extracting data
 
