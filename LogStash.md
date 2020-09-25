@@ -165,6 +165,20 @@ output {
 * Put new template: curl -XPUT 'http://localhost:9200/_template/topbeat' -d@/opt/filebeat-1.2.2-x86_64/filebeat.template.json
 
 
+#### List size of indexes
+
+```
+curl -X GET "localhost:9200/_cat/indices?v&s=store.size:desc"
+```
+
+#### Delete index
+
+```
+curl -X DELETE "localhost:9200/packetbeat-8.0.0-2020.01.04-000001"
+```
+
+
+
 ## Kibana
 * https://discuss.elastic.co/t/how-to-save-dashboard-as-json-file/24561
 * https://www.elastic.co/guide/en/beats/libbeat/current/load-kibana-dashboards.html
