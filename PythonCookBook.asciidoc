@@ -170,6 +170,30 @@ print(round(datetime_object.timestamp()))
     timestamp = datetime.datetime(int(arDateTimeMatches.group(3)), int(arDateTimeMatches.group(1)), int(arDateTimeMatches.group(2)), int(arDateTimeMatches.group(4)), int(arDateTimeMatches.group(5)),int(arDateTimeMatches.group(6))).strftime('%s')
 ```
 
+### Delta dates
+
+#### Calculate date X days ago
+
+```
+from datetime import datetime, timedelta
+
+daysToKeep = 2
+
+timestampNDaysAgo = datetime.now() - timedelta(days=daysToKeep)
+
+print(datetime.now())
+print(timestampNDaysAgo)
+```
+
+#### Calculate delta between two dates
+```
+from datetime import date
+
+f_date = date(2014, 7, 2)
+l_date = date(2014, 7, 11)
+delta = l_date - f_date
+print(delta.days)
+```
 
 # File 
 
