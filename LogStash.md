@@ -97,7 +97,7 @@ logging:
 ```
 
 
-==== logstash configuration ====
+#### logstash configuration 
 ```
 #syslog auth.log kern.log
 # See: http://logstash.net/docs/1.4.2//configuration
@@ -142,6 +142,7 @@ output {
   stdout { codec => rubydebug }
 }
 ```
+
 ### Logstash configuration
 
 #### Get timestamp from date 'Sep 14, 2017 00:00:46 -0500'
@@ -181,6 +182,9 @@ curl -X GET "localhost:9200/_cat/indices?v&s=store.size:desc"
 ```
 curl -X DELETE "localhost:9200/packetbeat-8.0.0-2020.01.04-000001"
 ```
+
+### Automated index rollover with Index Lifecycle Management (ILM)
+See: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/getting-started-index-lifecycle-management.html
 
 
 
