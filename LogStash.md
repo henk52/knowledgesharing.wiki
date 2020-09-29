@@ -102,6 +102,25 @@
 
 * https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-template.html
 
+1. metricbeat export template > metricbeat.template.json
+2. curl -XPUT -H 'Content-Type: application/json' http://localhost:9200/_template/metricbeat-7.9.2 -d@metricbeat.template.json
+
+Template syntax: https://www.elastic.co/guide/en/beats/metricbeat/current/configuration-template.html
+
+* setup.template.enabled: true
+* setup.template.name: metricbeat
+  * so the final name is metricbeat-%{[agent.version]}
+* setup.template.pattern: metricbeat-*
+  * metricbeat-%{[agent.version]}-*
+* setup.template.overwrite: false
+
+https://www.elastic.co/guide/en/beats/metricbeat/current/ilm.html
+ Does this require a license?
+
+* setup.ilm.enabled: true
+* setup.ilm.policy_name: metricbeat
+* setup.ilm.overwrite: false
+
 ## Extracting data
 
 
