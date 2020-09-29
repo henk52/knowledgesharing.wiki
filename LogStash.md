@@ -32,8 +32,16 @@
 ## Overview
 
 * An index can be thought of as an optimized collection of documents and each document is a collection of fields, which are the key-value pairs that contain your data. 
+  * see: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/documents-indices.html
   * By default, Elasticsearch indexes all data in every field and each indexed field has a dedicated, optimized data structure.
-    * For example, text fields are stored in inverted indices, and numeric and geo fields are stored in BKD trees. 
+    * For example, text fields are stored in inverted indices, and numeric and geo fields are stored in BKD trees.
+* When dynamic mapping is enabled, Elasticsearch automatically detects and adds new fields to the index. 
+  * This default behavior makes it easy to index and explore your data—​just start indexing documents and Elasticsearch will detect and map, to the appropriate Elasticsearch datatypes: 
+    * booleans,
+    * floating point 
+    * integer values,
+    * dates,
+    * strings 
 
 # Installation
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
