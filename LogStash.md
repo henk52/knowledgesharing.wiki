@@ -42,6 +42,13 @@
     * integer values,
     * dates,
     * strings 
+* You can define rules to control dynamic mapping and explicitly define mappings to take full control of how fields are stored and indexed.
+  * Defining your own mappings enables you to:
+    * Distinguish between full-text string fields and exact value string fields
+    * Perform language-specific text analysis
+    * Optimize fields for partial matching
+    * Use custom date formats
+    * Use data types such as geo_point and geo_shape that cannot be automatically detected
 
 # Installation
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
