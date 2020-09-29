@@ -56,7 +56,9 @@
 
 * See: https://www.elastic.co/guide/en/kibana/7.3/index-lifecycle-policies.html
 
-
+* You can manually apply a lifecycle policy when you create an index.
+  * For time series indices, you need to associate the lifecycle policy with the index template used to create new indices in the series.
+    * When an index rolls over, a manually-applied policy isn’t automatically applied to the new index.
 
 ## Extracting data
 
