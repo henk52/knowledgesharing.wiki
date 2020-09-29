@@ -121,10 +121,15 @@ TODO:
 
 # Docker cookbook
 
-## docker cookbook
 
 * override entry points in images
   * docker run -it --entrypoint sh container
+
+
+#### Limit log size
+See: https://docs.docker.com/config/containers/logging/json-file/
+
+e.g.:  docker run --log-driver json-file --log-opt max-size=10m alpine echo hello world
 
 ## Installing the Docker host
 
