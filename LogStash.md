@@ -50,6 +50,14 @@
     * Use custom date formats
     * Use data types such as geo_point and geo_shape that cannot be automatically detected
 
+* Bulk 
+  * The optimal batch size depends on a number of factors: 
+    * the document size and complexity, 
+    * the indexing and search load, 
+    * and the resources available to your cluster.
+  * A good place to start is with batches of 1,000 to 5,000 documents and a total payload between 5MB and 15MB.
+    * From there, you can experiment to find the sweet spot.
+
 # Installation
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
 
