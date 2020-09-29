@@ -58,6 +58,9 @@
   * A good place to start is with batches of 1,000 to 5,000 documents and a total payload between 5MB and 15MB.
     * From there, you can experiment to find the sweet spot.
 
+* Index template
+  * https://www.elastic.co/guide/en/elasticsearch/reference/7.7/indices-templates.html
+
 # Installation
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
 
