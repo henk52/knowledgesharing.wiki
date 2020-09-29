@@ -27,6 +27,14 @@
 4. snmptrap: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-snmptrap.html
 5.  topbeat: https://www.elastic.co/downloads/beats/topbeat
 
+
+
+## Overview
+
+* An index can be thought of as an optimized collection of documents and each document is a collection of fields, which are the key-value pairs that contain your data. 
+  * By default, Elasticsearch indexes all data in every field and each indexed field has a dedicated, optimized data structure.
+    * For example, text fields are stored in inverted indices, and numeric and geo fields are stored in BKD trees. 
+
 # Installation
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
 
