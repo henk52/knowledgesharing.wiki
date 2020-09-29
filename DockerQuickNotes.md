@@ -116,7 +116,12 @@ TODO:
 * sudo iptables-save
 
 
+#### Get docker network interface used by container
 
+```
+docker inspect 7c17181abcd4 | grep NetworkID | awk -F"\"" '{ print $4}' | cut -c -12 | xargs docker network inspect
+```
+use the Gateway IP address to find the host interface to tcpdump
 
 
 # Docker cookbook
