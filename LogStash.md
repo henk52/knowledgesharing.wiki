@@ -64,6 +64,21 @@
 # Installation
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
 
+## installing the ELK host
+
+#### installing on a single node elasticsearch
+
+Set the replicas to 0
+
+```
+curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
+{
+    "index" : {
+        "number_of_replicas" : 0
+    }
+}'
+```
+
 ### install logstash plugins
    * 
 
