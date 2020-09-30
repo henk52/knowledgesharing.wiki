@@ -181,10 +181,10 @@ logging:
 
 #### logstash configuration 
 ```
-#syslog auth.log kern.log
-# See: http://logstash.net/docs/1.4.2//configuration
-#path => [ "/var/log/messages", "/var/log/*.log" ]
-#path => "/data/mysql/mysql.log"
+ #syslog auth.log kern.log
+ # See: http://logstash.net/docs/1.4.2//configuration
+ #path => [ "/var/log/messages", "/var/log/*.log" ]
+ #path => "/data/mysql/mysql.log"
 
 input {
   file {
@@ -228,12 +228,12 @@ output {
 ### Logstash configuration
 
 #### Get timestamp from date 'Sep 14, 2017 00:00:46 -0500'
-
+```
  # https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html
     date {
       match => [ "DateTime", "MMM d, yyyy HH:mm:ss Z" ]
     }
-
+```
 
 ## elasticsearch
 
