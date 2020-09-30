@@ -464,6 +464,35 @@ Changing the time range to include future time showed the data.
 
 ## Troubleshootig elasticsearch
 
+#### master_not_discovered_exception
+
+On a single node solution the elasticsearch.yml must contain: 'discovery.type: single-node'
+
+#### index_not_found_exception
+
+```
+curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '{"index" : {"number_of_replicas" : 0, "number_of_shards" : 1}}'
+{
+   "status" : 404,
+   "error" : {
+      "type" : "index_not_found_exception",
+      "resource.type" : "index_expression",
+      "reason" : "no such index [null] and no indices exist",
+      "resource.id" : "_all",
+      "root_cause" : [
+         {
+            "type" : "index_not_found_exception",
+            "resource.type" : "index_expression",
+            "reason" : "no such index [null] and no indices exist",
+            "resource.id" : "_all"
+         }
+      ]
+   }
+}
+
+```
+
+
 #### the shard cannot be allocated to the same node on which a copy of the shard already exists 
 
 Fix: Change replicas to 0:
