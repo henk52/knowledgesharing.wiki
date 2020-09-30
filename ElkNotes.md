@@ -78,7 +78,7 @@
 6. sudo apt install elasticsearch
 7. sudo nano /etc/elasticsearch/elasticsearch.yml
   * network.host: 0.0.0.0
-  * discovery.seed_hosts: []
+  * discovery.type: single-node
 8. sudo systemctl start elasticsearch
 9. sudo systemctl status elasticsearch
 10. sudo systemctl enable elasticsearch
