@@ -84,6 +84,8 @@
 10. sudo systemctl enable elasticsearch
 11. curl -X GET "localhost:9200"
 12. curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '{"index" : {"number_of_replicas" : 0, "number_of_shards" : 1}}'
+  * This wont work until there is data in elasticsearch, like after installing kibana
+  * number_of_shards seems to fail here
 
 
 #### installing on a single node elasticsearch
