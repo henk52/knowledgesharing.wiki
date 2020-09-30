@@ -378,3 +378,15 @@ See: https://logstash.jira.com/browse/LOGSTASH-1897
 
 It turned out that logstash converted the time so that the timestamp was 5h in the future.
 Changing the time range to include future time showed the data.
+
+#### the shard cannot be allocated to the same node on which a copy of the shard already exists 
+
+Fix: Change replicas to 0:
+```
+curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
+{
+    "index" : {
+        "number_of_replicas" : 0
+    }
+}'
+```
