@@ -463,4 +463,4 @@ Add: -H 'Content-Type: application/json'
 #### No spaces match search criteria
 See: https://github.com/wazuh/wazuh-kubernetes/issues/73
 
-
+Workaround: rebooted and ran the shard fix again
