@@ -1,4 +1,4 @@
-# LogStash
+# ELK - Elasticsearch Logstash Kibana
 
 ## References
 
@@ -62,12 +62,29 @@
   * https://www.elastic.co/guide/en/elasticsearch/reference/7.7/indices-templates.html
 
 # Installation
+
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
 
-Get full list of index templates:
-* curl -s 'localhost:9200/_template' | json_pp | less
 
 ## installing the ELK host
+
+### Installing Elasticsearch
+
+1. sudo apt update
+2. sudo apt --with-new-pkgs upgrade 
+3. wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
+4. echo "deb https://artifacts.elastic.co/packages/7.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-7.x.list
+5. sudo apt update
+6. sudo apt install elasticsearch
+7. sudo nano /etc/elasticsearch/elasticsearch.yml
+  * network.host: 0.0.0.0
+  * discovery.seed_hosts: []
+8. sudo systemctl start elasticsearch
+9. sudo systemctl status elasticsearch
+10. sudo systemctl enable elasticsearch
+11. curl -X GET "localhost:9200"
+12. curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '{"index" : {"number_of_replicas" : 0, "number_of_shards" : 1}}'
+
 
 #### installing on a single node elasticsearch
 
@@ -151,6 +168,9 @@ See: https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-install
 
 
 #### Index templates
+
+Get full list of index templates:
+* curl -s 'localhost:9200/_template' | json_pp | less
 
 * https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-template.html
 
