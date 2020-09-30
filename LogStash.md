@@ -89,6 +89,42 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
 * https://www.elastic.co/guide/en/logstash/current/working-with-plugins.html
 * https://github.com/logstash-plugins/logstash-filter-range
 
+## Installing filebeat
+
+See: https://www.elastic.co/guide/en/beats/filebeat/7.7/filebeat-installation.html
+
+1. sudo apt install filebeat
+  * or: curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-7.7.1-amd64.deb
+  * sudo dpkg -i filebeat-7.7.1-amd64.deb
+3. sudo vi /etc/filebeat/filebeat.yml
+4. sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
+
+## Installing logstash
+
+See also: https://www.elastic.co/guide/en/logstash/current/installing-logstash.html
+
+1. sudo apt install logstash
+2. sudo /usr/share/logstash/bin/logstash -f performance_test/apta/CatapultLogstash.conf --config.test_and_exit
+
+
+Patterns included with logstach: /usr/share/logstash/vendor/bundle/jruby/2.5.0/gems/logstash-patterns-core-4.1.2/patterns/grok-patterns
+
+Developing the logstash conf
+* sudo /usr/share/logstash/bin/logstash -f CatapultLogstash.conf --config.reload.automatic
+*sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
+
+## Installing metricbeat
+See: https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation.html
+
+1. sudo apt install metricbeat
+2. sudo vi /etc/metricbeat/metricbeat.yml
+3. activate localhost for kibana
+4. sudo metricbeat test config -e
+5. sudo metricbeat setup --index-management -E output.logstash.enabled=false -E 'output.elasticsearch.hosts=["localhost:9200"]'
+6. sudo metricbeat setup --dashboards
+7. sudo service metricbeat start
+8. curl -XGET 'http://localhost:9200/metricbeat-*/_search?pretty'
+
 
 ## New filters
 
