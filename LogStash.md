@@ -78,9 +78,9 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
     }
 }'
 ```
+## installing logstash
 
 ### install logstash plugins
-   * 
 
 1. /opt/logstash/bin/logstash-plugin install  /root/logstash-filter-range-master/logstash-filter-range-2.0.4.gem 
 2. /opt/logstash/bin/logstash-plugin list | grep range
@@ -100,8 +100,6 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
 #### Filtering Json data
 
 * https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-json.html
-
-
 
 
 ### Index Lifecycle Management
@@ -168,8 +166,8 @@ filebeat:
         service: test
         zone: zone1
 
-# Seeting up the use of logstash
-# https://www.elastic.co/guide/en/beats/libbeat/1.2/logstash-installation.html#logstash-setup
+  # Seting up the use of logstash
+  # https://www.elastic.co/guide/en/beats/libbeat/1.2/logstash-installation.html#logstash-setup
 output:
   logstash:
     hosts: ["10.0.3.199:5044"]
