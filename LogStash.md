@@ -136,6 +136,12 @@ https://www.elastic.co/guide/en/beats/metricbeat/current/ilm.html
 * setup.ilm.policy_name: metricbeat
 * setup.ilm.overwrite: false
 
+#### mapping
+
+* mappings define how fields are interpreted by Elasticsearch. 
+  * https://www.elastic.co/blog/logstash_lesson_elasticsearch_mapping
+* "mapping," or telling Elasticsearch exactly how that data should be treated.
+
 ## Extracting data
 
 
