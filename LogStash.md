@@ -340,6 +340,12 @@ https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
 
 ## Trouble shooting
 
+* curl -XGET 'http://localhost:9200/_cat/health?v'
+* curl -XGET 'http://localhost:9200/_cluster/allocation/explain'
+* curl -XGET 'http://localhost:9200/_cluster/health?level=shards' | json_pp | less
+
+### Parsing failures
+
 To look for parsing failures:
 
 1. Go to kibana
