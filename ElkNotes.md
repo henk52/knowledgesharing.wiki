@@ -98,6 +98,51 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
     }
 }'
 ```
+
+### Installing kibana
+
+Pre-requisite: elasticsearch has been installed(so repo etc is set-up)
+
+1. sudo apt install kibana
+2. sudo systemctl start kibana
+3. sudo systemctl status kibana
+4. sudo systemctl enable kibana
+5. sudo apt install nginx
+  * This is to allow access to kibana from outside the box
+6. sudo rm /etc/nginx/sites-enabled/default
+7. sudo nano /etc/nginx/sites-available/example.com
+8. sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/example.com
+9. echo "admin:`openssl passwd -apr1 YourPassword`" | sudo tee -a /etc/nginx/htpasswd.users
+  * NOTE: Actually replace this with a real password and username
+10. sudo nginx -t
+11. sudo systemctl restart nginx
+12. sudo systemctl status nginx
+13. sudo systemctl enable nginx
+14. sudo ufw allow 'Nginx Full'
+15. curl http://localhost:5601/status
+16. Test it from outside
+
+file: example.com
+```
+server {
+    listen 80;
+
+    server_name example.com;
+
+    auth_basic "Restricted Access";
+    auth_basic_user_file /etc/nginx/htpasswd.users;
+
+    location / {
+        proxy_pass http://localhost:5601;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
+
 ## installing logstash
 
 ### install logstash plugins
