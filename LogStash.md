@@ -64,6 +64,9 @@
 # Installation
 * https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
 
+Get full list of index templates:
+* curl -s 'localhost:9200/_template' | json_pp | less
+
 ## installing the ELK host
 
 #### installing on a single node elasticsearch
