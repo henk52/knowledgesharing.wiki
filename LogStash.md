@@ -353,12 +353,14 @@ networks:
 
 https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
 
-## Trouble shooting
+# Trouble shooting
 
 * curl -XGET 'http://localhost:9200/_cat/health?v'
 * curl -XGET 'http://localhost:9200/_cluster/allocation/explain' | json_pp
 * curl -s 'localhost:9200/_cat/shards'
 * curl -XGET 'http://localhost:9200/_cluster/health?level=shards' | json_pp | less
+
+## Troubleshooting logstash
 
 ### Parsing failures
 
@@ -394,6 +396,9 @@ See: https://logstash.jira.com/browse/LOGSTASH-1897
 
 It turned out that logstash converted the time so that the timestamp was 5h in the future.
 Changing the time range to include future time showed the data.
+
+
+## Troubleshootig elasticsearch
 
 #### the shard cannot be allocated to the same node on which a copy of the shard already exists 
 
@@ -451,4 +456,11 @@ done
 #### {"error":"Content-Type header [application/x-www-form-urlencoded] is not supported","status":406}
 See: https://stackoverflow.com/questions/47544966/content-type-header-application-x-www-form-urlencoded-is-not-supported-on-elas
 
-Add
+Add: -H 'Content-Type: application/json'
+
+## Troubleshooting kibana
+
+#### No spaces match search criteria
+See: https://github.com/wazuh/wazuh-kubernetes/issues/73
+
+
