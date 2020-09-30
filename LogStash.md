@@ -356,7 +356,8 @@ https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
 ## Trouble shooting
 
 * curl -XGET 'http://localhost:9200/_cat/health?v'
-* curl -XGET 'http://localhost:9200/_cluster/allocation/explain'
+* curl -XGET 'http://localhost:9200/_cluster/allocation/explain' | json_pp
+* curl -s 'localhost:9200/_cat/shards'
 * curl -XGET 'http://localhost:9200/_cluster/health?level=shards' | json_pp | less
 
 ### Parsing failures
@@ -405,3 +406,49 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
     }
 }'
 ```
+
+
+#### cannot allocate because a previous copy of the primary shard existed but can no longer be found on the nodes in the cluster
+
+Output from: curl -XGET 'http://localhost:9200/_cluster/allocation/explain' | json_pp
+
+See: https://reece.tech/posts/elasticsearch-unassigned-shard/
+
+```
+#!/bin/bash
+
+nodeName="MY_NODE_NAME"
+
+range=2
+IFS=$'\n'
+
+echo "DDD begnning loop"
+for line in $(curl -s 'localhost:9200/_cat/shards' | fgrep UNASSIGNED); do
+  echo "DDD line: ${line}"
+  INDEX=$(echo $line | (awk '{print $1}'))
+  SHARD=$(echo $line | (awk '{print $2}'))
+  number=$RANDOM
+  let "number %= ${range}"
+
+  echo "DDD     Index: ${INDEX} Shard: ${SHARD} number: ${number}"
+
+  curl -XPOST -H 'Content-Type: application/json' http://localhost:9200/_cluster/reroute? -d '{
+	  "commands" : [ {
+		  "allocate_empty_primary" :
+		  {
+		    "index" : '\"${INDEX}\"',
+		    "shard" : '\"${SHARD}\"',
+		    "node" : '\"${nodeName}\"',
+		    "accept_data_loss" : true
+		  }
+	}
+	]
+  }'
+  echo "---"
+done
+```
+
+#### {"error":"Content-Type header [application/x-www-form-urlencoded] is not supported","status":406}
+See: https://stackoverflow.com/questions/47544966/content-type-header-application-x-www-form-urlencoded-is-not-supported-on-elas
+
+Add
