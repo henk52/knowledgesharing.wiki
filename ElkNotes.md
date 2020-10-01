@@ -463,6 +463,10 @@ networks:
 
 https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
 
+
+
+*************************************************************************
+
 # Trouble shooting
 
 * curl -XGET 'http://localhost:9200/_cat/health?v'
@@ -470,6 +474,24 @@ https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
 * curl -XGET 'http://localhost:9200/_cluster/allocation/explain' | json_pp
 * curl -s 'localhost:9200/_cat/shards'
 * curl -XGET 'http://localhost:9200/_cluster/health?level=shards' | json_pp | less
+
+## Troubleshooting kibana
+
+#### 503 gateway issue
+
+turns out kibana wasn't running on the machine
+
+* systemctl status kibana
+* netstat -tulpn 
+  * look for port
+    * 5601: kibana
+    * 80: the nginx that connects the external world to kibana
+
+#### kibana incompatible with elasticsearch
+
+for some reason the solution was rebooting.
+
+restarting elasticsearch was not enough.
 
 ## Troubleshooting logstash
 
