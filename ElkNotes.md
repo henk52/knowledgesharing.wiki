@@ -604,3 +604,17 @@ Add: -H 'Content-Type: application/json'
 See: https://github.com/wazuh/wazuh-kubernetes/issues/73
 
 Workaround: rebooted and ran the shard fix again
+
+#### cannot allocate because allocation is not permitted to any of the nodes
+
+It seems like the replica count was back to 1, instead of 0.
+
+Fix: Seemed to be Changing replicas to 0:
+```
+curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
+{
+    "index" : {
+        "number_of_replicas" : 0
+    }
+}'
+```
