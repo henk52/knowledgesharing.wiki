@@ -1,5 +1,11 @@
 # Alpine Linux Quick Notes
 
+# Installation
+
+#### Adding Edge repo
+
+See: https://wiki.alpinelinux.org/wiki/Edge
+
 #### Running scap in an Alpine docker image
 
 You need at least Alpine 3.10 to install openscap.
