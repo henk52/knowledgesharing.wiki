@@ -644,6 +644,7 @@ It seems like the replica count was back to 1, instead of 0.
 Looking into is:
 
 * curl -XGET http://localhost:9200/.kibana/_settings | json_pp
+  * https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html
 
 
 Fix: Seemed to be Changing replicas to 0:
