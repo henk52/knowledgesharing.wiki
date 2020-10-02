@@ -5,6 +5,7 @@
 * https://www.elastic.co/guide/en/logstash/current/command-line-flags.html
 * https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html
 * https://www.elastic.co/blog/found-crash-elasticsearch
+* Scalability: https://www.elastic.co/guide/en/elasticsearch/reference/current/scalability.html
 
 * Videos
   * Kibana
@@ -64,6 +65,17 @@
 
 * Index template
   * https://www.elastic.co/guide/en/elasticsearch/reference/7.7/indices-templates.html
+  * curl -XGET http://localhost:9200/_template/logstash-MINE-index | json_pp | less
+    * After you have created it
+    * https://discuss.elastic.co/t/setting-index-number-of-replicas-0-by-default-in-es-5/138195
+
+
+## Quick commands
+
+* Nodes
+  * curl -XGET http://localhost:9200/_nodes | json_pp | less
+    * Get information on nodes
+    * https://www.elastic.co/guide/en/elasticsearch/reference/current/cluster-nodes-info.html
 
 # Installation
 
@@ -218,7 +230,10 @@ See: https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-install
     * When an index rolls over, a manually-applied policy isn’t automatically applied to the new index.
 
 
-#### Index templates
+### Index templates
+
+1. curl -XPUT http://localhost:9200/_ilm/policy/MyLogstash -H 'Content-Type: application/json' -d'{"policy" : {"phases" : {"delete" : {"actions" : {"delete" : {"delete_searchable_snapshot" : true}},"min_age" : "2d"}}}}'
+2. curl -XPUT http://localhost:9200/_template/logstash-index -H 'Content-Type: application/json' -d'{ "index_patterns" : ["logstash.mine.*"], "settings": { "number_of_replicas": 0, "index" : { "lifecycle" : {"name" : "MyLogstash"}  } } }'
 
 Get full list of index templates:
 * curl -s 'localhost:9200/_template' | json_pp | less
@@ -378,6 +393,7 @@ curl -X DELETE "localhost:9200/packetbeat-8.0.0-2020.01.04-000001"
 ### Automated index rollover with Index Lifecycle Management (ILM)
 See: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/getting-started-index-lifecycle-management.html
 
+* https://www.elastic.co/guide/en/elasticsearch/reference/master/ilm-explain-lifecycle.html
 
 
 ## Kibana
