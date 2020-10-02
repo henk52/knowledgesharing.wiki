@@ -15,6 +15,10 @@
   * Elasticsearch
     * https://www.youtube.com/watch?v=PpX7J-G2PEo - Elasticsearch from the bottom up
 
+## Vocabulary
+
+* Replicas: How many different nodes each index shard is copied to.(See also: https://stackoverflow.com/questions/15694724/shards-and-replicas-in-elasticsearch)
+* Shards: how many parts the an index is distributed to. (See also: https://stackoverflow.com/questions/15694724/shards-and-replicas-in-elasticsearch)
 
 
 * https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html#plugins-filters-date-match
@@ -620,6 +624,10 @@ See: https://stackoverflow.com/questions/47544966/content-type-header-applicatio
 
 Add: -H 'Content-Type: application/json'
 
+
+#### a copy of this shard is already allocated to this node 
+
+
 ## Troubleshooting kibana
 
 #### No spaces match search criteria
@@ -629,7 +637,14 @@ Workaround: rebooted and ran the shard fix again
 
 #### cannot allocate because allocation is not permitted to any of the nodes
 
+Seems to be because the number_of_replicas are >= 1.
+
 It seems like the replica count was back to 1, instead of 0.
+
+Looking into is:
+
+* curl -XGET http://localhost:9200/.kibana/_settings | json_pp
+
 
 Fix: Seemed to be Changing replicas to 0:
 ```
