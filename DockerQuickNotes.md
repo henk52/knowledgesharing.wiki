@@ -91,6 +91,12 @@ https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
 * Docker secures the network by managing rules that block connectivity between different Docker networks.
 * Behind the scenes, the Docker Engine creates the necessary Linux bridges, internal interfaces, iptables rules, and host routes to make this connectivity possible. 
 
+### Unpredictable interface order
+
+* [The problem of unpredictable interface order in multi-network Docker containers](https://networkop.co.uk/post/2018-03-03-docker-multinet/)
+* https://argus-sec.com/docker-networking-behind-the-scenes/
+
+
 ### IPtables and docker
 
 * https://docs.docker.com/network/iptables/
