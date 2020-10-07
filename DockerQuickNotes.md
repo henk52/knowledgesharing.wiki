@@ -64,6 +64,13 @@
 *** Start an interactive session
 * docker search - will list docker images found
 ** sudo docker search mysql
+
+### quick commands
+* get a shell inside a running container:
+  * docker exec -it <CONTAINER_ID> /bin/sh
+* provide a host directory inside a container
+* copy a file from a running container to the host
+* copy a file from the host to a running container
 ## Docker volumes
 
 ### Making a host directory available in a container
