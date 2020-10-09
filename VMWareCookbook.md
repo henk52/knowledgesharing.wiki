@@ -278,7 +278,8 @@ There are three methods:
 #### Allow multiple VLAN id from the same VM
 
 For the vSwitch set VLAN ID to 4095
-  See: https://kb.vmware.com/s/article/1003806
+  * See: https://kb.vmware.com/s/article/1003806
+  * https://kb.vmware.com/s/article/1004074
 
 
 
