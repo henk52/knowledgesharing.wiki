@@ -28,8 +28,8 @@ Describe Ubuntu administrator quick notes.
 
 #### Update
 
-1. sudo  apt-get update
-2. sudo apt-get --with-new-pkgs upgrade
+1. sudo  apt update
+2. sudo apt --with-new-pkgs upgrade
 
 ## Repo Cookbook
 
@@ -57,6 +57,18 @@ sudo apt-get install --download-only jenkins
 #### Generate the Packages index file for the local repo
 
 #### Adding a key to the package key chain
+
+
+## Cron jobs
+
+### Contab
+
+### hourly, daily, weekly, monthly cron jobs
+See: https://askubuntu.com/questions/337204/cron-daily-jobs-not-running
+
+* Put your script in one of: /etc/cron.hourly /etc/cron.daily etc.
+* Make sure that the filename has only alphanumeric characters, not dots, dashes etc.
+* For daily and up make sure /usr/sbin/anacron is installed (see: /etc/crontab)
 
 
 # Troubleshooting
