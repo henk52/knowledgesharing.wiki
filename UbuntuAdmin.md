@@ -20,9 +20,9 @@ Describe Ubuntu administrator quick notes.
     * http://ubuntuforums.org/showthread.php?t=778188
     * Uses quite a lot of packages; like gcc
     * http://manpages.ubuntu.com/manpages/jaunty/man1/dpkg-scanpackages.1.html
-* apt-get
-  * `sudo apt-get clear`: Clear the /var/cache/apt/archives
-* apt-cache
+* apt
+  * `sudo apt clear`: Clear the /var/cache/apt/archives
+* apt-cache search : search for packages
 * dpkg
 
 
@@ -33,7 +33,14 @@ Describe Ubuntu administrator quick notes.
 
 ## Repo Cookbook
 
+#### Find out what package provides a file
+* dpkg -S FILE
+  * e.g.: dpkg -S /usr/sbin/anacron
 
+#### get information on a package
+
+* apt info PACKAGE
+  * e.g.: apt info anacron
 
 ### Create your own repo
 
