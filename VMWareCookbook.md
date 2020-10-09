@@ -264,6 +264,24 @@ https://pubs.vmware.com/vsphere-50/index.jsp?topic=%2Fcom.vmware.vcli.ref.doc_50
 #### Rename an ESXi host
 See: https://kb.vmware.com/s/article/1010821
 
+## Networking cook book
+
+### VLAN tagging
+See: https://kb.vmware.com/s/article/1003806
+
+There are three methods:
+
+* External Switch Tagging (EST) - The external switch handles providing a single tag on the traffic.
+* Virtual Switch Tagging (VST) - The vSwitch provides a single tag for the VM traffic.
+* Virtual Guest Tagging (VGT) - The VM handles the tagging, the VM can have as many VMs as it wants.
+
+#### Allow multiple VLAN id from the same VM
+
+For the vSwitch set VLAN ID to 4095
+  See: https://kb.vmware.com/s/article/1003806
+
+
+
 # Troubleshooting
 ## troubleshooting ovftool
 
