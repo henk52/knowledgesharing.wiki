@@ -15,7 +15,17 @@
   * https://docs.microsoft.com/en-us/learn/modules/choose-an-agile-approach/5-summary
   * https://docs.microsoft.com/en-us/learn/modules/manage-delivery-plans/7-summary
 
+# Installation
 
+#### Installing az on Windows 10
+See: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli
+
+1. Download installer from: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli
+2. run the azure-cli-*.msi installer
+3. Accept license terms and click 'Install'
+4. click 'Yes' to allow app to make changes to system.
+5. click 'Finished' when done
+  * The installation take 5-8 minutes?
 
 # Artifacts
 
