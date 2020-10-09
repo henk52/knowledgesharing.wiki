@@ -281,7 +281,17 @@ For the vSwitch set VLAN ID to 4095
   * See: https://kb.vmware.com/s/article/1003806
   * https://kb.vmware.com/s/article/1004074
 
-
+1. Connect to the ESXi host, via vSphere
+2. Select the host (in the top right)
+3. Select the 'Configuration' tab, at the top
+4. select 'Networking' under 'Hardware'
+5. Find the vSwitch
+6. Click 'Properties...' for the vSwitch
+7. Click on the Virtual machine port group (line 2) usually named: 'VM Network NN'
+8. Click the 'Edit...' button at the bottom of the window
+9. Set the VLAN ID (optional): to 'All (4095)'
+10. click Ok
+11. click 'Close'
 
 # Troubleshooting
 ## troubleshooting ovftool
