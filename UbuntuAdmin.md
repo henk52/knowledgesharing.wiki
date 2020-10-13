@@ -25,6 +25,8 @@ Describe Ubuntu administrator quick notes.
 * apt-cache search : search for packages
 * dpkg
 
+Install local deb file: sudo apt install path_to_deb_file
+
 
 #### Update
 
