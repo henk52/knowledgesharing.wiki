@@ -1,5 +1,3 @@
-:toc:
-
 # Docker
 
 ## References
@@ -155,6 +153,11 @@ use the Gateway IP address to find the host interface to tcpdump
 See: https://docs.docker.com/config/containers/logging/json-file/
 
 e.g.:  docker run --log-driver json-file --log-opt max-size=10m alpine echo hello world
+
+#### run tcpdump in a container directly from the host
+
+1. docker inspect testcontainer | grep -i pid
+2. nsenter -t PID -n tcpdump
 
 ## Installing the Docker host
 
