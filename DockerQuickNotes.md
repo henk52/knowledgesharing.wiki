@@ -20,13 +20,13 @@
 
 * Docker hub: docker repository. Default: index.docker.io 
 * Docker image: A collection of all the files that make up an executable software application.
-** This collection includes the application plus all the libraries, binaries, and other dependencies such as the deployment descriptor, just needed to run the application everywhere.
-** files in the Docker image are read-only and hence the content of the image cannot be altered. If you choose to alter the content of your image, the only option Docker allows is to add another layer with the new changes. In other words, a Docker image is made up of layers
-** Aka: 'Dockerized application'.
+  * This collection includes the application plus all the libraries, binaries, and other dependencies such as the deployment descriptor, just needed to run the application everywhere.
+  * files in the Docker image are read-only and hence the content of the image cannot be altered. If you choose to alter the content of your image, the only option Docker allows is to add another layer with the new changes. In other words, a Docker image is made up of layers
+  * Aka: 'Dockerized application'.
 * Base image: Bottom layer image, that only holds the base necessities to provide an operational entity, no kernel nor device drivers.
 * Docker Registry: a place where Docker images can be stored in order to be publicly or privately found, accessed, and used.
-** You can have multiple versions of an image in the registry and use tags on those versions.
-** You can prepend the image name with a contributor path like: docker pull happycontributor/newimage
+  * You can have multiple versions of an image in the registry and use tags on those versions.
+  * You can prepend the image name with a contributor path like: docker pull happycontributor/newimage
 
 ## docker Commands
 
@@ -38,35 +38,35 @@
 * docker ps --all
 * docker push - push an image to the docker registry.
 * docker pull - pull an image from the docker registry.
-** sudo docker pull busybox
-** sudo docker pull busybox:1.24 (Pulls a specific version).
-** sudo docker pull registry.example.com/myapp
-*** Pulls from an alternative site. (will try http, https, ftp)
+  * sudo docker pull busybox
+  * sudo docker pull busybox:1.24 (Pulls a specific version).
+  * sudo docker pull registry.example.com/myapp
+    * Pulls from an alternative site. (will try http, https, ftp)
 * docker rmi  [OPTIONS] IMAGE [IMAGE...]
-** If you get Error: Conflict, cannot delete image fd484f19954f because it is tagged in multiple repositories, use -f to force
-** Then you need to remove all repo references to that image; e.g. $ docker rmi test1:latest
-** https://docs.docker.com/engine/reference/commandline/rmi/
+  * If you get Error: Conflict, cannot delete image fd484f19954f because it is tagged in multiple repositories, use -f to force
+  * Then you need to remove all repo references to that image; e.g. $ docker rmi test1:latest
+  * https://docs.docker.com/engine/reference/commandline/rmi/
 * docker run [options] IMAGE [COMMAND] [ARGS]
-** options: 
-*** -p public:container  (you can have multiple of these
-*** --restart=always (Start at boot time)
-*** --hostname=
-*** -i, --interactive                    Keep STDIN open even if not attached
-*** --cap-add=[]
-*** --cpuset-cpus=
-*** --device=[]
-*** --link=[]
-*** --memory=
-*** --memory-swap=
-*** --memory-swappiness=
-*** --name=
-*** -t, --tty                            Allocate a pseudo-TTY
-*** --volume=[]
-*** --workdir=
-** sudo docker run -i -t fedora:25 /bin/bash
-*** Start an interactive session
+  * options: 
+    * -p public:container  (you can have multiple of these
+    * --restart=always (Start at boot time)
+    * --hostname=
+    * -i, --interactive                    Keep STDIN open even if not attached
+    * --cap-add=[]
+    * --cpuset-cpus=
+    * --device=[]
+    * --link=[]
+    * --memory=
+    * --memory-swap=
+    * --memory-swappiness=
+    * --name=
+    * -t, --tty                            Allocate a pseudo-TTY
+    * --volume=[]
+    * --workdir=
+  * sudo docker run -i -t fedora:25 /bin/bash
+    * Start an interactive session
 * docker search - will list docker images found
-** sudo docker search mysql
+  * sudo docker search mysql
 
 ### quick commands
 * get a shell inside a running container:
@@ -74,6 +74,7 @@
 * provide a host directory inside a container
 * copy a file from a running container to the host
 * copy a file from the host to a running container
+
 ## Docker volumes
 
 ### Making a host directory available in a container
