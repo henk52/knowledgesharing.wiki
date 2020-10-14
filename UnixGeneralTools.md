@@ -26,3 +26,9 @@ See: https://www.tecmint.com/run-commands-on-multiple-linux-servers/
 See: https://danielmiessler.com/study/tcpdump/
 
 * tcpdump port 3478
+
+#### tshark - cli wireshark?
+
+1. dumpcap -D -M
+2. tshark -ni 1 -f "icmp"
+  * Please replace '1' with the ID, from dumpcap, of your interface.
