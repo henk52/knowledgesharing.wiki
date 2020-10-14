@@ -20,3 +20,9 @@ See: https://www.tecmint.com/run-commands-on-multiple-linux-servers/
 2. clusterssh admin@server1 admin@server2 admin@server3
 
 (please remember that to access a machine without a password do: ssh-copy-id USER@SERVER)
+
+### tcpdump
+
+See: https://danielmiessler.com/study/tcpdump/
+
+* tcpdump port 3478
