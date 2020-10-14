@@ -71,6 +71,9 @@
 ### quick commands
 * get a shell inside a running container:
   * docker exec -it <CONTAINER_ID> /bin/sh
+* Override an entry point in a container
+  * docker run -it --entrypoint /bin/bash [docker_image]
+    * See: https://phoenixnap.com/kb/docker-run-override-entrypoint
 * provide a host directory inside a container
 * copy a file from a running container to the host
 * copy a file from the host to a running container
