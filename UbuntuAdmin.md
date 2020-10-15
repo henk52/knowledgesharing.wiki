@@ -79,6 +79,26 @@ See: https://askubuntu.com/questions/337204/cron-daily-jobs-not-running
 * Make sure that the filename has only alphanumeric characters, not dots, dashes etc.
 * For daily and up make sure /usr/sbin/anacron is installed (see: /etc/crontab)
 
+## Network
+
+#### Hardcode IP addresses in Ubntu 20.04
+
+Add the network configuration for the second NIC (facing the cgate)
+sudo vi /etc/netplan/00-installer-config.yaml
+See below for content
+Create a snapshot
+
+```
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+   ens160:
+    dhcp4: true
+  ens192:
+    dhcp4: false
+    addresses: [10.1.2.3/24, 10.2.3.3/24]
+ version: 2
+```
 
 # Troubleshooting
 
