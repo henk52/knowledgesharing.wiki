@@ -83,10 +83,10 @@ See: https://askubuntu.com/questions/337204/cron-daily-jobs-not-running
 
 #### Hardcode IP addresses in Ubntu 20.04
 
-Add the network configuration for the second NIC (facing the cgate)
+
 sudo vi /etc/netplan/00-installer-config.yaml
 See below for content
-Create a snapshot
+
 
 ```
 # This is the network config written by 'subiquity'
