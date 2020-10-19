@@ -26,9 +26,16 @@ See: https://www.tecmint.com/run-commands-on-multiple-linux-servers/
 See: https://danielmiessler.com/study/tcpdump/
 
 * tcpdump port 3478
+* Do not convert IP to names: -n
+* Do not convert port numbers to names: -nn
 
 #### tshark - cli wireshark?
 
 1. dumpcap -D -M
 2. tshark -ni 1 -f "icmp"
   * Please replace '1' with the ID, from dumpcap, of your interface.
+
+#### tcpdump instide a container
+
+1. docker inspect CONTAINER_NAME | grep -i pid
+2. sudo nsenter -t CONTAINER_PID -n tcpump -nn -i any port 1234
