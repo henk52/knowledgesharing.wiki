@@ -100,6 +100,15 @@ network:
  version: 2
 ```
 
+#### Change NIC names to ethX
+See: https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens33-to-old-eth0-on-ubuntu-16-04.html
+
+1. sudo vi /etc/default/grub
+  * GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"
+2. sudo grub-mkconfig -o /boot/grub/grub.cfg
+3. sudo vi /etc/netplan/00-installer-config.yaml
+  * Change the ethernet names to eth0, eth1 etc.
+
 # Troubleshooting
 
 ## Package handling
