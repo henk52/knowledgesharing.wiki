@@ -39,3 +39,11 @@ See: https://danielmiessler.com/study/tcpdump/
 
 1. docker inspect CONTAINER_NAME | grep -i pid
 2. sudo nsenter -t CONTAINER_PID -n tcpump -nn -i any port 1234
+
+# Terminal
+
+#### Fix terminal with garbled font/text
+
+1. reset
+
+See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displaying-a-binary-file
