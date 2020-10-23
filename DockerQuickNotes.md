@@ -283,6 +283,26 @@ https://opensource.com/life/16/9/8-best-practices-building-containerized-applica
 7. Plan for redundancy / high availability
 8. Implement readiness and liveness checks
 
+## Methods for troubleshooting
+
+* journalctl -u docker
+
+#### debug app in container
+
+1. cd /tmp
+2. dbg
+3. attach 1
+4. generate-core-file
+5. wait for the core dump
+6. thread apply all bt
+7. quit
+
+
+get the interrupt reason:
+
+* dbg APP_WITH_PATH CORE_WITH_PATH
+
+
 
 # Troubleshooting
 
