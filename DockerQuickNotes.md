@@ -289,13 +289,15 @@ https://opensource.com/life/16/9/8-best-practices-building-containerized-applica
 
 #### debug app in container
 
-1. cd /tmp
-2. dbg
-3. attach 1
-4. generate-core-file
-5. wait for the core dump
-6. thread apply all bt
-7. quit
+1. docker exec -it CONTAINER_ID sh
+2. cd /tmp
+3. dbg
+4. attach 1
+5. continue
+6. generate-core-file
+7. wait for the core dump
+8. thread apply all bt
+9. quit
 
 
 get the interrupt reason:
