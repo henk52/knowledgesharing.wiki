@@ -26,8 +26,11 @@ See: https://www.tecmint.com/run-commands-on-multiple-linux-servers/
 See: https://danielmiessler.com/study/tcpdump/
 
 * tcpdump port 3478
+* tcpdump host 10.10.10.10
+* show vlan tags: -e
 * Do not convert IP to names: -n
 * Do not convert port numbers to names: -nn
+
 
 #### tshark - cli wireshark?
 
@@ -35,7 +38,7 @@ See: https://danielmiessler.com/study/tcpdump/
 2. tshark -ni 1 -f "icmp"
   * Please replace '1' with the ID, from dumpcap, of your interface.
 
-#### tcpdump instide a container
+#### tcpdump inside a container
 
 1. docker inspect CONTAINER_NAME | grep -i pid
 2. sudo nsenter -t CONTAINER_PID -n tcpdump -nn -i any port 1234
