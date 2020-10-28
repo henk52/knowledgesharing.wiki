@@ -38,7 +38,7 @@ See: https://danielmiessler.com/study/tcpdump/
 #### tcpdump instide a container
 
 1. docker inspect CONTAINER_NAME | grep -i pid
-2. sudo nsenter -t CONTAINER_PID -n tcpump -nn -i any port 1234
+2. sudo nsenter -t CONTAINER_PID -n tcpdump -nn -i any port 1234
 
 # Terminal
 
