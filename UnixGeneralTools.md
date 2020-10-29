@@ -21,6 +21,10 @@ See: https://www.tecmint.com/run-commands-on-multiple-linux-servers/
 
 (please remember that to access a machine without a password do: ssh-copy-id USER@SERVER)
 
+#### ssh with forced password
+
+* ssh -o PreferredAuthentications=password   USER@SERVER
+
 ### tcpdump
 
 See: https://danielmiessler.com/study/tcpdump/
