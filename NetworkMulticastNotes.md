@@ -27,6 +27,10 @@
 It seem like running mcjoin server and client on the same machine without mrouted works.
 
 See alpine notes to see how to build mcjoin on alpine
+#### Mrouted
+
+1. sudo -i
+2. echo 96 > /proc/sys/net/ipv4/igmp_max_memberships
 
 ## Docker and multicasting
 
