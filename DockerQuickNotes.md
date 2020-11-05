@@ -327,3 +327,8 @@ sudo groupadd docker
 #### lstat filebeat-6.0.0-x86_64.rpm: no such file or directory
 Do check the .dockerignore file too.
 * https://stackoverflow.com/questions/32997269/copying-a-file-in-a-dockerfile-no-such-file-or-directory
+
+## Troubleshooting docker-compose
+
+#### docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', ConnectionRefusedError(111, 'Connection refused'))
+Docker was not installed
