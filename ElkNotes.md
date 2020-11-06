@@ -413,6 +413,7 @@ GET packetbeat*/_search
 ```
 
 #### elasticsearch match query
+https://stackoverflow.com/questions/39507005/query-with-match-by-multiple-fields
 
 ```
 GET packetbeat*/_search
