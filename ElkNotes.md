@@ -395,7 +395,46 @@ See: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/getting-started
 
 * https://www.elastic.co/guide/en/elasticsearch/reference/master/ilm-explain-lifecycle.html
 
+### Elasticsearch query
 
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax
+
+
+#### Simple elasticsearch query
+```
+GET packetbeat*/_search
+{
+  "query": {
+    "query_string": {
+      "query": "(system:QUAKE AND type:BANDITS AND PlayerInfo.PlayerAlive:true AND @timestamp:[now-1m TO now])"
+    }
+  }
+}
+```
+
+#### elasticsearch match query
+
+```
+GET packetbeat*/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "system": "QUAKE"
+          }
+        },
+        {
+          "match": {
+            "type": "BANDITS"
+          }
+        }
+      ]
+    }
+  }
+}
+```
 ## Kibana
 * https://discuss.elastic.co/t/how-to-save-dashboard-as-json-file/24561
 * https://www.elastic.co/guide/en/beats/libbeat/current/load-kibana-dashboards.html
