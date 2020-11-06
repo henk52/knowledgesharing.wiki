@@ -672,3 +672,17 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
     }
 }'
 ```
+
+#### Exiting: Initializing protocol analyzers failed: missing field accessing 'packetbeat.protocols.0.default_system_ID' (source:'packetbeat.yaml')
+'--E SYSTEM_ID=10' was missing.
+
+The yaml file has this content:
+```
+...
+packetbeat.protocols:
+- type: quake
+  ports: [10218]
+  default_system_ID: '${SYSTEM_ID}'
+...
+```
+
