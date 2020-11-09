@@ -398,6 +398,14 @@ See: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/getting-started
 ### Elasticsearch query
 
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax
+* https://www.elastic.co/blog/found-beginner-troubleshooting
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html
+
+#### A field must have been analyzed before it can be filtered
+
+```
+GET packetbeat*/_mapping
+```
 
 
 #### Simple elasticsearch query
