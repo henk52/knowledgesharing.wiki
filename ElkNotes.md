@@ -32,8 +32,6 @@
 4. snmptrap: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-snmptrap.html
 5.  topbeat: https://www.elastic.co/downloads/beats/topbeat
 
-
-
 ## Overview
 
 * An index can be thought of as an optimized collection of documents and each document is a collection of fields, which are the key-value pairs that contain your data. 
@@ -403,6 +401,8 @@ See: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/getting-started
 
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html
 
+You can design the query in kibana discover, then choose inspect( in the top left)
+The 'query' part of the json can then be used as a starting point.
 
 #### A field must have been analyzed before it can be filtered
 
