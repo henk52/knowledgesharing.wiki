@@ -401,6 +401,9 @@ See: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/getting-started
 * https://www.elastic.co/blog/found-beginner-troubleshooting
 * https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html
 
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html
+
+
 #### A field must have been analyzed before it can be filtered
 
 ```
