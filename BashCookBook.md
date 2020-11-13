@@ -9,6 +9,8 @@
 
 #### get path to this script
 
+SCRIPTPATH="$( cd "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
+
 
 #### Functions
 See: https://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO-8.html
