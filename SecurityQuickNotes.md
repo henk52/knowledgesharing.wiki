@@ -750,12 +750,13 @@ Should containe:
       * Low:
         * Loss of Z% of yearly income.
   * Reproducibility - how easy it is to reproduce the attack?
-    * Rating:
+    * how easy it is to reproduce the attack?
       * High:
         * Easy to reproduce, can be described in less than two pages of instructions.
       * Medium:
+        * Requires description of the logic like state machines or significant protocol knowledge
       * Low:
-        * It takes more than 10 pages to describe how to reproduce it.
+        * Even the admins/devs have a hard time reproducing this
   * Exploitability - how much work is it to launch the attack?
     * Worst case is anonymous access, and it can be scripted.
       * Such things can be turned into worms.
