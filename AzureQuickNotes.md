@@ -42,6 +42,10 @@
   * https://docs.microsoft.com/en-us/azure/postgresql/concepts-firewall-rules
   * https://docs.microsoft.com/en-us/azure/postgresql/howto-manage-firewall-using-portal
 
+* Latency
+  * https://docs.microsoft.com/en-us/azure/networking/azure-network-latency
+  * https://docs.microsoft.com/en-us/azure/virtual-network/virtual-network-test-latency
+
 * Powershell
   * https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-core-on-linux?view=powershell-7
 
