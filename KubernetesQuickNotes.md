@@ -187,6 +187,29 @@ Log to stdout
 * Prometheus
 * Grafana
 
+#### liveness probe
+
+See: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+
+Indicates if the pod is still alive and providing service.
+
+There are two ways to to this(that I know of):
+* httpGet
+  * probably expects 200 or something for ok.
+* exec
+  * Expects 0, if things are ok
+
+e.g.
+```
+              livenessProbe:
+                exec:
+                  command: 
+                  - pgrep
+                  - sockperf
+                initialDelaySeconds: 5
+```
+
+#### readiness probe
 
 
 ## Security
