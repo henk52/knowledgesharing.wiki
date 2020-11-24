@@ -411,6 +411,12 @@ The data for the VHD' is held in Azure Storage as page blobs
 
 * Blob
 
+### Additional storage disks on Ubuntu
+
+#### Add data disk to a VM, from scratch
+
+1. 
+
 # Troubleshooting
 
 ## Troubleshooting Pipelines
