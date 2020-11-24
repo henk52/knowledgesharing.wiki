@@ -417,7 +417,7 @@ The data for the VHD' is held in Azure Storage as page blobs
 
 1. Create the disk image
   1. Log in to https://portal.azure.com/
-  2. Select the resource group that you want the storage created in
+  2. The easiest way seems to be to create the disk as part of a VM
 2. Attach the disk image to a VM
 3. Format the disk image
 4. Automatically attach image to a VM
