@@ -356,6 +356,23 @@ Load Balancer uses a distributed probing service for its internal health model. 
 
 Load Balancer health probes originate from the IP address 168.63.129.16 as their source. 
 
+## VMs
+
+### Azure ARM templates
+
+See: https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-syntax
+
+#### copyIndex()
+
+See: 
+* https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/copy-resources
+* https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-functions-numeric?tabs=json#copyindex
+
+The offset is added to the index number of the copy look.
+The copy loop starts with 0 as index.
+
+So if the index is: 0,1,2
+and you have copyIndex(1), then you get: 1,2,3
 
 ## Storage
 
