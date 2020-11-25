@@ -156,7 +156,7 @@
 #### Best practices
 
 * Disks and storage
-  * Understand the limitations ot the VM, including disk limits
+  * Understand the limitations of the VM, including disk limits
   * Add a data disk
   * ?Install apps on the data disk
   * Virtual machine scaling (I dont understand what this is)
@@ -437,6 +437,7 @@ The data for the VHD' is held in Azure Storage as page blobs
 
 * Unmanaged disks: you are responsible for the storage accounts that are used to hold the VHDs that correspond to your VM disks.
 * Managed disks: putting the burden of managing the storage accounts onto Azure. You specify the size of the disk, up to 4 TB, and Azure creates and manages both the disk and the storage. You don't have to worry about storage account limits, which makes managed disks easier to scale out.
+  * https://docs.microsoft.com/en-gb/azure/virtual-machines/managed-disks-overview?toc=/azure/virtual-machines/linux/toc.json&bc=/azure/virtual-machines/linux/breadcrumb/toc.json
 
 #### Types of storage
 
@@ -452,6 +453,8 @@ The data for the VHD' is held in Azure Storage as page blobs
 2. Attach the disk image to a VM
 3. Format the disk image
 4. Automatically attach image to a VM
+
+See: https://docs.microsoft.com/en-gb/azure/virtual-machines/linux/add-disk
 
 # Troubleshooting
 
