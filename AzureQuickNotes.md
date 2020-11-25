@@ -362,6 +362,10 @@ Load Balancer health probes originate from the IP address 168.63.129.16 as their
 
 See: https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-syntax
 
+#### datadisks
+
+See: https://docs.microsoft.com/en-us/azure/virtual-machines/using-managed-disks-template-deployments
+
 #### copyIndex()
 
 See: 
