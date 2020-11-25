@@ -31,3 +31,9 @@ function hello {
 ```
 
 Parameters are accessible via $1, $2 etc
+
+
+#### sudo Append text to a file
+See: https://www.cyberciti.biz/faq/sudo-append-data-text-to-file-on-linux-unix-macos/
+
+```echo 'text' | sudo tee -a /path/to/file```
