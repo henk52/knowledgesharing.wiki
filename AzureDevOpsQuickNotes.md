@@ -17,8 +17,13 @@
 
 # Installation
 
+#### Installing az on Ubuntu
+
+See: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-apt
+
 #### Installing az on Windows 10
 See: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli
+ Choose the second method, so that it becomes part of the repos and are auto updated with apt update/upgrade
 
 1. Download installer from: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli
 2. run the azure-cli-*.msi installer
