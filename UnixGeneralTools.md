@@ -110,6 +110,7 @@ http://www.dsm.fordham.edu/cgi-bin/man-cgi.pl?topic=systemd.unit&ampsect=5
 #### [Unit]
 * After: Start this unit(defined by this file) to start after the units give in the after list.
   * If a unit in the 'After=' list isn't started, then this unit wont be started either.
+  * You separate the list with space
 * Before: Start this unit, before the given list of units.
 * Requires: If the required unit fails, then this unit fails too. If this unit is also set as 'After' the Requires unit, then this unit isn't started until after the 'After' unit is successfully started.
   * If the given unit doesn't fails, then this unit fails.
