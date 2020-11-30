@@ -130,6 +130,7 @@ See: https://www.digitalocean.com/community/tutorials/understanding-systemd-unit
   * simple - The main process of the service is specified in the start line. and keeps running in the foreground
   * forking - This service type is used when the service forks a child process, exiting the parent process almost immediately.
   * oneshot - used for one-off tasks.
+* User=
 
 
 #### xorp example
