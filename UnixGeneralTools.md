@@ -116,7 +116,6 @@ http://www.dsm.fordham.edu/cgi-bin/man-cgi.pl?topic=systemd.unit&ampsect=5
 * /usr/bin/systemctl start xorp
   * See also: http://0pointer.de/public/systemd-man/systemd.unit.html
 ```
-<verbatim>
 [Unit]
 Description=XORP softrouter.
 After=network.target
