@@ -54,3 +54,113 @@ See: https://danielmiessler.com/study/tcpdump/
 1. reset
 
 See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displaying-a-binary-file
+
+# Systemd
+
+## systemd references
+
+* Systemd
+  * https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+  * https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
+* Systemctl
+  * https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+  * https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units
+  * https://access.redhat.com/documentation/en/red-hat-enterprise-linux/?version=7/ system administration book.
+  * https://fedoramagazine.org/systemd-unit-dependencies-and-order/
+* Preset
+  * https://freedesktop.org/wiki/Software/systemd/Preset/
+
+## Systemd commands
+
+* systemctl daemon-reload
+  * Always run the systemctl daemon-reload command after creating new unit files or modifying existing unit files
+* systemctl list-dependencies --after gdm.service
+  * what services are ordered to start before the specified service
+* systemctl list-dependencies --before gdm.service
+  * what services are ordered to start after the specified service
+* systemctl enable name.service
+  * reads the [Install] section of the selected service unit and creates appropriate symbolic links to the /usr/lib/systemd/system/name.service file in the /etc/systemd /system/ directory and its subdirectories. (Does not re-create an existing link).
+* systemctl reenable name.service
+* systemctl disable name.service
+* systemctl mask name.service
+  * to prevent it from being started manually or by another service.
+* systemctl unmask name.service
+* systemctl list-units --type target
+* systemctl get-default
+* systemctl list-units --type target [--all]
+* systemctl show name.service [-p]
+* systemd -delta
+
+## Systemd Target units
+
+Content of the unit.service file
+
+http://www.dsm.fordham.edu/cgi-bin/man-cgi.pl?topic=systemd.unit&ampsect=5
+
+[Unit]
+* After: Start this unit(defined by this file) to start after the units give in the after list.
+  * If a unit in the 'After=' list isn't started, then this unit wont be started either.
+* Before: Start this unit, before the given list of units.
+* Requires: If the required unit fails, then this unit fails too. If this unit is also set as 'After' the Requires unit, then this unit isn't started until after the 'After' unit is successfully started.
+  * If the given unit doesn't fails, then this unit fails.
+  * If one of the other units gets deactivated or its activation fails, this unit will be deactivated.
+  * If the given unit is restarted, then this unit is restarted as well(I think)
+  * Note that requirement dependencies do not influence the order in which services are started or stopped. This has to be configured independently with the After= or Before= options.
+* Wants: If this unit is started, it will start (or try to start) the units listed in Wants, but this unit wont fail if a wants unit fails.     
+  * If the given unit doesn't start successfully, this unit is still started.
+
+#### xorp example
+
+* /usr/bin/systemctl preset xorp.service
+* /usr/bin/systemctl enable xorp.service
+* /usr/bin/systemctl start xorp
+  * See also: http://0pointer.de/public/systemd-man/systemd.unit.html
+```
+<verbatim>
+[Unit]
+Description=XORP softrouter.
+After=network.target
+
+[Service]
+Type=forking
+PIDFile=/var/run/xorp.pid
+ExecStart=/root/xorp_bg
+#ExecReload=/opt/sonar/bin/linux-x86-64/sonar.sh restart
+ExecStop=/root/stop_xorp
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target</verbatim>
+```
+
+# Kernel concepts
+## Shared memory
+
+* http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/proc.html
+* https://github.com/torvalds/linux
+* ./Documentation/sysctl/kernel.txt
+* ./include/uapi/linux/shm.h
+
+* shmmax Parameter: the maximum size in bytes of a single shared memory segment that a Linux process can allocate in its virtual address space.
+  * Default: (ULONG_MAX - (1UL &lt;&lt; 24))
+    * include/uapi/linux/shm.h
+  * It also seems to be the max total amount of shared memory a process can attach to.
+    * So if SHMMAX is 3G and 3 process has allocated 2GB each, then a process can only attach to one of the pages at a time. (from RHEL3?)
+  * Access to it:
+    * cat /proc/sys/kernel/shmmax
+    * sysctl -w kernel.shmmax=2147483648
+    * echo "kernel.shmmax=2147483648" &gt;&gt; /etc/sysctl.conf
+* shmall: The total amount of shared memory pages that can be used system wide.
+  * Please note this is in pages, not in bytes.
+
+* getconf PAGE_SIZE
+* ipcs -m
+* pmap -p PID
+* /proc/PID/map
+  * containing the currently mapped memory regions and their access permissions.
+  * The format is:
+    * address perms offset dev inode pathname
+  * From: Documentation/filesystems/proc.txt in the linux source tree.
+  * I looks like the "inode" for shm is actually the shmid (not the key)
+    * it seems that all the /SYSV are shared memory.
