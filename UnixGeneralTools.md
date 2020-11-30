@@ -107,7 +107,7 @@ Content of the unit.service file
 
 http://www.dsm.fordham.edu/cgi-bin/man-cgi.pl?topic=systemd.unit&ampsect=5
 
-[Unit]
+#### [Unit]
 * After: Start this unit(defined by this file) to start after the units give in the after list.
   * If a unit in the 'After=' list isn't started, then this unit wont be started either.
 * Before: Start this unit, before the given list of units.
@@ -118,6 +118,13 @@ http://www.dsm.fordham.edu/cgi-bin/man-cgi.pl?topic=systemd.unit&ampsect=5
   * Note that requirement dependencies do not influence the order in which services are started or stopped. This has to be configured independently with the After= or Before= options.
 * Wants: If this unit is started, it will start (or try to start) the units listed in Wants, but this unit wont fail if a wants unit fails.     
   * If the given unit doesn't start successfully, this unit is still started.
+
+#### [Install] - This section is optional and is used to define the behavior or a unit if it is enabled or disabled
+See: https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+
+#### [Service] - is used to provide configuration that is only applicable for services
+See: https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+
 
 #### xorp example
 
