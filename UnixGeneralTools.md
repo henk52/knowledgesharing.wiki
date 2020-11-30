@@ -57,7 +57,10 @@ See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displayin
 
 # Systemd
 
-## systemd references
+
+## Systemd introduciton
+
+### systemd references
 
 * Systemd
   * https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
@@ -69,6 +72,13 @@ See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displayin
   * https://fedoramagazine.org/systemd-unit-dependencies-and-order/
 * Preset
   * https://freedesktop.org/wiki/Software/systemd/Preset/
+
+### Systemd overview
+
+* Directories
+  * /lib/systemd/system - where systemd files are stored
+  * /etc/systemd/system - where systemd files are copied after systemd enable
+
 
 ## Systemd commands
 
