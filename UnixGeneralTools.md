@@ -152,7 +152,7 @@ ExecStop=/root/stop_xorp
 Restart=always
 
 [Install]
-WantedBy=multi-user.target</verbatim>
+WantedBy=multi-user.target
 ```
 
 # Kernel concepts
