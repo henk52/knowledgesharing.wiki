@@ -57,7 +57,6 @@ See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displayin
 
 # Systemd
 
-
 ## Systemd introduciton
 
 ### systemd references
@@ -100,6 +99,7 @@ See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displayin
 * systemctl list-units --type target [--all]
 * systemctl show name.service [-p]
 * systemd -delta
+* systemdctl restart - Service restart requests are implemented as stop operations followed by start operations. This means that ExecStop= and ExecStopPost= are executed during a service restart operation.
 
 ## Systemd Target units
 
@@ -124,6 +124,11 @@ See: https://www.digitalocean.com/community/tutorials/understanding-systemd-unit
 
 #### [Service] - is used to provide configuration that is only applicable for services
 See: https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
+
+* Type= -
+  * simple - The main process of the service is specified in the start line. and keeps running in the foreground
+  * forking - This service type is used when the service forks a child process, exiting the parent process almost immediately.
+  * oneshot - used for one-off tasks.
 
 
 #### xorp example
