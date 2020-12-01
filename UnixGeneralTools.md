@@ -157,6 +157,29 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
+#### Using a service to start a bunch of other services(though not stop)
+
+See also: https://alesnosek.com/blog/2016/12/04/controlling-a-multi-service-application-with-systemd/
+
+```
+[Unit]
+Description=My owner App
+After=network.target app1.service app2.service
+Requires=app1.service
+# Do not restart app solution just because these services restart.
+Wants=app2.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/true
+#ExecStop=/root/stop_xorp
+
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
+```
+
 # Kernel concepts
 ## Shared memory
 
