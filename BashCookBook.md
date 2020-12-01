@@ -37,3 +37,7 @@ Parameters are accessible via $1, $2 etc
 See: https://www.cyberciti.biz/faq/sudo-append-data-text-to-file-on-linux-unix-macos/
 
 ```echo 'text' | sudo tee -a /path/to/file```
+
+#### Include timstamp as part of a file name
+
+```FILE_NAME="some_name_$(date +%Y%m%d%H%M%S)"```
