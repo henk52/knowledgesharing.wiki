@@ -5,6 +5,7 @@
 ### References
 
 * https://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO-8.html
+* http://mywiki.wooledge.org/BashFAQ/050
 
 
 #### get path to this script
