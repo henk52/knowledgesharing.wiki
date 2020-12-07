@@ -210,3 +210,11 @@ WantedBy=multi-user.target
   * From: Documentation/filesystems/proc.txt in the linux source tree.
   * I looks like the "inode" for shm is actually the shmid (not the key)
     * it seems that all the /SYSV are shared memory.
+
+# Lightning rounds
+
+#### Have root run a command as a specific user
+
+```
+su --login --command \"SCRIPT_TO_RUN SCRIPT_PARM_1\" USER_NAME
+```
