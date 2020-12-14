@@ -203,3 +203,12 @@ Fix:
 
 Missing: --parameters AZURE_DEVOPS_EXT_PAT=$(System.AccessToken) \
 in run command.
+
+and az devops login
+
+#### TF400813: Resource not available for anonymous access. Client authentication required.
+
+```
+Failed to update Universal Packages tooling.
+ TF400813: Resource not available for anonymous access. Client authentication required.
+```
