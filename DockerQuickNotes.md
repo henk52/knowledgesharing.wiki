@@ -328,6 +328,11 @@ sudo groupadd docker
 Do check the .dockerignore file too.
 * https://stackoverflow.com/questions/32997269/copying-a-file-in-a-dockerfile-no-such-file-or-directory
 
+#### WARNING: Error loading config file: .dockercfg: $HOME is not defined
+
+See: https://stackoverflow.com/questions/49957670/error-running-docker-as-a-system-user-without-home-directory-dev-null-not-a-di
+
+
 ## Troubleshooting docker-compose
 
 #### docker.errors.DockerException: Error while fetching server API version: ('Connection aborted.', ConnectionRefusedError(111, 'Connection refused'))
