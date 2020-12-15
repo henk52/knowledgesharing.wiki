@@ -201,12 +201,14 @@ Fix:
 
 #### Before you can run Azure DevOps commands, you need to run the login command(az login if using AAD/MSA identity else az devops login if using PAT token) to setup credentials.  Please see https://aka.ms/azure-devops-cli-auth for more information.
 
-Missing: --parameters AZURE_DEVOPS_EXT_PAT=$(System.AccessToken) \
+Missing: export AZURE_DEVOPS_EXT_PAT=$(System.AccessToken)
 in run command.
 
 and az devops login
 
 #### TF400813: Resource not available for anonymous access. Client authentication required.
+
+It seems to be due to AZURE_DEVOPS_EXT_PAT being empty.
 
 ```
 Failed to update Universal Packages tooling.
