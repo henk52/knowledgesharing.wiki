@@ -44,6 +44,12 @@ Install local deb file: sudo apt install path_to_deb_file
 * apt info PACKAGE
   * e.g.: apt info anacron
 
+#### Get list of package versions
+
+* apt-cache policy docker-ce
+
+#### Install 
+
 ### Create your own repo
 
 * https://help.ubuntu.com/community/Repositories/Personal
