@@ -48,7 +48,7 @@ Install local deb file: sudo apt install path_to_deb_file
 
 * apt-cache policy docker-ce
 
-#### Install 
+#### Install specific pkg version
 
 ### Create your own repo
 
