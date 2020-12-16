@@ -44,11 +44,29 @@ Install local deb file: sudo apt install path_to_deb_file
 * apt info PACKAGE
   * e.g.: apt info anacron
 
+#### list installed packages
+
+* apt list --installed | grep docker-ce
+
+
 #### Get list of package versions
 
 * apt-cache policy docker-ce
 
 #### Install specific pkg version
+
+* https://www.tecmint.com/disable-lock-blacklist-package-updates-ubuntu-debian-apt/
+
+* /etc/apt/preferences
+```
+Package: docker-ce*
+Pin: version 5:19*
+Pin-Priority: 990
+```
+See also: https://linux.die.net/man/5/apt_preferences
+
+#### dry-run installation
+* apt install --dry-run docker-ce
 
 ### Create your own repo
 
