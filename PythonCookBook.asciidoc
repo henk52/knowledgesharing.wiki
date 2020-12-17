@@ -103,6 +103,9 @@ a,b,c = x.split(“,”)
 ‘blue’
 ```
 
+For split vs partition, see: https://medium.com/better-programming/split-vs-partition-in-python-strings-9505d070af55
+partition(): Split the string at the first occurrence of sep, and return a 3-tuple containing the part before the separator, the separator itself, and the part after the separator. 
+
 #### Pattern matching and extraction
 
 ```
