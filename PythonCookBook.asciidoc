@@ -194,6 +194,18 @@ l_date = date(2014, 7, 11)
 delta = l_date - f_date
 print(delta.days)
 ```
+## OS
+
+#### Handle output from sub process
+
+```
+import subprocess
+
+listOfSystemName = subprocess.run(['grep', 'system:', 'some_log_file'], stdout=subprocess.PIPE)
+commandOutput = listOfSystemName.stdout.decode('utf-8')
+firstLine = commandOutput.partition('\n')[0]
+```
+
 
 # File 
 
