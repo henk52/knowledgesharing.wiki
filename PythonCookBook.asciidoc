@@ -137,6 +137,14 @@ szVersionAndTimeZone = arRawHeader.pop(0)
 #### Get length of array/list
 len(list)
 
+#### Iterate through an array
+See: https://www.w3schools.com/python/gloss_python_array_loop.asp
+
+```
+for line in outputLines:
+    print(line)
+```
+
 ### platform
 https://docs.python.org/2/library/platform.html
 
