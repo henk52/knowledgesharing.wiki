@@ -16,8 +16,6 @@
 
 """This script will ..."""
 
-import json
-
 def main():
     """Main function"""
     print("Hello world")
@@ -282,6 +280,37 @@ Write as UTF: CSV_FILE.write(sCsvLine.encode('utf8'))
 ## Json
 
 * https://docs.python.org/3/library/json.html
+
+#### Read json file
+https://stackoverflow.com/questions/12934699/selecting-fields-from-json-output
+
+```
+import json
+jsonFile = open('your_filename.json', 'r')
+values = json.load(jsonFile)
+jsonFile.close()
+```
+
+#### Access loaded json structure
+https://stackoverflow.com/questions/12934699/selecting-fields-from-json-output
+
+```
+idValue = values['criteria'][0]['id']
+```
+
+```
+{
+    "accountWide": true,
+    "criteria": [
+        {
+            "description": "some description",
+            "id": 7553,
+            "max": 1,
+            "orderIndex": 0
+        }
+     ]
+}
+```
 
 # Web
 
