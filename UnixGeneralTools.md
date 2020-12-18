@@ -211,6 +211,22 @@ WantedBy=multi-user.target
   * I looks like the "inode" for shm is actually the shmid (not the key)
     * it seems that all the /SYSV are shared memory.
 
+# other tools
+
+## logrotation
+
+#### prevent syslog et al. to fill up the /var partition
+
+* Add 'maxsize 1G' to the top of /etc/logrotate.d/rsyslog
+* sudo mv /etc/cron.daily/logrotate /etc/cron.hourly/
+  * Move the logrotate to be done hourly, to ensure file sizes get checked once per hour.
+
+See:
+* https://stackoverflow.com/questions/35638219/ubuntu-large-syslog-and-kern-log-files
+* https://stackoverflow.com/questions/20162176/centos-linux-setting-logrotate-to-maximum-file-size-for-all-logs
+
+
+
 # Lightning rounds
 
 #### Have root run a command as a specific user
