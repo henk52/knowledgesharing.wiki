@@ -42,3 +42,10 @@ See: https://www.cyberciti.biz/faq/sudo-append-data-text-to-file-on-linux-unix-m
 #### Include timstamp as part of a file name
 
 ```FILE_NAME="some_name_$(date +%Y%m%d%H%M%S)"```
+
+### Auto complete
+
+See:
+
+* https://askubuntu.com/questions/68175/how-to-create-script-with-auto-complete
+* http://www.gnu.org/software/bash/manual/bash.html#Programmable-Completion
