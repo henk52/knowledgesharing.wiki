@@ -158,3 +158,6 @@ E: Some index files failed to download. They have been ignored, or old ones used
 #### ens192: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
 
 In a ESXi VM, another VM has connection on the same VM network.
+
+I had to create a new vNIC, delete the other second one and then reboot, then it worked.
+
