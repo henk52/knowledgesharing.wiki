@@ -129,7 +129,9 @@ See: https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens
 
 1. sudo vi /etc/default/grub
   * GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"
-2. sudo grub-mkconfig -o /boot/grub/grub.cfg
+  * There can only be one line with 'GRUB_CMDLINE_LINUX' otherwise it seems the last GRUB_CMDLINE_LINUX is the one being used.
+2. sudo update-grub
+  * or?: sudo grub-mkconfig -o /boot/grub/grub.cfg
 3. sudo vi /etc/netplan/00-installer-config.yaml
   * Change the ethernet names to eth0, eth1 etc.
 
