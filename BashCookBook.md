@@ -49,9 +49,13 @@ See:
 
 * https://askubuntu.com/questions/68175/how-to-create-script-with-auto-complete
 * http://www.gnu.org/software/bash/manual/bash.html#Programmable-Completion
+* https://github.com/scop/bash-completion/blob/master/README.md
 
 * compgen - Generate possible completion matches for word according to the options
   * http://www.gnu.org/software/bash/manual/bash.html#Programmable-Completion-Builtins
 * compopt - Modify completion options for each name according to the options, or for the currently-executing completion if no names are supplied.
 * complete - Specify how arguments to each name should be completed.
+
+```
+```
 
