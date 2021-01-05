@@ -61,6 +61,8 @@ The completion script:
 ```
 # This script must be copied to(does not work):
 #    ~/.local/share/bash-completion/completions/
+# Put it in: ~/.bash_completion
+# our 'source' it from the ~/.bashrc
 
 # Inspired from: https://askubuntu.com/questions/68175/how-to-create-script-with-auto-complete
 
