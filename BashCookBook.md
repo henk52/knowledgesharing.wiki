@@ -56,6 +56,28 @@ See:
 * compopt - Modify completion options for each name according to the options, or for the currently-executing completion if no names are supplied.
 * complete - Specify how arguments to each name should be completed.
 
+The completion script:
+
 ```
+# This script must be copied to(does not work):
+#    ~/.local/share/bash-completion/completions/
+
+# Inspired from: https://askubuntu.com/questions/68175/how-to-create-script-with-auto-complete
+
+
+
+_script()
+{
+  # 'commandlist' is a command test_completion.sh recognizes and echo the list of commands
+  _script_commands=$(test_completion.sh commandlist)
+
+  local cur
+  COMPREPLY=()
+  cur="${COMP_WORDS[COMP_CWORD]}"
+  COMPREPLY=( $(compgen -W "${_script_commands}" -- ${cur}) )
+
+  return 0
+}
+complete -o nospace -F _script test_completion.sh
 ```
 
