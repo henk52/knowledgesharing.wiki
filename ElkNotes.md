@@ -564,6 +564,48 @@ for some reason the solution was rebooting.
 
 restarting elasticsearch was not enough.
 
+#### No spaces match search criteria
+See: https://github.com/wazuh/wazuh-kubernetes/issues/73
+
+Workaround: rebooted and ran the shard fix again
+
+#### cannot allocate because allocation is not permitted to any of the nodes
+
+Seems to be because the number_of_replicas are >= 1.
+
+It seems like the replica count was back to 1, instead of 0.
+
+Looking into is:
+
+* curl -XGET http://localhost:9200/.kibana/_settings | json_pp
+  * https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html
+
+
+Fix: Seemed to be Changing replicas to 0:
+```
+curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
+{
+    "index" : {
+        "number_of_replicas" : 0
+    }
+}'
+```
+
+#### Exiting: Initializing protocol analyzers failed: missing field accessing 'packetbeat.protocols.0.default_system_ID' (source:'packetbeat.yaml')
+'--E SYSTEM_ID=10' was missing.
+
+The yaml file has this content:
+```
+...
+packetbeat.protocols:
+- type: quake
+  ports: [10218]
+  default_system_ID: '${SYSTEM_ID}'
+...
+```
+
+
+
 ## Troubleshooting logstash
 
 ### Parsing failures
@@ -694,46 +736,10 @@ Add: -H 'Content-Type: application/json'
 
 #### a copy of this shard is already allocated to this node 
 
+#### filter returns nothing
 
-## Troubleshooting kibana
+See:
+* https://stackoverflow.com/questions/22193024/elasticsearch-terms-filter-returns-no-results
+* https://www.elastic.co/blog/found-beginner-troubleshooting
 
-#### No spaces match search criteria
-See: https://github.com/wazuh/wazuh-kubernetes/issues/73
-
-Workaround: rebooted and ran the shard fix again
-
-#### cannot allocate because allocation is not permitted to any of the nodes
-
-Seems to be because the number_of_replicas are >= 1.
-
-It seems like the replica count was back to 1, instead of 0.
-
-Looking into is:
-
-* curl -XGET http://localhost:9200/.kibana/_settings | json_pp
-  * https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html
-
-
-Fix: Seemed to be Changing replicas to 0:
-```
-curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
-{
-    "index" : {
-        "number_of_replicas" : 0
-    }
-}'
-```
-
-#### Exiting: Initializing protocol analyzers failed: missing field accessing 'packetbeat.protocols.0.default_system_ID' (source:'packetbeat.yaml')
-'--E SYSTEM_ID=10' was missing.
-
-The yaml file has this content:
-```
-...
-packetbeat.protocols:
-- type: quake
-  ports: [10218]
-  default_system_ID: '${SYSTEM_ID}'
-...
-```
 
