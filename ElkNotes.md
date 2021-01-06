@@ -263,6 +263,33 @@ https://www.elastic.co/guide/en/beats/metricbeat/current/ilm.html
   * https://www.elastic.co/blog/logstash_lesson_elasticsearch_mapping
 * "mapping," or telling Elasticsearch exactly how that data should be treated.
 
+### Analyzer
+
+#### term vs query
+terms are exact, queries have a more lax way of looking up things
+
+#### Choosing the analyzer
+
+See:
+  * https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-analyzers.html
+  * https://www.elastic.co/guide/en/elasticsearch/reference/current/specify-analyzer.html#specify-index-field-analyzer
+  * https://www.elastic.co/guide/en/elasticsearch/reference/current/specify-analyzer.html
+
+```
+PUT packetbeat.bolt-8.0.0-2021.01.06
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "default": {
+          "type": "whitespace"
+        }
+      }
+    }
+  }
+}
+```
+
 ## Extracting data
 
 
