@@ -257,6 +257,25 @@ https://www.elastic.co/guide/en/beats/metricbeat/current/ilm.html
 * setup.ilm.policy_name: metricbeat
 * setup.ilm.overwrite: false
 
+#### Template setting via the .yml
+
+See: https://www.elastic.co/guide/en/beats/filebeat/current/configuration-template.html
+
+```
+setup.template.overwrite: false
+setup.template.name: "template-name"
+setup.template.pattern: "template-pattern*"
+setup.template.index_patterns: [ "packetbeat-*" ]
+setup.template.settings:
+        index.number_of_shards: "0"
+        index.number_of_replicas: "0"
+        index.lifecycle.name: "packetbeat-ilm"
+        index.lifecycle.rollover_alias: "packetbeat-ilm"
+        index.analysis.analyzer.default.type: "whitespace"
+```
+
+* https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html
+
 #### mapping
 
 * mappings define how fields are interpreted by Elasticsearch. 
@@ -266,7 +285,8 @@ https://www.elastic.co/guide/en/beats/metricbeat/current/ilm.html
 ### Analyzer
 
 #### term vs query
-terms are exact, queries have a more lax way of looking up things
+* terms are exact, 
+* queries have a more lax way of looking up things
 
 #### Choosing the analyzer
 
