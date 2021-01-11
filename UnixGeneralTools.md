@@ -250,6 +250,10 @@ See: https://unix.stackexchange.com/questions/79673/augeas-in-shell-script
 ```
 #!/usr/bin/augtool -f
 print /files/etc/logrotate.d/rsyslog
+set /files/etc/logrotate.d/rsyslog/rule[1]/rotate 3
+set /files/etc/logrotate.d/rsyslog/rule[1]/schedule "daily"
+set /files/etc/logrotate.d/rsyslog/rule[1]/maxsize "1G"
+save
 ```
 
 # Lightning rounds
