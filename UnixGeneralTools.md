@@ -217,7 +217,7 @@ WantedBy=multi-user.target
 
 #### prevent syslog et al. to fill up the /var partition
 
-* Add 'maxsize 1G' to the top of /etc/logrotate.d/rsyslog
+* Add 'maxsize 1G' to '/var/log/syslog' section of /etc/logrotate.d/rsyslog
 * sudo mv /etc/cron.daily/logrotate /etc/cron.hourly/
   * Move the logrotate to be done hourly, to ensure file sizes get checked once per hour.
 
