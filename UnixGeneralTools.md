@@ -217,15 +217,18 @@ WantedBy=multi-user.target
 
 #### prevent syslog et al. to fill up the /var partition
 
-See: https://stackoverflow.com/questions/20162176/centos-linux-setting-logrotate-to-maximum-file-size-for-all-logs
 
 * Add 'maxsize 1G' to '/var/log/syslog' section of /etc/logrotate.d/rsyslog
 * sudo mv /etc/cron.daily/logrotate /etc/cron.hourly/
   * Move the logrotate to be done hourly, to ensure file sizes get checked once per hour.
 
+* rotate 12: keep twelve old log files.
+* monthly: rotate once a month.
+
 See:
 * https://stackoverflow.com/questions/35638219/ubuntu-large-syslog-and-kern-log-files
 * https://stackoverflow.com/questions/20162176/centos-linux-setting-logrotate-to-maximum-file-size-for-all-logs
+* https://www.digitalocean.com/community/tutorials/how-to-manage-logfiles-with-logrotate-on-ubuntu-16-04
 
 
 
