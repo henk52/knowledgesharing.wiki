@@ -235,7 +235,7 @@ See:
 * https://augeas.net/tour.html
 * https://unix.stackexchange.com/questions/79673/augeas-in-shell-script
 
-1. augtool print /files//etc/logrotate.d/rsyslog
+1. augtool print /files/etc/logrotate.d/rsyslog
 
 ### Using augtool as an interpreter
 
@@ -243,7 +243,7 @@ See: https://unix.stackexchange.com/questions/79673/augeas-in-shell-script
 
 ```
 #!/usr/bin/augtool -f
-print /files//etc/logrotate.d/rsyslog
+print /files/etc/logrotate.d/rsyslog
 ```
 
 # Lightning rounds
