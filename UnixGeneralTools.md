@@ -239,6 +239,10 @@ Installation: sudo apt install augeas-tools
 
 1. augtool print /files/etc/logrotate.d/rsyslog
 
+Examples:
+
+* https://digitalageexperts.com/tldr-augeas-editing-config-files-made-easy/
+
 ### Using augtool as an interpreter
 
 See: https://unix.stackexchange.com/questions/79673/augeas-in-shell-script
