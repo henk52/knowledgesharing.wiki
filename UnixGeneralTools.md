@@ -225,6 +225,16 @@ WantedBy=multi-user.target
 * rotate 12: keep twelve old log files.
 * monthly: rotate once a month.
 
+Update using augtool:
+
+This assumes that the first entry is for '/var/log/syslog'
+```
+sudo augtool set /files/etc/logrotate.d/rsyslog/rule[1]/rotate 3
+sudo augtool set /files/etc/logrotate.d/rsyslog/rule[1]/schedule "daily"
+sudo augtool set /files/etc/logrotate.d/rsyslog/rule[1]/maxsize "1G"
+
+```
+
 See:
 * https://stackoverflow.com/questions/35638219/ubuntu-large-syslog-and-kern-log-files
 * https://stackoverflow.com/questions/20162176/centos-linux-setting-logrotate-to-maximum-file-size-for-all-logs
