@@ -235,6 +235,8 @@ See:
 * https://augeas.net/tour.html
 * https://unix.stackexchange.com/questions/79673/augeas-in-shell-script
 
+Installation: sudo apt install augeas-tools
+
 1. augtool print /files/etc/logrotate.d/rsyslog
 
 ### Using augtool as an interpreter
