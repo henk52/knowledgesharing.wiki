@@ -230,7 +230,21 @@ See:
 * https://stackoverflow.com/questions/20162176/centos-linux-setting-logrotate-to-maximum-file-size-for-all-logs
 * https://www.digitalocean.com/community/tutorials/how-to-manage-logfiles-with-logrotate-on-ubuntu-16-04
 
+## Augeas
 
+* https://augeas.net/tour.html
+* https://unix.stackexchange.com/questions/79673/augeas-in-shell-script
+
+1. augtool print /files//etc/logrotate.d/rsyslog
+
+### Using augtool as an interpreter
+
+See: https://unix.stackexchange.com/questions/79673/augeas-in-shell-script
+
+```
+#!/usr/bin/augtool -f
+print /files//etc/logrotate.d/rsyslog
+```
 
 # Lightning rounds
 
