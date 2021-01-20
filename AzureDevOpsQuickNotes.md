@@ -178,7 +178,17 @@ See:
 
 
 
+# Azure access from python scripts
 
+## Aszure keyvault access from python
+See: 
+
+* https://docs.microsoft.com/en-us/azure/key-vault/secrets/quick-create-python?tabs=cmd
+* https://docs.microsoft.com/en-us/powershell/azure/create-azure-service-principal-azureps?view=azps-5.4.0
+
+
+1. pip install azure-identity
+2. pip install azure-keyvault-secrets
 
 # Trouble shooting
 
