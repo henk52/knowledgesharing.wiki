@@ -189,6 +189,7 @@ See:
 
 1. pip install azure-identity
 2. pip install azure-keyvault-secrets
+3. sudo apt install python3-gi python3-gi-cairo gir1.2-secret-1
 
 # Trouble shooting
 
