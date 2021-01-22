@@ -185,7 +185,7 @@ See: https://www.elastic.co/guide/en/beats/filebeat/7.7/filebeat-installation.ht
 See also: https://www.elastic.co/guide/en/logstash/current/installing-logstash.html
 
 1. sudo apt install logstash
-2. sudo /usr/share/logstash/bin/logstash -f performance_test/apta/CatapultLogstash.conf --config.test_and_exit
+2. sudo /usr/share/logstash/bin/logstash -f Logstash.conf --config.test_and_exit
 
 
 Patterns included with logstach: /usr/share/logstash/vendor/bundle/jruby/2.5.0/gems/logstash-patterns-core-4.1.2/patterns/grok-patterns
