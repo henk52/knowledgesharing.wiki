@@ -192,7 +192,7 @@ Patterns included with logstach: /usr/share/logstash/vendor/bundle/jruby/2.5.0/g
 
 Developing the logstash conf
 * sudo /usr/share/logstash/bin/logstash -f Logstash.conf --config.reload.automatic
-*sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
+* sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
 
 ## Installing metricbeat
 See: https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation.html
