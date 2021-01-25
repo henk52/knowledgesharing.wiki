@@ -190,8 +190,20 @@ See also: https://www.elastic.co/guide/en/logstash/current/installing-logstash.h
 
 Patterns included with logstach: /usr/share/logstash/vendor/bundle/jruby/2.5.0/gems/logstash-patterns-core-4.1.2/patterns/grok-patterns
 
-Developing the logstash conf
-* sudo /usr/share/logstash/bin/logstash -f Logstash.conf --config.reload.automatic
+### Developing the logstash conf
+Put this in the output section of the logstash.conf
+
+```
+    file {
+        path => "/tmp/logstash_debug_output.txt"
+        codec => rubydebug
+    }
+
+    stdout { codec => rubydebug }
+```
+
+
+* sudo /usr/share/logstash/bin/logstash -f logstash.conf --config.reload.automatic
 * sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
 
 ## Installing metricbeat
