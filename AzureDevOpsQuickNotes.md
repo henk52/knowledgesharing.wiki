@@ -187,9 +187,46 @@ See:
 * https://docs.microsoft.com/en-us/powershell/azure/create-azure-service-principal-azureps?view=azps-5.4.0
 
 
+
 1. pip install azure-identity
 2. pip install azure-keyvault-secrets
 3. sudo apt install python3-gi python3-gi-cairo gir1.2-secret-1
+
+#### Creating a service principal
+
+See: https://docs.microsoft.com/en-us/cli/azure/ad/sp?view=azure-cli-latest#az_ad_sp_create_for_rbac
+
+
+The output includes credentials that you must protect. Be sure that you do not include these credentials in your code or check the credentials into your source control. 
+
+az ad sp create-for-rbac --skip-assignment -n APP_NAME
+Changing "APP_NAME" to a valid URI of "http://APP_NAME", which is the required format used for service principal names
+{
+  "appId": "APPLICATION_ID",
+  "displayName": "APP_NAME",
+  "name": "http://APP_NAME",
+  "password": "SECRET",
+  "tenant": "TENANT_ID"
+}
+
+Web interface:
+1. go to keyvault
+2. click: Access control (IAM)
+3. Click '+ Add'
+4. Select Add Roleassignement
+5. Select role
+6. Input the name in 'Select' entry line
+7. click save
+
+
+sudo pip install azure-keyvault-secrets azure-identity
+
+export AZURE_CLIENT_ID="APPLICATION_ID"
+export AZURE_CLIENT_SECRET="SECRET"
+export AZURE_TENANT_ID="TENANT_ID"
+export AZURE_KEY_VAULT_NAME="ngcpeastus77753"
+
+az keyvault set-policy --name ${AZURE_KEY_VAULT_NAME} --spn ${AZURE_CLIENT_ID} --secret-permissions get
 
 # Trouble shooting
 
