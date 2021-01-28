@@ -221,7 +221,7 @@ Web interface:
 6. Input the name in 'Select' entry line
 7. click save
 
-
+```
 sudo pip install azure-keyvault-secrets azure-identity
 
 export AZURE_CLIENT_ID="APPLICATION_ID"
@@ -230,6 +230,7 @@ export AZURE_TENANT_ID="TENANT_ID"
 export AZURE_KEY_VAULT_NAME="KEY_VAULT_NAME"
 
 az keyvault set-policy --name ${AZURE_KEY_VAULT_NAME} --spn ${AZURE_CLIENT_ID} --secret-permissions get
+```
 
 # Trouble shooting
 
