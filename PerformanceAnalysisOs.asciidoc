@@ -213,16 +213,16 @@ failed to write feature 2
 
 ## sar
 
-sar -A -o /my_machine.sar -i 1
+sar -A -o /my_machine.sar 1
 
-* -i - interval
-* -A stands for:
-** -q queue length
-** -B paging
-** -b storage
+* 1 - one second interval
+* -A - stands for:
+** -q - queue length
+** -B - paging
+** -b - storage
 ** -I ALL | XALL  interupt
-** -n DEV network stats
-** -n EDEV network errors
+** -n DEV - network stats
+** -n EDEV - network errors
 ** -P ALL
 ** -u ALL more cpu info that -P ?
 ** -w switches per seconds
