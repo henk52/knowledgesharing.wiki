@@ -67,7 +67,7 @@ trigger:
 
 ```
 pool:
-      name: ngcp-integration-stage
+      name: integration-stage
 ```
 
 #### Create a self-hosted pool
