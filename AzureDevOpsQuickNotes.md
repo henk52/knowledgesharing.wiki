@@ -20,6 +20,10 @@
 * AD - Active directory.
 * managed identities - providing an identity for the Azure resource in Azure AD and using it to obtain Azure Active Directory (Azure AD) tokens.
   * https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview
+  * https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/how-managed-identities-work-vm
+* Managed identity types - 
+  * System-assigned: an identity is created in Azure AD that is tied to the lifecycle of that service instance. So when the resource is deleted, Azure automatically deletes the identity for you.
+  * User-assigned:  the identity is managed separately from the resources that use it.
 * Service Point - 
 
 # Installation
