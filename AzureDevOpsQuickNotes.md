@@ -15,6 +15,13 @@
   * https://docs.microsoft.com/en-us/learn/modules/choose-an-agile-approach/5-summary
   * https://docs.microsoft.com/en-us/learn/modules/manage-delivery-plans/7-summary
 
+## Vocabulary
+
+* AD - Active directory.
+* managed identities - providing an identity for the Azure resource in Azure AD and using it to obtain Azure Active Directory (Azure AD) tokens.
+  * https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview
+* Service Point - 
+
 # Installation
 
 #### Installing az on Ubuntu
