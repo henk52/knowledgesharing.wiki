@@ -204,6 +204,14 @@ delta = l_date - f_date
 print(delta.days)
 ```
 
+## Modules
+
+#### Show where a module is installed
+
+```
+pip show azure-identity
+```
+
 ## OS
 
 #### Handle output from sub process
