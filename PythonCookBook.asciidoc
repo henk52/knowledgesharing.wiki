@@ -206,6 +206,14 @@ print(delta.days)
 
 ## Modules
 
+sudo apt install python3-pip
+
+* pip3 install
+* pip3 show
+* pip3 uninstall
+
+
+
 #### Show where a module is installed
 
 ```
