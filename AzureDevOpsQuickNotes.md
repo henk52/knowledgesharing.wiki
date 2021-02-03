@@ -191,13 +191,24 @@ See:
 
 # Azure access from python scripts
 
+The python scripts seems to be wrappers for the REST API into Azure.
+
+## references
+
+* Documentation of the modules: https://azure.github.io/azure-sdk-for-python/
+* Source code?: https://github.com/Azure/azure-sdk-for-python
+* https://azuresdkdocs.blob.core.windows.net/$web/python/azure-identity/1.5.0/index.html
+* https://pypi.org/project/azure-keyvault-secrets/
+* https://github.com/Azure/azure-sdk-for-python/blob/master/sdk/keyvault/azure-keyvault-secrets/samples/list_operations.py
+* https://azuresdkdocs.blob.core.windows.net/$web/python/azure-keyvault-secrets/latest/azure.keyvault.secrets.html
+
 ## Aszure keyvault access from python
 See: 
 
 * https://docs.microsoft.com/en-us/azure/key-vault/secrets/quick-create-python?tabs=cmd
 * https://docs.microsoft.com/en-us/powershell/azure/create-azure-service-principal-azureps?view=azps-5.4.0
 
-
+### Access keyvault using credentials, not safe for use with scripts
 
 1. pip install azure-identity
 2. pip install azure-keyvault-secrets
@@ -242,6 +253,32 @@ export AZURE_KEY_VAULT_NAME="KEY_VAULT_NAME"
 
 az keyvault set-policy --name ${AZURE_KEY_VAULT_NAME} --spn ${AZURE_CLIENT_ID} --secret-permissions get
 ```
+
+### Accessing the keyvault from a script, using tokens
+
+1. Follow:  https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/how-to-manage-ua-identity-portal
+2. Add the access policy to the UAI
+  * 1. access the portal.azure.com
+  * 2. go to the keyvault
+  * 3. Click: Add policy
+  * 4. for 'secret' allow get and list
+  * 5. Click principal
+  * 6. look up 'YOUR_AUI_USER_NAME'
+  * 7. Click 'Select'
+  * 8. REMEMBER to 'save'
+3. az vm identity assign -g ngcp-eastus -n perftst-permanent-staging-catapult-vm-1 --identities uai_japta_kv
+  * See: https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/qs-configure-cli-windows-vm#user-assigned-managed-identity
+4. Verify that you can get a token: curl -XGET 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/' -H Metadata:true
+  * See: https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/how-to-use-vm-token
+
+
+### Installing the modules on the VM
+
+Please note it seems that on Ubuntu 18.04 'python' defaults to python2 and on 20.04 'python' defaults to python3.
+
+1. sudo apt install 
+2. sudo pip install azure-keyvault-secrets azure-identity
+
 
 # Trouble shooting
 
