@@ -201,6 +201,7 @@ The python scripts seems to be wrappers for the REST API into Azure.
 * https://pypi.org/project/azure-keyvault-secrets/
 * https://github.com/Azure/azure-sdk-for-python/blob/master/sdk/keyvault/azure-keyvault-secrets/samples/list_operations.py
 * https://azuresdkdocs.blob.core.windows.net/$web/python/azure-keyvault-secrets/latest/azure.keyvault.secrets.html
+* https://pypi.org/project/azure-keyvault-secrets/
 
 ## Vocabulary
 
