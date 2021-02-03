@@ -202,6 +202,10 @@ The python scripts seems to be wrappers for the REST API into Azure.
 * https://github.com/Azure/azure-sdk-for-python/blob/master/sdk/keyvault/azure-keyvault-secrets/samples/list_operations.py
 * https://azuresdkdocs.blob.core.windows.net/$web/python/azure-keyvault-secrets/latest/azure.keyvault.secrets.html
 
+## Vocabulary
+
+* UAI - User Assigned Identifier
+
 ## Aszure keyvault access from python
 See: 
 
@@ -270,14 +274,64 @@ az keyvault set-policy --name ${AZURE_KEY_VAULT_NAME} --spn ${AZURE_CLIENT_ID} -
   * See: https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/qs-configure-cli-windows-vm#user-assigned-managed-identity
 4. Verify that you can get a token: curl -XGET 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/' -H Metadata:true
   * See: https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/how-to-use-vm-token
+5. Installing the modules on the VM
+  * Please note it seems that on Ubuntu 18.04 'python' defaults to python2 and on 20.04 'python' defaults to python3.
+  * 1. sudo apt install 
+  * 2. sudo pip install azure-keyvault-secrets azure-identity
+
+```
+import os
+import cmd
+from azure.keyvault.secrets import SecretClient
+from azure.identity import ManagedIdentityCredential
 
 
-### Installing the modules on the VM
+keyVaultName = os.environ["KEY_VAULT_NAME"]
 
-Please note it seems that on Ubuntu 18.04 'python' defaults to python2 and on 20.04 'python' defaults to python3.
+# The 'Application ID' of the UAI
+clientId = os.environ["AZURE_APP_ID"]
 
-1. sudo apt install 
-2. sudo pip install azure-keyvault-secrets azure-identity
+KVUri = "https://" + keyVaultName + ".vault.azure.net"
+
+# See: https://azuresdkdocs.blob.core.windows.net/$web/python/azure-identity/1.4.0/azure.identity.html#azure.identity.ManagedIdentityCredential
+credential = ManagedIdentityCredential(client_id = clientId)
+
+# https://docs.microsoft.com/en-us/dotnet/api/azure.security.keyvault.secrets.secretclient?view=azure-dotnet
+client = SecretClient(vault_url=KVUri, credential=credential)
+
+secretName = "MY_SECRET_TO_RETRIEVE"
+
+retrieved_secret = client.get_secret(secretName)
+print("Your secret is '"+retrieved_secret.value+"'.")
+
+print(" done.")
+```
+## Troubleshooting keyvault access with python
+
+#### ModuleNotFoundError: No module named 'azure'
+This was due to running python3 on an Ubuntu 18.04 where the default is python2 and the pip installed python2 modules
+
+```
+python3 test_kv_secret.py 
+Traceback (most recent call last):
+  File "test_kv_secret.py", line 4, in <module>
+    from azure.identity import DefaultAzureCredential
+ModuleNotFoundError: No module named 'azure'
+```
+
+#### ModuleNotFoundError: No module named 'azure.identity'
+This was due to running python3 on an Ubuntu 18.04 where the default is python2 and the pip installed python2 modules
+
+```
+python3 test_kv_secret.py 
+Traceback (most recent call last):
+  File "test_kv_secret.py", line 4, in <module>
+    from azure.identity import DefaultAzureCredential
+ModuleNotFoundError: No module named 'azure.identity'
+```
+
+#### ModuleNotFoundError: No module named 'adal'
+Base Python3 Azure package was not installed.
 
 
 # Trouble shooting
