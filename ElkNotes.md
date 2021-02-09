@@ -602,6 +602,7 @@ https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
 ### Kibana UI - Tables
 
 You create multiple coloumns by adding sub buckets.
+(See also 'Mastring Kibana 6x' p91)
 
 
 *************************************************************************
