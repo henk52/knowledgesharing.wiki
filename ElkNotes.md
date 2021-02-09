@@ -609,6 +609,23 @@ You create multiple coloumns by adding sub buckets.
 * Bucket: X-axis: time
 * Sub-bucket: Split time series - terms - testResult
 
+### Kibana UI - plotting data
+
+* Select Lines
+* Y-axis
+  * Aggregation: Max
+  * Field: find name of field
+    * If you can't find your field
+      * Make sure it is identified as a number in the discovery section
+        * Make sure you send it as a number.
+        * If you have to change it from e.g. string to number in ELK, you probably have to delete the index? maybe more
+      * Maybe wait some minutes for it to show up.
+* Bucket
+  * X-axis: @timestamp
+  * Split series: e.g. testname or whatever it is you want it to group on.
+
+
+
 *************************************************************************
 
 # Trouble shooting
