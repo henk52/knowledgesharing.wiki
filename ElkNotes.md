@@ -604,6 +604,10 @@ https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
 You create multiple coloumns by adding sub buckets.
 (See also 'Mastring Kibana 6x' p91)
 
+### Kibana UI - Vertical bars
+
+* Bucket: X-axis: time
+* Sub-bucket: Split time series - terms - testResult
 
 *************************************************************************
 
