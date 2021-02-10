@@ -369,3 +369,24 @@ It seems to be due to AZURE_DEVOPS_EXT_PAT being empty.
 Failed to update Universal Packages tooling.
  TF400813: Resource not available for anonymous access. Client authentication required.
 ```
+
+#### ImportError: No module named profiles
+
+```
+Traceback (most recent call last):
+  File "/home/ngcp-svc/japtalog2kibana.py", line 16, in <module>
+    from azure.keyvault.secrets import SecretClient
+  File "/usr/local/lib/python2.7/dist-packages/azure/keyvault/secrets/__init__.py", line 5, in <module>
+    from ._models import DeletedSecret, KeyVaultSecret, SecretProperties
+  File "/usr/local/lib/python2.7/dist-packages/azure/keyvault/secrets/_models.py", line 5, in <module>
+    from ._shared import parse_vault_id
+  File "/usr/local/lib/python2.7/dist-packages/azure/keyvault/secrets/_shared/__init__.py", line 14, in <module>
+    from .client_base import KeyVaultClientBase
+  File "/usr/local/lib/python2.7/dist-packages/azure/keyvault/secrets/_shared/client_base.py", line 12, in <module>
+    from .._generated import KeyVaultClient as _KeyVaultClient
+  File "/usr/local/lib/python2.7/dist-packages/azure/keyvault/secrets/_generated/__init__.py", line 9, in <module>
+    from ._key_vault_client import KeyVaultClient
+  File "/usr/local/lib/python2.7/dist-packages/azure/keyvault/secrets/_generated/_key_vault_client.py", line 15, in <module>
+    from azure.profiles import KnownProfiles, ProfileDefinition
+ImportError: No module named profiles
+```
