@@ -233,6 +233,14 @@ print inspect.getmodule(f)
 pip show azure-identity
 ```
 
+
+#### How to find which pip package owns a file?
+See: https://stackoverflow.com/questions/33483818/how-to-find-which-pip-package-owns-a-file
+
+```
+pip list | tail -n +3 | cut -d" " -f1 | xargs pip show -f | grep "filename"
+```
+
 ## OS
 
 #### Handle output from sub process
