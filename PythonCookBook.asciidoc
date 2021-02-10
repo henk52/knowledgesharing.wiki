@@ -213,6 +213,19 @@ sudo apt install python3-pip
 * pip3 uninstall
 
 
+#### Default installation paths:
+
+* /usr/lib/python2.7
+* /usr/local/python2.7
+
+#### Show where the module is loaded from
+
+```
+import inspect
+from m import f
+
+print inspect.getmodule(f)
+```
 
 #### Show where a module is installed
 
