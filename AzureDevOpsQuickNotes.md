@@ -271,7 +271,7 @@ az keyvault set-policy --name ${AZURE_KEY_VAULT_NAME} --spn ${AZURE_CLIENT_ID} -
   * 6. look up 'YOUR_AUI_USER_NAME'
   * 7. Click 'Select'
   * 8. REMEMBER to 'save'
-3. az vm identity assign -g MY_RESOURCE_GROUP -n perftst-permanent-staging-catapult-vm-1 --identities uai_japta_kv
+3. az vm identity assign -g MY_RESOURCE_GROUP -n VM_NAME --identities UAI_ID
   * See: https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/qs-configure-cli-windows-vm#user-assigned-managed-identity
 4. Verify that you can get a token: curl -XGET 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/' -H Metadata:true
   * See: https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/how-to-use-vm-token
