@@ -39,7 +39,8 @@ Webhook bots:
 
 #### lighttpd.conf
 
-```server.modules = (
+```
+server.modules = (
 	"mod_access",
 	"mod_alias",
 	"mod_compress",
