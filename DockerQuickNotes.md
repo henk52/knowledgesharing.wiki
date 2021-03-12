@@ -77,6 +77,10 @@
 * copy a file from the host to a running container
 
 
+#### Attach a container to a specific bridge
+
+* docker create --name lighttpd --network my-net --publish 80:8080 lighttpd:0.1.0
+
 #### Build docker image
 
 * docker build --tag lighttpd:0.1.0 .
