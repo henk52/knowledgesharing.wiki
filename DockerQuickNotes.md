@@ -76,6 +76,38 @@
 * copy a file from a running container to the host
 * copy a file from the host to a running container
 
+
+#### Build docker image
+
+* docker build --tag lighttpd:0.1.0 .
+
+Dockerfile
+```
+FROM alpine:3
+
+EXPOSE 8080/tcp
+
+RUN adduser -D -H www
+
+RUN apk add lighttpd
+RUN apk add perl
+
+RUN mkdir -p /var/www/html/cgi-bin
+COPY index.pl /var/www/html/cgi-bin
+COPY index.html /var/www/html
+RUN chown -R www:www /var/www
+
+RUN mkdir -p /var/cache/lighttpd
+RUN chown -R www:www /var/cache/lighttpd
+
+RUN chown -R www:www /var/log/lighttpd
+
+
+COPY lighttpd.conf /etc/lighttpd
+
+# -D : don't go to background
+CMD /usr/sbin/lighttpd -D -f /etc/lighttpd/lighttpd.conf
+```
 ## Docker volumes
 
 ### Making a host directory available in a container
