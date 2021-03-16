@@ -4,3 +4,10 @@
 * https://mermaid-js.github.io/mermaid/#/
 * https://www.azuredevops.tips/wikimermaid-diagrams/
 * https://github.com/TLmaK0/gravizo
+
+Currently (20210316) supported:
+
+* gantt
+* sequenceDiagram
+* graph TD;
+* graph LR
