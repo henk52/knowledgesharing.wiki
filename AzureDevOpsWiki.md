@@ -11,5 +11,7 @@ Currently (20210316) supported:
 * sequenceDiagram
 * graph TD;
   * I'm guessing this is 'Top-Down'
+  * use '---' for undirectional connection.
 * graph LR
   * I'm guessing this is 'Left to Right'
+  * use '---' for undirectional connection.
