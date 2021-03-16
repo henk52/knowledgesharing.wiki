@@ -10,4 +10,6 @@ Currently (20210316) supported:
 * gantt
 * sequenceDiagram
 * graph TD;
+  * I'm guessing this is 'Top-Down'
 * graph LR
+  * I'm guessing this is 'Left to Right'
