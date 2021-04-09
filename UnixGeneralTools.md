@@ -6,6 +6,10 @@
 
 Common for both Debian and RedHat
 
+### References
+
+* http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html
+
 # Tools
 
 ### Remote commands
