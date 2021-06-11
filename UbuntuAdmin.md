@@ -108,8 +108,9 @@ See: https://askubuntu.com/questions/337204/cron-daily-jobs-not-running
 #### Hardcode IP addresses in Ubntu 20.04
 
 
-sudo vi /etc/netplan/00-installer-config.yaml
-See below for content
+1. sudo vi /etc/netplan/00-installer-config.yaml
+  * See below for content
+2. sudo netplan apply
 
 
 ```
