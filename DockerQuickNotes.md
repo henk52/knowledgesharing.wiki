@@ -193,7 +193,7 @@ e.g.:  docker run --log-driver json-file --log-opt max-size=10m alpine echo hell
 #### run tcpdump in a container directly from the host
 
 1. docker inspect testcontainer | grep -i pid
-2. nsenter -t PID -n tcpdump
+2. sudo nsenter -t PID -n tcpdump
 
 ## Installing the Docker host
 
