@@ -12,7 +12,7 @@ Notes on how to use the Azure DevOps pipeline
 
 * https://docs.microsoft.com/en-us/learn/modules/implement-code-workflow/4-create-pull-request
 
-## Pipeline overview
+## Pipeline 
 ```
 trigger:
   branches:
@@ -25,6 +25,11 @@ trigger:
 
 * A continuous integration (CI) build is a build that runs when you push a change to a branch.
 * A pull request (PR) build is a build that runs when you open a pull request or when you push additional changes to an existing pull request.
+
+
+### Pipeline resources
+
+* (About pipeline resources)[https://docs.microsoft.com/en-us/azure/devops/pipelines/process/about-resources?view=azure-devops&tabs=yaml]
 
 ## Pools
 
