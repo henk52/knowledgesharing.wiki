@@ -29,7 +29,30 @@ trigger:
 
 ### Pipeline resources
 
-* (About pipeline resources)[https://docs.microsoft.com/en-us/azure/devops/pipelines/process/about-resources?view=azure-devops&tabs=yaml]
+* [About pipeline resources](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/about-resources?view=azure-devops&tabs=yaml)
+
+#### Pipeline resources: git Repositories
+
+```yaml
+resources:
+  repositories:
+  - repository: PIPELINE_REFERENCE_NAME
+    type: git
+    name: GIT_REPO_NAME
+    ref: BRANCH_REFERENCE
+```
+
+* BRANCH_REFERENCE:
+  * Default: 'refs/heads/master'
+  * -
+* GIT_REPO_NAME: Name of the repository in git
+* PIPELINE_REFERENCE_NAME: Name used for referencing the repository in the pipeline.
+
+
+#### Pipeline resources: trigger on repository updates
+
+* [Resources: repositories](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/resources?view=azure-devops&tabs=schema#resources-repositories)
+
 
 ## Pools
 
