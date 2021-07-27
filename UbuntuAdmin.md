@@ -156,6 +156,40 @@ See: https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens
 1. apt-get update
 E: Some index files failed to download. They have been ignored, or old ones used instead.
 
+
+#### 
+After update from 20.04 to 21.04
+
+```
+sudo apt-get purge --auto-remove openmpi-bin  
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following packages will be REMOVED:
+  libevent-core-2.1-7* libevent-pthreads-2.1-7* libfabric1* libhwloc-plugins* libhwloc15* libopenmpi3* libpmix2* libpsm-infinipath1* libpsm2-2* libucx0* libxnvctrl0*
+  openmpi-bin* openmpi-common*
+0 upgraded, 0 newly installed, 13 to remove and 1 not upgraded.
+1 not fully installed or removed.
+After this operation, 18.6 MB disk space will be freed.
+Do you want to continue? [Y/n] y
+(Reading database ... 376328 files and directories currently installed.)
+Removing openmpi-bin (4.1.0-7ubuntu2) ...
+update-alternatives: error: /var/lib/dpkg/alternatives/mpi corrupt: slave link same as main link /usr/bin/mpicc
+dpkg: error processing package openmpi-bin (--remove):
+ installed openmpi-bin package pre-removal script subprocess returned error exit status 2
+dpkg: too many errors, stopping
+Errors were encountered while processing:
+ openmpi-bin
+Processing was halted because there were too many errors.
+```
+
+Fix:
+
+See: https://stackoverflow.com/questions/62464085/openmpi-bin-error-after-update-kubuntu-18-04-to-20-04
+
+1. sudo rm /var/lib/dpkg/alternatives/mpi
+2. sudo apt-get purge --auto-remove openmpi-bin
+
 ## Network troubleshooting
 
 #### ens192: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
