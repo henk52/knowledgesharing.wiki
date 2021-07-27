@@ -170,8 +170,37 @@ Full job syntax:
       * Macro variables are not expanded when used to display a job name inline.
         * Instead, you must use the displayName property.
   * template expression - `${{ variables.var }}` get processed at compile time, before runtime starts.
+    * You can use template expression syntax to expand both template parameters and template variables (${{ variables.var }}).
+      * Template variables are processed at compile time, and are replaced before runtime starts.
+    * Template expressions are designed for reusing parts of YAML as templates.
+    * unlike macro and runtime expressions, can appear as either keys (left side) or values (right side).
+      * The following is valid: ${{ variables.key }} : ${{ variables.value }}.
   * runtime expression - `$[variables.var]` get processed during runtime but; designed for use with conditions and expressions. 
-    * When you use a runtime expression, it must take up the entire right side of a definition.
+    * The runtime expression must take up the entire right side of a key-value pair.
+      * For example, 
+        * key: $[variables.value] is valid but key:
+        *  $[variables.value] foo is not.
+    * Runtime expression variables are only expanded when they are used for a value, not as a keyword.
+    * Values appear on the right side of a pipeline definition.
+      * The following is valid:
+        * key: $[variables.value].
+      * The following isn't valid:
+        * $[variables.key]: value.
+
+* What to use when:
+  * Use macro syntax if you are providing input for a task.
+  * Choose a runtime expression if you are working with conditions and expressions.
+    * The exception to this is if you have a pipeline where it will cause a problem for your empty variable to print out.
+      * For example, if you have conditional logic that relies on a variable having a specific value or no value.
+      * In that case, you should use a runtime expression.
+  * If you are defining a variable in a template, use a template expression.
+
+* Variable scopes
+  * In the YAML file, you can set a variable at various scopes:
+    * At the root level, to make it available to all jobs in the pipeline.
+    * At the stage level, to make it available only to a specific stage.
+    * At the job level, to make it available only to a specific job.
+    * When a variable is defined at the top of a YAML, it will be available to all jobs and stages in the pipeline and is a global variable. Global variables defined in a YAML are not visible in the pipeline settings UI.
 
 ### Log investigation in Azure pipelines
 
