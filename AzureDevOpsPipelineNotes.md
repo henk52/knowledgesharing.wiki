@@ -141,6 +141,7 @@ Full job syntax:
 * User-defined variables
 * System variables
 * Environment variables
+  * The name is upper-cased, and the '.' is replaced with the '_'
 
 * naming restrictions
   * User-defined variables can consist of
@@ -201,6 +202,24 @@ Full job syntax:
     * At the stage level, to make it available only to a specific stage.
     * At the job level, to make it available only to a specific job.
     * When a variable is defined at the top of a YAML, it will be available to all jobs and stages in the pipeline and is a global variable. Global variables defined in a YAML are not visible in the pipeline settings UI.
+
+#### Specifying variables in a pipeline
+```
+variables:
+# a regular variable
+- name: myvariable
+  value: myvalue
+# a variable group
+- group: myvariablegroup
+# a reference to a variable template
+- template: myvariabletemplate.yml
+```
+
+* The group is defined in the 'Library' entry of the 'Pipelines' icon in dev.azure.com, for your project.
+
+#### Use output variables from tasks
+
+Some tasks define output variables, which you can consume in downstream steps, jobs, and stages. In YAML, you can access variables across jobs and stages by using [dependencies](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/expressions?view=azure-devops#dependencies).
 
 ### Log investigation in Azure pipelines
 
