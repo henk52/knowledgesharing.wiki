@@ -129,6 +129,14 @@ Full job syntax:
 * When you define the same variable in multiple places with the same name, the most locally scoped variable wins.
   * So, a variable defined at the job level can override a variable set at the stage level.
   * See: [Define variables](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch)
+* Variables are different from runtime parameters, which are typed and available during template parsing.
+* When you define a variable, you can use different syntaxes:
+  * macro
+  * template expression
+  * runtime
+  * and what syntax you use will determine where in the pipeline your variable will render.
+* You can use a variable group to make variables available across multiple pipelines.
+* You can use templates to define variables that are used in multiple pipelines in one file.
 
 ### Log investigation in Azure pipelines
 
