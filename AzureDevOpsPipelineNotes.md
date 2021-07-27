@@ -221,6 +221,43 @@ variables:
 
 Some tasks define output variables, which you can consume in downstream steps, jobs, and stages. In YAML, you can access variables across jobs and stages by using [dependencies](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/expressions?view=azure-devops#dependencies).
 
+#### Default a pipelin run var
+
+```
+trigger:
+  - none
+
+variables:
+  - group: DEV_LIB_GRP_NAME
+  - name: one
+    value: initialValue 
+  - name: a
+    value: $[counter(format('{0:yyyyMMdd}', pipeline.startTime), 100)]
+  - name: coalesceLiteral
+    value: $[coalesce(variables.emptyString, '', 'literal value')]
+  - name: testFunctionType
+    value: $[coalesce(variables.VAR_FUNCTION_TYPE,'-persistent')]
+
+steps:
+  - script: |
+      echo ${{ variables.one }} # outputs initialValue
+      echo $(one)
+    displayName: First variable pass
+  - bash: echo '##vso[task.setvariable variable=one]secondValue'
+    displayName: Set new variable value
+  - script: |
+      echo ${{ variables.one }} # outputs initialValue
+      echo $(one) # outputs secondValue
+    displayName: Second variable pass
+  - script: |
+      echo $(a)
+    displayName: test set var
+  - script: |
+      echo $(coalesceLiteral)
+      echo $(testFunctionType)
+    displayName: coalesceLiteral
+```
+
 ### Log investigation in Azure pipelines
 
 * https://docs.microsoft.com/en-us/rest/api/azure/devops/release/releases/get%20task%20log?view=azure-devops-rest-5.1
