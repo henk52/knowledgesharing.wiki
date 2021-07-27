@@ -138,6 +138,24 @@ Full job syntax:
 * You can use a variable group to make variables available across multiple pipelines.
 * You can use templates to define variables that are used in multiple pipelines in one file.
 
+* User-defined variables
+* System variables
+* Environment variables
+
+* naming restrictions
+  * User-defined variables can consist of
+    * letters
+    * numbers
+    * .
+    * _ 
+  * Don't use variable prefixes that are reserved by the system. 
+    * These are:
+      * endpoint
+      * input
+      * secret
+      * securefile
+    * Any variable that begins with one of these strings (regardless of capitalization) will not be available to your tasks and scripts.
+
 ### Log investigation in Azure pipelines
 
 * https://docs.microsoft.com/en-us/rest/api/azure/devops/release/releases/get%20task%20log?view=azure-devops-rest-5.1
