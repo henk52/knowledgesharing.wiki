@@ -124,6 +124,12 @@ Full job syntax:
 * https://medium.com/microsoftazure/how-to-pass-variables-in-azure-pipelines-yaml-tasks-5c81c5d31763
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch#share-variables-across-pipelines
 
+
+
+* When you define the same variable in multiple places with the same name, the most locally scoped variable wins.
+  * So, a variable defined at the job level can override a variable set at the stage level.
+  * See: [Define variables](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch)
+
 ### Log investigation in Azure pipelines
 
 * https://docs.microsoft.com/en-us/rest/api/azure/devops/release/releases/get%20task%20log?view=azure-devops-rest-5.1
