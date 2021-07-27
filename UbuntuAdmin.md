@@ -157,7 +157,7 @@ See: https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens
 E: Some index files failed to download. They have been ignored, or old ones used instead.
 
 
-#### 
+#### Errors were encountered while processing: openmpi-bin
 After update from 20.04 to 21.04
 
 ```
@@ -189,6 +189,25 @@ See: https://stackoverflow.com/questions/62464085/openmpi-bin-error-after-update
 
 1. sudo rm /var/lib/dpkg/alternatives/mpi
 2. sudo apt-get purge --auto-remove openmpi-bin
+
+#### The following packages have been kept back:  dh-python
+
+
+```
+sudo apt-get --with-new-pkgs upgrade
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Calculating upgrade... Done
+The following packages have been kept back:
+  dh-python
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+```
+
+See: https://askubuntu.com/questions/1351374/i-dont-understand-why-i-cant-update-grade-from-20-10-to-21-04
+
+Fix: sudo apt-get install --reinstall dh-python
+
 
 ## Network troubleshooting
 
