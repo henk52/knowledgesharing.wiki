@@ -124,8 +124,6 @@ Full job syntax:
 * https://medium.com/microsoftazure/how-to-pass-variables-in-azure-pipelines-yaml-tasks-5c81c5d31763
 * https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch#share-variables-across-pipelines
 
-
-
 * When you define the same variable in multiple places with the same name, the most locally scoped variable wins.
   * So, a variable defined at the job level can override a variable set at the stage level.
   * See: [Define variables](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch)
@@ -137,6 +135,8 @@ Full job syntax:
   * and what syntax you use will determine where in the pipeline your variable will render.
 * You can use a variable group to make variables available across multiple pipelines.
 * You can use templates to define variables that are used in multiple pipelines in one file.
+* Variables are only expanded for stages, jobs, and steps. 
+  * You cannot, for example, use macro syntax inside a resource or trigger.
 
 * User-defined variables
 * System variables
@@ -155,6 +155,23 @@ Full job syntax:
       * secret
       * securefile
     * Any variable that begins with one of these strings (regardless of capitalization) will not be available to your tasks and scripts.
+
+* Azure Pipelines supports three different ways to reference variables: [Define variables](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch)
+  * macro - `$(var)` get processed during runtime before a task runs.
+    * Variables with macro syntax get processed before a task executes during runtime. 
+      * Runtime happens after template expansion.
+    * When the system encounters a macro expression, it replaces the expression with the contents of the variable.
+      * If there's no variable by that name, then the macro expression is left unchanged. 
+        * It seems like this happens os $(ENV_VAR) can refer to an OS or Environment variable?
+    * Macro variables are only expanded when they are used for a value, not as a keyword.
+      * Values appear on the right side of a pipeline definition.
+        * The following is valid: key: $(value).
+        * The following isn't valid: $(key): value.
+      * Macro variables are not expanded when used to display a job name inline.
+        * Instead, you must use the displayName property.
+  * template expression - `${{ variables.var }}` get processed at compile time, before runtime starts.
+  * runtime expression - `$[variables.var]` get processed during runtime but; designed for use with conditions and expressions. 
+    * When you use a runtime expression, it must take up the entire right side of a definition.
 
 ### Log investigation in Azure pipelines
 
