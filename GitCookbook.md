@@ -59,6 +59,10 @@
 * git checkout PlaceInTime
   * Switch branch to PlaceInTime
 * git cherry-pick --abort
+* git clean -dxn
+  * Show which files will be cleaned.
+  * git clean -dxf   
+    * actually clean the files and dirs
 * git fetch
 * git info 45d42a3
   * get info on the commit id
