@@ -4,6 +4,12 @@
 
 See: https://devblogs.microsoft.com/commandline/an-in-depth-tutorial-on-linux-development-on-windows-with-wsl-and-visual-studio-code/
 
+## Tricks
+
+#### Unpack install packages
+
+* msiexec /a "wsl_update_x64.msi" /qb TARGETDIR="C:\temp"
+
 ## Tools
 
 * https://docs.microsoft.com/en-us/windows/terminal/
