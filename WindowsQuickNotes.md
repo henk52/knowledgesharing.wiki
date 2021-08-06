@@ -25,3 +25,9 @@ See: https://devblogs.microsoft.com/commandline/an-in-depth-tutorial-on-linux-de
 
 * https://nickjanetakis.com/blog/a-linux-dev-environment-on-windows-with-wsl-2-docker-desktop-and-more
 * https://www.nextofwindows.com/running-docker-inside-ubuntu-with-wsl2-windows-10
+
+#### d
+
+* sudo usermod -a -G docker $USER
+* sudo dockerd
+* 
