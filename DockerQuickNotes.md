@@ -198,6 +198,7 @@ e.g.:  docker run --log-driver json-file --log-opt max-size=10m alpine echo hell
 ## Installing the Docker host
 
 ### Installing the docker-ce on Ubuntu
+
 See: https://docs.docker.com/engine/install/ubuntu/
 
 1. curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
@@ -205,7 +206,15 @@ See: https://docs.docker.com/engine/install/ubuntu/
 3. sudo apt-get update
 4. sudo apt-get install docker-ce docker-ce-cli containerd.io
 
-### Installing the docker-ce on Fedora 29
+#### Installing docker-compose on ubuntu
+
+See: https://docs.docker.com/compose/install/
+
+1. sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+2. sudo chmod +x /usr/local/bin/docker-compose
+
+
+#### Installing the docker-ce on Fedora 29
 See: https://docs.docker.com/install/linux/docker-ce/centos/
 
 1. sudo dnf install -y yum-utils
