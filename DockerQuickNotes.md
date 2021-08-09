@@ -355,9 +355,9 @@ See:
 * https://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo
 
 
-sudo groupadd docker
-[root@zcdockerreg ~]# sudo usermod -aG docker jenkins
-[root@zcdockerreg ~]# systemctl restart docker
+1. sudo groupadd docker
+2. sudo usermod -aG docker jenkins
+3. systemctl restart docker
 
 
 #### lstat filebeat-6.0.0-x86_64.rpm: no such file or directory
