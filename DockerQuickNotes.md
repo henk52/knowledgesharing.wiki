@@ -197,6 +197,14 @@ e.g.:  docker run --log-driver json-file --log-opt max-size=10m alpine echo hell
 
 ## Installing the Docker host
 
+### Installing the docker-ce on Ubuntu
+See: https://docs.docker.com/engine/install/ubuntu/
+
+1. curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+2. echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list
+3. sudo apt-get update
+4. sudo apt-get install docker-ce docker-ce-cli containerd.io
+
 ### Installing the docker-ce on Fedora 29
 See: https://docs.docker.com/install/linux/docker-ce/centos/
 
