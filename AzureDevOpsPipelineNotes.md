@@ -221,7 +221,7 @@ variables:
 
 Some tasks define output variables, which you can consume in downstream steps, jobs, and stages. In YAML, you can access variables across jobs and stages by using [dependencies](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/expressions?view=azure-devops#dependencies).
 
-#### Default a pipelin run var
+#### How to provide a default for pipeline pipeline run-time variable
 
 ```
 trigger:
