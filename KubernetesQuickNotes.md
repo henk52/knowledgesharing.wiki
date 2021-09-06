@@ -273,7 +273,11 @@ See: https://microk8s.io/
 2. microk8s status --wait-ready
 3. microk8s enable dashboard dns registry istio
 4. microk8s kubectl get all --all-namespaces
+5. microk8s dashboard-proxy
 
+
+* microk8s start
+* microk8s stop
 
 ```
 If RBAC is not enabled access the dashboard using the default token retrieved with:
