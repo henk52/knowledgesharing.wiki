@@ -11,6 +11,7 @@
 * https://www.digitalocean.com/community/tutorials/an-introduction-to-helm-the-package-manager-for-kubernetes
 * Install minkube - https://kubernetes.io/docs/tasks/tools/install-minikube/
   * https://github.com/kubernetes/minikube
+* Micro k8s: https://microk8s.io/
 
 Kubernetes: native tools
 
