@@ -94,3 +94,11 @@ print $q->header,                    # create the HTTP header
          $q->h1('hello world'),         # level 1 header
          $q->end_html;                  # end the HTML
 ```
+
+## OpenGrok
+
+1. git clone https://github.com/oracle/opengrok.git
+2. cd opengrok
+3. docker build . --tag opengrok:latest
+4. docker run -d -v <SOURCE_DIR>:/opengrok/src -p 8080:8080 --name grok_cgate opengrok:latest
+5. firefox http://localhost:8080
