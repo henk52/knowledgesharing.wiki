@@ -15,20 +15,17 @@
 3. helm create first-chart
 4. find first-chart
 
-```text
-first-chart/
-first-chart/values.yaml
-first-chart/templates
-first-chart/templates/_helpers.tpl
-first-chart/templates/deployment.yaml
-first-chart/templates/serviceaccount.yaml
-first-chart/templates/hpa.yaml
-first-chart/templates/ingress.yaml
-first-chart/templates/NOTES.txt
-first-chart/templates/service.yaml
-first-chart/templates/tests
-first-chart/templates/tests/test-connection.yaml
-first-chart/Chart.yaml
-first-chart/charts
-first-chart/.helmignore
-```
+* values.yaml - various config values?
+* templates/
+  * _helpers.tpl
+  * deployment.yaml
+  * serviceaccount.yaml
+  * hpa.yaml
+  * ingress.yaml
+  * NOTES.txt
+  * service.yaml
+  * tests/
+    * test-connection.yaml
+* Chart.yaml
+* charts/ - store sub-charts that are depeendencies of the top level chart
+* .helmignore
