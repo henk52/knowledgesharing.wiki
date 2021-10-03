@@ -15,14 +15,14 @@
 3. helm create first-chart
 4. find first-chart
 
-* values.yaml - various config values?
-* templates/
+* values.yaml - various config values? Used in the interpretation of the various other files like the files in 'templates/'
+* templates/ - used for generating kubernetes manifests
   * _helpers.tpl
   * deployment.yaml
   * serviceaccount.yaml
   * hpa.yaml
   * ingress.yaml
-  * NOTES.txt
+  * NOTES.txt - displayed in the terminal when someone downloads this chart.
   * service.yaml
   * tests/
     * test-connection.yaml
