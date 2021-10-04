@@ -1,7 +1,9 @@
 # Helm
 
+* helm template first-chart .
+  * show how ? is rendered
 * helm install first-chart .
-* 
+* helm upgrade first-chart .
 
 ### Installation
 
