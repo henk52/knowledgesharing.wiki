@@ -1,7 +1,9 @@
 # Helm
 
+* helm create first-chart
+* helm lint .
 * helm template first-chart .
-  * show how ? is rendered
+  * show how changes you have made?
 * helm install first-chart .
 * helm upgrade first-chart .
 * helm history first-chart
