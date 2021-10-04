@@ -4,6 +4,9 @@
   * show how ? is rendered
 * helm install first-chart .
 * helm upgrade first-chart .
+* helm history first-chart
+* helm rollback first-chart
+  * helm rollback first-chart 2
 
 ### Installation
 
