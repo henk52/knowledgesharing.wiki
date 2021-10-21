@@ -12,6 +12,8 @@ Common for both Debian and RedHat
 
 # Tools
 
+## Network tools
+
 ### Remote commands
 
 See: https://www.tecmint.com/run-commands-on-multiple-linux-servers/
@@ -50,6 +52,14 @@ See: https://danielmiessler.com/study/tcpdump/
 
 1. docker inspect CONTAINER_NAME | grep -i pid
 2. sudo nsenter -t CONTAINER_PID -n tcpdump -nn -i any port 1234
+
+### Check if an application has set NODELAY
+
+See: https://github.com/veithen/knetstat
+
+1. build the knetstat.ko (as per described on git)
+2. sudo insmode knetstat.ko
+3. cat /proc/net/tcpstat
 
 # Terminal
 
