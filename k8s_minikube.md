@@ -14,3 +14,30 @@ See: https://minikube.sigs.k8s.io/docs/start/
 ### Update
 
 See: https://stackoverflow.com/questions/57821066/how-to-update-minikube-latest-version
+
+
+## Troubleshooting
+
+
+### Minkube installation
+
+#### The recommended driver is "systemd"
+
+```
+ stderr:
+	[WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the Docker cgroup driver. The recommended driver is "systemd". Please follow the guide at https://kubernetes.io/docs/setup/cri/
+```
+
+#### kubelet service is not enabled, please run 'systemctl enable kubelet.service'
+
+Just run it
+
+```
+	[WARNING Service-Kubelet]: kubelet service is not enabled, please run 'systemctl enable kubelet.service'
+```
+
+#### failed to load certificate: the certificate has expired
+
+```
+error execution phase certs/apiserver-kubelet-client: failed to write or validate certificate "apiserver-kubelet-client": failure loading apiserver-kubelet-client certificate: failed to load certificate: the certificate has expired
+```
