@@ -18,6 +18,8 @@ See: https://stackoverflow.com/questions/57821066/how-to-update-minikube-latest-
 
 ## Troubleshooting
 
+Please run `minikube logs --file=logs.txt` and attach logs.txt to the GitHub issue.
+
 
 ### Minkube installation
 
