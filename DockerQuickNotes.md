@@ -235,6 +235,15 @@ See: https://docs.docker.com/install/linux/docker-ce/centos/
 * https://www.liquidweb.com/kb/how-to-install-docker-on-fedora-23/
 * http://www.techrepublic.com/article/how-to-install-docker-on-fedora-25/
 
+### Docker storage
+
+#### Move docker storage to /home
+
+1. sudo -i
+2. sudo mkdir /home/dockerdata
+3. sudo rsync -aP /var/lib/docker/ /home/dockerdata
+
+
 ### Installing docker on windows
 
 1. Enable hyper-v
