@@ -1,5 +1,13 @@
 # MiniCube
 
+## Operations
+
+* minikube stop
+* minikube delete
+* minikube delete --all --purge
+* minikube start
+* minikube status
+
 ## Installation
 
 See: https://minikube.sigs.k8s.io/docs/start/
