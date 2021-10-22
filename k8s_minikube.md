@@ -40,6 +40,9 @@ Just run it
 
 #### failed to load certificate: the certificate has expired
 
+1. minikube delete
+2. minikube start
+
 ```
 error execution phase certs/apiserver-kubelet-client: failed to write or validate certificate "apiserver-kubelet-client": failure loading apiserver-kubelet-client certificate: failed to load certificate: the certificate has expired
 ```
