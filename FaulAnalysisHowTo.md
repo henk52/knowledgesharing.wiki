@@ -14,17 +14,17 @@ See sfw02.1-4
 1. accept customer statement
 2. Stating the problem clearly: Extract the problem statement from the customer statement.
 3. Listing facts
-  a. Identify information sources
-  b. Collect relevant error messages
-  c. Identify recent or relevant changes on the system
-  d. Perform controlled comparisons
-  e. Analyze the comparison results
-  f. Determine the magnitude of the problem.
+  1. Identify information sources
+  2. Collect relevant error messages
+  3. Identify recent or relevant changes on the system
+  4. Perform controlled comparisons
+  5. Analyze the comparison results
+  6. Determine the magnitude of the problem.
 4. Fault diagnosis
-  1 List the likely causes
-  1 Prioritize the list of likely causes
-  1 Test the highest-priority cause
-  1 Iterate through the list
+  7. List the likely causes
+  8. Prioritize the list of likely causes
+  9. Test the highest-priority cause
+  10. Iterate through the list
 5. Take a corrective action
 
 
