@@ -11,21 +11,21 @@
 
 See sfw02.1-4
 
-1 accept customer statement
-1 Stating the problem clearly: Extract the problem statement from the customer statement.
-1 Listing facts
-  1 Identify information sources
-  1 Collect relevant error messages
-  1 Identify recent or relevant changes on the system
-  1 Perform controlled comparisons
-  1 Analyze the comparison results
-  1 Determine the magnitude of the problem.
-1 Fault diagnosis
+1. accept customer statement
+2. Stating the problem clearly: Extract the problem statement from the customer statement.
+3. Listing facts
+  a. Identify information sources
+  b. Collect relevant error messages
+  c. Identify recent or relevant changes on the system
+  d. Perform controlled comparisons
+  e. Analyze the comparison results
+  f. Determine the magnitude of the problem.
+4. Fault diagnosis
   1 List the likely causes
   1 Prioritize the list of likely causes
   1 Test the highest-priority cause
   1 Iterate through the list
-1 Take a corrective action
+5. Take a corrective action
 
 
 ### Value adding process
