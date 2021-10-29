@@ -293,6 +293,17 @@ https://github.com/kubernetes/dashboard/blob/master/docs/user/access-control/cre
 
 # Errors troubleshooted
 
+#### The connection to the server localhost:8080 was refused - did you specify the right host or port?
+
+e.g. from `kubectl version`
+
+Fix:
+
+* kubectl config current-context
+  * if empty, go to next step
+* kubectl config get-contexts
+* kubectl config use-context CLUSTER_TO_SELECT
+
 ####  Error: container has runAsNonRoot and image will run as root
 
 See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67f899a6>
