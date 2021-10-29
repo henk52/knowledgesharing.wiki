@@ -1,6 +1,7 @@
 # Introduction
 
 ## References
+* [kubectl cheatsheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
 * https://www.howtoforge.com/tutorial/centos-kubernetes-docker-cluster/
 * https://github.com/kelseyhightower/kubernetes-the-hard-way
 * https://theagileadmin.com/2010/08/20/logging-for-success/
