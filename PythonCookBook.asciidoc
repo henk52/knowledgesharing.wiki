@@ -363,6 +363,13 @@ idValue = values['criteria'][0]['id']
 
 * https://requests.readthedocs.io/en/master/user/quickstart/#make-a-request
 
+```
+import requests
+
+r = requests.get('https://api.github.com/events')
+print(r.text)
+```
+
 # GUI
 
 ## Tkinter
