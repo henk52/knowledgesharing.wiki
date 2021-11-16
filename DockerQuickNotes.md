@@ -304,14 +304,14 @@ WatchList
 
 #### Copy an Image from one machine to another machine
 
-1.  sudo docker pull registry
-1.  sudo docker images | grep registry
-1.  sudo docker save --output registry.dkr 2ba7189700c8
-1.  scp registry.dkr SomeUser@SomeHost:/tmp
+1. docker pull registry
+1. docker images | grep registry
+1. docker save --output registry.dkr 2ba7189700c8
+1. scp registry.dkr SomeUser@SomeHost:/tmp
 1. login to the destination machine
-1.  docker load --input /tmp/registry.dkr
+1. docker load --input /tmp/registry.dkr
 1. docker images
-1.  docker run -d --restart=always -p 5000:5000 2ba7189700c8 --name=registry
+1. docker run -d --restart=always -p 5000:5000 2ba7189700c8 --name=registry
 
 ## Image info
 
