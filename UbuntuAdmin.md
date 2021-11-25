@@ -33,6 +33,25 @@ Install local deb file: sudo apt install path_to_deb_file
 1. sudo  apt update
 2. sudo apt --with-new-pkgs upgrade
 
+#### Core dumps
+
+To do a core dump:
+
+1. ulimit -c unlimited
+2. ulimit -c
+* Should state 'unlimited'
+3. sudo systemctl status apport.service
+4. run your failing command
+
+
+If it does not generate a 'core' file in the current dir, try:
+
+1. ls /var/run/apport.lock
+2. sudo systemctl stop apport.service
+3.  sudo rm /var/run/apport.lock
+4. sudo systemctl start apport.service
+5. Try again
+
 ## Repo Cookbook
 
 #### Find out what package provides a file
