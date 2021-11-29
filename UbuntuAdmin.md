@@ -48,9 +48,21 @@ If it does not generate a 'core' file in the current dir, try:
 
 1. ls /var/run/apport.lock
 2. sudo systemctl stop apport.service
-3.  sudo rm /var/run/apport.lock
+3. sudo rm /var/run/apport.lock
 4. sudo systemctl start apport.service
 5. Try again
+
+
+ /var/lib/systemd/coredump/
+
+Try coredumpctl
+1. sudo apt install systemd-coredump
+2. sudo systemctl stop apport.service
+3. sudo rm /var/run/apport.lock
+4. ./runner
+5. coredumpctl list 
+6. coredumpctl debug
+
 
 ## Repo Cookbook
 
