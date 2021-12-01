@@ -258,6 +258,11 @@
 ** brctl delbr virbr18
 ** See: http://unix.stackexchange.com/questions/62751/cannot-delete-bridge-bridge-br0-is-still-up-cant-delete-it
 
+= Installation =
+
+== Installing kvm on Ubuntu ==
+
+See: https://ubuntu.com/blog/kvm-hyphervisor
   
 = testing =
 
