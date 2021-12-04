@@ -13,3 +13,9 @@
 * vscode-proto3
 * Kubernetes
 * YAML
+
+## Installation
+
+### Installation on Ubuntu
+
+* see: https://code.visualstudio.com/docs/setup/linux 
