@@ -45,7 +45,7 @@ Host github-doe-company
   User git
   IdentityFile ~/.ssh/id_rsa_doe_company
 ```
-4. Add your remote git remote add origin git@github-doe-company:username/repo.git or change using git remote set-url origin git@github-doe-company:username/repo.git
+4. Add your remote: `git remote add origin git@github-doe-company:username/repo.git` or change using `git remote set-url origin git@github-doe-company:username/repo.git`
 
 
 ## Command overview
