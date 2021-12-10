@@ -236,23 +236,29 @@ Def:
   * RBAC: Role-based access control (recomended to be turned on)
   * Webhook (works well with third party authorization tool (e.g. AD))
 
-# kubernetes sections
+## kubernetes sections
 
-## ingress
+### ingress
 
 * https://kubernetes.io/docs/concepts/services-networking/ingress/
 
-### Websocket
+#### Websocket
 
 https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
 
-# K8s networking
+## K8s networking
 
-## network policies
+### network policies
 
 * https://kubernetes.io/docs/concepts/services-networking/network-policies/
 * https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#networkpolicy-v1-networking-k8s-io
 * Mastering kubernetes, 2nd edition.
+
+
+### networking accross name spaces
+
+* https://stackoverflow.com/questions/37221483/service-located-in-another-namespace
+* https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat
 
 # High availability
 
