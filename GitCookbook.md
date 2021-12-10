@@ -36,7 +36,7 @@
 See: https://stackoverflow.com/questions/3860112/multiple-github-accounts-on-the-same-computer
 
 
-1. Generate an SSH-key ssh-keygen -t rsa -C "john@doe.com", follow the prompts and decide a name, e.g. id_rsa_doe_company.
+1. Generate an SSH-key `ssh-keygen -t rsa -b 2048 -f ~/.ssh/id_rsa_MY_USER`, follow the prompts and decide a name, e.g. id_rsa_doe_company.
 2. Copy the SSH public-key to GitHub from ~/.ssh/id_rsa_doe_company.pub and tell ssh about the key: ssh-add ~/.ssh/id_rsa_doe_company.
 3. Create a config file in ~/.ssh with the following contents:
 ```
