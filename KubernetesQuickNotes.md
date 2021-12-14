@@ -270,9 +270,11 @@ https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
 * https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/master/docs/03-compute-resources.md
 
 
-# Microk8s
+## Installing private k8s clusters
 
-## Installing microk8s
+### Microk8s
+
+#### Installing microk8s
 
 See: https://microk8s.io/
 
@@ -297,8 +299,18 @@ permissions as shown in:
 https://github.com/kubernetes/dashboard/blob/master/docs/user/access-control/creating-sample-user.md
 ```
 
+### KinD
 
-# Errors troubleshooted
+See: https://kind.sigs.k8s.io/docs/user/quick-start/#installing-with-go-get--go-install
+
+
+1. go install sigs.k8s.io/kind@v0.11.1
+2. kind create cluster
+3. kind get kubeconfig > ~/.kube/kind.config
+4. export KUBECONFIG=~/.kube/kind.config
+5. (kind create cluster)
+
+## Errors troubleshooted
 
 #### The connection to the server localhost:8080 was refused - did you specify the right host or port?
 
