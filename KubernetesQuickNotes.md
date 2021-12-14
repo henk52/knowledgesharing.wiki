@@ -303,12 +303,49 @@ https://github.com/kubernetes/dashboard/blob/master/docs/user/access-control/cre
 
 See: https://kind.sigs.k8s.io/docs/user/quick-start/#installing-with-go-get--go-install
 
+#### Installing KinD
 
 1. go install sigs.k8s.io/kind@v0.11.1
 2. kind create cluster
 3. kind get kubeconfig > ~/.kube/kind.config
 4. export KUBECONFIG=~/.kube/kind.config
-5. (kind create cluster)
+5. (kind delete cluster)
+
+
+1. kind get kubeconfig > ~/.kube/kind.config
+2. export KUBECONFIG=~/.kube/kind.config
+3. kc cluster-info
+
+
+#### Create KinD multi-node
+
+1. vi .kind/kind-multi-node-config.yaml
+2. kind create cluster --config ~/.kind/kind-multi-node-config.yaml
+
+~/.kind/kind-multi-node-config.yaml
+
+```
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+- role: worker
+- role: worker
+```
+
+#### Create KinD HA cluster
+
+cat ~/.kind/kind-ha-multi-node-config.yaml
+```
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+- role: control-plane
+- role: worker
+- role: worker
+```
+
 
 ## Errors troubleshooted
 
