@@ -9,9 +9,10 @@
 * Git History
 * GitLens — Git supercharged
 * Indent one space
-* markdownlint
-* vscode-proto3
 * Kubernetes
+* markdownlint
+* Remote - SSH
+* vscode-proto3
 * YAML
 
 ## Installation
