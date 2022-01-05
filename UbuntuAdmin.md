@@ -167,6 +167,17 @@ See: https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens
 3. sudo vi /etc/netplan/00-installer-config.yaml
   * Change the ethernet names to eth0, eth1 etc.
 
+## Other tools
+
+### Scheduling
+
+* Check current policies for a PID:
+  * chrt -p 29522
+* List available priorities
+  * chrt -m
+* Set PID to RR top? priority
+  * Set sudo chrt --rr --pid 99 29522
+
 # Troubleshooting
 
 ## Package handling
