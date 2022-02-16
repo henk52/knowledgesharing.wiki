@@ -1,5 +1,9 @@
 # Visual Studio Code
 
+#### Dark mode
+See: [Color Themes](https://code.visualstudio.com/docs/getstarted/themes)
+*  File > Preferences > Color Theme
+
 ### Plugins
 
 * Bracket Pair Colorizer 2
