@@ -1,5 +1,11 @@
 # MiniCube
 
+## Introduction
+
+#### References
+
+* Mastering Kubernetes 3rd ed, 2020, Cigi Sayfan, 
+
 ## Operations
 
 * minikube stop
