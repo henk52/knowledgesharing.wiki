@@ -2,9 +2,13 @@
 
 ## Introduction
 
-#### References
+### References
 
 * Mastering Kubernetes 3rd ed, 2020, Cigi Sayfan, 
+
+### Overview
+
+minikube is a single-node cluster.
 
 ## Operations
 
