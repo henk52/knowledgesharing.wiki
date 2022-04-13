@@ -243,12 +243,12 @@ See: https://docs.docker.com/install/linux/docker-ce/centos/
 
 #### Move docker storage to /home
 
-1. sudo service docker stop
+1. sudo systemctl stop docker
 2. sudo mkdir /home/dockerdata
 3. sudo rsync -aP /var/lib/docker/ /home/dockerdata
 4. sudo mv /var/lib/docker /var/lib/docker.old
 5. sudo vi /etc/docker/daemon.json
-6. sudo service docker start
+6. sudo systemctl start docker
 7. it seems take many minutes before the dockerd actually stop trying to use /var/lib/docker
   * Maybe it was because it was restarted multiple times?
 
