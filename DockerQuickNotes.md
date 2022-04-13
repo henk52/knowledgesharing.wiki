@@ -197,6 +197,10 @@ e.g.:  docker run --log-driver json-file --log-opt max-size=10m alpine echo hell
 
 ## Installing the Docker host
 
+
+* sudo apt install docker.io
+
+
 ### Installing the docker-ce on Ubuntu
 
 See: https://docs.docker.com/engine/install/ubuntu/
