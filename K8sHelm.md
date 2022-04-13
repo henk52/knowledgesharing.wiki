@@ -40,3 +40,12 @@
 * Chart.yaml
 * charts/ - store sub-charts that are depeendencies of the top level chart
 * .helmignore
+
+
+Helm plugins
+
+* helm secrets
+* helm unittest
+* helm monitor
+
+`helm plugin CMD`
