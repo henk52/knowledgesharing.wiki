@@ -11,6 +11,10 @@
   * helm rollback first-chart 2
 * helm show values bitnami/wordpress --version 13.2.1
 
+## Helm Chart
+
+The primary purpose of a Helm chart is to create and manage the Kubernetes resources that make up an application(Lrn).
+
 ### Files
 
 * .helmignore
@@ -29,7 +33,7 @@
 | crds/               | no       | Custom Resource Definition(CRD) YAML resources to be installed before resources under 'templates/' TODO figure out what this is about??? |
 | LICENSE             | no       | charts license. |
 | README.md           | no(*)       |  *) every chart should contain this file as a best practice. |
-| templates/          | yes(*)   | kubernets resourcesin yaml format. *) not required if dependencies are declared in Chart.yaml |
+| templates/          | yes(*)   | defines the Kubernetes resources to be deployed *) not required if dependencies are declared in Chart.yaml |
 | templates/NOTES.txt | no       | Provide usage instructions during chart installation. displayed in the terminal when someone downloads this chart. |
 | values.yaml         | no(*)    | Charts default values. *) every chart should contain this file as a best practice. |
 | values.schema.json  | no       | charts values schema in JSON format. |
@@ -51,6 +55,22 @@
   * N
 * list
 
+#### Go templates '{{ }}'
+
+It seems that '{{ }}' are referred to as Go templates(lrn103)
+
+* Go templates beginning with `.Values` will reference values defined in a values.yaml
+
+
+#### templates/
+
+It seems like this contains the .yaml files you would normally use for kubernetes, like configmap.yaml, service.yaml etc.
+
+These files are templates, which can contain references to variables '{{ .Release.Name }}', these templates will be translated into full kubernetes yaml files, during install and upgrade.
+
+#### values.yaml
+
+This file declares all of a chart's default values, which are referenced by Go templates and processed by Helm to dynamically generate Kubernetes resources(lrn).
 
 ### Installing Helm
 
