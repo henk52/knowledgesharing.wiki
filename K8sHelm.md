@@ -60,13 +60,17 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
 It seems that '{{ }}' are referred to as Go templates(lrn103)
 
 * Go templates beginning with `.Values` will reference values defined in a values.yaml
+* https://helm.sh/docs/chart_template_guide/builtin_objects/
+
+
+* .Release - provided by helm/read from helm
 
 
 #### templates/
 
 It seems like this contains the .yaml files you would normally use for kubernetes, like configmap.yaml, service.yaml etc.
 
-These files are templates, which can contain references to variables '{{ .Release.Name }}', these templates will be translated into full kubernetes yaml files, during install and upgrade.
+These files are templating files, which can contain references to variables '{{ .Release.Name }}', these templates will be rendered into full kubernetes yaml files, during install and upgrade.
 
 #### values.yaml
 
