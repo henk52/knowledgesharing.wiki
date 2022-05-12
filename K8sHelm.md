@@ -20,11 +20,16 @@
 * values*.yaml
 
 
-| File/Directory | Required | Notes |
-|----------------|----------|-------|
-| Chart.yaml     | yes      | metadata about the helm chart TODO embellish |
-| templates/     | yes(*)   | kubernets resourcesin yaml format. *) not required if dependencies are declared in Chart.yaml |
+|  File/Directory     | Required | Notes |
+|---------------------|----------|-------|
+| .helmignore         | no       | list of files and dirs that should be omitted from the hellm chart's packaging. |
+| Chart.lock          | (*)      | A files used to save the previously applied dependency versions. *) Helm's dependency mgmt will create if missing. |
+| Chart.yaml          | yes      | metadata about the helm chart TODO embellish |
+| Chart.lock          | (*)      | charts that the helm chart depends on. *) Helm's dependency mgmt will create if missing. |
+| templates/          | yes(*)   | kubernets resourcesin yaml format. *) not required if dependencies are declared in Chart.yaml |
+| templates/NOTES.txt | no       | Provide usage instructions during chart installation. |
 
+|  | no       |  |
 
 #### Types
 
