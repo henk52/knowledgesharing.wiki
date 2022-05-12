@@ -19,6 +19,11 @@
 * templates
 * values*.yaml
 
+
+| File/Directory | Required | Notes |
+|----------------|----------|-------|
+| Chart.yaml     | yes      | metadata about the helm chart TODO embellish |
+
 #### Types
 
 * string: 
@@ -34,6 +39,7 @@
   * n
   * Y
   * N
+* list
 
 
 ### Installing Helm
