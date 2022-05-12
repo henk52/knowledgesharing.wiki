@@ -11,7 +11,16 @@
   * helm rollback first-chart 2
 * helm show values bitnami/wordpress --version 13.2.1
 
-### Installation
+### Files
+
+* .helmignore
+* Chart.lock
+* Chart.yaml
+* templates
+* values*.yaml
+
+
+### Installing Helm
 
 1. curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -
 2. sudo apt-get install apt-transport-https --yes
