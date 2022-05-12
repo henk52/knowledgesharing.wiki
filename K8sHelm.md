@@ -25,11 +25,14 @@
 | .helmignore         | no       | list of files and dirs that should be omitted from the hellm chart's packaging. |
 | Chart.lock          | (*)      | A files used to save the previously applied dependency versions. *) Helm's dependency mgmt will create if missing. |
 | Chart.yaml          | yes      | metadata about the helm chart TODO embellish |
-| Chart.lock          | (*)      | charts that the helm chart depends on. *) Helm's dependency mgmt will create if missing. |
+| charts/             | (*)      | store sub-charts that are dependencies of the top level chart *) Helm's dependency mgmt will create if missing. |
+| crds/               | no       | Custom Resource Definition(CRD) YAML resources to be installed before resources under 'templates/' TODO figure out what this is about??? |
+| LICENSE             | no       | charts license. |
+| README.md           | no(*)       |  *) every chart should contain this file as a best practice. |
 | templates/          | yes(*)   | kubernets resourcesin yaml format. *) not required if dependencies are declared in Chart.yaml |
-| templates/NOTES.txt | no       | Provide usage instructions during chart installation. |
-
-|  | no       |  |
+| templates/NOTES.txt | no       | Provide usage instructions during chart installation. displayed in the terminal when someone downloads this chart. |
+| values.yaml         | no(*)    | Charts default values. *) every chart should contain this file as a best practice. |
+| values.schema.json  | no       | charts values schema in JSON format. |
 
 #### Types
 
@@ -77,7 +80,7 @@
   * tests/
     * test-connection.yaml
 * Chart.yaml
-* charts/ - store sub-charts that are depeendencies of the top level chart
+* charts/ - store sub-charts that are dependencies of the top level chart
 * .helmignore
 
 
