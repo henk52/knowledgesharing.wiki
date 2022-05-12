@@ -66,48 +66,52 @@ TODO look at these pages:
 
 #### Commands
 
-* kubectl get nodes
-* kubectl run helloworld --image=karthequian/helloworld --port=80
-* kubectl get deployments
-* kubectl get rs
-* kubectl get pods
-* kubectl expose deployment helloworld --type=NodePort
-* kubectl get services
-* minikube service hw
-* kubectl get all
-* kubectl get deployment hw -o yaml
-* kubectl get services
+* kubectl config get-contexts
+* kubectl config use-context minikube
 * kubectl create -f helloworld-all.yml
+* kubectl expose deployment helloworld --type=NodePort
+* kubectl get all
+* kubectl delete ...
+  * kubectl delete deploy/hw
+  * kubectl delete service/hw
+  * kubectl delete deployment helloworld-all-deployment
+  * kubectl delete service helloworld-all-service
+  * kubectl delete pods --selector dev-lead=karthik 
+* kubectl get deployments
+  * kubectl get deployment hw -o yaml
+* kubectl get nodes
+* kubectl get pods
+  * kubectl get pod helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s
+  * kubectl get pods --selector env=production --show-labels
+  * kubectl get pods --selector dev-lead=karthik,env=staging --show-labels
+  * kubectl get pods --selector dev-lead!=karthik,env=staging --show-labels
+  * kubectl get pods --selector 'release-version in (1.0,2.0)' --show-labels
+    * show for either 1.0 or 2.0
+  * kubectl get pods --selector 'release-version notin (1.0,12.0)' --show-labels
+  * kubectl get pods --show-labels
+* kubectl get rs
+* kubectl get services
+* kubectl get services
+* kubectl label ...
+  * kubectl label pod helloworld app=helloworldapp --overwrite
+    * This seems to overwrite if 'app' exists not all labels.
+  * kubectl label pod helloworld app-
+    * Delete the 'app' label.
 * kubectl scale --replicas=3 deploy/helloworld-all-deployment
-* kubectl delete deploy/hw
-* kubectl delete service/hw
-* kubectl delete deployment helloworld-all-deployment
-* kubectl delete service helloworld-all-service
-* kubectl get pods --show-labels
-* kubectl label pod helloworld app=helloworldapp --overwrite
-  * This seems to overwrite if 'app' exists not all labels.
-* kubectl label pod helloworld app-
-  * Delete the 'app' label.
-* kubectl get pods --selector env=production --show-labels
-* kubectl get pods --selector dev-lead=karthik,env=staging --show-labels
-* kubectl get pods --selector dev-lead!=karthik,env=staging --show-labels
-* kubectl get pods --selector 'release-version in (1.0,2.0)' --show-labels
-  * show for either 1.0 or 2.0
-* kubectl get pods --selector 'release-version notin (1.0,12.0)' --show-labels
-* kubectl delete pods --selector dev-lead=karthik 
-* kc get pod helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s
-* kc set image deployment navbar-deployment helloworld=karthequian/helloworld:blue
-* kc rollout history deployment navbar-deployment
-* kc rollout undo deployment navbar-deployment
-  * --to-revision
+* kubectl set image deployment navbar-deployment helloworld=karthequian/helloworld:blue
+* kubectl rollout ...
+  * kubectl rollout history deployment navbar-deployment
+  * kubectl rollout undo deployment navbar-deployment
+    * --to-revision
+* kubectl run helloworld --image=karthequian/helloworld --port=80
 
 basic Troubleshooting
 
-* kc describe deployment
-* kc describe pod
-* kc logs helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s
-* kc exec -it helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s /bin/bash
-* kc exec -it helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s -c helloworld /bin/bash
+* kubectl describe deployment
+* kubectl describe pod
+* kubectl logs helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s
+* kubectl exec -it helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s /bin/bash
+* kubectl exec -it helloworld-deployment-with-bad-liveness-probe-575d9d65c5-l546s -c helloworld /bin/bash
   * If you have multiple containers in a pod.
 
 * minikube addons list
@@ -115,29 +119,29 @@ basic Troubleshooting
 * minikube addons enable heapster
 * kc get pods --all-namespaces
 
-* kc create configmap logger --from-literal=log_level=debug
+* kubectl create configmap logger --from-literal=log_level=debug
   * Configmap name: logger
   * key: log_level
   * value: debug
-* kc get configmaps
-* kc get configmap/logger -o yaml
-* kc create secret generic apikey --from-literal=api_key=123456789
-* kc get secrets
-* kc get secret apikey -o yaml
-* kc get jobs
-* kc get cronjobs
-* kc get daemonsets
-* kc get nodes --show-labels
-* kc get statefulsets
-* kc get namespaces
-* kc create namespace NAME_SPACE
-* kc get deployments -o wide
-* kc apply -f red.yaml
-* kc create URL
-* kc get pods -o wide --all-namespaces
-* kc get pods -o json --all-namespaces
-* kc get pods --sort-by=.metadata.name --all-namespaces
-* kc get pods -o=jsonpath="{..image}" -l env=staging -n cart
+* kubectl get configmaps
+* kubectl get configmap/logger -o yaml
+* kubectl create secret generic apikey --from-literal=api_key=123456789
+* kubectl get secrets
+* kubectl get secret apikey -o yaml
+* kubectl get jobs
+* kubectl get cronjobs
+* kubectl get daemonsets
+* kubectl get nodes --show-labels
+* kubectl get statefulsets
+* kubectl get namespaces
+* kubectl create namespace NAME_SPACE
+* kubectl get deployments -o wide
+* kubectl apply -f red.yaml
+* kubectl create URL
+* kubectl get pods -o wide --all-namespaces
+* kubectl get pods -o json --all-namespaces
+* kubectl get pods --sort-by=.metadata.name --all-namespaces
+* kubectl get pods -o=jsonpath="{..image}" -l env=staging -n cart
   * https://kubernetes.io/docs/reference/kubectl/jsonpath/
 * kubctl delete pods -n cart --all
 * kubctl delete pods -n cart --all --grace-period=0 --force
