@@ -23,6 +23,8 @@
 | File/Directory | Required | Notes |
 |----------------|----------|-------|
 | Chart.yaml     | yes      | metadata about the helm chart TODO embellish |
+| templates/     | yes(*)   | kubernets resourcesin yaml format. *) not required if dependencies are declared in Chart.yaml |
+
 
 #### Types
 
