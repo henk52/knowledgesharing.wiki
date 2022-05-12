@@ -19,6 +19,22 @@
 * templates
 * values*.yaml
 
+#### Types
+
+* string: 
+* integer: 
+* boolean:
+  * true
+  * false
+  * yes
+  * no
+  * on
+  * off
+  * y
+  * n
+  * Y
+  * N
+
 
 ### Installing Helm
 
