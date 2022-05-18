@@ -209,6 +209,10 @@ See: https://docs.docker.com/engine/install/ubuntu/
 2. echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list
 3. sudo apt-get update
 4. sudo apt-get install docker-ce docker-ce-cli containerd.io
+5. sudo usermod -a -G docker $USER
+6. exit from machine
+7. login again
+8. `docker ps`   (should give you a single HEADER line)
 
 #### Installing docker-compose on ubuntu
 
