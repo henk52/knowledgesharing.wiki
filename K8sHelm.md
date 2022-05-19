@@ -22,11 +22,18 @@
 * helm install first-chart .
 * helm upgrade first-chart .
 * helm history first-chart
+* helm repo add
+  * helm repo add bitnami https://charts.bitnami.com/bitnami
+  * helm search repo bitnami
+  * helm search repo wordpress
+  * helm search repo wordpress --versions
 * helm rollback first-chart
   * helm rollback first-chart 2
 * helm search hub wordpress --max-col-width=0
   * helm search hub wordpress --output yaml
-* helm show values bitnami/wordpress --version 13.2.1
+* helm show
+  * helm show values bitnami/wordpress --version 13.2.1
+  * helm show readme bitnami/wordpress --version 8.1.0
 
 #### Finding and installing a chart
 
