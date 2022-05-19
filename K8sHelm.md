@@ -35,6 +35,9 @@
 3. Go to the TL;DR; for the installation step
 4. helm repo add bitnami https://charts.bitnami.com/bitnami
 5. helm install my-release bitnami/wordpress
+6. mk service list
+7. or `mk service my-release-wordpress` which will open the browser to the service
+6. helm delete my-release
 
 ## Helm Chart
 
