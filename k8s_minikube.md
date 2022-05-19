@@ -12,11 +12,12 @@ minikube is a single-node cluster.
 
 ## Operations
 
-* minikube stop
+* minikube dashboard
 * minikube delete
 * minikube delete --all --purge
 * minikube start
 * minikube status
+* minikube stop
 
 ## Installation
 
