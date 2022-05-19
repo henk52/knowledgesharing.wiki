@@ -2,6 +2,11 @@
 
 ## Introduction
 
+### Open issues
+
+* Where are the charts stored locally
+* how does the helm thing map to `apt`
+
 ### References
 
 * Blo20 - 'Learning HELM' by Andrew Block and Austin Dewey, 2020 Packt Publishing
@@ -22,6 +27,13 @@
     * If a Chart.lock file is not found, this command will mirror the behavior of the `helm dependency update` command
   * helm dependency list - List the dependencies for the given chart[Blo20,p122]
   * helm dependency update -  Updates the charts/directory based on the content of Chart.yaml and generate a Chart.lock file[Blo20,p122]
+    * To download dependencies for the first time, you can run the helm dependency update command, which downloads each dependency into the charts/ directory of the given Helm chart[Blo20,p122]
+      * helm dependency update $CHART_PATH
+    * The helm dependency update command downloads dependencies from repositories in the form of GZip archives with the .tgz file extension[Blo20,p122].
+    * This command also generates a file called Chart.lock[Blo20,p122].
+      * The Chart.lock file is similar to the Chart.yaml file[Blo20,p122].
+      *  However, while the Chart.yaml file contains the desired state of the chart dependencies,
+      * the Chart.lock file defines the actual state of the dependencies that were applied[Blo20,p122].
 * helm lint .
 * helm template first-chart .
   * show how changes you have made?
