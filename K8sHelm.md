@@ -10,6 +10,8 @@
 
 * Chart - TODO
 * ConfigMap - TODO
+* CR - Custom Resource[Blo20,p115]
+* CRD - Custom Resource Definition[Blo20,p115]
 
 ### Quick list of helm commands
 
@@ -68,14 +70,23 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
   * N
 * list
 
-### values.schema.json
+#### values.schema.json
 
 * This schema can be used to validate the provided values during an installation or an upgrade[Blo20,p105].
 * This file is a good way of ensuring users only provide the values that are supported as parameters in the chart's templates[Blo20,p105].
 
 TODO how to use this?
 
-#### Go templates '{{ }}'
+#### Chart types application/library
+[Blo20,p115]
+
+* Application charts are used to deploy full applications to Kubernetes[Blo20,p115].
+* Library charts are used to provide named templates that may be used across multiple different charts[Blo20,p115].
+
+
+
+
+### Go templates '{{ }}'
 
 It seems that '{{ }}' are referred to as Go templates(lrn103)
 
@@ -105,14 +116,49 @@ See also https://helm.sh/docs/chart_template_guide/builtin_objects/
       * the .Release scope only makes fields under the Release object visible; 
       * the . scope represents global scope, making all of these objects visible, plus the common objects defined in the preceding table
 
+#### Template variables
+[Blo20,p108]
+
+```
+{{ $myvar := 'Hello World!' }}
+
+data:
+  greeting.txt: |
+    {{ $myvar }}
+```
+
+#### functions
+[Blo20,p110]
+
+* https://golang.org/pkg/text/template/#hdr-Functions
+* http://masterminds.github.io/sprig/
+
+
+#### Enabling code reuse with named templates
+[Blo20,p113]
+
 ### Flow control
 
 * if/else - [Blo20,p106]
 * with - [Blo20,p106]
 * range - [Blo20,p106]
 
-#### range - Flow control
+#### if/else - Flow control
 
+[Blo20,p112]
+
+* and
+* or
+* not
+* eq (short for equal)
+* ne (short for not equal)
+* lt (short for less than)
+* le (short for less than or equal to)
+* gt (short for greater than)
+* ge (short for greater than or equal to)
+
+#### range - Flow control
+[Blo20,p108]
 ```
 spec:
   ports:
