@@ -16,6 +16,12 @@
 ### Quick list of helm commands
 
 * helm create first-chart
+* helm dependency
+  * helm dependency build - Rebuilds the charts/directory based on the Chart.lock file[Blo20,p122]
+    * TODO improve description
+    * If a Chart.lock file is not found, this command will mirror the behavior of the `helm dependency update` command
+  * helm dependency list - List the dependencies for the given chart[Blo20,p122]
+  * helm dependency update -  Updates the charts/directory based on the content of Chart.yaml and generate a Chart.lock file[Blo20,p122]
 * helm lint .
 * helm template first-chart .
   * show how changes you have made?
@@ -91,6 +97,26 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
   * N
 * list
 
+#### Chart.yaml
+
+Relevant fields[Bo20,p118]:
+
+* apiVersion - chart API version
+  * v2
+* appVersion - Application version
+  * TODO where is this used?
+* name - name of the helm chart
+* version - version of the helm chart
+  * TODO where is this used?
+
+Other metadata
+
+* dependencies -
+* description -
+* home -
+* icon - an icon in SVG/PNG (TODO is this the content or a reference). Displayed in the chart's page on Helm hub[Bo20,p119]. 
+* type - application/library[Blo20,p115]
+
 #### values.schema.json
 
 * This schema can be used to validate the provided values during an installation or an upgrade[Blo20,p105].
@@ -98,11 +124,39 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
 
 TODO how to use this?
 
+#### chart dependencies
+
+[Blo20,p120]
+
+TODO could you use this, to install the whole system (all applications in the system)
+
+```
+dependencies:
+- condition: memcached.enabled
+  name: memcached
+  repository: https://charts.bitnami.com/bitnami
+  version: 6.x.x
+- condition: mariadb.enabled
+  name: mariadb
+  repository: https://charts.bitnami.com/bitnami
+  version: 11.x.x
+```
+
+* name - [Required]Name of the dependency chart[Blo20,p121]
+* repository - [Required][Blo20,p121]
+* version - [Required] version of the depency chart to include[Blo20,p121]
+  * 7.x.x, which instructs Helm to download the latest version of the chart that matches the wildcard[Blo20,p121].
+* alias - [optional]  alternative name to give a dependency[Blo20,p121]
+* condition - [optional] A boolean value that determines whether the dependency should be included or not[Blo20,p121]
+* import-values - [optional][Blo20,p121]
+* tags - [optional][Blo20,p121]
+
 #### Chart types application/library
 [Blo20,p115]
 
 * Application charts are used to deploy full applications to Kubernetes[Blo20,p115].
 * Library charts are used to provide named templates that may be used across multiple different charts[Blo20,p115].
+  * If set to library, the chart provides functions to other charts through the form of helper templates[Blo20,p119].
 
 #### crds
 [Blo20,p115]
