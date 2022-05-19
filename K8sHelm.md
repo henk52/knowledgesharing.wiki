@@ -24,6 +24,7 @@
 * helm history first-chart
 * helm rollback first-chart
   * helm rollback first-chart 2
+* helm search hub wordpress
 * helm show values bitnami/wordpress --version 13.2.1
 
 ## Helm Chart
