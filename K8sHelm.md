@@ -1,5 +1,18 @@
 # Helm
 
+## Introduction
+
+### References
+
+* Blo20 - 'Learning HELM' by Andrew Block and Austin Dewey, 2020 Packt Publishing
+
+### Vocabulary
+
+* Chart - TODO
+* ConfigMap - TODO
+
+### Quick list of helm commands
+
 * helm create first-chart
 * helm lint .
 * helm template first-chart .
@@ -26,7 +39,7 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
 
 |  File/Directory     | Required | Notes |
 |---------------------|----------|-------|
-| .helmignore         | no       | list of files and dirs that should be omitted from the hellm chart's packaging. |
+| .helmignore         | no       | list of files and dirs that should be omitted from the helm chart's packaging. |
 | Chart.lock          | (*)      | A files used to save the previously applied dependency versions. *) Helm's dependency mgmt will create if missing. |
 | Chart.yaml          | yes      | metadata about the helm chart TODO embellish |
 | charts/             | (*)      | store sub-charts that are dependencies of the top level chart *) Helm's dependency mgmt will create if missing. |
@@ -63,7 +76,27 @@ It seems that '{{ }}' are referred to as Go templates(lrn103)
 * https://helm.sh/docs/chart_template_guide/builtin_objects/
 
 
+See also https://helm.sh/docs/chart_template_guide/builtin_objects/
+
+* .Capabilities.APIVersions - return a list of the API  versions available in the k8s cluster.[Blo20,p104]
+  * TODO what is this used for?
+* .Chart - refer to fiels in the Chart.yaml file[Blo20,p104].
+* .Files - file operations?
+  * .Files.AsConfig - Returns file bodies as a YAML map to create ConfigMap data from files in a chart directory[Blo20,p104]
+  * .Files.AsSecrets - Returns a file as a Base64-encoded string to create secret data from files a chart directory[Blo20,p104]
+    * TODO figure out what this means.
+  * .Files.Get - get a file in a chart directory.
 * .Release - provided by helm/read from helm
+  * e.g. `.Release.Namespace` The namespace to operate on.
+* .Template.Name - Returns the relative file path to the template that this object uses[Blo20,p104]
+* .Values - refer to values in the values.yaml files
+
+* The dot (.) prefixed to each object represents the object scope.[Blo20,p104]
+  * A dot followed by an object name limits the scope to that object.
+    * For example, 
+      * the .Values scope only makes a chart's values visible;
+      * the .Release scope only makes fields under the Release object visible; 
+      * the . scope represents global scope, making all of these objects visible, plus the common objects defined in the preceding table
 
 
 #### templates/
