@@ -1,10 +1,18 @@
 # Visual Studio Code
 
+### Shortcuts
+
+* ctrl + / - comment out selected lines(using line comment method)
+* ctrl + p - search for file.
+* shift + ctrl + p - search to commands like 'tolower'
+
+### Configuration
+
 #### Dark mode
 See: [Color Themes](https://code.visualstudio.com/docs/getstarted/themes)
 *  File > Preferences > Color Theme
 
-### Plugins
+#### Plugins
 
 * Bracket Pair Colorizer 2
 * ElixirLinter
