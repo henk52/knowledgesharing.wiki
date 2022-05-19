@@ -68,6 +68,13 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
   * N
 * list
 
+### values.schema.json
+
+* This schema can be used to validate the provided values during an installation or an upgrade[Blo20,p105].
+* This file is a good way of ensuring users only provide the values that are supported as parameters in the chart's templates[Blo20,p105].
+
+TODO how to use this?
+
 #### Go templates '{{ }}'
 
 It seems that '{{ }}' are referred to as Go templates(lrn103)
@@ -91,13 +98,44 @@ See also https://helm.sh/docs/chart_template_guide/builtin_objects/
 * .Template.Name - Returns the relative file path to the template that this object uses[Blo20,p104]
 * .Values - refer to values in the values.yaml files
 
-* The dot (.) prefixed to each object represents the object scope.[Blo20,p104]
+* The dot (.) prefixed to each object represents the object scope[Blo20,p104].
   * A dot followed by an object name limits the scope to that object.
     * For example, 
       * the .Values scope only makes a chart's values visible;
       * the .Release scope only makes fields under the Release object visible; 
       * the . scope represents global scope, making all of these objects visible, plus the common objects defined in the preceding table
 
+### Flow control
+
+* if/else - [Blo20,p106]
+* with - [Blo20,p106]
+* range - [Blo20,p106]
+
+#### range - Flow control
+
+```
+spec:
+  ports:
+{{- range .Values.servicePorts }}
+  - name: {{ - name }}
+  port: {{ .port }}
+{{- end }}
+```
+
+#### with - Flow control
+
+The with action allows a developer to modify the scope of these values and reference
+them with a shortened syntax[Blo20,p107]:
+
+```
+{{- with .Values.application.resources.limits }}
+cpu: {{ .cpu }}
+memory: {{ .memory }}
+{{- end }}
+```
+
+
+## Scratch pad
 
 #### templates/
 
