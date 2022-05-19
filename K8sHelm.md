@@ -24,8 +24,17 @@
 * helm history first-chart
 * helm rollback first-chart
   * helm rollback first-chart 2
-* helm search hub wordpress
+* helm search hub wordpress --max-col-width=0
+  * helm search hub wordpress --output yaml
 * helm show values bitnami/wordpress --version 13.2.1
+
+#### Finding and installing a chart
+
+1. helm search hub wordpress --max-col-width=0 | grep bitnami
+2. put the URL into your web browser: https://artifacthub.io/packages/helm/bitnami/wordpress 
+3. Go to the TL;DR; for the installation step
+4. helm repo add bitnami https://charts.bitnami.com/bitnami
+5. helm install my-release bitnami/wordpress
 
 ## Helm Chart
 
