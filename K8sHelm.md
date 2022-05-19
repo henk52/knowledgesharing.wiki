@@ -28,7 +28,8 @@
 
 ## Helm Chart
 
-The primary purpose of a Helm chart is to create and manage the Kubernetes resources that make up an application(Lrn).
+The primary purpose of a Helm chart is to create and manage the Kubernetes resources that make up an application[Bol20,p?].
+
 
 ### Files
 
@@ -83,7 +84,18 @@ TODO how to use this?
 * Application charts are used to deploy full applications to Kubernetes[Blo20,p115].
 * Library charts are used to provide named templates that may be used across multiple different charts[Blo20,p115].
 
+#### crds
+[Blo20,p115]
 
+* CRDs that must be presented before templates are installed[Blo20,p115]
+* CRs can be created using Helm templates such as native Kubernetes resources, but there must first be a Custom Resource Definition (CRD) that defines the CR[Blo20,p115].
+  * If the CRD is not present before the CR is created, the installation will fail[Blo20,p115].
+
+* creating CRDs requires escalated privileges, requiring the user to be a cluster administrator[Blo20,p116].
+
+#### templates/
+
+Helm templates are the 'brains' of your Helm chart and are used to generate Kubernetes resources[Bol20,p116].
 
 
 ### Go templates '{{ }}'
@@ -232,3 +244,11 @@ Helm plugins
 * helm monitor
 
 `helm plugin CMD`
+
+## Troubleshooting
+
+### unsorted
+
+#### Error: validation: chart.metadata is required
+
+Chart.yaml missing[Bol20,p116]
