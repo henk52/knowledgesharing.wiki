@@ -39,11 +39,6 @@ See alpine notes to see how to build mcjoin on alpine
 * http://blog.thestateofme.com/2014/06/08/connecting-docker-containers-between-vms-with-vxlan/
 * https://man7.org/linux/man-pages/man4/veth.4.html
 
-
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-
 #### Test 1 - std docker0 bridge
 
 * Test 1
