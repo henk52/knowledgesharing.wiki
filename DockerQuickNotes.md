@@ -74,6 +74,9 @@
     * See: https://phoenixnap.com/kb/docker-run-override-entrypoint
 * provide a host directory inside a container
 * copy a file from a running container to the host
+  * docker cp ID:PATH LOCAL_PATH
+    * the ID can be either the container id or the container name.
+  * docker cp 92636c5fc5c5:/etc/hostname .
 * copy a file from the host to a running container
 
 
