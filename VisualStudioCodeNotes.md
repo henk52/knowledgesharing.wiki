@@ -2,6 +2,8 @@
 
 ### Shortcuts
 
+See: [Key Bindings for Visual Studio Code](https://code.visualstudio.com/docs/getstarted/keybindings)
+
 * ctrl + / - comment out selected lines(using line comment method)
 * ctrl + shift + f - search for highlighted text, in project.
 * ctrl + p - search for file.
