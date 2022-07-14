@@ -3,8 +3,9 @@
 ### Shortcuts
 
 * ctrl + / - comment out selected lines(using line comment method)
+* ctrl + shift + f - search for highlighted text, in project.
 * ctrl + p - search for file.
-* shift + ctrl + p - search to commands like 'tolower'
+* ctrl + shift + p - search to commands like 'tolower'
 
 ### Configuration
 
