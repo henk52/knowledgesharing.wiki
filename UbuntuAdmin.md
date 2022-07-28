@@ -259,3 +259,21 @@ In a ESXi VM, another VM has connection on the same VM network.
 
 I had to create a new vNIC, delete the other second one and then reboot, then it worked.
 
+## upgrade troubleshooting
+
+### Troubleshoot upgrade from 21.10 to 22.04
+
+#### could run do-release-update because 21.10 was no longer supported
+
+#### Key is stored in legacy trusted.gpg keyring
+
+Fix: https://askubuntu.com/questions/1407632/key-is-stored-in-legacy-trusted-gpg-keyring-etc-apt-trusted-gpg
+
+sudo apt-key export 5044912E | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/dropbox.gpg
+
+the '5044912E' was seen in sudo apt-key list
+
+
+```text
+W: http://linux.dropbox.com/ubuntu/dists/disco/Release.gpg: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+```
