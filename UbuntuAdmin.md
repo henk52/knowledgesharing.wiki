@@ -234,7 +234,6 @@ See: https://stackoverflow.com/questions/62464085/openmpi-bin-error-after-update
 
 #### The following packages have been kept back:  dh-python
 
-
 ```
 sudo apt-get --with-new-pkgs upgrade
 Reading package lists... Done
@@ -249,6 +248,13 @@ The following packages have been kept back:
 See: https://askubuntu.com/questions/1351374/i-dont-understand-why-i-cant-update-grade-from-20-10-to-21-04
 
 Fix: sudo apt-get install --reinstall dh-python
+
+OR
+
+* `apt-cache policy  python3-distupgrade`
+  * to see what is holding it back.
+  * [Phase updates](https://askubuntu.com/questions/1420969/how-to-force-packages-that-have-been-kept-back-to-be-installed-as-automat)
+
 
 
 ## Network troubleshooting
