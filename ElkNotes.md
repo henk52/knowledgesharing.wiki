@@ -180,6 +180,37 @@ See: https://www.digitalocean.com/community/tutorials/how-to-install-elasticsear
 3. sudo vi /etc/filebeat/filebeat.yml
 4. sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
 
+### Configuring filebeat
+
+#### Configuring filebeat for reading the logs from the running docker containers
+
+/etc/filebeat/filebeat.yml
+
+See also: https://www.sarulabs.com/post/5/2019-08-12/sending-docker-logs-to-elasticsearch-and-kibana-with-filebeat.html
+
+```
+filebeat.inputs:
+- type: container
+  id: my-filestream-id
+  enabled: true
+  paths:
+    - /var/lib/docker/containers/*/*.log
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+setup.template.settings:
+  index.number_of_shards: 1
+setup.kibana:
+output.console:
+  pretty: true
+processors:
+  - add_host_metadata:
+      when.not.contains.tags: forwarded
+  - add_cloud_metadata: ~
+  - add_docker_metadata: ~
+  - add_kubernetes_metadata: ~
+```
+
 ## Installing logstash
 
 See also: https://www.elastic.co/guide/en/logstash/current/installing-logstash.html
