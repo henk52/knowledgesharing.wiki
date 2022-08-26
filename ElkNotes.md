@@ -172,7 +172,7 @@ server {
 
 ## Installing filebeat
 
-See: https://www.elastic.co/guide/en/beats/filebeat/7.7/filebeat-installation.html
+See: https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elastic-stack-on-ubuntu-22-04
 
 1. sudo apt install filebeat
   * or: curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-7.7.1-amd64.deb
