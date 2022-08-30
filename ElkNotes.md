@@ -177,8 +177,8 @@ See: https://www.digitalocean.com/community/tutorials/how-to-install-elasticsear
 1. sudo apt install filebeat
   * or: curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-7.7.1-amd64.deb
   * sudo dpkg -i filebeat-7.7.1-amd64.deb
-3. sudo vi /etc/filebeat/filebeat.yml
-4. sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
+2. sudo vi /etc/filebeat/filebeat.yml
+3. sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
 
 ### Configuring filebeat
 
