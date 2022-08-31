@@ -698,6 +698,24 @@ logging.json: true
 logging.metrics.enabled: false
 ```
 
+docker/docker-compose.dev.yml
+```code
+version: "3"
+services:
+  filebeat:
+        image: "docker.elastic.co/beats/filebeat:7.2.0"
+        user: root
+        command: /usr/share/filebeat/start_filebeat_with_owned_yaml.sh
+        volumes:
+            - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+            - ./start_filebeat_with_owned_yaml.sh:/usr/share/filebeat/start_filebeat_with_owned_yaml.sh
+            - /var/lib/docker:/var/lib/docker:ro
+            - /var/run/docker.sock:/var/run/docker.sock
+
+```
+
+
+
 *************************************************************************
 
 # Trouble shooting
