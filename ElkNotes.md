@@ -655,7 +655,10 @@ You create multiple coloumns by adding sub buckets.
   * X-axis: @timestamp
   * Split series: e.g. testname or whatever it is you want it to group on.
 
+## Monitor your containers using the ELK stack
 
+* https://www.sarulabs.com/post/5/2019-08-12/sending-docker-logs-to-elasticsearch-and-kibana-with-filebeat.html
+* https://discuss.elastic.co/t/trying-to-start-filebeat-from-container/220664
 
 *************************************************************************
 
