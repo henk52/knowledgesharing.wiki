@@ -660,6 +660,44 @@ You create multiple coloumns by adding sub buckets.
 * https://www.sarulabs.com/post/5/2019-08-12/sending-docker-logs-to-elasticsearch-and-kibana-with-filebeat.html
 * https://discuss.elastic.co/t/trying-to-start-filebeat-from-container/220664
 
+docker/start_filebeat_with_owned_yaml.sh
+
+```code
+#!/bin/bash
+
+cp /usr/share/filebeat/filebeat.yml /usr/share/filebeat/filebeat_local.yml
+chown root:root /usr/share/filebeat/filebeat_local.yml
+./filebeat -e -c /usr/share/filebeat/filebeat_local.yml
+```
+
+docker/filebeat.yml
+```code
+filebeat.inputs:
+- type: container
+  paths: 
+    - '/var/lib/docker/containers/*/*.log'
+
+processors:
+- add_docker_metadata:
+    host: "unix:///var/run/docker.sock"
+
+- decode_json_fields:
+    fields: ["message"]
+    target: "json"
+    overwrite_keys: true
+
+#output.elasticsearch:
+#  hosts: ["elasticsearch:9200"]
+#  indices:
+#    - index: "filebeat-%{[agent.version]}-%{+yyyy.MM.dd}"
+
+output.console:
+  pretty: true
+
+logging.json: true
+logging.metrics.enabled: false
+```
+
 *************************************************************************
 
 # Trouble shooting
