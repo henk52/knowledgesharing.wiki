@@ -388,6 +388,45 @@ get the interrupt reason:
 * dbg APP_WITH_PATH CORE_WITH_PATH
 
 
+## docker-compose
+
+### docker-compose networking
+
+#### private and public nic in docker-compose
+
+See also:
+
+* https://docs.docker.com/compose/compose-file/compose-file-v3/#network-configuration-reference
+* https://stackoverflow.com/questions/40082259/docker-compose-yml-static-ip-addressing
+* https://tjtelan.com/blog/how-to-link-multiple-docker-compose-via-network/
+
+```
+version: "3.9"
+
+services:
+  alpha:
+    image: alpine
+    command: sleep 300
+    networks:
+      default:
+      direct:
+          ipv4_address: 10.1.2.1
+  bravo:
+    image: alpine
+    command: sleep 300
+    networks:
+      default:
+      direct:
+          ipv4_address: 10.1.2.253
+
+networks:
+  direct:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.1.2.0/24
+          gateway: 10.1.2.254
+```
 
 # Troubleshooting
 
