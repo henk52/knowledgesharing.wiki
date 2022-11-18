@@ -88,6 +88,8 @@ See: https://wiki.alpinelinux.org/wiki/Installation
 
 #### ERROR: http://dl-cdn.alpinelinux.org/alpine/edge/testing: UNTRUSTED signature
 
+See: https://gitlab.alpinelinux.org/alpine/aports/-/issues/14043
+
 ```
 Step 3/5 : RUN apk add wabt --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing
  ---> Running in 7a5391f77a55
