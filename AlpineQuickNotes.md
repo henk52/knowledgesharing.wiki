@@ -88,7 +88,12 @@ See: https://wiki.alpinelinux.org/wiki/Installation
 
 #### ERROR: http://dl-cdn.alpinelinux.org/alpine/edge/testing: UNTRUSTED signature
 
-See: https://gitlab.alpinelinux.org/alpine/aports/-/issues/14043
+Fix: `apk add -X https://dl-cdn.alpinelinux.org/alpine/v3.16/main -u alpine-keys`
+
+See: 
+
+* https://alpinelinux.org/posts/Alpine-edge-signing-keys-rotated.html
+* https://gitlab.alpinelinux.org/alpine/aports/-/issues/14043
 
 ```
 Step 3/5 : RUN apk add wabt --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing
