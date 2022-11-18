@@ -82,7 +82,25 @@ See: https://wiki.alpinelinux.org/wiki/Installation
 2. modprobe 8021q
   * See: https://wiki.alpinelinux.org/wiki/Fault_Tolerant_Routing_with_Alpine_Linux
 
-# Troubleshooting
+## Troubleshooting
+
+### Troubleshooting pkg installation
+
+#### ERROR: http://dl-cdn.alpinelinux.org/alpine/edge/testing: UNTRUSTED signature
+
+```
+Step 3/5 : RUN apk add wabt --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing
+ ---> Running in 7a5391f77a55
+fetch http://dl-cdn.alpinelinux.org/alpine/edge/testing/x86_64/APKINDEX.tar.gz
+ERROR: http://dl-cdn.alpinelinux.org/alpine/edge/testing: UNTRUSTED signature
+WARNING: Ignoring http://dl-cdn.alpinelinux.org/alpine/edge/testing: No such file or directory
+ERROR: unable to select packages:
+  wabt (no such package):
+    required by: world[wabt]
+The command '/bin/sh -c apk add wabt --repository=http://dl-cdn.alpinelinux.org/alpine/edge/testing' returned a non-zero code: 1
+make: *** [Makefile:2: all] Error 1
+```
+
 
 ## Troubleshooting networking
 
