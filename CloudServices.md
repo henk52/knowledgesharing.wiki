@@ -8,6 +8,7 @@
 * ZeroTOProTraining.com - Hasan Mir. What is NoSQL database? Youtube; HandsonERP.
 * Fow12: GOTO 2012 - Introduction to NoSQL - Martin Fowler. https://www.youtube.com/watch?v=qI_g07C_Q5I
 * _NoSQL Distilled_ A brief guide to the emerging world of polyglot persistence. Martin Fowler, ThoughtWorks.
+* Kol19; Microservices with Rust, Denis Kolodin
 
 ## Definitions
 * ACID: Atomic, Consistent, Isolated, Durable (RDBMS)
@@ -45,6 +46,10 @@ Kafka
 * kafka event bus
 * Waht is Apachae Kafka - https://www.youtube.com/watch?v=mAgmwHHR6xY
 * Developing Real-Time Data Pipelines with Apache Kafka - https://www.youtube.com/watch?v=GRPLRONVDWY
+
+## Notes
+
+* I recommend that you create and maintain services that determine your competitive advantage yourself and then use third-party services for other tasks(.
 
 # Data Storage
 ### NoSQL
