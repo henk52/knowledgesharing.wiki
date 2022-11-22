@@ -49,7 +49,17 @@ Kafka
 
 ## Notes
 
-* I recommend that you create and maintain services that determine your competitive advantage yourself and then use third-party services for other tasks(.
+* I recommend that you create and maintain services that determine your competitive advantage yourself and then use third-party services for other tasks(Kol19?).
+
+
+### 12 factor app
+
+The Twelve-Factor App approach is a methodology for building Software as a Service (SaaS)
+applications to fulfill the following three objectives(Kol19,p59):
+* Configurations in declarative formats
+* Maximum portability with operating systems and clouds
+* Continuous deployment and scaling
+
 
 # Data Storage
 ### NoSQL
