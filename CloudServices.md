@@ -578,3 +578,8 @@ Importantly, all key metrics should be monitored everywhere that the application
 
 
 To prevent burnout, on-call rotations should be both brief and shared: no fewer than two developers should ever be on call at one time, and on-call shifts should last no longer than one week and be spaced no more frequently than one month apart.
+
+## From Hands-on Microservices with Rust
+
+* Be careful of the depth of the dependency tree
+  * Imagine that you have a microservice that has to wait for the response of another microservice to send a response to a client. The other microservice, in turn, also has to wait for another microservice, and so on(Shk19, p115).
