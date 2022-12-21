@@ -586,3 +586,18 @@ To prevent burnout, on-call rotations should be both brief and shared: no fewer 
 * Be careful of the depth of the dependency tree
   * Imagine that you have a microservice that has to wait for the response of another microservice to send a response to a client. The other microservice, in turn, also has to wait for another microservice, and so on(Shk19, p115).
 * loose coupling means that a microservice doesn't know anything about other microservices, or how many there are(Shk19, p115).
+* message-driven, when you use messages as a unit of interaction(Shk19, p116).
+  * To have totally uncoupled microservices, you should use a message queue or a message broker service(Shk19, p116).
+  * I guess the downside is delay in responses
+* Claim: if your microservices have to process hundreds of thousands of messages, you should use asynchronous code(Shk19, p117).
+  * I assume that this claim requires you to be able to throw a lot of resources at the micro service,
+  * I also assume that for the same CPU power the async application might be slower in responding, compared to the single threaded app
+
+* Connecting microservices:
+  * Message broker
+  * Remote procedure calls(RPC)(Shk19, p118)
+    * JSon-RPC
+    * gRPC/protobuf
+    * Thrift
+    * XML-RPC
+* [Reactive manifesto](https://www.reactivemanifesto.org/)
