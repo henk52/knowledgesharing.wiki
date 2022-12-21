@@ -2,7 +2,7 @@
 
 ## Introduction
 
-## References
+### References
 
 * https://www.youtube.com/watch?v=2yko4TbC8cI
 * ZeroTOProTraining.com - Hasan Mir. What is NoSQL database? Youtube; HandsonERP.
@@ -10,7 +10,8 @@
 * _NoSQL Distilled_ A brief guide to the emerging world of polyglot persistence. Martin Fowler, ThoughtWorks.
 * Kol19; Microservices with Rust, Denis Kolodin
 
-## Definitions
+### Vocabulary
+
 * ACID: Atomic, Consistent, Isolated, Durable (RDBMS)
 * ADC: Application Delivery Controller. https://www.oreilly.com/learning/developer-defined-application-delivery?imm_mid=0ee8c5&cmp=em-webops-na-na-newsltr_20170310
 * BASE: (Contrived acronym(Fow))
@@ -26,6 +27,7 @@
 
 
 ### Tools
+
 * Kubernetes 
   * https://opensource.com/life/16/9/containing-container-chaos-kubernetes?sc_cid=701600000012BzhAAE&imm_mid=0f0e69&cmp=em-webops-na-na-newsltr_20170414
 * NGINX
@@ -583,3 +585,4 @@ To prevent burnout, on-call rotations should be both brief and shared: no fewer 
 
 * Be careful of the depth of the dependency tree
   * Imagine that you have a microservice that has to wait for the response of another microservice to send a response to a client. The other microservice, in turn, also has to wait for another microservice, and so on(Shk19, p115).
+* loose coupling means that a microservice doesn't know anything about other microservices, or how many there are(Shk19, p115).
