@@ -61,7 +61,7 @@ applications to fulfill the following three objectives(Kol19,p59):
 * Continuous deployment and scaling
 
 
-# Data Storage
+## Data Storage
 ### NoSQL
 
 * Scalability
@@ -165,7 +165,7 @@ When updating  a page:
 4. Send the structure back to the page
  
 
-# message bus
+## message bus
 
 * Kafka
   * https://www.youtube.com/watch?v=b8Cj5-LieH0
@@ -173,7 +173,7 @@ When updating  a page:
   * https://kafka.apache.org/
   * https://www.youtube.com/watch?v=1Og9n9FJteM sample prg
 
-# cynefin model
+## cynefin model
 
 To watch
 * https://www.youtube.com/watch?v=1aaw7iYS_VM&t=301s
@@ -192,10 +192,11 @@ Microservices:
 * Publish interesing "stuff" (w/o explicit requirements)
 * "application" seems to be a poor conceptualization.
 
-## Challenges:
-### Inexperience
+### Challenges:
 
-### Challenge 1: Deconstructing databases.
+#### Inexperience
+
+#### Challenge 1: Deconstructing databases.
 * Microserices view:
   * event bus replaces operational database.
   * DB per MicroService (if persistence needed)
@@ -217,7 +218,7 @@ OMQ
 * Solution collecting
 Redis
 
-### Challenge 2: Synchronous or Asynchronous
+#### Challenge 2: Synchronous or Asynchronous
 
 Chad Fowler vs. Fred George
 * Chad: Use Synchronous as default
@@ -233,7 +234,7 @@ Post need, select Solution.
 
 34:58 - Service Taxonomy
 
-### Challenge 3: MicroServices or Clojure
+#### Challenge 3: MicroServices or Clojure
 Microservices like OO
 * Conceptualization(job)
   * Every service has one job
@@ -246,15 +247,15 @@ Microservices like OO
 
 Clojure Loves Shared data
 
-### Challenge 4: Choosing architectures and frameworks (we candidates, no established ones)
+#### Challenge 4: Choosing architectures and frameworks (we candidates, no established ones)
 
 PIGATO - an high-perforamce microservices framework based on RabbitMQ
 
-### Challenge 5: No Design patterns book yet.
+#### Challenge 5: No Design patterns book yet.
 
-### Challenge 6: Corequisite technology, processes, and organization
+#### Challenge 6: Corequisite technology, processes, and organization
 
-### Challenge 7: What is a microservice
+#### Challenge 7: What is a microservice
 
 Taxonomy may be useful(before it's to late)
 * Synchroniciti degree
@@ -266,10 +267,11 @@ Taxonomy may be useful(before it's to late)
 
 
 
-# Real World Microservices #
+## Real World Microservices #
+
 * https://www.youtube.com/watch?v=1aaw7iYS_VM&t=303s
 
-* Values and pricipals / complexities
+* Values and principals / complexities
 * Autonomy / Communication
   * The people responisble for the external interfaces needs to be very good at communication.
 * Speed of change / Execution
@@ -279,18 +281,21 @@ Taxonomy may be useful(before it's to late)
 * Composabilities / Maintenance
 * Tech diversity / Operational overhead
 
-## Spliting from monolith ##
+### Spliting from monolith
 
-### Brown field ###
+#### Brown field
+
 15min
 Possibly boundary indicators:
+
 * Domain bounded context(e.g. language change)
 * Rate of change
 * Team structure (Conways law)
 * What hurts most
   * E.g. put service in from of pain point legacy services.
 
-### Green field ####
+#### Green field
+
 20min
 (neo4j)
 
@@ -302,17 +307,19 @@ Possibly boundary indicators:
   * High cohesion
   * SOLID principles
 
-# Architecture
+## Architecture
 
 * http://microservices.io/patterns/microservices.html
 
-# In practice
+## In practice
 
 ### Microservices at Netflix Scale
 * https://www.youtube.com/watch?v=57UK46qfBLY - GOTO 2016 • Microservices at Netflix Scale: Principles, Tradeoffs & Lessons Learned • R. Meshenberg
 
 * It took 7 years to go completely into the Cloud.
+
 #### First principles
+
 * Buy vs build
   * Use or contribute to OSS technologies first.
   * Only build what you have to.
@@ -332,7 +339,9 @@ Possibly boundary indicators:
 
 
 #### Stateless services
+
 Time: 11:00
+
 * Register into service discovery
 * Implement externally callable host check
   * Be able to verify it is operational.
@@ -363,6 +372,7 @@ Time: 13:34 Data
   * 3. Efficiency
 
 #### Cost of microservices
+
 20:00
 
 * Microserives is an Org change
@@ -375,6 +385,7 @@ Time: 13:34 Data
   * Multi-master data replication
 
 #### Microservice lessons learned
+
 23:16
 * IPC is crucial for loose coupling
   * Common language between the services
@@ -384,7 +395,9 @@ Time: 13:34 Data
   2 on cache miss call service
   3 service calls DB and responds
   4 service updates the cache
+
 #### Operational visibility matters (Telemetry) - 26:21
+
 * Of you can't see it, you can't improve it.
 * Will your telemetry scale
   * Observe -> orient -> Decide -> Act -> Observe...
@@ -399,6 +412,7 @@ Time: 13:34 Data
   * is there  congestion into the system
 
 #### Reliability matters
+
 * Cascading failures affect the whole uptime
 * Curcuite breaker
   * Detect the problem
@@ -411,6 +425,7 @@ Time: 13:34 Data
   * Mothly randomly select on region, and fail it. As a user, you will not see a thing (Chaos Kong)
 
 #### A word on containers
+
 * Containers change the level of encapsulation from VM to process
 * Containers can help deliver great developer experience
 * To run containers in production at scale... 37:35
@@ -422,9 +437,11 @@ Time: 13:34 Data
   * mesos
 
 #### Microservices resources
+
 * netflix.github.com
 
 #### Summary
+
 * Microservices at scale require organizational change and centralized infrastructure investment.
 * Be aware of your situation and what works for you. 41:33
 
@@ -433,12 +450,14 @@ Time: 13:34 Data
 * Visual : Flux and Flow
 
 
-# Cloud service components
+## Cloud service components
 
-## Application Delivery Controllers (ADC)
+### Application Delivery Controllers (ADC)
+
 * https://www.oreilly.com/learning/developer-defined-application-delivery?imm_mid=0ee8c5&cmp=em-webops-na-na-newsltr_20170310
 
-## Monitoring
+### Monitoring
+
 Probably ties into ADC.
 
 failures and errors will be detected, mitigated, and resolved before they bring down any part of the microservice ecosystem.
@@ -495,7 +514,7 @@ Importantly, all key metrics should be monitored everywhere that the application
       * how many logs each microservice can store
       * how long the logs will be stored before being deleted.
 
-### Dashboard
+#### Dashboard
 
 * Every microservice must have at least one dashboard where all key metrics (such as hardware utilization, database connections, availability, latency, responses, and the status of API endpoints) are collected and displayed.
 * A dashboard is a graphical display that is updated in real time to reflect all the most important information about a microservice.
@@ -521,7 +540,8 @@ Importantly, all key metrics should be monitored everywhere that the application
 * Well-designed dashboards also give developers an easy, visual way to detect anomalies and determine alerting thresholds.
 *  Very slight or gradual changes or disturbances in key metrics run the risk of not being caught by alerting, but a careful look at an accurate dashboard can illuminate anomalies that would otherwise go undetected.
 
-### Alerting
+#### Alerting
+
 * The detection of failures, as well as the detection of changes within key metrics that could lead to a failure, is accomplished through alerting. 
 * Effective and actionable alerting is essential to preserving the availability of a microservice and preventing downtime.
 
