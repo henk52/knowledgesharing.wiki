@@ -62,6 +62,8 @@ applications to fulfill the following three objectives(Kol19,p59):
 * Maximum portability with operating systems and clouds
 * Continuous deployment and scaling
 
+* https://12factor.net/
+
 
 ## Data Storage
 ### NoSQL
