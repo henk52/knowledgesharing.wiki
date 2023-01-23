@@ -1,6 +1,11 @@
-# Introduction
+# Kubernetes
 
-## References
+## Introduction
+
+### References
+
+* Hec18 - Kubernetes for developers by Joseph Heck
+
 * [kubectl cheatsheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
 * https://www.howtoforge.com/tutorial/centos-kubernetes-docker-cluster/
 * https://github.com/kelseyhightower/kubernetes-the-hard-way
@@ -43,13 +48,15 @@ TODO look at these pages:
 * https://learnk8s.io/blog/
 * https://lightstep.com/blog/kubernetes-distribution-comparison-a-brief-overview/
 
-## Vocabulary
+### Vocabulary
 
 * Dashboard
-  * Docs: https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/
-  * Project page: https://github.com/kubernetes/dashboard
-  * Dashboard Wiki: https://github.com/kubernetes/dashboard/wiki
-  * Dashboard access control: https://github.com/kubernetes/dashboard/wiki/Access-control#login-view
+  * [Dashboard Documents](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/)
+  * [Project page](https://github.com/kubernetes/dashboard)
+  * [Dashboard Wiki](https://github.com/kubernetes/dashboard/wiki)
+  * [Dashboard access control](https://github.com/kubernetes/dashboard/wiki/Access-control#login-view)
+* Deployment controller - primarily responsible for rolling out software updates and managing the process of that rollout when you update your deployment resource with new versions of your software(Hec18,p19).
+* ephemeral - lasting a very short time
 * Federation - sync accross clusters
   *  http://blog.kubernetes.io/2016/12/cluster-federation-in-kubernetes-1.5.html
   * https://kubernetes.io/docs/tasks/federation/set-up-cluster-federation-kubefed/
@@ -62,9 +69,15 @@ TODO look at these pages:
 * kops - Kubernetes Operations.
   * Allow you to create, destroy, maintain kubernetes clusters from the command line.
 * minikube - VM with a master in it, for testing out stuff.
+* Namespaces - Pods are collected into namespaces, which are used to group Pods together for a variety of purposes(Hec18,p16).
+* Node - a machine(physical or VM) that has been added to the Kubernetes
+cluster(Hec18,p17).
+* pod - made up of one or more containers and information assuciated with those container(Hec18, p15) Like affinity, how k8s should react if the container fails
+* ReplicaSet - wraps Pods, defining how many need to run in parallel(Hec18,p19). represent horizontal scaling
+  * A ReplicaSet is associated with a Pod and indicates how many instances of that Pod should be running within the cluster(Hec18,p19).
 * terraform -
 
-#### Commands
+### Commands
 
 * kubectl config get-contexts
 * kubectl config use-context minikube
@@ -152,6 +165,8 @@ basic Troubleshooting
 
 ## Overview
 
+TODO make a SwArcDoc like overview
+
 * Keynote: Kubernetes by Kelsey Hightower, Staff Developer Advocate, Google - https://www.youtube.com/watch?v=8SvQqZNP6uo
 
 * API
@@ -217,6 +232,7 @@ e.g.
 
 #### readiness probe
 
+* The readinessProbe is meant to indicate whether the container is ready to service requests(Hec18,p16).
 
 ## Security
 

@@ -13,6 +13,7 @@
 * https://blog.scottlogic.com/2016/06/20/declarative-ci-cd-with-concourse.html
 
 ## Commands
+
 * fly builds --target YOUR_TARGET [--team YOUR_TEAM]
   * Display the results for the last couple of builds for all the builds/jobs that are visible to you.
 * fly execute --target YOUR_TARGET --config YOUR_YAML
@@ -41,7 +42,6 @@
 * fly watch --target YOUR_TARGET --job PIPELINE/JOB --build BUILD_NUMBER
   * Show the screen log output of the job.
 
-
 ## Pibeline Yaml
 
 * jobs: root node, holds all the jobs
@@ -65,14 +65,13 @@ not available to task
 * $BUILD_TEAM_NAME: The team that the build belongs to.
 * $ATC_EXTERNAL_URL: The public URL for your ATC; useful for debugging.
 
-
 ## Triggering
 
 ### Triggering at a certain interval
 
 https://concoursetutorial.com/basics/triggers/
 
-# Resourse
+## Resourse
 
 ## Create your own resource
 
@@ -81,7 +80,6 @@ https://concoursetutorial.com/basics/triggers/
 * https://concourse-ci.org/implementing-resource-types.html
 * https://content.pivotal.io/blog/developing-a-custom-concourse-resource
 
-
-# Troubleshooting
+## Troubleshooting
 
 * https://stackoverflow.com/questions/46483212/no-versions-of-image-available-for-docker-image

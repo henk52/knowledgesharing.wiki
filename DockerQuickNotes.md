@@ -30,7 +30,9 @@
 
 * docker container prune - remove all stopped containers.
 * docker help - list the docker commands.
+* docker history - show the layers?
 * docker images - list the images, downloaded locally.
+  * docker images -a 
 * docker inspect <container-id | image-name> - Return low-level information on a container, image or task
 * docker logs - list the console output? for a given container id
 * docker ps --all
@@ -67,6 +69,7 @@
   * sudo docker search mysql
 
 ### quick commands
+
 * get a shell inside a running container:
   * docker exec -it <CONTAINER_ID> /bin/sh
 * Override an entry point in a container
@@ -79,7 +82,6 @@
   * docker cp 92636c5fc5c5:/etc/hostname .
 * copy a file from the host to a running container
 
-
 #### Attach a container to a specific bridge
 
 * docker create --name lighttpd --network my-net --publish 80:8080 lighttpd:0.1.0
@@ -89,7 +91,8 @@
 * docker build --tag lighttpd:0.1.0 .
 
 Dockerfile
-```
+
+```text
 FROM alpine:3
 
 EXPOSE 8080/tcp
@@ -115,6 +118,7 @@ COPY lighttpd.conf /etc/lighttpd
 # -D : don't go to background
 CMD /usr/sbin/lighttpd -D -f /etc/lighttpd/lighttpd.conf
 ```
+
 ## Docker volumes
 
 ### Making a host directory available in a container
@@ -133,13 +137,12 @@ CMD /usr/sbin/lighttpd -D -f /etc/lighttpd/lighttpd.conf
 https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
 
 * Docker secures the network by managing rules that block connectivity between different Docker networks.
-* Behind the scenes, the Docker Engine creates the necessary Linux bridges, internal interfaces, iptables rules, and host routes to make this connectivity possible. 
+* Behind the scenes, the Docker Engine creates the necessary Linux bridges, internal interfaces, iptables rules, and host routes to make this connectivity possible.
 
 ### Unpredictable interface order
 
 * [The problem of unpredictable interface order in multi-network Docker containers](https://networkop.co.uk/post/2018-03-03-docker-multinet/)
 * https://argus-sec.com/docker-networking-behind-the-scenes/
-
 
 ### IPtables and docker
 
@@ -156,6 +159,7 @@ https://www.docker.com/blog/understanding-docker-networking-drivers-use-cases/
   * If you want those rules to apply even when a port gets exposed through Docker, you must add these rules to the DOCKER-USER chain.
 
 TODO:
+
 * What are chains
 * Syntax:
   * :FORWARD DROP [0:0] - What does it mean? should it be removed?
@@ -172,23 +176,21 @@ TODO:
 * sudo iptables -L
 * sudo iptables-save
 
-
 #### Get docker network interface used by container
 
-```
+```text
 docker inspect 7c17181abcd4 | grep NetworkID | awk -F"\"" '{ print $4}' | cut -c -12 | xargs docker network inspect
 ```
+
 use the Gateway IP address to find the host interface to tcpdump
 
-
-# Docker cookbook
-
+## Docker cookbook
 
 * override entry points in images
   * docker run -it --entrypoint sh container
 
-
 #### Limit log size
+
 See: https://docs.docker.com/config/containers/logging/json-file/
 
 e.g.:  docker run --log-driver json-file --log-opt max-size=10m alpine echo hello world
@@ -198,11 +200,9 @@ e.g.:  docker run --log-driver json-file --log-opt max-size=10m alpine echo hell
 1. docker inspect testcontainer | grep -i pid
 2. sudo nsenter -t PID -n tcpdump
 
-## Installing the Docker host
-
+### Installing the Docker host
 
 * sudo apt install docker.io
-
 
 ### Installing the docker-ce on Ubuntu
 
@@ -224,7 +224,6 @@ See: https://docs.docker.com/compose/install/
 1. sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 2. sudo chmod +x /usr/local/bin/docker-compose
 
-
 #### Installing the docker-ce on Fedora 29
 See: https://docs.docker.com/install/linux/docker-ce/centos/
 
@@ -243,6 +242,7 @@ See: https://docs.docker.com/install/linux/docker-ce/centos/
 11. docker images
 
 #### Installing docker on Fedora 23
+
 * https://www.liquidweb.com/kb/how-to-install-docker-on-fedora-23/
 * http://www.techrepublic.com/article/how-to-install-docker-on-fedora-25/
 
@@ -272,20 +272,18 @@ See: https://docs.docker.com/install/linux/docker-ce/centos/
 1. Download docker for windows: https://store.docker.com/editions/community/docker-ce-desktop-windows
 1. https://blog.jayway.com/2017/04/19/running-docker-on-bash-on-windows/
 
-
 * https://docs.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines
 
 * Unable to translate current working directory. Using C:\WINDOWS\system32
 ** https://github.com/geerlingguy/drupal-vm/issues/1012
 
-## Installing the docker registry
+### Installing the docker registry
 
-
-## Create a base image
+### Create a base image
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/#create-a-full-image-using-tar
 
-### Create a Raspberry Pi Base image
+#### Create a Raspberry Pi Base image
 
 . sudo apt-get install debootstrap
 . cat /etc/os-release
@@ -298,7 +296,8 @@ WatchList
 * https://www.youtube.com/watch?v=pjN7CaGPFB4
 * https://www.youtube.com/watch?v=1aaw7iYS_VM&t=545s
 
-### Create RHEL base image
+#### Create RHEL base image
+
 * http://cloudgeekz.com/625/howto-create-a-docker-image-for-rhel.html
 
 ### using a local docker registry
@@ -311,7 +310,7 @@ WatchList
 1. sudo docker push localhost:5000/hello-world
 1. sudo docker pull localhost:5000/hello-world
 
-## Image manipulation
+### Image manipulation
 
 #### Copy an Image from one machine to another machine
 
@@ -324,7 +323,7 @@ WatchList
 1. docker images
 1. docker run -d --restart=always -p 5000:5000 2ba7189700c8 --name=registry
 
-## Image info
+### Image info
 
 #### Get the IP address of a container
 
@@ -332,15 +331,13 @@ https://stackoverflow.com/questions/43692961/how-to-get-ip-address-of-running-do
 
 docker inspect <containerNameOrId> | grep '"IPAddress"' |
 
-## Container best practices
+### Container best practices
 
 #### Allow a user to execute docker commands without sudo
 
 https://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo
 
- 
-
-## Generate an image
+### Generate an image
 
 Dockerfile entries:
 
@@ -353,11 +350,10 @@ Dockerfile entries:
 1.* FROM rhel7_base:latest
 1.* CMD cat /etc/redhat-release
 
-
 ### 8 best practices for building containerized applications
 https://opensource.com/life/16/9/8-best-practices-building-containerized-applications?sc_cid=701600000012BzhAAE&imm_mid=0f0e69&cmp=em-webops-na-na-newsltr_20170414
 
-1.  Instances are disposable
+1. Instances are disposable
 2. Retry instead of crashing
 3. Persistent data is special
 4. Use stdout not log files
@@ -365,6 +361,13 @@ https://opensource.com/life/16/9/8-best-practices-building-containerized-applica
 6. Don't assume co-location of services
 7. Plan for redundancy / high availability
 8. Implement readiness and liveness checks
+
+## Pods
+
+* Pod name: flask-1599974757-b68pw(Hec18,p41).
+  * The first part of the name (flask) is from the deployment
+  * the second part (1599974757) is the unique name assigned to the ReplicaSet that was created
+  * the third part (b68pw) is the unique name assigned to the Pod that was created.
 
 ## Methods for troubleshooting
 
