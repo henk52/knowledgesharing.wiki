@@ -453,7 +453,7 @@ It seems that there is only a single ingress controller???
 
 ```mermaid
 erDiagram
-  OutsideWorld -- IngressController
+  OutsideWorld }o--|| IngressController
 ```
 
 ## Monitoring
