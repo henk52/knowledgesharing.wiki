@@ -5,8 +5,10 @@
 ### References
 
 * Hec18 - Kubernetes for developers by Joseph Heck
+* Say20 - Mastering kubernetes third edition by Gigi Sayfan, 2020
 
 * [kubectl cheatsheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
+* [k8s tutorials](https://kubernetes.io/docs/tutorials/)
 * https://www.howtoforge.com/tutorial/centos-kubernetes-docker-cluster/
 * https://github.com/kelseyhightower/kubernetes-the-hard-way
 * https://theagileadmin.com/2010/08/20/logging-for-success/
@@ -34,6 +36,7 @@ Network
 * https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat
 
 Security:
+
 * https://kubesec.io/
 * https://github.com/instrumenta/conftest
 
@@ -102,6 +105,7 @@ cluster(Hec18,p17).
     * show for either 1.0 or 2.0
   * kubectl get pods --selector 'release-version notin (1.0,12.0)' --show-labels
   * kubectl get pods --show-labels
+  * kubectl get pods -L run,pod-template-hash(Hec18,p71)
 * kubectl get rs
 * kubectl get services
 * kubectl get services
@@ -132,32 +136,46 @@ basic Troubleshooting
 * minikube addons enable heapster
 * kc get pods --all-namespaces
 
+* kubectl apply -f red.yaml
 * kubectl create configmap logger --from-literal=log_level=debug
   * Configmap name: logger
   * key: log_level
   * value: debug
-* kubectl get configmaps
-* kubectl get configmap/logger -o yaml
-* kubectl create secret generic apikey --from-literal=api_key=123456789
-* kubectl get secrets
-* kubectl get secret apikey -o yaml
-* kubectl get jobs
-* kubectl get cronjobs
-* kubectl get daemonsets
-* kubectl get nodes --show-labels
-* kubectl get statefulsets
-* kubectl get namespaces
 * kubectl create namespace NAME_SPACE
-* kubectl get deployments -o wide
-* kubectl apply -f red.yaml
 * kubectl create URL
-* kubectl get pods -o wide --all-namespaces
-* kubectl get pods -o json --all-namespaces
-* kubectl get pods --sort-by=.metadata.name --all-namespaces
-* kubectl get pods -o=jsonpath="{..image}" -l env=staging -n cart
-  * https://kubernetes.io/docs/reference/kubectl/jsonpath/
 * kubctl delete pods -n cart --all
 * kubctl delete pods -n cart --all --grace-period=0 --force
+* kubectl get
+  * kubectl get configmaps
+  * kubectl get configmap/logger -o yaml
+  * kubectl get componentstatuses
+  * kubectl create secret generic apikey --from-literal=api_key=123456789
+  * kubectl get secrets
+  * kubectl get secret apikey -o yaml
+  * kubectl get jobs
+  * kubectl get cronjobs
+  * kubectl get daemonsets
+  * kubectl get nodes --show-labels
+  * kubectl get statefulsets
+  * kubectl get namespaces
+  * kubectl get deployments -o wide
+  * kubectl get pods -o wide --all-namespaces
+  * kubectl get pods -o json --all-namespaces
+  * kubectl get pods --sort-by=.metadata.name --all-namespaces
+  * kubectl get pods -o=jsonpath="{..image}" -l env=staging -n cart
+    * https://kubernetes.io/docs/reference/kubectl/jsonpath/
+* kubectl proxy - opens up a proxy to the Kubernets REST API(Hec18,p43)
+
+#### Installing kubectl
+
+See: [Install using native package management](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-using-native-package-management)
+
+* sudo apt update
+* sudo apt install -y ca-certificates curl
+* sudo curl -fsSLo /etc/apt/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
+* echo "deb [signed-by=/etc/apt/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+* sudo apt update
+* sudo apt install -y kubectl
 
 #### Deploying from private registry
 
@@ -172,13 +190,14 @@ TODO make a SwArcDoc like overview
 * API
 * Cloud Controller Manager(CCM): https://kubernetes.io/docs/concepts/architecture/cloud-controller/
 * kubelet
-* Scheduler 
+* Scheduler
 * Kube Controller manager
 * kube proxy
 * kube dns
 * etcd
 
 Things to add
+
 * Helm
 * logging
 * policies
@@ -191,11 +210,265 @@ See also: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
 * Labels are key/value pairs that are attached to objects, such as pods.
 * annotations to attach arbitrary non-identifying metadata to objects.
 
+### k8s concepts Breakdown
+
+* [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) - a Kubernetes configuration object that lets you expose a service to the outside world
+  * The 'ingress' is used for defining the rules that the 'Ingress controller' will apply/implement.
+  * An API object that manages external access to the services in a cluster, typically HTTP.
+  * It seems that your need an 'Ingress Controller' to get this functionality(Say20,p148).
+* [Ingress controller](https://kubernetes.github.io/ingress-nginx/deploy/)
+  * minikube: minikube addons enable ingress
+* [Service](https://kubernetes.io/docs/concepts/services-networking/service/) - an abstraction which defines a logical set of Pods running somewhere in your cluster, that all provide the same functionality.
+  * This allows for a single point of contact that will loadbalance and handle pods restarting with new IP addresses.
+  * The Service API lets you expose an application running in Pods to be reachable from outside your cluster.
+  * Create the service before the backend workloads and workloads that need access.
+    * or else the environment variables will not be populated.
+* [workloads](https://kubernetes.io/docs/concepts/workloads/) or or several components.
+  * [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) - ?
+    * Ensures pods are re-created if a node goes down.
+    * If you have a "[naked](https://kubernetes.io/docs/concepts/configuration/overview/)" pod (without deployment or ReplicaSet) then if a node goes down, the pod will not be recreated somewhere else.
+    * TODO what is the purpose of having deployments of replicasets?
+  * [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
+  * [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
+    * StatefulSets are valuable for applications that require one or more of the following.
+      * Stable, unique network identifiers.
+      * Stable, persistent storage.
+      * Ordered, graceful deployment and scaling.
+      * Ordered, automated rolling updates.
+  * [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)
+  * [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/)
+  * [CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)
+
+### Labels
+
+* Kubernetes project uses short, definitive key/value pairs as set of tags on resources, called labels(Hec18,p66).
+  * There is a matching mechanism to query and find related labels, called Selectors(Hec18,p66).
+* Labels are not intended to identify a single or unique resource(Hec18,p66).
+* Labels can be used to describe relevant information about a set of Kubernetes resources, be that a Pod, ReplicaSet, Deployment, and so on(Hec18,p66).
+* Prefixes are optional the prefix and label are seperated with an '/'(Hec18,p67).
+  * a prefix needs to be 253 characters or less(Hec18,p67)
+  * Prefixes, are expected to be a DNS domain(Hec18,p67).
+  * Internal components and plugins to Kubernetes are expected to use prefixes to group and segregate their labels(Hec18,p67)
+  * kubernetes.io is reserved for Kubernetes internal labels(Hec18,p67)
+  * If a prefix is not defined, then it is considered entirely under user control(Hec18,p67)
+* The key beyond the prefix has a maximum length of 63 characters(Hec18,p67).
+  * Keys can also only be specified with alphanumeric characters, as well as -, _(Hec18,p67)
+* Labels are intended to represent semantic information about a resource, and having multiple labels is not only acceptable, but expected(Hec18,p67).
+* Most common are dimensions of interest(Hec18,p67)
+  * Environment
+  * Version
+  * Application name
+  * Tier of service
+* Kubernetes does nothing to prevent you from confusing or reusing simplistic labels(Hec18,p68)
+* You should consider making and maintaining a living document with labels you use and their meaning and intentions(Hec18,p67).
+  * Hec18 prefer to do this in a README.md in the deploy directory where he keeps the Kubernetes declarations, and find that whatever conventions you set are
+critical to understand, especially when you are working as part of a team(Hec18,p67).
+
+### Selectors
+
+Selectors are used in Kubernetes to connect resources together based on the labels they have (or don’t have)(Hec18,p68).
+A selector is meant to provide a means to retrieve a set of resources in
+Kubernetes(Hec18,p68).
+
+Most of the kubectl commands support a -l option that allows you to provide a selector to filter what it finds(Hec18,p68).
+
+* A Selector can be(Hec18,p68)
+  * equality-based to represent specific values. Equality selectors use(Hec18,p68)
+    * `=`
+    * `!=`.
+  * set-based to allow filtering and selection based on multiple values Set selectors use(Hec18,p68)
+    * in
+    * notin
+    * exists
+
+### Service
+
+Being able to group together a set of Pods that all do the same thing, so that we can scale them and access them, is what the Kubernetes resource Service is all about(Hec18,p72).
+
+A Service is the Kubernetes resource used to provide an abstraction through to your Pod (or Pods) that is agnostic of the specific instances that are running.
+
+* Providing a layer between what one container (or set of containers) provides(Hec18,p72), such as a frontend web application, and another layer, such as a database, allows Kubernetes to(Hec18,p72)
+  * scale them independently,
+  * update them,
+  * handle scaling issues,
+  * and more.
+* A service also can contain a policy by which data should be transferred(Hec18,p72),
+  * so you might consider it a software load balancer within Kubernetes.
+* A Service is also the key abstraction used to expose Pods to each other(Hec18,p72),
+  * or your container outside the Kubernetes cluster(Hec18,p72)
+* A service is the heart of how Kubernetes manages the coordination between sets of Pods, as well as traffic in and out of them(Hec18,p72).
+
+An advanced use of Service also allows you to define a service for a resource entirely outside the cluster. This can allow you to have a consistent means of using services, regardless of whether the endpoint you need to run is from within Kubernetes or external to the cluster.(Hec18,p72)
+
+Kubernetes includes an expose command that can create a service based on a resource that is already operating within the cluster(Hec18,p73).
+
+Most services will define a ClusterIP, and Kubernetes will handle all the dynamics of linking up the resources as(Hec18,p73)
+
+Simple service declaration(Hec18,p73)
+
+```yaml
+kind: Service
+apiVersion: v1
+metadata:
+  name: service
+spec:
+selector:
+  run: flask
+ports:
+- protocol: TCP
+  port: 80
+  targetPort: 5000
+```
+
+* targetPort can be a string referring to the name of a port and not just a port number(Hec18,p74)
+
+* For each service, there are environment variables defined that provide the IP address, port, and protocol with a couple of name variations(Hec18,p77).
+  * environment variables are set based on the state of Kubernetes at the time that the Pods are created and they are not updated during the life of the Pod(Hec18,p84).
+  * Note that this IP address is not the IP address of any underlying Pods, but an IP address within the Kubernetes cluster that the service is managing as a single endpoint for accessing the selected Pods(Hec18,p77).
+* A DNS entry is created and coordinates with every service defined, so that you can request the DNS entry for <service> or <service>.<namespace>, and the internal DNS services will provide you with a correct internal IP address(Hec18,p78).
+  * acking on a namespace should only be done when you are explicitly trying to refer to a service in another namespace(Hec18,p78).
+* in general it’s best to always define and apply your service declarations first(Hec18,p77).
+  * Ordering is critical with services!(Hec18,p77)
+    * If Pods exist prior to the Service being defined, then the environment variables for that service will not exist within those Pods(Hec18,p77).
+    * Restarting the Pods, or scaling them down to 0 and back up (forcing the containers to be killed and recreated) will resolve it(Hec18,p77).
+
+#### Endpoints
+
+TODO what is an 'Endpoint'???
+Endpoint defines the network location of a service that runs outside the k8s cluster(Hec18,p74).
+e.g. a service that you are still running as a VM in Azure.
+Using the Endpoint, it seems like by creating n enpoint you can make the  VM is accessible via the endpoint.
+
+If you are migrating services into Kubernetes and have some of those services external to the cluster, this provides one way to represent the remote system as a service internally, and if you move it into Kubernetes later, you wouldn't have to change how internal Pods connect or utilize that resource(Hec18,p74).
+
+A service does not require a selector, and a service without a selector is how Kubernetes represents a service that's outside of the cluster for the other resources within(Hec18,p74).
+
+```yaml
+kind: Service
+apiVersion: v1
+metadata:
+  name: some-remote-service
+spec:
+  ports:
+  - protocol: TCP
+    port: 1976
+    targetPort: 1976
+```
+
+```yaml
+kind: Endpoints
+apiVersion: v1
+metadata:
+  name: some-remote-service
+subsets:
+  - addresses:
+    - ip: 1.2.3.4
+  ports:
+    - port: 1976
+```
+
+* ExternalName 
+  * There is a variant to the Endpoint definition that simply provides a DNS reference, called an ExternalName service(Hec18,p75).
+  * ExternalName simply defines an external DNS entry that can be used as a service definition(Hec18,p75).
+  * ExternalName only provides a DNS response and does not manage any
+port forwarding or redirection(Hec18,p75).
+
+```yaml
+kind: Service
+apiVersion: v1
+metadata:
+ name: another-remote-service
+ namespace: default
+spec:
+ type: ExternalName
+ externalName: my.rest.api.example.com
+```
+
+#### Service type – NodePort
+
+* exposes the service definition through a high-numbered port on all of the Kubernetes cluster nodes(Hec18,p79)
+* When you are using a Kubernetes cluster on premises, or in our case in a virtual machine on your development machine with Minikube, NodePort is a common service type used to expose your services(Hec18,p79).
+* NodePort relies on the underlying hosts upon which you run
+Kubernetes to be accessible on your local network, and exposes the service definition through a high-numbered port on all of the Kubernetes cluster nodes(Hec18,p79).
+* These services are exactly like the default ClusterIP services, with the exception that they have a type of NodePort(Hec18,p79).
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: 2017-10-14T18:19:07Z
+  labels:
+    run: flask
+  name: flask
+  namespace: default
+  resourceVersion: "19788"
+  selfLink: /api/v1/namespaces/default/services/flask
+  uid: 2afdd3aa-b10c-11e7-b586-080027768e7d
+spec:
+  clusterIP: 10.0.0.39
+  externalTrafficPolicy: Cluster
+  ports:
+  - nodePort: 31501
+    port: 5000
+    protocol: TCP
+    targetPort: 5000
+  selector:
+    run: flask
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}
+```
+
+#### Service type - LoadBalancer
+
+Coordinates with the cloud provider's infrastructure to set up an external LoadBalancer that will forward traffic into the service(Hec18,p79).
+The LoadBalancer service type is not supported in all Kubernetes clusters(Hec18,p79).
+
+How you define these services is specific to your cloud provider, and slightly different between AWS, Azure, and Google(Hec18,p79).
+
+#### Headless service - no IP
+
+Headless service is when you set the ClusterIP to 'None', if there is a reason that you want to definitively control what specific pods you
+connect and communicate with(Hec18,p76).
+
+```yaml
+kind: Service
+apiVersion: v1
+metadata:
+  name: flask-service
+spec:
+  ClusterIP: None
+  selector:
+    app: flask
+```
+
+### Ingress
+
+[Getting Started with Kubernetes Ingress-Nginx on Minikube](https://awkwardferny.medium.com/getting-started-with-kubernetes-ingress-nginx-on-minikube-d75e58f52b6c)
+
+### Ingress controller
+
+It seems that there is only a single ingress controller???
+
+```mermaid
+erDiagram
+  OutsideWorld -- IngressController
+```
+
 ## Monitoring
 
 ### Logging
 
 Log to stdout
+
+* logs from multicontainer pods
+  * if the webapp pod have multiple container, on called 'background'(Hec18, p60)
+  * kubectl logs webapp background
+  * or kubectl logs webapp -c background
+* logs from previous containers, if still available: add -p option(Hec18, p61)
+* Timestamps by adding '--timestamps' to the logs command(Hec18, p61)
+  * The timestamps are from the docker host, not the container(Hec18, p61).
 
 ### Health
 
@@ -215,13 +488,14 @@ See: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness
 Indicates if the pod is still alive and providing service.
 
 There are two ways to to this(that I know of):
+
 * httpGet
   * probably expects 200 or something for ok.
 * exec
   * Expects 0, if things are ok
 
 e.g.
-```
+```yaml
               livenessProbe:
                 exec:
                   command: 
@@ -274,23 +548,21 @@ https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
 * https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#networkpolicy-v1-networking-k8s-io
 * Mastering kubernetes, 2nd edition.
 
-
 ### networking accross name spaces
 
 * https://stackoverflow.com/questions/37221483/service-located-in-another-namespace
 * https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat
 
-# High availability
+## High availability
 
 * https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
 
-# Kubernetes the hard way
+## Kubernetes the hard way
 
 * https://github.com/ivanfioravanti/kubernetes-the-hard-way-on-azure
 * https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/master/docs/03-compute-resources.md
 
-
-## Installing private k8s clusters
+### Installing private k8s clusters
 
 ### Microk8s
 
@@ -304,11 +576,10 @@ See: https://microk8s.io/
 4. microk8s kubectl get all --all-namespaces
 5. microk8s dashboard-proxy
 
-
 * microk8s start
 * microk8s stop
 
-```
+```text
 If RBAC is not enabled access the dashboard using the default token retrieved with:
 
 token=$(microk8s kubectl -n kube-system get secret | grep default-token | cut -d " " -f1)
@@ -331,11 +602,9 @@ See: https://kind.sigs.k8s.io/docs/user/quick-start/#installing-with-go-get--go-
 4. export KUBECONFIG=~/.kube/kind.config
 5. (kind delete cluster)
 
-
 1. kind get kubeconfig > ~/.kube/kind.config
 2. export KUBECONFIG=~/.kube/kind.config
 3. kc cluster-info
-
 
 #### Create KinD multi-node
 
@@ -344,7 +613,7 @@ See: https://kind.sigs.k8s.io/docs/user/quick-start/#installing-with-go-get--go-
 
 ~/.kind/kind-multi-node-config.yaml
 
-```
+```yaml
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
@@ -356,7 +625,8 @@ nodes:
 #### Create KinD HA cluster
 
 cat ~/.kind/kind-ha-multi-node-config.yaml
-```
+
+```yaml
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
@@ -366,8 +636,74 @@ nodes:
 - role: worker
 ```
 
+## Pods in k8s
 
-## Errors troubleshooted
+3_1
+
+### Pod lifecycle
+
+#### Pod status field
+
+* Pending - k8s has accepted the pod, but is waiting for something else
+* Running - all is running
+* Succeeded - pod is finished all containers sttoppped
+* Failed - all pods stopped but an errror occured
+* Unknown - don't know but will wait 5 minutes before trying again
+* roll-back -
+
+### Types of controllers
+
+* job - for pods that are expeced to terminate.
+* ReplicationController, ReplicaSet, deployment - pods that are not expected to terminate.
+* DaemonSet - pods that need to run once per machine.
+
+#### k8s events sent to the pod
+
+* postStart - sent immediatly after a container is started.
+* preStop - sent immediatly before the container is terminated.
+
+TODO describe what they can be used for
+
+```yaml
+apiVersion: v1
+kind: pod
+...
+spec:
+  containers:
+  - name: lifcycle-demo-container
+    image: nginx
+    lifecucle:
+      postStart:
+        exec:
+          command: ["/bin/sh","-c","echo Hello > /usr/share/message"]
+      preStop:
+        exec:
+          command: ["usr/sbin/nginx","-s","quit"]
+```
+
+## Troubleshooting
+
+### ingress troubleshooting
+
+* kubectl get pods -n ingress-nginx
+* kubectl logs -n ingress-nginx ingress-nginx-controller-5959f988fd-j4rpr
+
+#### Ignoring ingress because of error while validating ingress class
+
+Fix: https://robearlam.com/blog/nginx-ingress-breaking-change-ingress.class-now-required
+
+add this to the 'metadata:' section
+
+```yaml
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+```
+
+```text
+I0208 12:43:32.718472       7 store.go:425] "Ignoring ingress because of error while validating ingress class" ingress="default/rest-ingress" error="no object matching key \"rest-example\" in local store"
+```
+
+### xx
 
 #### The connection to the server localhost:8080 was refused - did you specify the right host or port?
 
@@ -380,11 +716,11 @@ Fix:
 * kubectl config get-contexts
 * kubectl config use-context CLUSTER_TO_SELECT
 
-####  Error: container has runAsNonRoot and image will run as root
+#### Error: container has runAsNonRoot and image will run as root
 
 See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67f899a6>
 
-# Videos to watch?
+## Videos to watch?
 
 * telecom
   * https://www.youtube.com/watch?v=Sb2K_b0s5W0
@@ -451,6 +787,4 @@ See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67
   * https://www.youtube.com/watch?v=ji3seKHf8m4
   * https://www.youtube.com/watch?v=M5y92imCkh0
 
-
 * Lightning Talk: Is Your Kubernetes Cluster's DNS Working? - Jonathan Perry, Flowmill- https://www.youtube.com/watch?v=thBCB7YeZ2g
-

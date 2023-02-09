@@ -1,22 +1,26 @@
-# Introduction
+# Ubuntu administration
 
-# Purpose
+## Introduction
+
+### Purpose
 
 Describe Ubuntu administrator quick notes.
 
-# General commands
+### General commands
 
 * `lsb_release -sc` : get the name of the release.
 
-# Repo / Packages
+### Repo / Packages
+
 * https://help.ubuntu.com/community/Repositories/Ubuntu
 * https://help.ubuntu.com/community/Repositories/CommandLine
 * https://wiki.debian.org/SecureApt
 * https://help.ubuntu.com/community/Synaptic/Offline
 
-## Tools
+### Tools
+
 * scanpackages: Generate the `Packages` db file used by the `apt-get install`.
-  * `sudo apt-get install dpkg-dev `
+  * `sudo apt-get install dpkg-dev`
     * http://ubuntuforums.org/showthread.php?t=778188
     * Uses quite a lot of packages; like gcc
     * http://manpages.ubuntu.com/manpages/jaunty/man1/dpkg-scanpackages.1.html
@@ -27,22 +31,26 @@ Describe Ubuntu administrator quick notes.
 
 Install local deb file: sudo apt install path_to_deb_file
 
+### Update
 
-#### Update
-
-1. sudo  apt update
+1. sudo apt update
 2. sudo apt --with-new-pkgs upgrade
+
+### Upgrade
+
+If you need to force it:
+
+* sudo do-release-upgrade
 
 #### Core dumps
 
 To do a core dump:
 
-1. ulimit -c unlimited
-2. ulimit -c
-* Should state 'unlimited'
-3. sudo systemctl status apport.service
-4. run your failing command
-
+* ulimit -c unlimited
+* ulimit -c
+  * Should state 'unlimited'
+* sudo systemctl status apport.service
+* run your failing command
 
 If it does not generate a 'core' file in the current dir, try:
 
@@ -52,10 +60,10 @@ If it does not generate a 'core' file in the current dir, try:
 4. sudo systemctl start apport.service
 5. Try again
 
-
- /var/lib/systemd/coredump/
+/var/lib/systemd/coredump/
 
 Try coredumpctl
+
 1. sudo apt install systemd-coredump
 2. sudo systemctl stop apport.service
 3. sudo rm /var/run/apport.lock
@@ -63,10 +71,12 @@ Try coredumpctl
 5. coredumpctl list 
 6. coredumpctl debug
 
-
 ## Repo Cookbook
 
+### package information
+
 #### Find out what package provides a file
+
 * dpkg -S FILE
   * e.g.: dpkg -S /usr/sbin/anacron
 
@@ -79,7 +89,6 @@ Try coredumpctl
 
 * apt list --installed | grep docker-ce
 
-
 #### Get list of package versions
 
 * apt-cache policy docker-ce
@@ -89,14 +98,17 @@ Try coredumpctl
 * https://www.tecmint.com/disable-lock-blacklist-package-updates-ubuntu-debian-apt/
 
 * /etc/apt/preferences
-```
+
+```text
 Package: docker-ce*
 Pin: version 5:19*
 Pin-Priority: 990
 ```
+
 See also: https://linux.die.net/man/5/apt_preferences
 
 #### dry-run installation
+
 * apt install --dry-run docker-ce
 
 ### Create your own repo
@@ -105,13 +117,15 @@ See also: https://linux.die.net/man/5/apt_preferences
 * https://help.ubuntu.com/community/AptGet/Offline/Repository
 
 #### Downloading packages to a local repo
+
 * `sudo apt-get install --downloadonly PKG`
   * http://stackoverflow.com/questions/4419268/how-do-i-download-a-package-from-apt-get-without-installing-it
 * /var/cache/apt/archives/
   * This is where the downloaded files are stored.
 
 e.g.:
-```
+
+```text
 wget -q -O - https://jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
 sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
 sudo apt-get update
@@ -122,12 +136,12 @@ sudo apt-get install --download-only jenkins
 
 #### Adding a key to the package key chain
 
-
 ## Cron jobs
 
 ### Contab
 
 ### hourly, daily, weekly, monthly cron jobs
+
 See: https://askubuntu.com/questions/337204/cron-daily-jobs-not-running
 
 * Put your script in one of: /etc/cron.hourly /etc/cron.daily etc.
@@ -136,15 +150,15 @@ See: https://askubuntu.com/questions/337204/cron-daily-jobs-not-running
 
 ## Network
 
+### IP addresses
+
 #### Hardcode IP addresses in Ubntu 20.04
 
-
-1. sudo vi /etc/netplan/00-installer-config.yaml
+* sudo vi /etc/netplan/00-installer-config.yaml
   * See below for content
-2. sudo netplan apply
+* sudo netplan apply
 
-
-```
+```text
 # This is the network config written by 'subiquity'
 network:
   ethernets:
@@ -157,15 +171,23 @@ network:
 ```
 
 #### Change NIC names to ethX
+
 See: https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens33-to-old-eth0-on-ubuntu-16-04.html
 
-1. sudo vi /etc/default/grub
+* sudo vi /etc/default/grub
   * GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"
   * There can only be one line with 'GRUB_CMDLINE_LINUX' otherwise it seems the last GRUB_CMDLINE_LINUX is the one being used.
-2. sudo update-grub
+* sudo update-grub
   * or?: sudo grub-mkconfig -o /boot/grub/grub.cfg
-3. sudo vi /etc/netplan/00-installer-config.yaml
+* sudo vi /etc/netplan/00-installer-config.yaml
   * Change the ethernet names to eth0, eth1 etc.
+
+### Network services
+
+#### Enable SSH server
+
+1. sudo apt-get install openssh-server
+2. sudo systemctl enable ssh
 
 ## Other tools
 
@@ -178,9 +200,9 @@ See: https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens
 * Set PID to RR top? priority
   * Set sudo chrt --rr --pid 99 29522
 
-# Troubleshooting
+## Troubleshooting
 
-## Package handling
+### Trobuleshoot package handling
 
 #### WARNING: The following packages cannot be authenticated!
 * http://jenkins-ci.361315.n4.nabble.com/Problem-installing-Hudson-on-Ubuntu-WARNING-The-following-packages-cannot-be-authenticated-td964213.html
@@ -191,18 +213,18 @@ See: https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens
 1. apt-get update
 1. dpkg-scanpackages . /dev/null > Packages
 
-#### W: Failed to fetch file:/vagrant/repo/binary/Packages  Hash Sum mismatch       
+#### W: Failed to fetch file:/vagrant/repo/binary/Packages  Hash Sum mismatch
 
 1. cd /vagrant/repo/binary
 1. wget http://pkg.jenkins-ci.org/debian/binary/Packages.gz
 1. apt-get update
 E: Some index files failed to download. They have been ignored, or old ones used instead.
 
-
 #### Errors were encountered while processing: openmpi-bin
+
 After update from 20.04 to 21.04
 
-```
+```text
 sudo apt-get purge --auto-remove openmpi-bin  
 Reading package lists... Done
 Building dependency tree... Done
@@ -234,7 +256,7 @@ See: https://stackoverflow.com/questions/62464085/openmpi-bin-error-after-update
 
 #### The following packages have been kept back:  dh-python
 
-```
+```text
 sudo apt-get --with-new-pkgs upgrade
 Reading package lists... Done
 Building dependency tree... Done
@@ -254,8 +276,6 @@ OR
 * `apt-cache policy  python3-distupgrade`
   * to see what is holding it back.
   * [Phase updates](https://askubuntu.com/questions/1420969/how-to-force-packages-that-have-been-kept-back-to-be-installed-as-automat)
-
-
 
 ## Network troubleshooting
 
@@ -278,7 +298,6 @@ Fix: https://askubuntu.com/questions/1407632/key-is-stored-in-legacy-trusted-gpg
 sudo apt-key export 5044912E | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/dropbox.gpg
 
 the '5044912E' was seen in sudo apt-key list
-
 
 ```text
 W: http://linux.dropbox.com/ubuntu/dists/disco/Release.gpg: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.

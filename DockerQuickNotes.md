@@ -2,6 +2,7 @@
 
 ## References
 
+* Hec18 - Kubernetes for developers, Joseph Heck
 * https://www.youtube.com/watch?v=zDuTIZBh5_Q
 * Dont use the 'docker' group: https://fosterelli.co/privilege-escalation-via-docker.html
 
@@ -47,7 +48,7 @@
   * Then you need to remove all repo references to that image; e.g. $ docker rmi test1:latest
   * https://docs.docker.com/engine/reference/commandline/rmi/
 * docker run [options] IMAGE [COMMAND] [ARGS]
-  * options: 
+  * options:
     * -p public:container  (you can have multiple of these
     * --restart=always (Start at boot time)
     * --hostname=
@@ -118,6 +119,28 @@ COPY lighttpd.conf /etc/lighttpd
 # -D : don't go to background
 CMD /usr/sbin/lighttpd -D -f /etc/lighttpd/lighttpd.conf
 ```
+
+#### Dockerfile
+
+* ADD -
+* COPY - 
+* FROM
+  * FROM x AS stage
+    * FROM
+    * STAGE
+
+
+## Docker good manufacturing practices
+
+* Keep a Dockerfile in your source repository(Hec18, p58).
+  * In the root of your source code.
+* Build your container with production in mind(Hec18, p59).
+  * Do not use default values for unit testing etc(Hec18, p59).
+* Keep debug tools, diagnostic tools etc out of the production image
+  * consider making a second Dockerfile in a subdirectory that adds to the first and only includes the debugging tools you want to add. If you do this, I recommend you add a name -debug to the name of the image to make it clear that the image has the additional tooling installed(Hec18, p58).
+* Output your logs to stdout/stderr(Hec18, p59).
+  * This can be picked up by k8s and docker.
+  * TODO is there a reason to use stderr?
 
 ## Docker volumes
 
@@ -225,6 +248,7 @@ See: https://docs.docker.com/compose/install/
 2. sudo chmod +x /usr/local/bin/docker-compose
 
 #### Installing the docker-ce on Fedora 29
+
 See: https://docs.docker.com/install/linux/docker-ce/centos/
 
 1. sudo dnf install -y yum-utils
@@ -232,14 +256,13 @@ See: https://docs.docker.com/install/linux/docker-ce/centos/
 3. wget https://download.docker.com/linux/centos/docker-ce.repo
 4. sudo dnf install -y docker-ce docker-ce-cli containerd.io
 5. sudo usermod -aG docker your-user
-6. vi /etc/docker/daemon.json
-  * { "group": "dockerroot" }
-6. sudo systemctl enable docker
-7. sudo systemctl start docker
-8. sudo systemctl status docker
-9. logout
-10. login again
-11. docker images
+6. vi /etc/docker/daemon.json  add: `{ "group": "dockerroot" }`
+7. sudo systemctl enable docker
+8. sudo systemctl start docker
+9. sudo systemctl status docker
+10. logout
+11. login again
+12. docker images
 
 #### Installing docker on Fedora 23
 
@@ -259,7 +282,7 @@ See: https://docs.docker.com/install/linux/docker-ce/centos/
 7. it seems take many minutes before the dockerd actually stop trying to use /var/lib/docker
   * Maybe it was because it was restarted multiple times?
 
-```
+```json
 { 
    "data-root": "/home/dockerdata" 
 }
@@ -280,8 +303,13 @@ See: https://docs.docker.com/install/linux/docker-ce/centos/
 ### Installing the docker registry
 
 ### Create a base image
+
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/
 * https://docs.docker.com/engine/userguide/eng-image/baseimages/#create-a-full-image-using-tar
+
+1. sudo debootstrap xenial xenial > /dev/null
+2. sudo tar -C xenial -c . | docker import - xenial
+3. docker run xenial cat /etc/lsb-release
 
 #### Create a Raspberry Pi Base image
 
@@ -431,7 +459,7 @@ networks:
           gateway: 10.1.2.254
 ```
 
-# Troubleshooting
+## Troubleshooting
 
 #### Error response from daemon: Cannot start container xxx: [8] System error: exec format error
 
@@ -442,7 +470,6 @@ Error response from daemon: Cannot start container d81646156ff60a44599a7fdb75082
 See: 
 * https://docs.docker.com/engine/installation/linux/linux-postinstall/
 * https://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo
-
 
 1. sudo groupadd docker
 2. sudo usermod -aG docker jenkins

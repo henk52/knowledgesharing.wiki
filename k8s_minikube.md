@@ -4,7 +4,8 @@
 
 ### References
 
-* Mastering Kubernetes 3rd ed, 2020, Cigi Sayfan, 
+* Mastering Kubernetes 3rd ed, 2020, Cigi Sayfan,
+* Hec18 - Kubernetes for developers by Joseph Heck
 
 ### Overview
 
@@ -18,6 +19,10 @@ minikube is a single-node cluster.
 * minikube start
 * minikube status
 * minikube stop
+* minikube service
+  * minikube service flask --url
+    * Show the full path to accessing a service that has been speced using 'nodePort'(Hec18,p80)
+* minikube service list
 
 ## Installation
 
@@ -34,6 +39,25 @@ See: https://minikube.sigs.k8s.io/docs/start/
 
 See: https://stackoverflow.com/questions/57821066/how-to-update-minikube-latest-version
 
+## Using minikube
+
+### deploying a local container
+
+See:
+
+* https://www.baeldung.com/docker-local-images-minikube
+* https://github.com/mr-pascal/medium-rust-dockerize
+* https://levelup.gitconnected.com/create-an-optimized-rust-alpine-docker-image-1940db638a6c
+
+1. minikube start
+2. minikube dashboard
+3. eval $(minikube -p minikube docker-env)
+4. cd ~/training/k8s/medium-rust-dockerize
+5. docker build -t rust-web-alpine .
+6. docker images
+7. minikube image ls --format table
+8. kubectl run rust-web-alpine --image=rust-web-alpine:latest --port=3030 --save-config --image-pull-policy=Never
+9. kubectl get pods --namespace=default
 
 ## Troubleshooting
 
