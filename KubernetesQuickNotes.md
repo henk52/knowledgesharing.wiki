@@ -457,9 +457,12 @@ erDiagram
   IngressController ||--|| Service_1 : path
   IngressController ||--|| Service_2 : path
   IngressController ||--|| Service_n : path
-  Service_1 ||--|{ pod_alpha_1_to_x : path
-  Service_2 ||--|{ pod_bravo_1_to_x : path
-  Service_n ||--|{ pod_omega_1_to_x : path
+  Service_1 ||--|{ pod_alpha_1 : path
+  Service_1 ||--|{ pod_alpha_2 : path
+  Service_2 ||--|{ pod_bravo_1 : path
+  Service_n ||--|{ pod_omega_1 : path
+  Service_n ||--|{ pod_omega_2 : path
+  Service_n ||--|{ pod_omega_n : path
 ```
 
 ## Monitoring
