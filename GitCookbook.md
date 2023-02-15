@@ -3,8 +3,8 @@
 * foxtrot merge
 
 ## References
-* https://www.youtube.com/watch?v=1ffBJ4sVUb4 - [Linux.conf.au 2013] - Git For Ages 4 And Up
 
+* https://www.youtube.com/watch?v=1ffBJ4sVUb4 - [Linux.conf.au 2013] - Git For Ages 4 And Up
 
 ## Vocabulary
 
@@ -33,20 +33,21 @@
 
 ### support multiple repo-users on same device
 
-See: https://stackoverflow.com/questions/3860112/multiple-github-accounts-on-the-same-computer
+See: [ultiple-github-accounts-on-the-same-computer](https://stackoverflow.com/questions/3860112/multiple-github-accounts-on-the-same-computer)
 
+* Generate an SSH-key `ssh-keygen -t rsa -b 2048 -f ~/.ssh/id_rsa_MY_USER`, follow the prompts and decide a name, e.g. id_rsa_doe_company.
+* Copy the SSH public-key to GitHub from ~/.ssh/id_rsa_doe_company.pub and tell ssh about the key: ssh-add ~/.ssh/id_rsa_doe_company.
+* Create the configuration file in: `~/.ssh/config` with the content shown below:
+* Add your remote:
+  * `git remote add origin git@<github-doe-company>:<username>/<reponame>.git`
+  * or change using `git remote set-url origin git@<github-doe-company>:<username>/<reponame>.git`
 
-1. Generate an SSH-key `ssh-keygen -t rsa -b 2048 -f ~/.ssh/id_rsa_MY_USER`, follow the prompts and decide a name, e.g. id_rsa_doe_company.
-2. Copy the SSH public-key to GitHub from ~/.ssh/id_rsa_doe_company.pub and tell ssh about the key: ssh-add ~/.ssh/id_rsa_doe_company.
-3. Create the configuration file in: `~/.ssh/config` with the following contents:
-```
+```text
 Host github-doe-company
   HostName github.com
   User git
   IdentityFile ~/.ssh/id_rsa_doe_company
 ```
-4. Add your remote: `git remote add origin git@github-doe-company:username/repo.git` or change using `git remote set-url origin git@github-doe-company:username/repo.git`
-
 
 ## Command overview
 
@@ -62,11 +63,11 @@ Host github-doe-company
 * push
 * rebase:
 * reset
-* reflog: 
+* reflog:
 * tag: is a reference, it doesn't move.
 
-
 ### Overview
+
 * git branch -d PlaceInTime
   * delete the local branch
 * git branch -d -r origin/SOMETHING
@@ -80,7 +81,7 @@ Host github-doe-company
 * git cherry-pick --abort
 * git clean -dxn
   * Show which files will be cleaned.
-  * git clean -dxf   
+  * git clean -dxf
     * actually clean the files and dirs
 * git fetch
 * git info 45d42a3
@@ -104,7 +105,6 @@ Host github-doe-company
 * git status
 * git unstash
 
-
 ### checkout
 
 * -b: branch + checkout
@@ -112,10 +112,12 @@ Host github-doe-company
 ### commit
 
 output:
-```
+
+```text
 [master abbd4b3] Second commit
  1 file changed, 2 insertions(+)
 ```
+
 * master: branch reference
 * abbd4b3: commit object?
 * 'Second commit': The commit text
@@ -147,17 +149,19 @@ output:
 ### reset
 
 Parameters:
+
 * --hard : also checkout to this
-# Cookbook
+
+## Cookbook
 
 #### Re-add executability to a file
 
 1. git ls-files --stage
 1. git update-index --chmod=+x FILE_NAME
-1.  git ls-files --stage
-
+1. git ls-files --stage
 
 ### rebase
+
 * Thou shall not rebase a  public branch
 
 * merge to bring in large topic branches back into the master branch.
@@ -187,8 +191,8 @@ Parameters:
 * git pull --rebase=interactive
   * https://www.linkedin.com/learning/git-intermediate-techniques/pull-rebase?u=2203402
 
-
 #### Possible process??
+
 1. git checkout master
 2. git refresh
 3. git up

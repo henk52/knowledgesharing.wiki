@@ -34,6 +34,7 @@ See: https://minikube.sigs.k8s.io/docs/start/
 2. curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
 3. sudo install minikube-linux-amd64 /usr/local/bin/minikube
 4. minikube start
+5. minikube addons enable ingress
 
 ### Update
 
@@ -62,7 +63,6 @@ See:
 ## Troubleshooting
 
 Please run `minikube logs --file=logs.txt` and attach logs.txt to the GitHub issue.
-
 
 ### Minkube installation
 
