@@ -445,11 +445,47 @@ spec:
 
 ### Ingress
 
-[Getting Started with Kubernetes Ingress-Nginx on Minikube](https://awkwardferny.medium.com/getting-started-with-kubernetes-ingress-nginx-on-minikube-d75e58f52b6c)
+* [Getting Started with Kubernetes Ingress-Nginx on Minikube](https://awkwardferny.medium.com/getting-started-with-kubernetes-ingress-nginx-on-minikube-d75e58f52b6c)
+* [Set up Ingress on Minikube with the NGINX Ingress Controller](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/)
+* [Ingress Rewrite](https://kubernetes.github.io/ingress-nginx/examples/rewrite/)
+
+#### Ingress example
+
+```yaml
+# https://kubernetes.io/docs/concepts/services-networking/ingress/
+# https://kubernetes.github.io/ingress-nginx/examples/rewrite/
+apiVersion: networking.k8s.io/v1
+# Ingress type.
+kind: Ingress
+metadata:
+  # Arbitrary name given to this ingress
+  name: rest-ingress
+  # Namespace in which, this rule is active
+  namespace: default
+  annotations:
+    # the '$2' refers to the second '()' in the 'path:' entry, below
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  # This is the default classname for nginx, unless you have multiple controllers
+  ingressClassName: nginx
+  rules:
+  - http:
+      paths:
+      # the path the external client will use
+      - path: /rest(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            # name of the service this message will be forwarded to
+            name: rest-service
+            port:
+              # Port number for the service
+              number: 8000
+```
 
 ### Ingress controller
 
-It seems that there is only a single ingress controller???
+You can have multiple Ingress controllers, but you have to give each controller a unique controller-class and ingress-class, please see: [Multiple Ingress controllers](https://kubernetes.github.io/ingress-nginx/user-guide/multiple-ingress/)
 
 ```mermaid
 erDiagram
@@ -464,6 +500,15 @@ erDiagram
   Service_n ||--|{ pod_omega_2 : path
   Service_n ||--|{ pod_omega_n : path
 ```
+
+#### Ingress controller logs
+
+* kubectl get pods --no-headers=true -o custom-columns=NAME:.metadata.name -A | grep ingress-nginx-controller | xargs kubectl logs -n ingress-nginx
+  * please note the '-n ingress-nginx' might be '-n kube-system' on your system.
+
+#### Ingress controller configuration
+
+* kubectl get pods --no-headers=true -o custom-columns=NAME:.metadata.name -A | grep ingress-nginx-controller | xargs -I{} kubectl exec -it -n ingress-nginx {} cat /etc/nginx/nginx.conf
 
 ## Monitoring
 
@@ -660,7 +705,7 @@ nodes:
 * Unknown - don't know but will wait 5 minutes before trying again
 * roll-back -
 
-### Types of controllers
+### Types of pod controllers
 
 * job - for pods that are expeced to terminate.
 * ReplicationController, ReplicaSet, deployment - pods that are not expected to terminate.
@@ -689,6 +734,56 @@ spec:
         exec:
           command: ["usr/sbin/nginx","-s","quit"]
 ```
+
+### Pod configuration
+
+You can also have the pod configuration as part of the deployment.yaml
+
+#### pod livenessProbe - pod has started
+
+There are three types of liveness probes:
+
+* httpGet: The probe is considered successful if the HTTP status is between 200 and 399(Say20, p168)
+* TcpSocket: Just checks that a port is open
+* Exec: Runs a command that returns 0 for success
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rest-deployment
+  labels:
+    app: rest
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rest
+  template:
+    metadata:
+      labels:
+        app: rest
+    spec:
+      containers:
+      - name: rest
+        image: rest_service:0.1.1
+        ports:
+        - containerPort: 8000
+        livenessProbe:
+          httpGet:
+            path: /liveness
+            port: 8000
+          initialDelaySeconds: 10
+          timeoutSeconds: 1
+        readinessProbe:
+            httpGet:
+              path: /readiness
+              port: 8000
+```
+
+#### pod readynessProbe - pod is ready to handle requests
+
+you can also use readiness probes to temporarily remove pods that are overbooked until they drain some internal queue(Say20, p169).
 
 ## Troubleshooting
 
