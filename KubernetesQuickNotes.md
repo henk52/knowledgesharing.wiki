@@ -61,7 +61,7 @@ TODO look at these pages:
 * Deployment controller - primarily responsible for rolling out software updates and managing the process of that rollout when you update your deployment resource with new versions of your software(Hec18,p19).
 * ephemeral - lasting a very short time
 * Federation - sync accross clusters
-  *  http://blog.kubernetes.io/2016/12/cluster-federation-in-kubernetes-1.5.html
+  * http://blog.kubernetes.io/2016/12/cluster-federation-in-kubernetes-1.5.html
   * https://kubernetes.io/docs/tasks/federation/set-up-cluster-federation-kubefed/
 * helm - installation and management of kubernetes apploications.
   * https://github.com/kubernetes/helm/blob/master/docs/charts.md
@@ -107,7 +107,6 @@ cluster(Hec18,p17).
   * kubectl get pods --show-labels
   * kubectl get pods -L run,pod-template-hash(Hec18,p71)
 * kubectl get rs
-* kubectl get services
 * kubectl get services
 * kubectl label ...
   * kubectl label pod helloworld app=helloworldapp --overwrite
@@ -228,8 +227,8 @@ See also: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
     * Ensures pods are re-created if a node goes down.
     * If you have a "[naked](https://kubernetes.io/docs/concepts/configuration/overview/)" pod (without deployment or ReplicaSet) then if a node goes down, the pod will not be recreated somewhere else.
     * TODO what is the purpose of having deployments of replicasets?
-  * [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
-  * [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
+  * [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/) - used to manage stateless applications and ensure a specified number of replicas are running
+  * [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) - used to manage stateful applications and ensure stable, unique network identities and predictable pod creation and deletion.
     * StatefulSets are valuable for applications that require one or more of the following.
       * Stable, unique network identifiers.
       * Stable, persistent storage.
@@ -280,6 +279,44 @@ Most of the kubectl commands support a -l option that allows you to provide a se
     * in
     * notin
     * exists
+
+### Deployment
+
+See: [Kubernetes YAML File Explained - Deployment and Service | Kubernetes Tutorial 19](https://www.youtube.com/watch?v=qmDzcu5uY1I)
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rest-deployment
+  labels:
+    app: rest
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rest
+  template:
+    metadata:
+      labels:
+        app: rest
+    spec:
+      containers:
+      - name: rest
+        image: rest_service:0.1.1
+        ports:
+        - containerPort: 8000
+        livenessProbe:
+          httpGet:
+            path: /liveness
+            port: 8000
+          initialDelaySeconds: 10
+          timeoutSeconds: 1
+        readinessProbe:
+            httpGet:
+              path: /readiness
+              port: 8000
+```
 
 ### Service
 

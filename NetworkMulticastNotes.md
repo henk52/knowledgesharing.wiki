@@ -6,7 +6,6 @@
 * https://troglobit.com/howto/multicast/
 * https://wiki.aalto.fi/download/attachments/70789083/linux_bridging_final.pdf
 
-
 1. brctl addbr br1
 2. brctl addif br0 veth0
 
@@ -47,7 +46,6 @@ See alpine notes to see how to build mcjoin on alpine
   * host client: no
   * wireshark of docker0 : yes
 
-
 #### Test 2 - Linux std bridge
 
 From: https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c/docs/sources/articles/networking.md
@@ -67,7 +65,6 @@ From: https://github.com/moby/moby/blob/d3ff00948fe28e40cd876159b92a3026c15d1f2c
   * wireshark of bridge0 : yes
   * mrouted can see container2 join: yes
 
-
 #### test 3 - peer connection between two bridges
 
 requires test2 set-up as well
@@ -80,7 +77,6 @@ requires test2 set-up as well
 6. docker ps
 7. ./fix_network.sh ecstatic_diffie
 
-
 * Test 3
   * container1 on bridge5
   * container2 on bridge55 : no
@@ -88,8 +84,6 @@ requires test2 set-up as well
   * wireshark of bridge5 : yes
   * wireshark of bridge55 : no
   * ping container1 to container2: yes
-
-
 
 #### Test 4 - peer-link the bridges
 
@@ -101,12 +95,12 @@ Start test 3
 4. sudo brctl addif bridge55 X55
 5. sudo ip link set X55 up
 
-
 #### Ohter
 
 * https://blog.sdn.clinic/2018/12/vlan-aware-bridges-on-linux/
 
 ## Troubleshooting
+
 ### Troubleshooting mrouted
 
 #### mrouted warning - Cannot join group 224.0.0.4 on interface 10.1.1.254: No buffer space available
@@ -147,19 +141,18 @@ mrouted repo: ./src/config.c
   * https://help.ubuntu.com/community/Kernel/Compile
   * https://help.ubuntu.com/community/Kernel/Compile
 
-
 #### mrouted.conf: Invalid interface name br1 near line 1
 
 #### mrouted warning - ignoring vnic0, same subnet as docker0
 
-```
+```text
 mrouted: 08:53:40.989 warning - ignoring vnic0, same subnet as docker0
 mrouted: 08:53:40.989 warning - ignoring vnic1, same subnet as docker0
 mrouted: 08:53:40.989 warning - mrouted.conf:2: phyint vnic1 not available, continuing ...
 mrouted: 08:53:40.989 Cannot forward: only one enabled vif
 ```
 
-```
+```text
 no phyint
 phyint vnic1 enable
 phyint enp0s31f6 enable
