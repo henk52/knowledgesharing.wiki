@@ -10,6 +10,7 @@
 ### References
 
 * Blo20 - 'Learning HELM' by Andrew Block and Austin Dewey, 2020 Packt Publishing
+* Nan20 - 
 
 ### Vocabulary
 
@@ -32,7 +33,7 @@
     * The helm dependency update command downloads dependencies from repositories in the form of GZip archives with the .tgz file extension[Blo20,p122].
     * This command also generates a file called Chart.lock[Blo20,p122].
       * The Chart.lock file is similar to the Chart.yaml file[Blo20,p122].
-      *  However, while the Chart.yaml file contains the desired state of the chart dependencies,
+      * However, while the Chart.yaml file contains the desired state of the chart dependencies,
       * the Chart.lock file defines the actual state of the dependencies that were applied[Blo20,p122].
 * helm lint .
 * helm template first-chart .
@@ -62,12 +63,11 @@
 5. helm install my-release bitnami/wordpress
 6. mk service list
 7. or `mk service my-release-wordpress` which will open the browser to the service
-6. helm delete my-release
+8. helm delete my-release
 
 ## Helm Chart
 
 The primary purpose of a Helm chart is to create and manage the Kubernetes resources that make up an application[Bol20,p?].
-
 
 ### Files
 
@@ -76,7 +76,6 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
 * Chart.yaml
 * templates
 * values*.yaml
-
 
 |  File/Directory     | Required | Notes |
 |---------------------|----------|-------|
@@ -94,8 +93,8 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
 
 #### Types
 
-* string: 
-* integer: 
+* string:
+* integer:
 * boolean:
   * true
   * false
@@ -142,7 +141,7 @@ TODO how to use this?
 
 TODO could you use this, to install the whole system (all applications in the system)
 
-```
+```yaml
 dependencies:
 - condition: memcached.enabled
   name: memcached
@@ -164,6 +163,7 @@ dependencies:
 * tags - [optional][Blo20,p121]
 
 #### Chart types application/library
+
 [Blo20,p115]
 
 * Application charts are used to deploy full applications to Kubernetes[Blo20,p115].
@@ -171,6 +171,7 @@ dependencies:
   * If set to library, the chart provides functions to other charts through the form of helper templates[Blo20,p119].
 
 #### crds
+
 [Blo20,p115]
 
 * CRDs that must be presented before templates are installed[Blo20,p115]
@@ -183,14 +184,12 @@ dependencies:
 
 Helm templates are the 'brains' of your Helm chart and are used to generate Kubernetes resources[Bol20,p116].
 
-
 ### Go templates '{{ }}'
 
 It seems that '{{ }}' are referred to as Go templates(lrn103)
 
 * Go templates beginning with `.Values` will reference values defined in a values.yaml
 * https://helm.sh/docs/chart_template_guide/builtin_objects/
-
 
 See also https://helm.sh/docs/chart_template_guide/builtin_objects/
 
@@ -215,9 +214,10 @@ See also https://helm.sh/docs/chart_template_guide/builtin_objects/
       * the . scope represents global scope, making all of these objects visible, plus the common objects defined in the preceding table
 
 #### Template variables
+
 [Blo20,p108]
 
-```
+```helm
 {{ $myvar := 'Hello World!' }}
 
 data:
@@ -226,13 +226,14 @@ data:
 ```
 
 #### functions
+
 [Blo20,p110]
 
 * https://golang.org/pkg/text/template/#hdr-Functions
 * http://masterminds.github.io/sprig/
 
-
 #### Enabling code reuse with named templates
+
 [Blo20,p113]
 
 ### Flow control
@@ -256,8 +257,10 @@ data:
 * ge (short for greater than or equal to)
 
 #### range - Flow control
+
 [Blo20,p108]
-```
+
+```helm
 spec:
   ports:
 {{- range .Values.servicePorts }}
@@ -271,13 +274,12 @@ spec:
 The with action allows a developer to modify the scope of these values and reference
 them with a shortened syntax[Blo20,p107]:
 
-```
+```helm
 {{- with .Values.application.resources.limits }}
 cpu: {{ .cpu }}
 memory: {{ .memory }}
 {{- end }}
 ```
-
 
 ## Scratch pad
 
@@ -298,7 +300,6 @@ This file declares all of a chart's default values, which are referenced by Go t
 3. echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
 4. sudo apt-get update
 5. sudo apt-get install helm
-
 
 #### Creating your own chart
 
@@ -321,7 +322,6 @@ This file declares all of a chart's default values, which are referenced by Go t
 * Chart.yaml
 * charts/ - store sub-charts that are dependencies of the top level chart
 * .helmignore
-
 
 Helm plugins
 

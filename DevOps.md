@@ -101,6 +101,12 @@ Release software fast with quality.
   * Powershell
   * python / Ruby / GOlang
 
+#### security steps
+
+* SCA SAST
+* DAST
+* Security in IaC - Infrastructure as Code?
+
 ### The pillars of DevOps
 
 * configuration management lets you make sure the development, testing and production environments are closely matched, so any errors that new code could cause in production are discovered — and corrected — long before deployment(pub17b,7).
