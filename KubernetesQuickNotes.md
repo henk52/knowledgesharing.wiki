@@ -40,6 +40,10 @@ Security:
 * https://kubesec.io/
 * https://github.com/instrumenta/conftest
 
+Training:
+
+* Nan21 - The Ultimate Kubernetes Administrator Course | CKA
+
 TODO look at these pages:
 
 * https://docs.bitnami.com/kubernetes/get-started-kubernetes/
@@ -58,6 +62,10 @@ TODO look at these pages:
   * [Project page](https://github.com/kubernetes/dashboard)
   * [Dashboard Wiki](https://github.com/kubernetes/dashboard/wiki)
   * [Dashboard access control](https://github.com/kubernetes/dashboard/wiki/Access-control#login-view)
+* ConfigMap - External configuraiont of your application(, 1.2).
+* DaemonSet - Automatically calcluate how many replicas are needed based on the number of existing nodes(, 1.2)
+* Deployment -
+  * stateless apps(, 1.2)
 * Deployment controller - primarily responsible for rolling out software updates and managing the process of that rollout when you update your deployment resource with new versions of your software(Hec18,p19).
 * ephemeral - lasting a very short time
 * Federation - sync accross clusters
@@ -66,8 +74,11 @@ TODO look at these pages:
 * helm - installation and management of kubernetes apploications.
   * https://github.com/kubernetes/helm/blob/master/docs/charts.md
   * Stable charts: https://github.com/kubernetes/charts/tree/master/stable
+* Ingress - 
 * kubeadm - used for setting up single master clusters.
 * kubectl - command interface
+* kubernetes manifest - yaml configureation file(s). Declarative
+  * vs kubectl is imperative
 * Kompose - tool to convert Docker Compose files into Kubernetes objects.
 * kops - Kubernetes Operations.
   * Allow you to create, destroy, maintain kubernetes clusters from the command line.
@@ -75,10 +86,16 @@ TODO look at these pages:
 * Namespaces - Pods are collected into namespaces, which are used to group Pods together for a variety of purposes(Hec18,p16).
 * Node - a machine(physical or VM) that has been added to the Kubernetes
 cluster(Hec18,p17).
+* Secret - Used to store secret data. Stored in base64. Meant to be encrypted by 3rd party app.
 * pod - made up of one or more containers and information assuciated with those container(Hec18, p15) Like affinity, how k8s should react if the container fails
+  * Smalletst unit in kubernetes(,1.2)
 * ReplicaSet - wraps Pods, defining how many need to run in parallel(Hec18,p19). represent horizontal scaling
   * A ReplicaSet is associated with a Pod and indicates how many instances of that Pod should be running within the cluster(Hec18,p19).
+* service - permanent IP address and load balancer.
+* StatfulSet - meant for e.g. databases(, 1.2)
 * terraform -
+* Volumes - local or remote storage, e.g. outside k8s cluster
+  * k8s doesn't manage data persistance(, 1.2).
 
 ### Commands
 
@@ -114,6 +131,10 @@ cluster(Hec18,p17).
   * kubectl label pod helloworld app-
     * Delete the 'app' label.
 * kubectl scale --replicas=3 deploy/helloworld-all-deployment
+  * kubectl scale --help
+  * kubectl scale --record=true
+    * kubectl rollout history deployment nginx-deployment
+      * shows the recorde history.
 * kubectl set image deployment navbar-deployment helloworld=karthequian/helloworld:blue
 * kubectl rollout ...
   * kubectl rollout history deployment navbar-deployment
@@ -194,6 +215,7 @@ TODO make a SwArcDoc like overview
 * kube proxy
 * kube dns
 * etcd
+* NodePort
 
 Things to add
 
@@ -237,6 +259,77 @@ See also: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
   * [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)
   * [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/)
   * [CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)
+
+* Node
+  * Worker
+    * container runtime[mandatory]
+      * containerd (much more lightweight than docker)(Nan21, 1.3)
+      * cri-o
+      * docker
+    * kubelet[mandatory] - inteacts with both the container and the node(Nan21, 1.3).
+      * starts the containers
+      * allocate resources to the container
+    * kube proxy[mandatory] - 
+  * Master - aka control plane nodes
+    * There are usually multiple master nodes(Nan21, 1.3).
+    * API server[mandatory] - cluster gateway
+      * act as getkeeper for authentications(Nan21, 1.3)
+    * Scheduler[mandatory] - 
+      * where to put the pod
+    * controller manager[mandatory] - detect cluster state changes
+      * recover crashes, by talking to the scheduler
+    * etcs[mandatory] - key value store(Nan21, 1.3)
+      * cluster brain(Nan21, 1.3)
+      * cluster changes get stored in the key value store(Nan21, 1.3)
+      * No application data.
+
+### Nana's quick tip
+
+* alias k=kubectl(Nan20, 3.11)
+* use kubctl commands to generate a yaml file
+  * kubectl  create service clusterip test-new-cidr --tcp=80:80 --dry-run=client -o yaml > my-svc.yaml
+### managing k8s resources; kubectl vs yaml
+
+* kubectl - imperative(Nan21, 1.4)
+  * practical when testing
+  * quick one-off tasks
+  * just getting started
+* yaml - declarative(Nan21, 1.4)
+  * infrastructure as code
+  * history f configurations
+  * collaboration and review process possible
+  * more transparent(TODO how?)
+
+#### three parts of a configuration file
+
+* Metadata - `metadata:`
+* Specification - `spec:
+* status(which is what k8s will attain)(Nan21, 1.5)
+  * kubernetes gets this status information from the etcd.(Nan21, 1.5)
+
+### Namespaces
+
+* You can't access most resources from another Namespace(Nan20, 2.12)
+  * ConigMap
+  * Secrets
+* You can access Service in another Namespace (append Namespace to name: mysql.namespace)(Nan20, 2.12)
+* not bound to a namespace(Nan20, 2.12)
+  * kubectl api-resources --namespaced=false
+  * vol
+  * node
+  * ...
+
+#### use cases when to use Namespaces
+
+* Group your applications in namespaces(Nan20, 2.12)
+  * Structure your components
+* One namespace per team(Nan20, 2.12)
+  * Avoid conflicts between teams
+* split staging and development(Nan20, 2.12)
+  * share services between different environments
+* Blue/Green deployment(Nan20, 2.12)
+* Access and reources limits on namespaces(Nan20, 2.12)
+  * Access and reouserce limits
 
 ### Labels
 
@@ -318,6 +411,8 @@ spec:
               port: 8000
 ```
 
+* selector - specify the labels used for POD selection(Nan20, 3.3)
+
 ### Service
 
 Being able to group together a set of Pods that all do the same thing, so that we can scale them and access them, is what the Kubernetes resource Service is all about(Hec18,p72).
@@ -358,6 +453,8 @@ ports:
 ```
 
 * targetPort can be a string referring to the name of a port and not just a port number(Hec18,p74)
+  * TargetPort references the ContainerPort of the deployment/pod(Nan20, 3.3)
+* selector - list of key/value pairs that reference the POD labels(Nan20, 3.3)
 
 * For each service, there are environment variables defined that provide the IP address, port, and protocol with a couple of name variations(Hec18,p77).
   * environment variables are set based on the state of Kubernetes at the time that the Pods are created and they are not updated during the life of the Pod(Hec18,p84).
@@ -368,6 +465,12 @@ ports:
   * Ordering is critical with services!(Hec18,p77)
     * If Pods exist prior to the Service being defined, then the environment variables for that service will not exist within those Pods(Hec18,p77).
     * Restarting the Pods, or scaling them down to 0 and back up (forcing the containers to be killed and recreated) will resolve it(Hec18,p77).
+
+* Service is not a process(Nan20, 3.3)
+  * kube-proxy forwards the request(Nan20, 3.3)
+  * kube-proxy is responsible for maintaining the list of Service IPs and coresponding Pod IPs(Nan20, 3.3)
+  * Whe the request is sent to the service IP then kube-proxy will intercept the request, kube-proxy will check its lists for which pods are registered for this service IP address and the pick one of the pods
+* `kubectl get svc nginx-service -o yaml`
 
 #### Endpoints
 
@@ -423,11 +526,39 @@ spec:
 
 #### Service type – NodePort
 
+* ok for testing
+* Use loadbalancer instead
+* Not user friendly
+* Insecure and messy
+
 * exposes the service definition through a high-numbered port on all of the Kubernetes cluster nodes(Hec18,p79)
+  * 30000 - 32767(Nan20, 4.2)
+* NodePort also creates ClusterIP interal Service(Nan20, 4.2)
 * When you are using a Kubernetes cluster on premises, or in our case in a virtual machine on your development machine with Minikube, NodePort is a common service type used to expose your services(Hec18,p79).
 * NodePort relies on the underlying hosts upon which you run
 Kubernetes to be accessible on your local network, and exposes the service definition through a high-numbered port on all of the Kubernetes cluster nodes(Hec18,p79).
 * These services are exactly like the default ClusterIP services, with the exception that they have a type of NodePort(Hec18,p79).
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  labels:
+    app: nginx
+    svc: test-nginx
+spec:
+  type: NodePort
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 80
+      nodePort: 30001
+```
+
+* Default type is 'Cluster' so only internally accessible.
 
 ```yaml
 apiVersion: v1
@@ -442,6 +573,7 @@ metadata:
   selfLink: /api/v1/namespaces/default/services/flask
   uid: 2afdd3aa-b10c-11e7-b586-080027768e7d
 spec:
+  type: NodePort
   clusterIP: 10.0.0.39
   externalTrafficPolicy: Cluster
   ports:
@@ -452,17 +584,23 @@ spec:
   selector:
     run: flask
   sessionAffinity: None
-  type: NodePort
 status:
   loadBalancer: {}
 ```
 
 #### Service type - LoadBalancer
 
-Coordinates with the cloud provider's infrastructure to set up an external LoadBalancer that will forward traffic into the service(Hec18,p79).
+* Runs outside the k8s cluster(Nan20, 4.3)
+* Coordinates with the cloud provider's infrastructure to set up an external LoadBalancer that will forward traffic into the service(Hec18,p79).
 The LoadBalancer service type is not supported in all Kubernetes clusters(Hec18,p79).
-
-How you define these services is specific to your cloud provider, and slightly different between AWS, Azure, and Google(Hec18,p79).
+  * AWS supports
+    * HTTP(S)
+    * TCP/TLS/UDP
+    * IP
+* How you define these services is specific to your cloud provider, and slightly different between AWS, Azure, and Google(Hec18,p79).
+* On a self-managed k8s cluster, you have to create our own LoadBalancer(Nan20, 4.3)
+* With Ingress active in your cluster, you only need a single LoadBalancer(Nan20, 4.4)
+* Usually the Cloud provider have the LoadBalancer that you need(Nan20, 4.4)
 
 #### Headless service - no IP
 
@@ -485,6 +623,8 @@ spec:
 * [Getting Started with Kubernetes Ingress-Nginx on Minikube](https://awkwardferny.medium.com/getting-started-with-kubernetes-ingress-nginx-on-minikube-d75e58f52b6c)
 * [Set up Ingress on Minikube with the NGINX Ingress Controller](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/)
 * [Ingress Rewrite](https://kubernetes.github.io/ingress-nginx/examples/rewrite/)
+* Ingress also requires an ingress controller(Nan20, 4.4)
+* Usually the Cloud provider have the LoadBalancer that you need(Nan20, 4.4)
 
 #### Ingress example
 
@@ -506,6 +646,7 @@ spec:
   # This is the default classname for nginx, unless you have multiple controllers
   ingressClassName: nginx
   rules:
+  # The http is the protocol used to access the server(Nan20, 4.4)
   - http:
       paths:
       # the path the external client will use
@@ -547,6 +688,12 @@ erDiagram
 
 * kubectl get pods --no-headers=true -o custom-columns=NAME:.metadata.name -A | grep ingress-nginx-controller | xargs -I{} kubectl exec -it -n ingress-nginx {} cat /etc/nginx/nginx.conf
 
+## Other stuff
+
+### Database
+
+* DB can't be replicated via deployment, due to has a state(, 1.2)
+* DB are often hosted outside of the k8s cluster, due to the challanges of persistency(, 1.2)
 ## Monitoring
 
 ### Logging
@@ -730,6 +877,13 @@ nodes:
 ## Pods in k8s
 
 3_1
+
+* Each pod get an IP address, not the container(s)
+* Usually 1 app per pod
+* can have multiple containers
+* static pods get the name of the node appende to the end(Nan20, 2.13)
+  * e.g. `etcd-master`
+  * kubectl get pod -n kube-system
 
 ### Pod lifecycle
 

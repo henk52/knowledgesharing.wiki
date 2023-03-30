@@ -56,7 +56,7 @@ Release software fast with quality.
 ### DevOps concepts
 
 * Code repository
-  * e.g. git
+  * Version controle with git
 * Infrastructure
   * On-prem
   * cloud providers
@@ -96,6 +96,69 @@ Release software fast with quality.
     * ansible
     * chef
     * puppet
+* Scripting language
+  * Bash
+  * Powershell
+  * python / Ruby / GOlang
+
+#### Learning path
+
+* [DevOps boot camp](https://www.techworld-with-nana.com/devops-bootcamp)
+
+* Code repository
+  * Version controle with git
+* Build and package management
+  * Languages
+    * Rust
+    * Javascript
+    * Python
+    * Java
+  * package app
+  * run test
+* Containers
+  * Docker
+* Infrastructure
+  * On-prem
+  * cloud providers
+    * Azure
+    * aws
+    * google cloud
+* Container orchestration
+  * minikube
+  * k8s deployment
+  * k8s on KVM
+  * AWS - EKS
+  * Azure k8s
+  * OpenShift
+* Artifact repository
+  * Nexus
+  * dockerhub
+  * gitlab?
+* Build automation CI/CD
+  * Jenkins
+  * github
+  * gitlab?
+* Infrastructure as code
+  * infrastructure provisioning
+    * terraform
+  * configuration management
+    * ansible
+  * Helm
+* Monitoring
+  * monitor software
+  * monitor infrastructure
+  * prometheus
+  * (nagios)
+  * jaeger
+* Networking and security
+  * Know this to the extent of being able to prepare the servers to run the application
+    * but not to completely take over managing these servers.
+  * Firewall, proxy servers
+  * load balancers
+  * http/https
+  * IP, DNS Name resolution
+* HA
+  * ChaosMonkey
 * Scripting language
   * Bash
   * Powershell

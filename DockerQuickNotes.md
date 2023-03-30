@@ -1,5 +1,10 @@
 # Docker
 
+## Open issues
+
+* How to provide ssh .pub to a container during startup
+  * test volume use after fixing the HOME thing
+
 ## References
 
 * Hec18 - Kubernetes for developers, Joseph Heck
@@ -33,7 +38,7 @@
 * docker help - list the docker commands.
 * docker history - show the layers?
 * docker images - list the images, downloaded locally.
-  * docker images -a 
+  * docker images -a
 * docker inspect <container-id | image-name> - Return low-level information on a container, image or task
 * docker logs - list the console output? for a given container id
 * docker ps --all
@@ -128,7 +133,6 @@ CMD /usr/sbin/lighttpd -D -f /etc/lighttpd/lighttpd.conf
   * FROM x AS stage
     * FROM
     * STAGE
-
 
 ## Docker good manufacturing practices
 

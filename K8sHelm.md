@@ -9,6 +9,7 @@
 
 ### References
 
+* [Helm home page](https://helm.sh/)
 * Blo20 - 'Learning HELM' by Andrew Block and Austin Dewey, 2020 Packt Publishing
 * Nan20 - 
 
@@ -18,6 +19,12 @@
 * ConfigMap - TODO
 * CR - Custom Resource[Blo20,p115]
 * CRD - Custom Resource Definition[Blo20,p115]
+
+### Overview
+
+* Helm uses the kubeconfig(Nan20, 4.6)
+  * e.g. /home/ubuntu/.kube/config
+  * so whatever kubectl is poiting to is what helm is using as well(Nan20, 4.6).
 
 ### Quick list of helm commands
 
@@ -301,7 +308,14 @@ This file declares all of a chart's default values, which are referenced by Go t
 4. sudo apt-get update
 5. sudo apt-get install helm
 
-#### Creating your own chart
+### Using an existing chart
+
+* helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx(Nan20, 4.6)
+* helm repo update
+* helm install ingress-nginx ingress-nginx/ingress-nginx
+  * helm install <release_name> <chart_name>
+
+### Creating your own chart
 
 1. mkdir helm-course
 2. cd helm-course
