@@ -89,8 +89,11 @@ cluster(Hec18,p17).
 * Secret - Used to store secret data. Stored in base64. Meant to be encrypted by 3rd party app.
 * pod - made up of one or more containers and information assuciated with those container(Hec18, p15) Like affinity, how k8s should react if the container fails
   * Smalletst unit in kubernetes(,1.2)
+* PV - Persistent Volume
+* PVC - Persistent Volume Claim
 * ReplicaSet - wraps Pods, defining how many need to run in parallel(Hec18,p19). represent horizontal scaling
   * A ReplicaSet is associated with a Pod and indicates how many instances of that Pod should be running within the cluster(Hec18,p19).
+* SC - Storage Class
 * service - permanent IP address and load balancer.
 * StatfulSet - meant for e.g. databases(, 1.2)
 * terraform -
@@ -626,6 +629,8 @@ spec:
 * Ingress also requires an ingress controller(Nan20, 4.4)
 * Usually the Cloud provider have the LoadBalancer that you need(Nan20, 4.4)
 
+* kubectl describe ingress my-app-ingress
+
 #### Ingress example
 
 ```yaml
@@ -694,6 +699,75 @@ erDiagram
 
 * DB can't be replicated via deployment, due to has a state(, 1.2)
 * DB are often hosted outside of the k8s cluster, due to the challanges of persistency(, 1.2)
+
+### multiple containers in a deployment
+
+#### Sidecar Container
+
+* The container providing helper functionality is called a sidecar container(Nan20, 7.2)
+* Usually the sidecar operates asynchronously.
+* e.g. db sync jobs
+* sidecar containers are continers that run the whole time your main container is running(Nan20, 7.2).
+* Starts at the same time as the main container(Nan20, 7.2)
+
+* Containers in the same pod are able to talk to each other using localhost(Nan20, 7.2)
+* You can have multiple sidecar containers in a pod.
+
+#### init containers
+
+* Run once in the beginning and exits(Nan20, 7.2)
+* The main container startes after the init container has finished(Nan20, 7.2)
+* Init container are used to initialize something inside your pod(Nan20, 7.2)
+
+Containers waiting for init
+
+```text
+ k get pod
+NAME                                        READY   STATUS     RESTARTS      AGE
+debug-pod                                   1/1     Running    1 (21h ago)   21h
+ingress-nginx-controller-5c6fd54c59-r56mq   1/1     Running    1 (44h ago)   14d
+nginx-deployment-75d4684fd5-5ktm4           0/2     Init:0/1   0             6s
+nginx-deployment-75d4684fd5-q8bxg           0/2     Init:0/1   0             6s
+nginx-deployment-75d4684fd5-s4z6l           0/2     Init:0/1   0             6s
+test-nginx-svc                              1/1     Running    1 (44h ago)   15d
+```
+
+get it unstuck with: `kubectl create service clusterip mydb-service --tcp=80:80`
+(Though it did not work for me)
+
+(Nan20, 7.3)
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 80
+      - name: log-sidecar
+        image: busybox
+        command: ['sh', '-c', "while true; do echo sync app logs; sleep 20; done"]
+      initContainers:
+      - name: mydb-available
+        image: busybox
+        command: ['sh', '-c', "until nslookup mydb-service; do echo waiting for database; sleep 4; done"]
+```
+
 ## Monitoring
 
 ### Logging
@@ -896,6 +970,49 @@ nodes:
 * Unknown - don't know but will wait 5 minutes before trying again
 * roll-back -
 
+### Pod information
+
+* kubectl get pod -o yaml
+  * (Nan20, 7.4)
+
+* There are two ways to expose pod field to a running container:
+  * Environment variables
+  * Volume files
+
+### Pod information via ENV vars
+
+* (Nan20, 7.4)
+* [Expose Pod Information to Containers Through Environment Variables](https://kubernetes.io/docs/tasks/inject-data-application/environment-variable-expose-pod-information/)
+
+* It looks to me like the 'fieldPath: metadata.name' is a reference to the json structure?
+
+```yaml
+      - name: log-sidecar
+        image: busybox
+        command: ['sh', '-c']
+        args:
+        - while true; do
+            echo sync app logs;
+            printenv POD_NAME POD_SERVICE_ACCOUNT POD_IP;
+            sleep 20;
+          done
+        env:
+        - name: MY_FIXED_ENV
+          value: my-value
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_SERVICE_ACCOUNT
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.serviceAccountName
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+```
+
 ### Types of pod controllers
 
 * job - for pods that are expeced to terminate.
@@ -976,7 +1093,63 @@ spec:
 
 you can also use readiness probes to temporarily remove pods that are overbooked until they drain some internal queue(Say20, p169).
 
+## Volumes
+
+(Nan20, 8.2)
+
+* Persistent volume(PV), a cluster resource(Nan20, 8.2)
+  * Are resources(Nan20, 8.2)
+    * Must exist before the pod, that uses it, is created.
+  * Created via YAML files
+* Persistent Volume Claim(PVC)
+  * Create via YAML files
+  * Whatever PV that satisfies the claim will be used(Nan20, 8.2)
+  * You then have to use the reference volume claim in the pod yaml(Nan20, 8.2)
+  * Claims must exist in the same namespace as the pod(Nan20, 8.2)
+  * access
+    * The PV is mounted into the pod(Nan20, 8.2)
+    * the Volume is mounted into the container(Nan20, 8.2)
+
 ## Troubleshooting
+
+### Troubleshooting applications
+
+#### Troubleshooting the service not responing
+
+(Nan20, 6.2)
+
+* is the pod running
+  * kubectl get pod POD_NAME
+* is the pod registered with the service
+  * kubectl get ep
+  * kubectl describe SERVICE_NAME
+* is the service forwarding the request
+* is the sercice accessible
+  * nc SERVICE_IP SERVICE_PORT
+    * from withing a pod
+  * ping SERVICE_NAME
+* check application logs
+  * kubectl logs POD_NAME
+* check pod status and recent events
+  * kubectl describe pod POD_NAME
+
+#### Debugging with temporary pods
+
+* pods for debugging(Nan20, 6.3)
+  * [busybox](http://boxmatrix.info/wiki/BusyBox-Commands)
+  * curlimages/curl
+
+* kubectl run -it debug-pod --image=busybox sh
+
+* kubectl get pod -o jsonpath='{.items[0].metadata}' | jq
+* kubectl get pod -o jsonpath='{.items[*].metadata.name}'
+* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}'
+* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.podIP}{"\n"}{end}'
+* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.podIP}{"\t"}{.status.startTime}{"\n"}{end}'
+  * (Nan20, 6.4)
+  * write these jsonpath ops as scripts
+* kubectl get pod -o custom-columns=POD_NAME:.metadata.name
+* kubectl get pod -o custom-columns=POD_NAME:.metadata.name,POD_IP:.status.podIP,CREATE_AT:.status.startTime
 
 ### ingress troubleshooting
 

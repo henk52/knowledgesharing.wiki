@@ -21,6 +21,7 @@ Describe the administration aspects of Kubernetes.
   * An interface that allows k8s to talk to the container run-time, like docker or (Nan20,2.7)
 * dockershim - a layer that talks to docker runtime and presents as a CRI to kubelet(no longer available as of 1.23)
 * pki - public key infrastructure
+* RBAC - Role Based Access Control
 
 ### Overview
 
@@ -43,7 +44,7 @@ Sandbok container TODO
 
 #### Pod to Pod communications(cni)
 
-See: https://kubernetes.io/docs/concepts/cluster-administration/addons/
+See: [AddOns](https://kubernetes.io/docs/concepts/cluster-administration/addons/)
 
 * k8s does not come with a default communications solution(Nan20, 2.17)
 * k8s Expects you to implement the networking solution, but imposes fundamental requirements on any implementation to be pluggable into kubernets(Nan20, 2.17)
@@ -86,13 +87,13 @@ Who talks to who
 * Default use CoreDNS
 * kubelet automatically creates /etc/resolve.conf in each pod(Nan20, 3.9)
 * For each namespace a subdomain is created.
-  * <servicename>.<namespace>
+  * `<servicename>.<namespace>`
     * e.g. test-nginx-svc.test-ns(Nan20, 3.9)
-  * <servicename>.<namespace>.svc
-  * FQDN <servicename>.<namespace>.svc.cluster.local
+  * `<servicename>.<namespace>.svc`
+  * FQDN `<servicename>.<namespace>.svc.cluster.local`
   * Shorter names are supported due to the 'search' entry in the /etc/resolv.conf
     * `search test-ns.svc.cluster.local svc.cluster.local cluster.local`
-* If you have a problem accessing the service via the name and the name-space but the fully qualified name works, it means your cluster has an issue resolving the service name, e.g. look at the 'search' entry in /etc/resolv.conf
+* If you have a problem accessing t/media/hck/3D_PRINTS/he service via the name and the name-space but the fully qualified name works, it means your cluster has an issue resolving the service name, e.g. look at the 'search' entry in /etc/resolv.conf
 
 #### Service IP address
 
@@ -143,7 +144,7 @@ During installation select:
 
 * Ubnuntu Server minimized
 * diasble LVM ?
-* user name: ubuntu 
+* user name: ubuntu
   * just like AWS
 * enable: Install OpenSSH server
 
@@ -173,7 +174,7 @@ For each VM
     * Client certificate for Scheduler and Controller Manager
     * Server certificate for etcd and kubelet
     * client certificate for API server to talk to kubelets and etcd
-    * client certificates for k8s admins
+    * client certificates for k8s/media/hck/3D_PRINTS/ admins
 * Install CNI
 
 * Follow the steps from: [kubeadm installation](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
@@ -189,8 +190,7 @@ For each VM
     * choose the 'Security' tab
     * click the security groups link
     * click 'edit inbound rules'
-    * 6443 - external
-    * 2379-2380 - internal
+    * 6443 - external/media/hck/3D_PRINTS/
     * 10250-10252 - internal
   * security group for workers
     * 10250 - internal
@@ -208,13 +208,12 @@ For each VM
     * ip a
     * sudo vi /etc/hosts
   * Change the hostname on each VM
-    * sudo hostnamectl set-hostname worker1
-    * ...
+    * sudo hostnamectl set-hostna/media/hck/3D_PRINTS/
 * Install the container runtime, on each server
   * [container-runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
     * sudo apt install containerd
     * sudo mkdir -p /etc/containerd/
-    * containerd config default | sudo tee /etc/containerd/config.toml 
+    * containerd config default | sudo tee /etc/containerd/config.toml
       * [config.toml](https://github.com/containerd/containerd/blob/main/docs/getting-started.md)
     * sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/config.toml
       * [update containerd](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#containerd)
@@ -225,8 +224,8 @@ For each VM
 * set-up basic k8s tools on each node [install-kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
   * sudo apt-get update
   * sudo apt-get install -y apt-transport-https ca-certificates curl
-  * sudo curl -fsSLo /etc/apt/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
-  * echo "deb [signed-by=/etc/apt/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+  * `sudo curl -fsSLo /etc/apt/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg`
+  * `echo "deb [signed-by=/etc/apt/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list`
   * sudo apt-get update
   * sudo apt-get install -y kubelet kubeadm kubectl
   * sudo apt-mark hold kubelet kubeadm kubectl
@@ -240,7 +239,7 @@ For each VM
   * kubectl get namespaces
   * Install CNI(Nan20, 2.18)
     * Find [Weavenet](https://www.weave.works/docs/net/latest/kubernetes/kube-addon/) on [install addons](https://kubernetes.io/docs/concepts/cluster-administration/addons/)
-    * wget https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
+    * `wget https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml`
       * You can change the cidr block in the yaml find 'launch.sh' and add '--ipalloc-range=x.x.x.x/bits'
     * kubectl apply -f weave-daemonset-k8s.yaml
     * Verify that the coredns is working: `kubectl get pod -n kube-system`
@@ -263,14 +262,15 @@ For each VM
     * master have 0 targets, worker1 1 targer and worker2 2 targets.
     * The important is that it has two connections and two connected.
 * test deployment(Nan20, 2.19)
-  * on master: 
+  * on master:
     * `kubectl run test --image=nginx`
     * kubectl get pod -w
     * kubectl get pod -o wide
     * kubectl run test2 --image=nginx
     * you should see the second test comming up on the other worker.
+* Add loadbalancer and external access
 
-#### kubeadm init output
+### kubeadm init output
 
 ```text
 sudo apt-mark hold kubelet kubeadm kubectl
@@ -348,7 +348,7 @@ Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 Then you can join any number of worker nodes by running the following on each as root:
 
 kubeadm join 192.168.122.205:6443 --token 2c1qmz.cch9oh64eaprproo \
-	--discovery-token-ca-cert-hash sha256:2a38d29b4d63a7d54e3095d219a7cecc6e7f8e01bd9ac951e49f9e17a26326de 
+  --discovery-token-ca-cert-hash sha256:2a38d29b4d63a7d54e3095d219a7cecc6e7f8e01bd9ac951e49f9e17a26326de 
 ```
 
 #### kubeadm join output
@@ -377,6 +377,302 @@ NAME     STATUS     ROLES           AGE   VERSION
 master   NotReady   control-plane   21m   v1.26.3
 ```
 
+## Granting users access
+
+* The API server handles authentication of all the requests(Nan20, 5.2)
+* k8s does not manage users, but simply provides ways to provide users(Nan20, 5.2)
+* the admin has to manage the users.(Nan20, 5.2)
+
+* Rolebinding - link/bind a role to a user or group(Nan20, 5.2)
+
+* Roles - bound to a namespace(Nan20, 5.2)
+  * Developers
+* Cluster roles - defines resoures and permissions cluster wide(Nan20, 5.2)
+  * k8s admins
+    * managing namespaces in a cluster
+    * configuring cluster-wide volumes
+    * can view nodes
+    * can create nodes
+    * can delete nodes
+* ServiceAccount
+  * Applications - there is a k8s component that represents an application user
+  * Internal (to cluster)
+    * You can link a ServiceAccount ClusterRole with ClusterRolbinding
+    * Monitorint apps, which collect metrics from other apps within the cluster
+    * Microservices needing access only within their namespaces
+  * External apps
+    * You can link a ServiceAccount to a Role with RoleBinding.
+    * Jenkins
+    * terraform???
+
+* Set-up for dev team(Nan20, 5.2)
+  * Create the role
+  * add rights
+  * create group with dev users in it
+  * link the role to the group
+* Create users and groups(Nan20, 5.2)
+  * external files for authentications
+    * static token file
+    * certificates
+    * 3rd party identity service(e.g. LDAP)
+    * Admin configures an external source
+
+For each dev team, create a role in their Namespace
+
+* kube-apiserver --token-auth-file=/users.csv [other_options](Nan20, 5.2)
+
+### Create users and groups
+
+#### Creating user access via static token file
+
+users.csv
+
+```csv
+euyioeuuoihfgdsjldhgfjksaaguye, user_1, u1001, group1
+HeuhfkldjhfklgwueHJKHHkjHlkjhL, user_2, u1002, group2
+djjhfkjsklusaioulkGLjhgjlghkjh, user_3, u1005, group2
+```
+
+Don't know which of these to use:
+
+* kubectl config get-users
+* kubectl get serviceaccounts -A
+
+#### Creating a clusterrole
+
+* `kubectl create clusterrole dev-cr --verb=get,list,create,update,delete --resource=deployments.apps,pods --dry-run=client -o yaml > dev-cr.yaml`
+  * (Nan20, 5.9)
+  * 'cr' stands for 'Cluster Role'
+  * Resources are always listed in plurals
+  * lookup resource api groups
+    * [API Overview](https://kubernetes.io/docs/reference/using-api/)
+    * Actually I could only find this old API overview page: [API Overview 1.19](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.19/)
+    * From there I simply update the version num,ber in the ppath and found: [API Overview 1.26](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.26/)
+* You can add additional resources to the yaml files
+  * If you want to provide all verbs to resources you can just write: `verbs: ["*"]`
+* `kubectl apply -f dev-cr.yaml`
+* `kubectl get clusterroles`
+* `kubectl describe clusterrole dev-cr`
+* `kubectl create clusterrolebinding dev-crv --clusterrole=dev-cr --user=tom --dry-run=client -o yaml > dev-crb.yaml`
+  * crb: cluster role binding
+* `kubectl apply -f dev-crb.yaml`
+* `kubectl describe clusterrolebinding dev-cr`
+* `kubectl --kubeconfig dev-tom.conf get pods`
+  * works
+* `kubectl --kubeconfig dev-tom.conf get ns`
+  * fails, because the rolebinding is not allowed to list the namespaces
+* `kubectl auth can-i create pod --as tom`
+  * yes
+* `kubectl auth can-i get node --as tom`
+  * no
+* `kubectl auth can-i get node --as tom`
+  * no
+
+#### Enabling user access via certificates
+
+* Manually create the certificates for each user
+
+Nan20, 5.4
+
+* /etc/kubernetes/pki
+  * server certificates
+    * apiserver.crt
+    * apiserver.key
+* /etc/kubernetes/pki/etcd
+  * etcd certs
+* client certificates for services talking to the API server(Nan20, 5.4)
+  * (client doesn't mean kubectl specifically, just anyone talking to the control plane)
+  * /etc/kubernetes/kubelet.conf
+  * Who signed them
+    * kubeadm generated a CA for the k8s cluster(Nan20, 5.4)
+      * kubernetes-ca or "cluster root CA"(Nan20, 5.4)
+      * etcd-ca
+  * Why does the client trust a non-global certificate?
+    * All the clients have a copy of the k8s CA(Nan20, 5.4)
+
+* The process of signing a Client Certificate(Nan20, 5.5)
+  * 1 create a key-pair
+  * 2 Generate "Certificate Signing Request(CSR)"
+  * 3 Send the CSR using the k8s certificate API
+  * 4 k8s signs the certificates for you
+    * gets put in a pending queue
+  * 5 k8s admin approves the certificate
+    * manual stop
+* Demo(Nan20, 5.7)
+  * create client key with opsenssl
+    * `openssl genrsa -out dev-tom.key 2048`
+      * this generates an rsa private key file(2048 bit)
+  * create CSR for the key
+    * `openssl req -new -key dev-tom.key -subj "/CN=tom" -out dev-tom.csr`
+      * csr - certificate signing request
+  * Approve the CSR
+    * search kubernetes documentation for certificatesigningrequest : [Certificate Signing Requests](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/)
+    * `vim dev-tom-csr.yaml`
+      * Copy the content from [Create CertificateSigningRequest](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#create-certificatesigningrequest)
+      * name: dev-tom
+      * request: `cat dev-tom.csr | base64 | tr -d "\n"`
+      * expirationSeconds: 8640000
+        * just to have some time.
+    * `kubectl apply -f dev-tom-csr.yaml`
+      * sends the signing requests
+  * Get the signed certificate
+    * `kubectl get csr`
+  * give permissions to create, delete and update k8s resources
+    * `kubectl certificate approve dev-tom`
+    * `kubectl get csr`
+      * the condition should now be 'Approved,Issued'
+    * `get csr dev-tom -o yaml | grep certificate: | awk '{ print $2}' | base64 --decode > dev-tom.crt`
+  * validate user permissions
+  * test the new user
+    * `kubectl cluster-info`
+    * `kubectl --server https://192.168.122.205:6443 --certificate-authority /etc/kubernetes/pki/ca.crt --client-certificate dev-tom.crt --client-key dev-tom.key get pod`
+      * the .kube/config content will take precedent over the command-line options.
+      * mv ~/.kube/config  ./admin_config
+      * retry the command.
+    * create a config for tom
+      * cp admin_config dev-tom.conf
+      * vim dev-tom.conf
+        * contexts: user: dev-tom
+        * contexts: name: dev-tom@kubernetes
+        * current-context: dev-tom@kubernetes
+        * users: name: dev-tom
+        * client-certificate-data: rename to 'client-certificate:' `/home/ubuntu/dev-tom.crt`
+          * ref file or base64-encoded content
+        * client-key-data: rename to 'client-key:'  `/home/ubuntu/dev-tom.key`
+      * `kubectl --kubeconfig dev-tom.conf get pod`
+      * Give the three files to Tom: dev-tom.conf, dev-tom.crt, dev-tom.key(Nan20, 5.8)
+        * Tom puts copies the files to ~/.kube/
+        * and mv ~/.kube/dev-tom.conf to ~/.kube/config
+        * Note: if you put the crt and key inside the .conf file there is only one file to copy.
+          * use `base64` on the files and  call the two entries client-certificate-data: and client-key-data::w
+
+#### Add service account for e.g. Jenkins
+
+* kubectl create serviceaccount --help
+* `kubectl create serviceaccount jenkins --dry-run=client -o yaml > jenkins-sa.yaml`
+  * (Nan20, 5.10)
+  * sa: service account
+* `kubectl apply -f jenkins-sa.yaml`
+* `kubectl describe serviceaccount jenkins`
+* `kubectl create token jenkins > jenkins.token`
+  * This if for some fancy short term thingy [](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/)
+* see creation below
+  * [Manually create a long-lived API token for a ServiceAccount](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#manually-create-a-long-lived-api-token-for-a-serviceaccount)
+  * kubectl get secret/jenkins-secret
+  * kubectl describe secrets/jenkins-secret
+    * This dumps out the token
+      * the token is NOT base64
+  * `kubectl describe secrets/jenkins-secret | grep token:`
+  * `kubectl --server=https://192.168.122.205:6443 --certificate-authority /etc/kubernetes/pki/ca.crt --token $token get pods`
+    * (Nan20, 5.10)
+    * error: You must be logged in to the server (Unauthorized)
+      * this was because  the --token stated 'token' not '$token'
+* cp dev-tom.conf jenkins.conf
+* vim jenkins.conf
+  * change context: user: 'jenkins'
+  * change context: name: 'jenkins@kubernetes'
+  * change current-context: 'jenkins@kubernetes'
+  * change users: name: 'jenkins'
+  * delete client-certificate:
+  * delete client-key:
+  * add user: token and then add the token
+    * DO NOT USE this in real life. anyone with access to the conf file could see the token
+* `kubectl --kubeconfig jenkins.conf  get pod`
+  * this will still error on acces but it works.
+* Give jenkins access rights(Nan20, 5.10)
+  * `kubectl --kubeconfig admin_config create role cicd-role --verb=create,update,list --resource=deployments.apps,services --dry-run=client -o yaml > cicd-role.yaml`
+    * Create a role(not a cluster role)
+    * you might need to add 'namespace:' to the 'metadata:' secction in the yaml file.
+  * `kubectl --kubeconfig admin_config apply -f cicd-role.yaml`
+  * `kubectl --kubeconfig admin_config describe role cicd-role`
+  * `kubectl --kubeconfig admin_config create rolebinding cicd-binding --role=cicd-role --serviceaccount=default:jenkins --dry-run=client -o yaml > cicd-binding.yaml`
+  * `kubectl --kubeconfig admin_config apply -f cicd-binding.yaml`
+  * `kubectl --kubeconfig admin_config describe rolebinding`
+  * `kubectl --kubeconfig admin_config auth can-i create service --as system:serviceaccount:default:jenkins -n default`
+    * yes
+
+```text
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: jenkins-secret
+  annotations:
+    kubernetes.io/service-account.name: jenkins
+type: kubernetes.io/service-account-token
+EOF
+```
+
+#### Error from server (BadRequest): Unable to list "/v1, Resource=pods": the server rejected our request for an unknown reason (get pods)
+
+the --server must state: 'https' (the 's' was missing).
+
+```text
+kubectl --server=http://192.168.122.205:6443 --certificate-authority /etc/kubernetes/pki/ca.crt --token token get pods 
+Error from server (BadRequest): Unable to list "/v1, Resource=pods": the server rejected our request for an unknown reason (get pods)
+```
+
+#### Creating user access via LDAP
+
+### Creating roles
+
+From (Nan20, 5.2)
+
+You can use `kubectl apply` to pprovide roles and `kubectl get` to get info
+
+* check your own access rights
+  * kubectl auth can-i create deployments --namespace dev
+* admins can check permissions of other users
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cicd-role
+  # if this is for a non-defaul namespace you would add 'namespace: my-app'
+rules:
+# "" indicate the core API group
+- apiGroups:
+  - ""
+  # resources like pods, deployments, ...
+  resources:
+  - services
+  # allowed actions on a resource: "get" "list" (read-only) or "create", "update" (read-write)
+  verbs:
+  - create
+  - update
+  - list
+  # you can define access to certain pods/serviece by specifying the names: 'resourceNames: ["myapp"]
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  verbs:
+  - create
+  - update
+  - list
+```
+
+### RoleBinding
+
+(Nan20, 5.2)
+
+### Layers of secutiry
+
+* (Nan20, 5.2)
+* [Authorization Modes](https://kubernetes.io/docs/reference/access-authn-authz/authorization/)
+* /etc/kubernetes/manifests/kube-apiserver.yaml
+  * --authorization-mode
+
+* Authiticate users
+* Autherization check
+
+* k8s supports 4 Authorization modes
+  * Node
+  * ABAC - Attribute Based Access Control.
+  * RBAC - Role Based Access Control.
+  * Webhook
+
 ## Scratchpad
 
 * Static pods
@@ -394,8 +690,234 @@ master   NotReady   control-plane   21m   v1.26.3
 
 [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
 
+## Volumes
+
+(Nan20, 8.2)
+
+* Persistent volume(PV), a cluster resource(Nan20, 8.2)
+  * Are resources(Nan20, 8.2)
+    * Must exist before the pod, that uses it, is created.
+  * Created via YAML file
+  * Needs actual physical storage, like
+    * local disk in the k8s cluster(Nan20, 8.2)
+      * violates 2. and 3. requirements for DB persistense(see below)(Nan20, 8.2)
+    * external nfs server(Nan20, 8.2)
+    * cloud-storage(Nan20, 8.2)
+* You need to decide what type of storage you need(Nan20, 8.2)
+  * You need to create and manage them yourself(Nan20, 8.2)
+    * back-up
+    * avoid corruption
+    * etc.
+
+* Persistent volumes are not namespaced(Nan20, 8.2)
+  * Accessible to the whole cluster(Nan20, 8.2)
+  * The PV is ouside of the namespaces(Nan20, 8.2)
+
+* DB storage requirements
+  * 1. Storage that doesn't depend on the pod lifecycle(Nan20, 8.2)
+  * 2. Storage must be available on all nodes(Nan20, 8.2)
+  * 3. Storage needs to survive even if the cluster crashes(Nan20, 8.2)
+
+* The k8s admin configures the actual storage(Nan20, 8.2)
+  * Based off of what the developers needs(Nan20, 8.2)
+  * creates the nfs-storage or cloud storage
+  * Creates the PV components from these storage backends(Nan20, 8.2)
+
+* Why so many abstraction
+  * users don't care about where the data exists, as long as it has anough space and is healthy(Nan20, 8.2)
+  * The user simply use PVC(Nan20, 8.2)
+
+TODO what happens to a PV/SC when a node/pod crashes or is deleted?
+
+### ConfigMap and Secret
+
+* local volumes(Nan20, 8.2)
+* not created vi PC and PVC(Nan20, 8.2)
+* managed by k8s(Nan20, 8.2)
+* used for
+  * configuration file for your pod(Nan20, 8.2)
+  * certificate file for your pod(Nan20, 8.2)
+
+How it works
+
+* 1 create ConfigMap and/or Secret component(Nan20, 8.2)
+* 2 mount that into your pod or container(Nan20, 8.2)
+  * Same way as PVC(Nan20, 8.2)
+
+### Storage Class(SC)
+
+* SC provisions PV dynamically, when PVC claims it(Nan20, 8.2)
+* Created using YAML(Nan20, 8.2)
+* via "provisioner" attribute(Nan20, 8.2)
+  * each storage backend has its own provisioner(Nan20, 8.2)
+  * internal provisioner - "kubernetes.io"
+    * e.g. kubernetes.io/aws-ebs
+  * external provisioner
+  * configure parameters for the storage we want to request for PV(Nan20, 8.2)
+* Another abstraction level
+  * abstracts the underlying storage provider(Nan20, 8.2)
+  * parameters for that storage(Nan20, 8.2)
+* Requested by PVC(Nan20, 8.2)
+
+### Volume examples
+
+#### Example Create a PersistentVolume
+
+[PersistentVolume](https://kubernetes.io/docs/tasks/configure-pod-container/configure-persistent-volume-storage/#create-a-persistentvolume)
+
+* Configuring PV(Nan20, 8.3)
+  * 1 Type of persistent volume
+  * 2 Capacity
+  * 3 Access Mode
+
+```yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: data-pv
+  labels:
+    type: local
+spec:
+  hostPath:
+    path: "/mnt/data"
+  storageClassName: manual
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+```
+
+* kubectl apply -f myapp-pv.yaml
+* kubectl get pv
+
+#### Example Create a PersistentVolumeClaim
+
+[PersistentVolumeClaim](https://kubernetes.io/docs/tasks/configure-pod-container/configure-persistent-volume-storage/#create-a-persistentvolumeclaim)
+
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+spec:
+  resources:
+    requests:
+      storage: 500M
+  accessModes:
+    - ReadWriteMany
+```
+
+(Nan20, 8.3)
+
+* k apply -f myapp-pvc.yaml
+* k get pvc
+* TODO why is the Status Pending?
+
+#### Example of using pvc in pod
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-db
+  labels:
+    app: my-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-db
+  template:
+    metadata:
+      labels:
+        app: my-db
+    spec:
+      containers:
+      - name: mysql
+        image: mysql
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: mypwd
+        # This is in the container
+        volumeMounts:
+        - name: db-data
+          mountPath: "/var/lib/mysql"
+      # This is at the POD level
+      volumes:
+      - name: db-data
+        persistentVolumeClaim:
+          claimName: mysql-pvc
+```
+
+* k apply -f mysql-deployment.yaml
+* k describe pod my-db-5d65d648d8-g4glj
+* k get pods
+* k describe pod my-db-5d65d648d8-g4glj
+  * verify the volume
+* look at which node the pod is running at
+* ssh worker(1?)
+* ls /mnt/data
+
+### emptyDir Volume
+
+* suitable for ulti-container pods(Nan20, 8.4)
+* All the containers in the pod can read and write the same files in the emptyDir volume(Nan20, 8.4)
+* emptyDir volume n is initially empty(Nan20, 8.4)
+* is first created when a pod is assigned to a node and exists as long as that pod is running on that node(Nan20, 8.4)
+* When the pod is removed from a node, the data is deleted permanently(Nan20, 8.4)
+* no PV or PVC is needed(Nan20, 8.4)
+
+The side-car is able to see the nginx /var/log in /var/sidecar
+
+```yaml
+...
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: log-data
+          mountPath: /var/log
+      - name: log-sidecar
+        image: busybox
+        volumeMounts:
+        - name: log-data
+          mountPath: /var/sidecar
+        command: ['sh', '-c']
+        args:
+...
+      volumes:
+      - name: log-data
+        emptyDir: {}    
+```
 
 ## Troubleshooting
+
+### Troubleshooting kubelet and kubectl issues
+
+#### Troubleshoot kubelet
+
+* systemctl status kubelet
+  * (Nan20, 6.5)
+* journalctl -u kubelet
+* which kubelet
+* sudo cat /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+
+#### Troubleshoot kubectl
+
+(Nan20 6.5)
+
+* cat ~/.kube/config
+  * Validate all conf are ok
+* Check the cluster configuration
+  * check the CA
+    * take the content of certificate-authority-data:
+    * base64 --decode it
+    * compare it to the cluster /etc/kubernetes/pki/ca.crt
+  * kubectl config view
+    * verify the ip address
 
 ### troubleshooting seting up master
 
@@ -409,7 +931,7 @@ In Nan20, 2.15 it is mentioned that this is because there is no pod networl
 it seems to be the swap that has to be permanently disabled.
 Nah it still fails.
 
-Maybe this? https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors/
+Maybe this? [troubleshooting-cni-plugin-related-errors](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors/)
 
 * sudo swapon --show
 
@@ -418,29 +940,30 @@ Maybe this? https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-d
 * sudo ls -l /var/run/containerd/containerd.sock
 * sudo crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock ps -a | grep kube | grep -v pause
 
-https://stackoverflow.com/questions/49112336/container-runtime-network-not-ready-cni-config-uninitialized
+[container-runtime-network-not-ready-cni-config-uninitialized](https://stackoverflow.com/questions/49112336/container-runtime-network-not-ready-cni-config-uninitialized)
+
 * sudo systemctl stop apparmor
 * sudo systemctl disable apparmor
 * sudo systemctl restart containerd.service
 
 ```text
 Unfortunately, an error has occurred:
-	timed out waiting for the condition
+  timed out waiting for the condition
 
 This error is likely caused by:
-	- The kubelet is not running
-	- The kubelet is unhealthy due to a misconfiguration of the node in some way (required cgroups disabled)
+  - The kubelet is not running
+  - The kubelet is unhealthy due to a misconfiguration of the node in some way (required cgroups disabled)
 
 If you are on a systemd-powered system, you can try to troubleshoot the error with the following commands:
-	- 'systemctl status kubelet'
-	- 'journalctl -xeu kubelet'
+  - 'systemctl status kubelet'
+  - 'journalctl -xeu kubelet'
 
 Additionally, a control plane component may have crashed or exited when started by the container runtime.
 To troubleshoot, list all containers using your preferred container runtimes CLI.
 Here is one example how you may list all running Kubernetes containers by using crictl:
-	- 'crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock ps -a | grep kube | grep -v pause'
-	Once you have found the failing container, you can inspect its logs with:
-	- 'crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock logs CONTAINERID'
+  - 'crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock ps -a | grep kube | grep -v pause'
+  Once you have found the failing container, you can inspect its logs with:
+  - 'crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock logs CONTAINERID'
 error execution phase wait-control-plane: couldn't initialize a Kubernetes cluster
 To see the stack trace of this error execute with --v=5 or higher
 ```
