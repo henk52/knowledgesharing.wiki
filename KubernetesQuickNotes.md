@@ -9,36 +9,38 @@
 
 * [kubectl cheatsheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
 * [k8s tutorials](https://kubernetes.io/docs/tutorials/)
-* https://www.howtoforge.com/tutorial/centos-kubernetes-docker-cluster/
-* https://github.com/kelseyhightower/kubernetes-the-hard-way
-* https://theagileadmin.com/2010/08/20/logging-for-success/
-* https://kubernetes.io/docs/home/
-* https://kubernetes.slack.com/
-* https://www.cncf.io/
-* https://www.meetup.com/pro/cncf
-* https://www.digitalocean.com/community/tutorials/an-introduction-to-helm-the-package-manager-for-kubernetes
-* Install minkube - https://kubernetes.io/docs/tasks/tools/install-minikube/
-  * https://github.com/kubernetes/minikube
-* Micro k8s: https://microk8s.io/
+* [k8s docker cluster](https://www.howtoforge.com/tutorial/centos-kubernetes-docker-cluster/)
+* [k8s the hard way](https://github.com/kelseyhightower/kubernetes-the-hard-way)
+* [logging](https://theagileadmin.com/2010/08/20/logging-for-success/)
+* [kubernetes.io docs](https://kubernetes.io/docs/home/)
+* [k8s on slack](https://kubernetes.slack.com/)
+* [cncf](https://www.cncf.io/)
+* [meetup cncf](https://www.meetup.com/pro/cncf)
+* [Intro to helm](https://www.digitalocean.com/community/tutorials/an-introduction-to-helm-the-package-manager-for-kubernetes)
+* [Install minkube](https://kubernetes.io/docs/tasks/tools/install-minikube/)
+  * [minikube on github](https://github.com/kubernetes/minikube)
+* [Micro k8s](https://microk8s.io/)
 
 Kubernetes: native tools
 
 * kubectl config get-contexts
-  * https://stackoverflow.com/questions/43643463/how-to-switch-kubectl-clusters-between-gcloud-and-minikube
+  * [switch kubectl between clusters](https://stackoverflow.com/questions/43643463/how-to-switch-kubectl-clusters-between-gcloud-and-minikube)
 * kubectl config use-context minikube
 
 Azure kubernetes - AKS
-* https://docs.microsoft.com/en-us/azure/aks/
+
+* [AKS](https://docs.microsoft.com/en-us/azure/aks/)
   * Also look at the 'Concepts' entry
 
 Network
-* https://matthewpalmer.net/kubernetes-app-developer/articles/kubernetes-networking-guide-beginners.html
-* https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat
+
+* [k8s network beginners guide](https://matthewpalmer.net/kubernetes-app-developer/articles/kubernetes-networking-guide-beginners.html)
+* [pod comm](https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat)
 
 Security:
 
-* https://kubesec.io/
-* https://github.com/instrumenta/conftest
+* [k8s security](https://kubesec.io/)
+* [k8s config test](https://github.com/instrumenta/conftest)
 
 Training:
 
@@ -46,14 +48,14 @@ Training:
 
 TODO look at these pages:
 
-* https://docs.bitnami.com/kubernetes/get-started-kubernetes/
-* https://www.bmc.com/blogs/kubernetes-services/
-* https://kubernetes.io/docs/concepts/services-networking/service/
-* https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-* https://kubernetes.io/docs/tutorials/hello-minikube/
-* https://github.com/IBM/portieris
-* https://learnk8s.io/blog/
-* https://lightstep.com/blog/kubernetes-distribution-comparison-a-brief-overview/
+* [k8s get started](https://docs.bitnami.com/kubernetes/get-started-kubernetes/)
+* [k8s services](https://www.bmc.com/blogs/kubernetes-services/)
+* [networking services](https://kubernetes.io/docs/concepts/services-networking/service/)
+* [deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+* [minkube](https://kubernetes.io/docs/tutorials/hello-minikube/)
+* [portieris](https://github.com/IBM/portieris)
+* [learn k8s](https://learnk8s.io/blog/)
+* [k8s distr comparison](https://lightstep.com/blog/kubernetes-distribution-comparison-a-brief-overview/)
 
 ### Vocabulary
 
@@ -69,12 +71,12 @@ TODO look at these pages:
 * Deployment controller - primarily responsible for rolling out software updates and managing the process of that rollout when you update your deployment resource with new versions of your software(Hec18,p19).
 * ephemeral - lasting a very short time
 * Federation - sync accross clusters
-  * http://blog.kubernetes.io/2016/12/cluster-federation-in-kubernetes-1.5.html
-  * https://kubernetes.io/docs/tasks/federation/set-up-cluster-federation-kubefed/
+  * [cluster federation in k8s](http://blog.kubernetes.io/2016/12/cluster-federation-in-kubernetes-1.5.html)
+  * [set-up cluster federation](https://kubernetes.io/docs/tasks/federation/set-up-cluster-federation-kubefed/)
 * helm - installation and management of kubernetes apploications.
-  * https://github.com/kubernetes/helm/blob/master/docs/charts.md
-  * Stable charts: https://github.com/kubernetes/charts/tree/master/stable
-* Ingress - 
+  * [Helm chart](https://github.com/kubernetes/helm/blob/master/docs/charts.md)
+  * [Stable charts](https://github.com/kubernetes/charts/tree/master/stable)
+* Ingress -
 * kubeadm - used for setting up single master clusters.
 * kubectl - command interface
 * kubernetes manifest - yaml configureation file(s). Declarative
@@ -112,7 +114,7 @@ cluster(Hec18,p17).
   * kubectl delete service/hw
   * kubectl delete deployment helloworld-all-deployment
   * kubectl delete service helloworld-all-service
-  * kubectl delete pods --selector dev-lead=karthik 
+  * kubectl delete pods --selector dev-lead=karthik
 * kubectl get deployments
   * kubectl get deployment hw -o yaml
 * kubectl get nodes
@@ -186,7 +188,7 @@ basic Troubleshooting
   * kubectl get pods -o json --all-namespaces
   * kubectl get pods --sort-by=.metadata.name --all-namespaces
   * kubectl get pods -o=jsonpath="{..image}" -l env=staging -n cart
-    * https://kubernetes.io/docs/reference/kubectl/jsonpath/
+    * [jsonpath](https://kubernetes.io/docs/reference/kubectl/jsonpath/)
 * kubectl proxy - opens up a proxy to the Kubernets REST API(Hec18,p43)
 
 #### Installing kubectl
@@ -195,23 +197,23 @@ See: [Install using native package management](https://kubernetes.io/docs/tasks/
 
 * sudo apt update
 * sudo apt install -y ca-certificates curl
-* sudo curl -fsSLo /etc/apt/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
-* echo "deb [signed-by=/etc/apt/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+* `sudo curl -fsSLo /etc/apt/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg`
+* `echo "deb [signed-by=/etc/apt/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list`
 * sudo apt update
 * sudo apt install -y kubectl
 
 #### Deploying from private registry
 
-* https://stackoverflow.com/questions/42267164/kubectl-not-able-to-pull-the-image-from-private-repository
+* [pull image from private repo](https://stackoverflow.com/questions/42267164/kubectl-not-able-to-pull-the-image-from-private-repository)
 
 ## Overview
 
 TODO make a SwArcDoc like overview
 
-* Keynote: Kubernetes by Kelsey Hightower, Staff Developer Advocate, Google - https://www.youtube.com/watch?v=8SvQqZNP6uo
+* [Keynote: Kubernetes by Kelsey Hightower, Staff Developer Advocate, Google](https://www.youtube.com/watch?v=8SvQqZNP6uo)
 
 * API
-* Cloud Controller Manager(CCM): https://kubernetes.io/docs/concepts/architecture/cloud-controller/
+* [Cloud Controller Manager(CCM)](https://kubernetes.io/docs/concepts/architecture/cloud-controller/)
 * kubelet
 * Scheduler
 * Kube Controller manager
@@ -229,7 +231,7 @@ Things to add
 * storage
 * security
 
-See also: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+See also: [what is k8s](https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/)
 
 * Labels are key/value pairs that are attached to objects, such as pods.
 * annotations to attach arbitrary non-identifying metadata to objects.
@@ -272,12 +274,12 @@ See also: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
     * kubelet[mandatory] - inteacts with both the container and the node(Nan21, 1.3).
       * starts the containers
       * allocate resources to the container
-    * kube proxy[mandatory] - 
+    * kube proxy[mandatory] -
   * Master - aka control plane nodes
     * There are usually multiple master nodes(Nan21, 1.3).
     * API server[mandatory] - cluster gateway
       * act as getkeeper for authentications(Nan21, 1.3)
-    * Scheduler[mandatory] - 
+    * Scheduler[mandatory] -
       * where to put the pod
     * controller manager[mandatory] - detect cluster state changes
       * recover crashes, by talking to the scheduler
@@ -291,6 +293,7 @@ See also: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
 * alias k=kubectl(Nan20, 3.11)
 * use kubctl commands to generate a yaml file
   * kubectl  create service clusterip test-new-cidr --tcp=80:80 --dry-run=client -o yaml > my-svc.yaml
+
 ### managing k8s resources; kubectl vs yaml
 
 * kubectl - imperative(Nan21, 1.4)
@@ -462,7 +465,7 @@ ports:
 * For each service, there are environment variables defined that provide the IP address, port, and protocol with a couple of name variations(Hec18,p77).
   * environment variables are set based on the state of Kubernetes at the time that the Pods are created and they are not updated during the life of the Pod(Hec18,p84).
   * Note that this IP address is not the IP address of any underlying Pods, but an IP address within the Kubernetes cluster that the service is managing as a single endpoint for accessing the selected Pods(Hec18,p77).
-* A DNS entry is created and coordinates with every service defined, so that you can request the DNS entry for <service> or <service>.<namespace>, and the internal DNS services will provide you with a correct internal IP address(Hec18,p78).
+* A DNS entry is created and coordinates with every service defined, so that you can request the DNS entry for `<service>` or `<service>.<namespace>`, and the internal DNS services will provide you with a correct internal IP address(Hec18,p78).
   * acking on a namespace should only be done when you are explicitly trying to refer to a service in another namespace(Hec18,p78).
 * in general it’s best to always define and apply your service declarations first(Hec18,p77).
   * Ordering is critical with services!(Hec18,p77)
@@ -510,7 +513,7 @@ subsets:
     - port: 1976
 ```
 
-* ExternalName 
+* ExternalName
   * There is a variant to the Endpoint definition that simply provides a DNS reference, called an ExternalName service(Hec18,p75).
   * ExternalName simply defines an external DNS entry that can be used as a service definition(Hec18,p75).
   * ExternalName only provides a DNS response and does not manage any
@@ -795,7 +798,7 @@ Log to stdout
 
 #### liveness probe
 
-See: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+See: [conf liveness and radiness probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
 
 Indicates if the pod is still alive and providing service.
 
@@ -807,6 +810,7 @@ There are two ways to to this(that I know of):
   * Expects 0, if things are ok
 
 e.g.
+
 ```yaml
               livenessProbe:
                 exec:
@@ -846,33 +850,33 @@ Def:
 
 ### ingress
 
-* https://kubernetes.io/docs/concepts/services-networking/ingress/
+* [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)
 
 #### Websocket
 
-https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
+[websocket](https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket)
 
 ## K8s networking
 
 ### network policies
 
-* https://kubernetes.io/docs/concepts/services-networking/network-policies/
-* https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#networkpolicy-v1-networking-k8s-io
+* [network policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+* [networkpolicy](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.18/#networkpolicy-v1-networking-k8s-io)
 * Mastering kubernetes, 2nd edition.
 
 ### networking accross name spaces
 
-* https://stackoverflow.com/questions/37221483/service-located-in-another-namespace
-* https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat
+* [service in other namespace](https://stackoverflow.com/questions/37221483/service-located-in-another-namespace)
+* [pod networking different namespaces](https://stackoverflow.com/questions/58009551/kubernetes-how-to-allow-two-pods-running-in-same-different-namespace-communicat)
 
 ## High availability
 
-* https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+* [High availability](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/)
 
 ## Kubernetes the hard way
 
-* https://github.com/ivanfioravanti/kubernetes-the-hard-way-on-azure
-* https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/master/docs/03-compute-resources.md
+* [k8s the hard way](https://github.com/ivanfioravanti/kubernetes-the-hard-way-on-azure)
+* [k8s compute resources](https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/master/docs/03-compute-resources.md)
 
 ### Installing private k8s clusters
 
@@ -880,7 +884,7 @@ https://github.com/nginxinc/kubernetes-ingress/tree/master/examples/websocket
 
 #### Installing microk8s
 
-See: https://microk8s.io/
+See: [micro k8s](https://microk8s.io/)
 
 1. sudo snap install microk8s --classic
 2. microk8s status --wait-ready
@@ -904,7 +908,7 @@ https://github.com/kubernetes/dashboard/blob/master/docs/user/access-control/cre
 
 ### KinD
 
-See: https://kind.sigs.k8s.io/docs/user/quick-start/#installing-with-go-get--go-install
+See: [kind quick start](https://kind.sigs.k8s.io/docs/user/quick-start/#installing-with-go-get--go-install)
 
 #### Installing KinD
 
@@ -914,9 +918,9 @@ See: https://kind.sigs.k8s.io/docs/user/quick-start/#installing-with-go-get--go-
 4. export KUBECONFIG=~/.kube/kind.config
 5. (kind delete cluster)
 
-1. kind get kubeconfig > ~/.kube/kind.config
-2. export KUBECONFIG=~/.kube/kind.config
-3. kc cluster-info
+* kind get kubeconfig > ~/.kube/kind.config
+* export KUBECONFIG=~/.kube/kind.config
+* kc cluster-info
 
 #### Create KinD multi-node
 
@@ -1158,7 +1162,7 @@ you can also use readiness probes to temporarily remove pods that are overbooked
 
 #### Ignoring ingress because of error while validating ingress class
 
-Fix: https://robearlam.com/blog/nginx-ingress-breaking-change-ingress.class-now-required
+Fix: [ingress class now required](https://robearlam.com/blog/nginx-ingress-breaking-change-ingress.class-now-required)
 
 add this to the 'metadata:' section
 
@@ -1191,68 +1195,68 @@ See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67
 ## Videos to watch?
 
 * telecom
-  * https://www.youtube.com/watch?v=Sb2K_b0s5W0
-  * https://www.youtube.com/watch?v=ZfKXyshy9BQ
+  * [telecom1](https://www.youtube.com/watch?v=Sb2K_b0s5W0)
+  * [telecom2](https://www.youtube.com/watch?v=ZfKXyshy9BQ)
 * Multi-cluster
-  * https://www.youtube.com/watch?v=ay7NibpRAYU
-  * https://www.youtube.com/watch?v=jMvuchSMCKU
-  * https://www.youtube.com/watch?v=jPA6zTGg_LY
-  * https://www.youtube.com/watch?v=KriEaW-Jm-g
-  * https://www.youtube.com/watch?v=nCON0U2dZ_w
+  * [Multi-cluster](https://www.youtube.com/watch?v=ay7NibpRAYU)
+  * [Multi-cluster](https://www.youtube.com/watch?v=jMvuchSMCKU)
+  * [Multi-cluster](https://www.youtube.com/watch?v=jPA6zTGg_LY)
+  * [Multi-cluster](https://www.youtube.com/watch?v=KriEaW-Jm-g)
+  * [Multi-cluster](https://www.youtube.com/watch?v=nCON0U2dZ_w)
 * Multi-tenant
-  * https://www.youtube.com/watch?v=m19D9vZ1QFQ
-  * https://www.youtube.com/watch?v=vvVmx0EDdkw
-  * https://www.youtube.com/watch?v=39FLsSc2P-Y
+  * [Multi-tenant](https://www.youtube.com/watch?v=m19D9vZ1QFQ)
+  * [Multi-tenant](https://www.youtube.com/watch?v=vvVmx0EDdkw)
+  * [Multi-tenant](https://www.youtube.com/watch?v=39FLsSc2P-Y)
 * linkerd
-  * https://www.youtube.com/watch?v=ay7NibpRAYU
+  * [linkerd](https://www.youtube.com/watch?v=ay7NibpRAYU)
 * Azure
-  * https://www.youtube.com/watch?v=oLVxxo2XR08
+  * [Azure](https://www.youtube.com/watch?v=oLVxxo2XR08)
 * On-prem
-  * https://www.youtube.com/watch?v=vLrxOhZ6Wrg
+  * [On-prem](https://www.youtube.com/watch?v=vLrxOhZ6Wrg)
 * Observing
-  * https://www.youtube.com/watch?v=BknenxQ_NLQ
-  * https://www.youtube.com/watch?v=lEACvRW6T_U
-  * https://www.youtube.com/watch?v=FlghuHDlQdM
-  * https://www.youtube.com/watch?v=mC6Zt5Ga9UQ
-  * https://www.youtube.com/watch?v=m0JgWlTc60Q
-  * https://www.youtube.com/watch?v=AA8e5v43AcU
+  * [Observing](https://www.youtube.com/watch?v=BknenxQ_NLQ)
+  * [Observing](https://www.youtube.com/watch?v=lEACvRW6T_U)
+  * [Observing](https://www.youtube.com/watch?v=FlghuHDlQdM)
+  * [Observing](https://www.youtube.com/watch?v=mC6Zt5Ga9UQ)
+  * [Observing](https://www.youtube.com/watch?v=m0JgWlTc60Q)
+  * [Observing](https://www.youtube.com/watch?v=AA8e5v43AcU)
 * Performance / latency
-  * https://www.youtube.com/watch?v=Mj5zgbC6YDI
-  * https://www.youtube.com/watch?v=uodXrKk7I-o
-  * https://www.youtube.com/watch?v=R3u2CqCJkSU
-  * https://www.youtube.com/watch?v=X99X-VDzxnw
-  * https://www.youtube.com/watch?v=usHG-woLYiI
-  * https://www.youtube.com/watch?v=cpIO5h7EuEE
-  * https://www.youtube.com/watch?v=oRyliQmdhrg
-  * https://www.youtube.com/watch?v=rcJi08_sbGA
-  * https://www.youtube.com/watch?v=GPxQqxh-lII
+  * [Performance](https://www.youtube.com/watch?v=Mj5zgbC6YDI)
+  * [Performance](https://www.youtube.com/watch?v=uodXrKk7I-o)
+  * [Performance](https://www.youtube.com/watch?v=R3u2CqCJkSU)
+  * [Performance](https://www.youtube.com/watch?v=X99X-VDzxnw)
+  * [Performance](https://www.youtube.com/watch?v=usHG-woLYiI)
+  * [Performance](https://www.youtube.com/watch?v=cpIO5h7EuEE)
+  * [Performance](https://www.youtube.com/watch?v=oRyliQmdhrg)
+  * [Performance](https://www.youtube.com/watch?v=rcJi08_sbGA)
+  * [Performance](https://www.youtube.com/watch?v=GPxQqxh-lII)
 * DevOps
-  * https://www.youtube.com/watch?v=OClSwxhsspA
-  * https://www.youtube.com/watch?v=KkKSoQBp2oQ
+  * [DevOps](https://www.youtube.com/watch?v=OClSwxhsspA)
+  * [DevOps](https://www.youtube.com/watch?v=KkKSoQBp2oQ)
 * Training
-  * https://www.youtube.com/watch?v=KBTXBUVNF2I
-  * https://www.youtube.com/user/windowsazure/videos
+  * [Training](https://www.youtube.com/watch?v=KBTXBUVNF2I)
+  * [Training](https://www.youtube.com/user/windowsazure/videos)
 * New things
-  * https://www.youtube.com/watch?v=eFnDwwckrKU
+  * [New things](https://www.youtube.com/watch?v=eFnDwwckrKU)
 * Storage
-  * https://www.youtube.com/watch?v=Qbfp2QJ-Png
+  * [Storage](https://www.youtube.com/watch?v=Qbfp2QJ-Png)
 * Security
-  * https://www.youtube.com/watch?v=6rMGRvcjvKc
-  * https://www.youtube.com/watch?v=uzNIZcqOKd4
-  * https://www.youtube.com/watch?v=kkfrL4wAYbQ
+  * [Security](https://www.youtube.com/watch?v=6rMGRvcjvKc)
+  * [Security](https://www.youtube.com/watch?v=uzNIZcqOKd4)
+  * [Security](https://www.youtube.com/watch?v=kkfrL4wAYbQ)
 * HA
-  * https://www.youtube.com/watch?v=NpT9RraqKdY
-  * https://www.youtube.com/watch?v=qRPNuT080Hk
-  * https://www.youtube.com/watch?v=PLSDvFjR9HY
-  * https://www.youtube.com/watch?v=RKU7oFQser0
-  * https://www.youtube.com/watch?v=AWGSchaLnJA
-  * https://www.youtube.com/watch?v=likHm-KHGWQ
-  * https://www.youtube.com/watch?v=xIjcxDSa3lw
-  * https://www.youtube.com/watch?v=7sOMTTFJSis
-  * https://www.youtube.com/watch?v=gu3XJ5l2XxM
-  * https://www.youtube.com/watch?v=41kLGjY7c6U
-  * https://www.youtube.com/watch?v=q5iGKCkzRV8
-  * https://www.youtube.com/watch?v=ji3seKHf8m4
-  * https://www.youtube.com/watch?v=M5y92imCkh0
+  * [HA](https://www.youtube.com/watch?v=NpT9RraqKdY)
+  * [HA](https://www.youtube.com/watch?v=qRPNuT080Hk)
+  * [HA](https://www.youtube.com/watch?v=PLSDvFjR9HY)
+  * [HA](https://www.youtube.com/watch?v=RKU7oFQser0)
+  * [HA](https://www.youtube.com/watch?v=AWGSchaLnJA)
+  * [HA](https://www.youtube.com/watch?v=likHm-KHGWQ)
+  * [HA](https://www.youtube.com/watch?v=xIjcxDSa3lw)
+  * [HA](https://www.youtube.com/watch?v=7sOMTTFJSis)
+  * [HA](https://www.youtube.com/watch?v=gu3XJ5l2XxM)
+  * [HA](https://www.youtube.com/watch?v=41kLGjY7c6U)
+  * [HA](https://www.youtube.com/watch?v=q5iGKCkzRV8)
+  * [HA](https://www.youtube.com/watch?v=ji3seKHf8m4)
+  * [HA](https://www.youtube.com/watch?v=M5y92imCkh0)
 
-* Lightning Talk: Is Your Kubernetes Cluster's DNS Working? - Jonathan Perry, Flowmill- https://www.youtube.com/watch?v=thBCB7YeZ2g
+* [Lightning Talk: Is Your Kubernetes Cluster's DNS Working? - Jonathan Perry, Flowmill](https://www.youtube.com/watch?v=thBCB7YeZ2g)
