@@ -1097,6 +1097,135 @@ spec:
 
 you can also use readiness probes to temporarily remove pods that are overbooked until they drain some internal queue(Say20, p169).
 
+### Provide configuration to Pods/containers
+
+(Nan20, 9.1)
+
+* Pods can sonsume ConfigMaps or Secrets in two different ways
+  * As individual values(Nan20, 9.1)
+    * Using Environment Variables(Nan20, 9.1)
+  * as configuration files
+    * using volumes
+
+* The configmap and secret must exist before the deployment is applied(Nan20, 9.2).
+
+#### ConfigMap as Environment variables
+
+(Nan20, 9.2)
+
+* kubectl apply -f my-configmap.yaml
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: myapp-config
+data:
+  db_host: mysql-service
+```
+
+#### ConfigMap as files
+
+(Nan20, 9.3)
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-config-file
+data:
+  # configure it as a file
+  mysql.conf: |
+    [mysqld]
+    port=3306
+    socket=/tmp/mysql.sock
+    key_buffer_size=16M
+    max_allowed_packet=128M
+```
+
+#### Secret as Environment variables
+
+* kubectl apply -f my-secret.yaml
+
+* 'Opaque' Secrets have to be base64 encoded(Nan20, 9.2)'
+  * `echo -n "myuser" | base64`
+    * bXl1c2Vy
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: myapp-secret
+type: Opaque
+data:
+  username: bXl1c2Vy
+  password: bXlwd2Q=
+```
+
+#### Secret as file
+
+(Nan20, 9.3)
+
+* base64 install-k8s-components.sh | tr -d "\n"
+
+```yaml
+apiVersion: v1
+kind: secret
+metadata:
+  name: mysql-secret-file
+type: Opaque
+data:
+  secret.file: |
+    IyBJbnN0YWxsIHBhY2thZ2VzIG5lZWRlZCB0byB1c2UgdGhlIEt1YmVybmV0ZXMgYXB0IHJlcG9zaXRvcnkKc3VkbyBhcHQtZ2V0IHVwZGF0ZQpzdWRvIGFwdC1nZXQgaW5zdGFsbCAteSBhcHQtdHJhbnNwb3J0LWh0dHBzIGNhLWNlcnRpZmljYXRlcyBjdXJsCgojIERvd25sb2FkIHRoZSBHb29nbGUgQ2xvdWQgcHVibGljIHNpZ25pbmcga2V5CnN1ZG8gY3VybCAtZnNTTG8gL3Vzci9zaGFyZS9rZXlyaW5ncy9rdWJlcm5ldGVzLWFyY2hpdmUta2V5cmluZy5ncGcgaHR0cHM6Ly9wYWNrYWdlcy5jbG91ZC5nb29nbGUuY29tL2FwdC9kb2MvYXB0LWtleS5ncGcKCiMgQWRkIHRoZSBLdWJlcm5ldGVzIGFwdCByZXBvc2l0b3J5CmVjaG8gImRlYiBbc2lnbmVkLWJ5PS91c3Ivc2hhcmUva2V5cmluZ3Mva3ViZXJuZXRlcy1hcmNoaXZlLWtleXJpbmcuZ3BnXSBodHRwczovL2FwdC5rdWJlcm5ldGVzLmlvLyBrdWJlcm5ldGVzLXhlbmlhbCBtYWluIiB8IHN1ZG8gdGVlIC9ldGMvYXB0L3NvdXJjZXMubGlzdC5kL2t1YmVybmV0ZXMubGlzdAoKIyBJbnN0YWxsIGt1YmVsZXQsIGt1YmVhZG0gJiBrdWJlY3RsLCBhbmQgcGluIHRoZWlyIHZlcnNpb25zCnN1ZG8gYXB0LWdldCB1cGRhdGUKIyBjaGVjayBhdmFpbGFibGUga3ViZWFkbSB2ZXJzaW9ucyAod2hlbiBtYW51YWxseSBleGVjdXRpbmcpCmFwdC1jYWNoZSBtYWRpc29uIGt1YmVhZG0KIyBJbnN0YWxsIHZlcnNpb24gMS4yMS4wIGZvciBhbGwgY29tcG9uZW50cwpzdWRvIGFwdC1nZXQgaW5zdGFsbCAteSBrdWJlbGV0PTEuMjEuMC0wMCBrdWJlYWRtPTEuMjEuMC0wMCBrdWJlY3RsPTEuMjEuMC0wMApzdWRvIGFwdC1tYXJrIGhvbGQga3ViZWxldCBrdWJlYWRtIGt1YmVjdGwKIyMgYXB0LW1hcmsgaG9sZCBwcmV2ZW50cyBwYWNrYWdlIGZyb20gYmVpbmcgYXV0b21hdGljYWxseSB1cGdyYWRlZCBvciByZW1vdmVk
+```
+
+#### Pass configmap and secret as environment variables
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+  labels:
+    app: my-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+      - name: my-app
+        image: busybox
+        command: ['sh', '-c', "printenv MYSQL_USER MYSQL_PWD MYSQL_SERVER; sleep 10"]
+        env:
+        - name: MYSQL_USER
+          valueFrom:
+            secretKeyRef:
+              # Name of the secret(not the key)
+              name: myapp-secret
+              key: username
+        - name: MYSQL_PWD
+          valueFrom:
+            secretKeyRef:
+              # Name of the secret(not the key)
+              name: myapp-secret
+              key: password
+        - name: MYSQL_SERVER
+          valueFrom:
+            configMapKeyRef:
+              # Name of the config map
+              name: myapp-config
+              key: db_host
+```
+
+#### Pass as file
+
+`kubectl create deployment --image=busybox --output=yaml  --dry-run=client my-db > myapp-deployment-file.yaml`
 ## Volumes
 
 (Nan20, 8.2)
