@@ -377,6 +377,248 @@ NAME     STATUS     ROLES           AGE   VERSION
 master   NotReady   control-plane   21m   v1.26.3
 ```
 
+## Upgrade
+
+* When or how often should you upgrade(Nan20, 16.2)
+  * Fix in later version, which affect your cluster
+  * Keep your cluster up-to date.
+    * k8s only support the last 3 versions
+      * v1.21 can upgrade v1.20 and v1.19 but NOT version v1.18
+    * You should upgrade one version at a time
+
+Process
+
+* First upgrade all the Control plane node(s)(Nan20, 16.2)
+  * Upgrade the kubeadm tool
+  * run kubeadm upgrade
+  * kubectl drain master
+    * evict all pods safely
+    * mark the node as unscheduable
+  * upgrade kubelet
+  * upgrade kubectl
+  * kubectl uncordon master
+    * change master back to schedulable
+* Upgrade each worker node one by one
+  * Upgrade the kubeadm tool
+  * run kubeadm upgrade
+  * drain the node
+  * upgrade kubelet
+  * change worker node back to schedulable
+
+* What are we upgrading
+  * standard components
+    * kube-apiserver(must be newest)
+    * controller-manager(can be one version earlier)
+    * kube-scheduler(can be one version earlier)
+    * kubelet(can be two versions earlier)
+    * kube-proxy(can be two versions earlier)
+    * kubectl(can be same, one lower or one higher)
+  * adittional components, upgradede by kubeadm
+    * etcd
+    * coredns
+  * components installed seperately
+    * weave-net
+
+* kubectl cordon XXX
+  * only marks the node as unschedulable
+  * existing pods will stay on the node
+
+### Upgrade the control-plane nodes
+
+[upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)
+
+* login to the control plane node
+* sudo -i
+* apt update
+* `apt upgrade`
+* `apt-cache madison kubeadm`
+* `kubeadm version`
+* `apt-mark unhold kubeadm`
+* `apt-get update && apt-get install -y kubeadm=1.27.1-00`
+  * Why aren't we taking .1 instead of .0?
+    * Oh it seems to pick that automatically
+* `apt-mark hold kubeadm`
+* `kubeadm version`
+* `kubeadm upgrade apply v1.27.1`
+  * for some reason she is forcing the .0 instead of .1
+  * and that failed.
+  * on any aditional masters you must use: `sudo kubeadm upgrade node`
+* `exit`
+* `kubectl get pod -n kube-system`
+  * shows coredns, apiserver and controlle have been updated
+* `kubectl get node`
+  * still shows no upgrade, because the kubelet haven't been updated yet.
+* `kubectl drain master --ignore-daemonsets`
+* `kubectl get nodes`
+* `sudo apt-mark unhold kubelet kubectl`
+* `sudo apt-get update && sudo apt-get install -y kubelet=1.27.1-00 kubectl=1.27.1-00`
+* `sudo apt-mark hold kubelet kubectl`
+* `sudo systemctl daemon-reload`
+* `sudo systemctl restart kubelet`
+* `kubectl uncordon`
+* `kubectl get nodes`
+* ``
+* ``
+* ``
+* ``
+* ``
+
+```text
+root@master:~# kubeadm upgrade apply v1.27.0
+[upgrade/config] Making sure the configuration is correct:
+[upgrade/config] Reading configuration from the cluster...
+[upgrade/config] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
+[preflight] Running pre-flight checks.
+[upgrade] Running cluster health checks
+[upgrade/version] You have chosen to change the cluster version to "v1.27.0"
+[upgrade/versions] Cluster version: v1.26.3
+[upgrade/versions] kubeadm version: v1.27.0
+[upgrade] Are you sure you want to proceed? [y/N]: y
+[upgrade/prepull] Pulling images required for setting up a Kubernetes cluster
+[upgrade/prepull] This might take a minute or two, depending on the speed of your internet connection
+[upgrade/prepull] You can also perform this action in beforehand using 'kubeadm config images pull'
+W0418 11:57:01.216529  176103 images.go:80] could not find officially supported version of etcd for Kubernetes v1.27.0, falling back to the nearest etcd version (3.5.7-0)
+W0418 11:57:40.137442  176103 checks.go:835] detected that the sandbox image "registry.k8s.io/pause:3.6" of the container runtime is inconsistent with that used by kubeadm. It is recommended that using "registry.k8s.io/pause:3.9" as the CRI sandbox image.
+[upgrade/apply] Upgrading your Static Pod-hosted control plane to version "v1.27.0" (timeout: 5m0s)...
+[upgrade/etcd] Upgrading to TLS for etcd
+W0418 11:58:11.384671  176103 staticpods.go:305] [upgrade/etcd] could not find officially supported version of etcd for Kubernetes v1.27.0, falling back to the nearest etcd version (3.5.7-0)
+W0418 11:58:11.465273  176103 images.go:80] could not find officially supported version of etcd for Kubernetes v1.27.0, falling back to the nearest etcd version (3.5.7-0)
+[upgrade/staticpods] Preparing for "etcd" upgrade
+[upgrade/staticpods] Renewing etcd-server certificate
+[upgrade/staticpods] Renewing etcd-peer certificate
+[upgrade/staticpods] Renewing etcd-healthcheck-client certificate
+[upgrade/staticpods] Moved new manifest to "/etc/kubernetes/manifests/etcd.yaml" and backed up old manifest to "/etc/kubernetes/tmp/kubeadm-backup-manifests-2023-04-18-11-57-58/etcd.yaml"
+[upgrade/staticpods] Waiting for the kubelet to restart the component
+[upgrade/staticpods] This might take a minute or longer depending on the component/version gap (timeout 5m0s)
+[apiclient] Found 1 Pods for label selector component=etcd
+[upgrade/staticpods] Component "etcd" upgraded successfully!
+[upgrade/etcd] Waiting for etcd to become available
+[upgrade/staticpods] Writing new Static Pod manifests to "/etc/kubernetes/tmp/kubeadm-upgraded-manifests2697268188"
+[upgrade/staticpods] Preparing for "kube-apiserver" upgrade
+[upgrade/staticpods] Renewing apiserver certificate
+[upgrade/staticpods] Renewing apiserver-kubelet-client certificate
+[upgrade/staticpods] Renewing front-proxy-client certificate
+[upgrade/staticpods] Renewing apiserver-etcd-client certificate
+[upgrade/staticpods] Moved new manifest to "/etc/kubernetes/manifests/kube-apiserver.yaml" and backed up old manifest to "/etc/kubernetes/tmp/kubeadm-backup-manifests-2023-04-18-11-57-58/kube-apiserver.yaml"
+[upgrade/staticpods] Waiting for the kubelet to restart the component
+[upgrade/staticpods] This might take a minute or longer depending on the component/version gap (timeout 5m0s)
+[apiclient] Found 1 Pods for label selector component=kube-apiserver
+[upgrade/apply] FATAL: couldn't upgrade control plane. kubeadm has tried to recover everything into the earlier state. Errors faced: timed out waiting for the condition
+To see the stack trace of this error execute with --v=5 or higher
+```
+
+### Upgrade the worker nodes
+
+[upgrading worker nodes](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/#upgrade-worker-nodes)
+
+* login to the worker node
+* `sudo -i`
+* `apt update`
+* `apt upgrade`
+* `apt-mark unhold kubeadm`
+* `apt-get update && apt-get install -y kubeadm=1.27.1-00`
+* `apt-mark hold kubeadm`
+* `kubeadm version`
+* `kubeadm upgrade node`
+* On the controle-plane node run: `kubectl drain <WORKER_NODE> --ignore-daemonsets`
+  * This might fail if there are pods running without deployment or replicasets, see below
+  * `kubectl get pods -o wide`
+* Back on the worker node
+* `apt-mark unhold kubelet kubectl`
+* `apt-get update && apt-get install -y kubelet=1.27.1-00 kubectl=1.27.1-00`
+* `apt-mark hold kubelet kubectl`
+* `systemctl daemon-reload`
+* `systemctl restart kubelet`
+* exit
+* exit
+* back on master/kubectl machine
+* `kubectl uncordon <NODE_NAME>`
+* `kubectl get nodes`
+
+#### error: unable to drain node "worker1" due to error:cannot delete Pods declare no controller
+
+To fix this you need to run `kubectl drain worker1 --ignore-daemonsets --force`
+
+These pods wont be restarted
+
+```text
+ubuntu@master:~$ kubectl drain worker1 --ignore-daemonsets
+node/worker1 cordoned
+error: unable to drain node "worker1" due to error:cannot delete Pods declare no controller (use --force to override): default/debug-pod, continuing command...
+There are pending nodes to be drained:
+ worker1
+cannot delete Pods declare no controller (use --force to override): default/debug-pod
+```
+
+## Backup and restore
+
+(Nan20, 14)
+
+* What is stored inside etcd(Nan20, 14.2)
+  * deployments information
+  * pods information
+  * service information
+  * configmaps
+  * secrets
+* NOT in the store
+  * Application data is not stored in etcd(Nan20, 14.2).
+
+* etcd data storage is defined in the hostPath section of /etc/kubernetes/manifests/etcd.yaml(Nan20, 14.4)
+
+* Other options to backup/restore
+  * Use remote storage outside the k8s cluster(Nan20, 14.4)
+    * AWS, Google cloud etc.
+    * On-Premises Storage
+    * Instead of hostPath, use remote volume storage configuration
+  * Run etcd outside k8s cluster(Nan20, 14.4)
+    * instead of running etcd on the master nodes, run them outside the cluster(Nan20, 14.4)
+
+### Install ectdctl
+
+* sudo apt  install etcd-client
+  * (Nan20, 14.2)
+
+### Backup
+
+#### snapshot backup with authentication
+
+* sudo ETCDCTL_API=3 etcdctl snapshot save /tmp/etcd-backup.db \
+    --cacert /etc/kubernetes/pki/etcd/ca.crt \
+    --cert /etc/kubernetes/pki/etcd/server.crt \
+    --key /etc/kubernetes/pki/etcd/server.key
+  * the --cacert etc is to provice authentication for accessing the etcd server.(Nan20, 14.3)
+  * you can find the file paths in /etc/kubernetes/manifests/kube-apiserver.yaml(Nan20, 14.3)
+    * --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt
+    * --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+    * --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+  * or /etc/kubernetes/manifests/etcd.yaml
+    * --peer-trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt
+    * --cert-file=/etc/kubernetes/pki/etcd/server.crt
+    * --key-file=/etc/kubernetes/pki/etcd/server.key
+* check the status of the file(Nan20, 14.3)
+  * sudo ETCDCTL_API=3 etcdctl --write-out=table snapshot status /tmp/etcd-backup.db
+* encrypt the file(Nan20, 14.3)
+* copy the .db file to the safe place(Nan20, 14.3)
+
+#### check snapshot status
+
+* sudo ETCDCTL_API=3 etcdctl --write-out=table snapshot status /tmp/etcd-backup.db
+
+### Restore
+
+#### create restore point from the backup
+
+* sudo ETCDCTL_API=3 etcdctl snapshot restore /tmp/etcd-backup.db --data-dir /var/lib/etcd-backup
+* sudo vim /etc/kubernetes/manifests/etcd.yaml
+  * replace the 'path: /var/lib/etcd' with 'path: /var/lib/etcd-backup'
+  * do not change the 'mountPath' in 'volumenMounts' because it references the hostPath via the name
+* kubectl get pod -n kube-system
+  * this can take a minute or two.
+* restart componments to ensure they are not using stale data
+  * kube-scheduler
+  * kube-controller-manager
+  * kubelet
+
 ## Granting users access
 
 * The API server handles authentication of all the requests(Nan20, 5.2)
@@ -555,7 +797,7 @@ Nan20, 5.4
 * `kubectl apply -f jenkins-sa.yaml`
 * `kubectl describe serviceaccount jenkins`
 * `kubectl create token jenkins > jenkins.token`
-  * This if for some fancy short term thingy [](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/)
+  * This is for some fancy short term thingy [](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/)
 * see creation below
   * [Manually create a long-lived API token for a ServiceAccount](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#manually-create-a-long-lived-api-token-for-a-serviceaccount)
   * kubectl get secret/jenkins-secret
@@ -689,6 +931,69 @@ rules:
 ### Installing HA-Proxy for KVM
 
 [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
+
+### REST API
+
+#### use kubectl proxy
+
+(Nan20, 15.2)
+
+* kubectl proxy --port=8080&
+* `curl http://localhost:8080/api/`
+* `curl http://localhost:8080/api/v1/namespaces/default/services`
+
+#### REST API access withoug kubectl proxy
+
+* create a service account(to reduce the power of the account)
+  * kubectl create serviceaccount myscript
+* role and rolebinding
+  * kubectl apply -f script-role.yaml
+  * kubectl create rolebinding script-role-binding --role=script-role --serviceaccount=default:myscript
+  * kubectl get serviceaccount myscript -o yaml
+  * run kubctl create secret command below...
+  * kubectl get secret myscript-secret -o yaml
+  * decode the token:
+    * `echo <TOKEN> | base64 --decode | tr -d "\n"`
+  * `TOKEN=<TOKEN>`
+  * kubectl auth can-i list deployments  --as system:serviceaccount:default:myscript
+* conncect to the REST API
+  * kubectl config view | grep server:
+  * `API_SERVER=https://192.168.122.205:6443`
+  * curl -X get $API_SERVER/apis --header "Authorization: Bearer $TOKEN" --cacert /etc/kubernetes/pki/ca.crt
+    * curl -X get $API_SERVER/api --header "Authorization: Bearer $TOKEN" --cacert /etc/kubernetes/pki/ca.crt
+    * this fails (due to missing 's' in /apis) with: "message": "the server does not allow this method on the requested resource",
+    * This doesn't work either: curl -X get ${API_SERVER}/api/ --header "Authorization: Bearer $TOKEN" --header  "Content-Type: application/strategic-merge-patch+json" --cacert /etc/kubernetes/pki/ca.crt
+      * [K8s: gets HTTP 415 for PATCH request to Kubernetes REST API server](https://stackoverflow.com/questions/63087397/k8s-gets-http-415-for-patch-request-to-kubernetes-rest-api-server)
+    * for paths see e.g.: [list deployments, via API](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.22/#list-deployment-v1-apps)
+  * curl -X GET $API_SERVER/apis/apps/v1/namespaces/default/deployments --header "Authorization: Bearer $TOKEN" --cacert /etc/kubernetes/pki/ca.crt
+
+script-role.yaml
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: script-role
+rules:
+- apiGroups: [""]
+  resources: ["pods", "services"]
+  verbs: ["get", "list", "delete"] 
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list", "delete"]
+```
+
+```bash
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: myscript-secret
+  annotations:
+    kubernetes.io/service-account.name: myscript
+type: kubernetes.io/service-account-token
+EOF
+```
 
 ## Volumes
 
@@ -892,6 +1197,13 @@ The side-car is able to see the nginx /var/log in /var/sidecar
       - name: log-data
         emptyDir: {}    
 ```
+
+## Resources
+
+* kubectl get pod -o jsonpath="{range .items[*]} {.metadata.name}{.spec.containers[*].resources}{'\n'}"
+  * (Nan20, 10.3)
+
+* When a node is running out of resources and has to evict a pod, it will start with pods without resource definitions.
 
 ## Troubleshooting
 

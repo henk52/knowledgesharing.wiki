@@ -419,6 +419,22 @@ spec:
 
 * selector - specify the labels used for POD selection(Nan20, 3.3)
 
+#### Replicaset
+
+Nan20, 13.3
+
+#### Deployment strategies
+
+* Recreate strategy - delete the old, create the new. Application downtime (Nan20, 13.3).
+* Roling update strategy - stop one old pod, start one new pod(Nan20, 13.3)
+  * Or will it start the new first and then stop one old one, when the new one is working.
+
+* each roll-out creates a history
+  * kubectl rollout history deployment nginx-deployment
+* kubectl rollout history deployment/{depl-name}
+* kubectl rollout undo deployment/{depl-name}
+* kubectl rollout status deployment/{depl-name}
+
 ### Service
 
 Being able to group together a set of Pods that all do the same thing, so that we can scale them and access them, is what the Kubernetes resource Service is all about(Hec18,p72).
@@ -798,16 +814,17 @@ Log to stdout
 
 #### liveness probe
 
-See: [conf liveness and radiness probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+* For use if a container inside the pod dies(Nan20,12.2) even if the pod seems healthy.
+* Indicates if the pod is still alive and providing service.
+* See: [conf liveness and rediness probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
 
-Indicates if the pod is still alive and providing service.
-
-There are two ways to to this(that I know of):
-
-* httpGet
-  * probably expects 200 or something for ok.
-* exec
-  * Expects 0, if things are ok
+* There are thre ways to to this(Nan20,12.2)
+  * exec
+    * Expects the return code 0, if things are ok
+  * httpGet
+    * probably expects 200 or something for ok.
+  * tcpSocket
+    * If it succeeds in establishing a connection, then the container is concidered healthy(Nan20,12.2)
 
 e.g.
 
@@ -823,6 +840,9 @@ e.g.
 #### readiness probe
 
 * The readinessProbe is meant to indicate whether the container is ready to service requests(Hec18,p16).
+  * (Nan20,12.2)
+
+* readinessProbe supports the same three interfaces as the livenessProbe(Nan20,12.2)
 
 ## Security
 
@@ -1108,6 +1128,10 @@ you can also use readiness probes to temporarily remove pods that are overbooked
     * using volumes
 
 * The configmap and secret must exist before the deployment is applied(Nan20, 9.2).
+* Updates to configMaps and secrets do not affect running PODs, you need to restart all the pods(Nan20, 9.3)
+  * kubectl rollout restart deployment/my-db
+    * This will restart all the pods, and they will have the latest information.
+    * kubectl rollout status deployment/my-db
 
 #### ConfigMap as Environment variables
 
@@ -1226,6 +1250,163 @@ spec:
 #### Pass as file
 
 `kubectl create deployment --image=busybox --output=yaml  --dry-run=client my-db > myapp-deployment-file.yaml`
+
+```yaml
+```
+
+### Pod affinity
+
+* Do not overuse constraints(Nan20, 11.5)
+
+* nodeName(Nan20, 11.2)
+* nodeSelector(Nan20, 11.2)
+  * using labels, it seems
+* if the node(s), selected by nodeName or nodeSelector, does not have resources enough to handle the pod, the pod will not be scheuled at all(Nan20, 11.3).
+* nodeAffinity(Nan20, 11.3)
+
+#### nodeAffinity
+
+* requiredDuringSchedulingIgnoredDuringExecution - har requirement(Nan20, 11.3)
+  * Has to absolutely match
+* preferredDuringSchedulingIgnoredDuringExecution - soft requirement(Nan20, 11.3).
+  * Try to match this, but if it can't match find another node to deploy on.
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: with-node-affinity
+spec:
+  containers:
+  - name: myapp
+    image: nginx:1.20
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: kubernetes.io/os
+            operator: In
+            values:
+            - linux
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 1
+        preference:
+          matchExpressions:
+          - key: type 
+            operator: In
+            values:
+            - cpu
+```
+
+* Operators
+  * In
+  * Exists
+  * Gt
+  * Lt
+  * Not in - avoid
+  * DoesNotExist - avoid
+
+* `kubectl get node --show-labels`
+
+#### Taints and Tolerations
+
+* kubectl describe node master
+
+```yaml
+...
+Taints:             node-role.kubernetes.io/control-plane:NoSchedule
+...
+```
+
+* kubectl get pod -n kube-system -o wide
+* kubectl describe pod -n kube-system etcd-master
+
+```yaml
+...
+Tolerations:       :NoExecute op=Exists
+...
+```
+
+* kubectl get pod -n kube-system etcd-master -o json
+
+```yaml
+...
+        "tolerations": [
+            {
+                "effect": "NoExecute",
+                "operator": "Exists"
+            }
+        ],
+...
+```
+
+* kubectl get pod -n kube-system  -o custom-columns=POD_NAME:.metadata.name,TOLERATIONS:.spec.tolerations
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-with-toleration
+  labels:
+    env: test
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.20
+  tolerations:
+  - effect: NoExecute
+    operator: Exists
+  nodeName: master
+```
+
+#### Inter-pod affinity
+
+* podAffinity worke with pod labels, rather than node labels(Nan20, 11.5)
+
+* toppologyKey(Nan20, 11.5)
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-deployment
+spec:
+  selector:
+    matchLabels:
+      app: myapp
+  replicas: 5
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - myapp
+            topologyKey: "kubernetes.io/hostname"
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - etcd
+            topologyKey: "kubernetes.io/hostname"
+      containers:
+      - name: myapp-container
+        image: nginx:1.20
+      nodeSelector: 
+        type: master
+```
+
 ## Volumes
 
 (Nan20, 8.2)
