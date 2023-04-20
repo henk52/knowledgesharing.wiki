@@ -202,6 +202,65 @@ See: [Install using native package management](https://kubernetes.io/docs/tasks/
 * sudo apt update
 * sudo apt install -y kubectl
 
+#### switching between multiple clusters using kubectl context
+
+(Nan20, 17.2)
+
+* the cubeconfig.yaml contains one or more clusters and one or more users
+* context is a combination of a cluster and a user
+* `current-context:' references the context that is currently active(Nan20, 17.2)
+  * This is the context used when executing kubectl commands(Nan20, 17.2).
+
+* kubectl config --help
+* switch the current context: `kubectl config use-context <VALID_CONTEXT>`
+* set the namespace to use for a context `kubectl config set-context --curent --namespace=kube-system`
+  * TODO how do I get my current/active namespace
+
+```yaml
+apiVersion: v1
+kind: Config
+preferences: {}
+clusters:
+- cluster:
+    certificate-authority-data: xxxxxx
+    server: https://172.31.44.88:6443
+  # The name we use for the cluster
+  name: development
+- cluster:
+    certificate-authority-data: xxxxxx
+    server: https://251.15.20.12:6443
+  name: staging  
+contexts:
+- context:
+    cluster: development
+    user: dev-admin
+    # you can also specify a namespace
+  name: dev-admin@development
+- context:
+    cluster: development
+    namespace: myapp
+    user: my-script
+  name: my-script@development
+- context:
+    cluster: staging
+    user: staging-admin
+  name: staging-admin@staging
+current-context: dev-admin@development
+users:
+  # This is the reference name we use in this file for the user being defined
+- name: dev-admin
+  user:
+    client-certificate-data: xxxx
+    client-key-data: xxxx
+- name: staging-admin
+  user:
+    client-certificate-data: xxxx
+    client-key-data: xxxx 
+- name: my-script
+  user:
+    token: xxxxxxx
+```
+
 #### Deploying from private registry
 
 * [pull image from private repo](https://stackoverflow.com/questions/42267164/kubectl-not-able-to-pull-the-image-from-private-repository)
