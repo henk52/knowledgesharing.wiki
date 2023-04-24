@@ -6,6 +6,7 @@
 
 * Mastering Kubernetes 3rd ed, 2020, Cigi Sayfan,
 * Hec18 - Kubernetes for developers by Joseph Heck
+* [minikube documentation](https://minikube.sigs.k8s.io/docs/handbook/persistent_volumes/)
 
 ### Overview
 

@@ -261,6 +261,27 @@ users:
     token: xxxxxxx
 ```
 
+* mkdir ~/.k8s_certs
+* chmod 750 ~/.k8s_certs
+* cd ~/.k8s_certs
+* mkdir minkube_isrock
+* cd minkube_isrock
+* scp in the three files (you can find them referenced in ~/.kube/config)
+  * ~/.minikube/ca.crt
+  * ~/.minikube/profiles/minikube/client.crt
+  * ~/.minikube/profiles/minikube/client.key
+
+* kubectl config set-cluster isrock_minkube --certificate-authority=/home/USER/.k8s_certs/minkube_isrock/ca.crt --server=https://192.168.1.144:6443
+* kubectl config set-credentials isrock-admin --client-certificate=/home/USER/.k8s_certs/client.crt --client-key=/home/USER/.k8s_certs/client.key
+* kubectl config set-context isrock --user=isrock-admin --cluster=isrock_minkube --namespace=default
+* kubectl config use-context isrock
+* kubectl config current-context
+
+
+```text
+couldn't get current server API group list: Get "https://192.168.1.144:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate is valid for 192.168.49.2, 10.96.0.1, 127.0.0.1, 10.0.0.1, not 192.168.1.144
+```
+
 #### Deploying from private registry
 
 * [pull image from private repo](https://stackoverflow.com/questions/42267164/kubectl-not-able-to-pull-the-image-from-private-repository)

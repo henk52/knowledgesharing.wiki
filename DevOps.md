@@ -55,6 +55,7 @@ Release software fast with quality.
 
 ### DevOps concepts
 
+* Planning tools
 * Code repository
   * Version controle with git
 * Infrastructure
@@ -84,6 +85,11 @@ Release software fast with quality.
     * Jenkins
 * Container orchestration
   * k8s
+    * grafana
+    * loki
+    * Prometheus
+    * traefik proxy
+    * cert manager
 * Monitoring
   * monitor software
   * monitor infrastructure
@@ -357,3 +363,9 @@ pipelines. p73
 * [Netflix Atlas Telemetry: A Platform Begets an Ecosystem](https://www.youtube.com/watch?v=cd-5ADtsTK4)
 * [Netflix atlas wiki](https://github.com/Netflix/atlas/wiki)
 * [Netflix atlas getting started](https://github.com/Netflix/atlas/wiki/Getting-Started)
+
+## Planning tools
+
+* [11 open-source kanban tool 2021](https://medevel.com/os-kanban-tools/)
+* kanboard-cli
+* python3-kanboard

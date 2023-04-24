@@ -8,8 +8,10 @@ Describe the administration aspects of Kubernetes.
 
 ### References
 
+* [Kubernetes documentation](https://kubernetes.io/docs/home/)
 * Nan20: k8s admin course.
 * Lig21: [Kubernetes Multi Master Setup with LoadBalancer on Ubuntu](https://www.youtube.com/watch?v=Zxozz8P_l5M)
+* Say20 - Mastering kubernetes third edition by Gigi Sayfan, 2020
 * [KVM k8s the hard way](https://github.com/Pick1a1username/kubernetes-the-hard-way-on-kvm)
 * [k8s the hard way](https://github.com/kelseyhightower/kubernetes-the-hard-way)
 
@@ -393,7 +395,7 @@ master   NotReady   control-plane   21m   v1.26.3
   * kubeadm renews certrificates during the cluster upgrade(Nan20, 18.2)
 * `sudo kubeadm certs check-expiration`
   * (Nan20, 18.2)
-  * alternative command showing more details: `openssl x509 -in /etc/kubernetes/pki/ca.crt -text -noout`
+  * alternative command showing more details: `openssl x509  -text -noout -in /etc/kubernetes/pki/ca.crt`
   * openssl x509 -in /etc/kubernetes/pki/ca.crt -text -noout | grep Validity -A2
 
 #### Manually renewing k8s certificates
@@ -976,10 +978,192 @@ rules:
 
 ### Installing HA-Proxy for KVM
 
+* [Adding HAProxy as load balancer to the Kubernetes cluster](https://www.domstamand.com/adding-haproxy-as-load-balancer-to-the-kubernetes-cluster/)
+* [Using SSL Certificates with HAProxy](https://serversforhackers.com/c/using-ssl-certificates-with-haproxy)
+* [How to Configure a CA SSL Certificate in HAProxy](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
+
 * [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
 * [Custom load balancers](https://ubuntu.com/kubernetes/docs/custom-loadbalancer)
 * [Kubernetes Multi Master Setup with LoadBalancer on Ubuntu](https://www.learnitguide.net/2021/10/kubernetes-multi-master-setup-with.html)
 * [Getting started with Kubernetes Part 3 - Load Balancers](https://www.scaleway.com/en/docs/tutorials/get-started-kubernetes-loadbalancer/)
+
+* Say20, 349
+
+#### HAProxy config file
+
+Default: /etc/haproxy/haproxy.cfg
+
+* frontend
+  * mode tcp - passthrough, no certificate validation is done for the incomming traffic, it is simply passed through to the backend
+    * [[ Kube 1.3 ] Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=388)
+
+* Links to clean out
+  * [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
+  * [HAProxy : SSL/TLS Setting](https://www.server-world.info/en/note?os=Ubuntu_20.04&p=haproxy&f=2)
+  * [Install and Configure HAProxy on RHEL 8 / CentOS 8 Linux](https://linuxconfig.org/install-and-configure-haproxy-on-redhat-8)
+  * [HAProxy-configs](https://github.com/HariSekhon/HAProxy-configs)
+  * [Kubernetes-configs](https://github.com/HariSekhon/Kubernetes-configs)
+  * [HAProxy 101](https://csemanit2015.medium.com/haproxy-101-b10abce5102d)
+  * [Create a PEM-formatted SSL Certificate File](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
+  * [Using SSL Certificates with HAProxy](https://serversforhackers.com/c/using-ssl-certificates-with-haproxy)
+  * [Troubleshooting SSL](https://docs.gitlab.com/omnibus/settings/ssl/ssl_troubleshooting.html)
+  * [kubeadm init options](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
+  * [minikube start options](https://minikube.sigs.k8s.io/docs/commands/start/#options)
+  * [Access Minikube Using Kubectl From Remote Machine](https://dzone.com/articles/access-minikube-using-kubectl-from-remote-machine)
+  * [Installing a Kubernetes cluster on VMware vSphere and what I’ve learned](https://www.domstamand.com/installing-a-kubernetes-cluster-on-vmware-vsphere-and-what-ive-learned/)
+  * [HAProxy Documentation](http://docs.haproxy.org/)
+  * [HAProxy Starter Guide](http://docs.haproxy.org/2.4/intro.html)
+  * [HAProxy Configuration Manual](http://docs.haproxy.org/2.4/configuration.html)
+  * [Adding HAProxy as load balancer to the Kubernetes cluster](https://www.domstamand.com/adding-haproxy-as-load-balancer-to-the-kubernetes-cluster/)
+
+  * [All The Troubles You Get Into When Setting up a Production-ready Kubernetes Cluster](https://s.itho.me/day/2017/k8s/1020-1100%20All%20The%20Troubles%20You%20Get%20Into%20When%20Setting%20Up%20a%20Production-ready%20Kubernetes%20Cluster.pdf)
+
+#### Set-up haproxy and k8s with passthrough
+
+* For the kubeadm the parameter needs to be added: `--apiserver-advertise-address=<HAPROXY_FRONT_END_ADDRESS>
+  * [[ Kube 1.3 ] Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=680)
+  * The IP address the API Server will advertise it's listening on. If not set the default network interface will be used. [k8s doc](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
+  * 172.16.16.100
+
+#### Set-up haproxy and minikube with passthrough
+
+* minikube parameter [Minikube parameter](https://minikube.sigs.k8s.io/docs/commands/start/#options)
+  * --apiserver-ips ipSlice
+    * A set of apiserver IP Addresses which are used in the generated certificate for kubernetes.  This can be used if you want to make the apiserver available from outside the machine (default [])
+  * `minikube start --apiserver-ips=192.168.1.144`
+
+### Of certs and keys
+
+* x509 -
+* CA in ca.crt - Certificate Authority, which is a trusted entity that issues SSL certificates.
+* ca.crt - contains 
+  * name of the server and subdomains
+  * the servers public key
+  * signature of the CA
+* certificate - A digital certificate certifies the ownership of a public key by the named subject of the certificate.
+  * [Cert auth definition](https://en.wikipedia.org/wiki/Certificate_authority)
+  * The format of these certificates is specified by the [X.509](https://en.wikipedia.org/wiki/X.509) or EMV standard.
+* Client certificate - used by the server to verify that the client is a valide client.
+  * Usually client certificates a created in the background
+* crt - certificate
+* CSR - Certificate Signing Request.
+* PKI - Public Key Infrastructure([PKI](https://en.wikipedia.org/wiki/Public_key_infrastructure))
+* SSL - Secure Socket Layer.
+* suffixes[what-is-a-pem-file-and-](https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file)
+  * .cert .cer .crt - A .pem (or rarely .der) formatted file with a different extension, one that is recognized by Windows Explorer as a certificate, which .pem is not.
+  * .crl - A certificate revocation list.
+    * Certificate Authorities produce these as a way to de-authorize certificates before expiration.
+    * You can sometimes download them from CA websites.
+  * .csr - This is a Certificate Signing Request.
+    * Some applications can generate these for submission to certificate-authorities.
+    * The actual format is PKCS10 which is defined in RFC 2986.
+    * It includes some/all of the key details of the requested certificate such as subject, organization, state, whatnot, as well as the public key of the certificate to get signed.
+      * These get signed by the CA and a certificate is returned.
+      * The returned certificate is the public certificate (which includes the public key but not the private key), which itself can be in a couple of formats.
+  * .key - This is a (usually) PEM formatted file containing just the private-key of a specific certificate and is merely a conventional name and not a standardized one.
+    * In Apache installs, this frequently resides in /etc/ssl/private.
+    * The rights on these files are very important, and some programs will refuse to load these certificates if they are set wrong.
+  * .pem -  Privacy Enhanced Mail; this is a container format that may include just the public certificate, or may include an entire certificate chain including public key, private key, and root certificates.
+    * Defined in RFC 1422 (part of a series from 1421 through 1424) this is a container format that may include just the public certificate (such as with Apache installs, and CA certificate files /etc/ssl/certs),
+      * or may include an entire certificate chain including public key, private key, and root certificates. Confusingly, it may also encode a CSR (e.g. as used here) as the PKCS10 format can be translated into PEM.
+    * The name is from Privacy Enhanced Mail (PEM), a failed method for secure email but the container format it used lives on, and is a base64 translation of the x509 ASN.1 keys.
+  * .pkcs12 .pfx .p12 - This is a password-protected container format that contains both public and private certificate pairs.
+    * Originally defined by RSA in the Public-Key Cryptography Standards (abbreviated PKCS), the "12" variant was originally enhanced by Microsoft, and later submitted as RFC 7292.
+    * Unlike .pem files, this container is fully encrypted.
+    * Openssl can turn this into a .pem file with both public and private keys: openssl pkcs12 -in file-to-convert.p12 -out converted-file.pem -nodes
+* TLS - Transport Layer Secruity.
+* TLS Certificates
+
+* openssl x509 -text -noout -in ~/.k8s_certs/minkube_isrock/ca.crt
+  * Dump certificate
+* openssl req -text -noout -verify -in ca.csr
+  * dump certificate Signing request
+
+[The Most Common OpenSSL Commands](https://www.sslshopper.com/article-most-common-openssl-commands.html)
+
+* [TLS Basics](https://www.internetsociety.org/deploy360/tls/basics/)
+* [Certificate authority](https://en.wikipedia.org/wiki/Certificate_authority)
+* [Key ceremony](https://en.wikipedia.org/wiki/Key_ceremony)
+* [Public key certificate](https://en.wikipedia.org/wiki/Public_key_certificate)
+* [Public key infrastructure](https://en.wikipedia.org/wiki/Public_key_infrastructure)
+* [X.509](https://en.wikipedia.org/wiki/X.509)
+
+#### Generate certs and keys
+
+* [Generate Certificates Manually](https://kubernetes.io/docs/tasks/administer-cluster/certificates/#openssl)
+* [openssl ca, key, csr and crt](https://mac-blog.org.ua/openssl-ca-key-csr-crt/)
+* [OpenSSL Certification Authority (CA) on Ubuntu Server](https://www.youtube.com/watch?v=oCl0gzLPPMI)
+
+* Create the root certificate, ???
+  * openssl genrsa -out ca.key 2048
+  * openssl req -x509 -new -key ca.key -out ca.crt -days 10000
+    * -x509 - Output a x509 structure instead of a cert request
+    * I think this is the root certificate
+* Create the server certificate
+  * openssl genrsa -out server_cert.key 2048
+    * Generate the private key
+  * openssl req -new -key cert.key -out cert.csr
+    * Generate the certificate signing request
+    * does this also generate a public key?
+  * openssl x509 -req -in cert.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out cert.crt -days 100
+    * This is the creation of the server certificate, this is being done by the CA
+
+#### Flow
+
+(Nan20, 2.4)
+
+* The process of getting a certificate
+  * create a key-pair
+  * generate Certificate Signing Request(CSR), with the public key inside
+  * Send the CSR to the Certificate Authority(CA)
+  * CA validates the information
+  * CA signs and issues a certificate to you
+
+* Client Connects to server
+* CA stuff?
+  * the server sends server certificate(signed with the root certificate)
+    * optionally the server certificate can also have IP addresses or server names in it []()
+  * 
+* Symteric key stuff
+  * The server generates an asymetric key pair and sends the public part to the client
+  * The client generates a symetric key
+  * the client encrypts the symetric key, using the servers public key
+  * client sends the encrypted symetric key,
+  * The server will decrypt the symetric key package using the servers private key of the asymetric key pair
+* all communication between client and server will now be using the clients symetric key
+
+#### Cert troubleshooting
+
+* couldn't get current server API group list: Get "https://192.168.122.205:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+  * When using the ca.crt from minikube, against the KVM k8s setup
+* the server has asked for the client to provide credentials
+  * when using the ca.crt from the k8s kvm, but the client.crt from minikube
+* couldn't get current server API group list: Get "https://192.168.44.144:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate is valid for 192.168.49.2, 10.96.0.1, 127.0.0.1, 10.0.0.1, not 192.168.1.144
+  * when trying to access the remote minikube, via haproxy on the remote machine
+  * I think this is when validating the minikub apiserver certificate: /var/lib/minikube/certs/apiserver.crt
+    * X509v3 Subject Alternative Name:
+      * DNS:minikubeCA, DNS:control-plane.minikube.internal, DNS:kubernetes.default.svc.cluster.local, DNS:kubernetes.default.svc, DNS:kubernetes.default, DNS:kubernetes, DNS:localhost, IP Address:192.168.49.2, IP Address:10.96.0.1, IP Address:127.0.0.1, IP Address:10.0.0.1
+* E0424 10:19:44.309655 3161730 memcache.go:265] couldn't get current server API group list: the server has asked for the client to provide credentials
+  * I think this is because it is a new minikube has new client certs and keys.
+
+#### haproxy no certs
+
+This does not work
+
+* sudo apt update
+* sudo apt upgrade
+* sudo apt install haproxy
+* cp /etc/haproxy/haproxy.cfg k8s_haproxy.cfg
+* find the host ip address with: `ip a`
+  * please note if your ip isn't hardcoded or locked on the dhcp server, then this IP address might change.
+* find the kubernetes control plane IP address(s)
+  * for minikube run: `minikube ip`
+    * e.g. 192.168.49.2
+* haproxy -c -f k8s_haproxy.cfg
+* sudo cp k8s_haproxy.cfg /etc/haproxy/haproxy.cfg
+* sudo systemctl restart haproxy
+* systemctl status haproxy
+  * if there are problems run: `journalctl -u haproxy`
 
 ### REST API
 
@@ -1315,6 +1499,10 @@ The side-car is able to see the nginx /var/log in /var/sidecar
   * (Nan20, 10.3)
 
 * When a node is running out of resources and has to evict a pod, it will start with pods without resource definitions.
+
+## Security
+
+* Bastion
 
 ## Troubleshooting
 
