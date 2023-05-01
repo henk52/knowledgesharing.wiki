@@ -4,7 +4,7 @@
 
 ## References
 
-* https://www.youtube.com/watch?v=1ffBJ4sVUb4 - [Linux.conf.au 2013] - Git For Ages 4 And Up
+* [Linux.conf.au 2013 - Git For Ages 4 And Up](https://www.youtube.com/watch?v=1ffBJ4sVUb4)
 
 ## Vocabulary
 
@@ -22,7 +22,7 @@
 * origin/bugfix vs. origin bugfix
   * origin/bugfix: refers to the reference, by that name, in this repo
   * origin bugfix: refers to bugfix in the the origin repo
-* references: 
+* references:
   * branch
   * tag
   * commit id
@@ -134,17 +134,17 @@ output:
 
 ### rebase
 
-* https://willi.am/blog/2014/08/12/the-dark-side-of-the-force-push/
-* https://git-scm.com/docs/git-rebase
+* [the-dark-side-of-the-force-push](https://willi.am/blog/2014/08/12/the-dark-side-of-the-force-push/)
+* [git rebase](https://git-scm.com/docs/git-rebase)
 
-1. git status
+* 1 git status
   * Ensure everything is committed and pushed
-2. git checkout master
-3. git pull --ff-only
-4. git checkout MY_BRANCH
-5. git rebase master MY_BRANCH
-6. git status
-7. git push -f
+* 2 git checkout master
+* 3 git pull --ff-only
+* 4 git checkout MY_BRANCH
+* 5 git rebase master MY_BRANCH
+* 6 git status
+* 7 git push -f
 
 ### reset
 
@@ -154,20 +154,22 @@ Parameters:
 
 ## Cookbook
 
+### operations
+
 #### Re-add executability to a file
 
 1. git ls-files --stage
 1. git update-index --chmod=+x FILE_NAME
 1. git ls-files --stage
 
-### rebase
+### rebase recipe
 
 * Thou shall not rebase a  public branch
 
 * merge to bring in large topic branches back into the master branch.
 * merge any time the branch is already public.
 * rebase when you want to add minor commits that are in master to a topic branch
-  * https://www.linkedin.com/learning/git-intermediate-techniques/merging-vs-rebasing?u=2203402
+  * [merging-vs-rebasing](https://www.linkedin.com/learning/git-intermediate-techniques/merging-vs-rebasing?u=2203402)
 * rebase whenever you want to move commits from one branch to another.
 
 * git rebase --continue
@@ -189,7 +191,7 @@ Parameters:
 * git pull --rebase
 * git pull --rebase=preserve
 * git pull --rebase=interactive
-  * https://www.linkedin.com/learning/git-intermediate-techniques/pull-rebase?u=2203402
+  * [pull-rebase](https://www.linkedin.com/learning/git-intermediate-techniques/pull-rebase?u=2203402)
 
 #### Possible process??
 

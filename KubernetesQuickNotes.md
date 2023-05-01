@@ -536,7 +536,9 @@ An advanced use of Service also allows you to define a service for a resource en
 
 Kubernetes includes an expose command that can create a service based on a resource that is already operating within the cluster(Hec18,p73).
 
-Most services will define a ClusterIP, and Kubernetes will handle all the dynamics of linking up the resources as(Hec18,p73)
+* Service types [Publishing Services](https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types)
+  * ClusterIP - internal service
+    * Most services will define a ClusterIP, and Kubernetes will handle all the dynamics of linking up the resources as(Hec18,p73)
 
 Simple service declaration(Hec18,p73)
 

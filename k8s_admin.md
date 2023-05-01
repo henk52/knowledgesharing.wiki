@@ -396,7 +396,7 @@ master   NotReady   control-plane   21m   v1.26.3
 * `sudo kubeadm certs check-expiration`
   * (Nan20, 18.2)
   * alternative command showing more details: `openssl x509  -text -noout -in /etc/kubernetes/pki/ca.crt`
-  * openssl x509 -in /etc/kubernetes/pki/ca.crt -text -noout | grep Validity -A2
+  * openssl x509 -text -noout -in /etc/kubernetes/pki/ca.crt  | grep Validity -A2
 
 #### Manually renewing k8s certificates
 
@@ -1036,7 +1036,7 @@ Default: /etc/haproxy/haproxy.cfg
 
 * x509 -
 * CA in ca.crt - Certificate Authority, which is a trusted entity that issues SSL certificates.
-* ca.crt - contains 
+* ca.crt - contains
   * name of the server and subdomains
   * the servers public key
   * signature of the CA
@@ -1102,7 +1102,7 @@ Default: /etc/haproxy/haproxy.cfg
 * Create the server certificate
   * openssl genrsa -out server_cert.key 2048
     * Generate the private key
-  * openssl req -new -key cert.key -out cert.csr
+  * openssl req -new -key server_cert.key -out cert.csr
     * Generate the certificate signing request
     * does this also generate a public key?
   * openssl x509 -req -in cert.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out cert.crt -days 100
@@ -1145,6 +1145,21 @@ Default: /etc/haproxy/haproxy.cfg
       * DNS:minikubeCA, DNS:control-plane.minikube.internal, DNS:kubernetes.default.svc.cluster.local, DNS:kubernetes.default.svc, DNS:kubernetes.default, DNS:kubernetes, DNS:localhost, IP Address:192.168.49.2, IP Address:10.96.0.1, IP Address:127.0.0.1, IP Address:10.0.0.1
 * E0424 10:19:44.309655 3161730 memcache.go:265] couldn't get current server API group list: the server has asked for the client to provide credentials
   * I think this is because it is a new minikube has new client certs and keys.
+* `error during connect: Get "https://192.168.1.144:2376/v1.24/containers/json": x509: cannot validate certificate for 192.168.1.144 because it doesn't contain any IP SANs`
+  * maybe because the subjectAltName should be IP and not DNS
+  * after updates the .csr contain the extention `openssl req -text -noout -in haproxy_cert.csr`
+    * [Provide subjectAltName to openssl directly on the command line](https://security.stackexchange.com/questions/74345/provide-subjectaltname-to-openssl-directly-on-the-command-line)
+  * The copy_extensions directive is only understood by the openssl ca command. There is no way to copy extensions from a CSR to the certificate with the openssl x509 command.
+    * Instead, you should specify the exact extensions you want as part of the openssl x509 command, using the same directives you used for openssl req.
+    * [Subject Alternative Name is not copied to signed certificate](https://stackoverflow.com/questions/33989190/subject-alternative-name-is-not-copied-to-signed-certificate)
+* `error during connect: Get "https://192.168.1.144:2376/v1.24/containers/json": x509: certificate signed by unknown authority`
+  * had to use the ca-key.pem and ca.pem for crt signing
+* Error response from daemon: Client sent an HTTP request to an HTTPS server.
+  * possibly it is because haproxy is sending non TLS?
+    * [HAProxy to terminate SSL also send SSL to backend server](https://serverfault.com/questions/738045/haproxy-to-terminate-ssl-also-send-ssl-to-backend-server)
+* Server dockerd_backend/minikube_1 is DOWN, reason: Socket error, check duration: 29ms. 0 active and 0 backup servers left. 0 sessions active, 0 re>
+  * when setting server to ssl verify none
+  * see /var/log/haproxy.log
 
 #### haproxy no certs
 
@@ -1159,11 +1174,63 @@ This does not work
 * find the kubernetes control plane IP address(s)
   * for minikube run: `minikube ip`
     * e.g. 192.168.49.2
-* haproxy -c -f k8s_haproxy.cfg
+* sudo haproxy -c -f k8s_haproxy.cfg
 * sudo cp k8s_haproxy.cfg /etc/haproxy/haproxy.cfg
 * sudo systemctl restart haproxy
 * systemctl status haproxy
   * if there are problems run: `journalctl -u haproxy`
+
+#### haproxy with SSL termination
+
+* [HAProxy SSL Termination](https://www.haproxy.com/blog/haproxy-ssl-termination/)
+* [Create CSR with a configfile using OpenSSL on Ubuntu](https://www.terataki.net/2021/02/11/create-csr-with-a-configfile-using-openssl-on-ubuntu/)
+* [Create self-signed x509 certificates with Subject Alternative Names](https://github.com/chef-boneyard/openssl/issues/37)
+* [How to generate a self-signed SSL certificate for an IP address](https://medium.com/@antelle/how-to-generate-a-self-signed-ssl-certificate-for-an-ip-address-f0dd8dddf754)
+* [Generate Certificates Manually](https://kubernetes.io/docs/tasks/administer-cluster/certificates/#openssl)
+
+* login to haproxy host
+* mkdir ha_proxy_certs
+* cd ha_proxy_certs
+* vi haproxy_cert.cnf
+* openssl req -newkey rsa:2048 -keyout haproxy_cert.key -out haproxy_cert.csr -config  haproxy_cert.cnf -nodes
+  * Generate the key and the csr
+  * run on the host
+* openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/certs/ca.pem -CAkey ~/.minikube/certs/ca-key.pem -CAcreateserial -out haproxy_cert.crt -days 100
+  * This is the creation of the server certificate, this is being done by the CA
+  * The `-extensions v3_req -extfile haproxy_cert.cnf` are required on the CA to copy the 'subjectAltName' from the .csr to the .crt
+* cat haproxy_cert.crt haproxy_cert.key ~/.minikube/ca.crt > haproxy_cert.pem
+* chmod 600 haproxy_cert.pem
+* sudo cp haproxy_cert.pem /etc/ssl/certs/
+
+```text
+[req]
+default_bits  = 2048
+distinguished_name = req_distinguished_name
+x509_extensions = v3_req
+prompt = no
+
+[req_distinguished_name]
+countryName = VX
+stateOrProvinceName = N/A
+localityName = N/A
+organizationName = Self-signed certificate
+commonName = admin
+
+[v3_req]
+keyUsage = keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[alt_names]
+IP.1 = 192.168.1.144
+```
+
+Fix the server ca set-up for haproxy
+
+* sudo cp .minikube/certs/ca.pem /etc/ssl/certs/minikube_ca.pem
+* 
+
+* openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/ca.crt -CAkey ~/.minikube/ca.key -CAcreateserial -out haproxy_cert.crt -days 100
 
 ### REST API
 
