@@ -9,6 +9,7 @@ Describe the administration aspects of Kubernetes.
 ### References
 
 * [Kubernetes documentation](https://kubernetes.io/docs/home/)
+* [Yaml references?](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/daemon-set-v1/)
 * Nan20: k8s admin course.
 * Lig21: [Kubernetes Multi Master Setup with LoadBalancer on Ubuntu](https://www.youtube.com/watch?v=Zxozz8P_l5M)
 * Say20 - Mastering kubernetes third edition by Gigi Sayfan, 2020
@@ -154,6 +155,35 @@ During installation select:
 * virt-install --name worker1 --memory 2048 --vcpus 2 --disk size=10 --cdrom $HOME/Downloads/ubuntu-22.04.2-live-server-amd64.iso --os-variant ubuntu-lts-latest --network default --virt-type=kvm
 * virt-install --name worker2 --memory 2048 --vcpus 2 --disk size=10 --cdrom $HOME/Downloads/ubuntu-22.04.2-live-server-amd64.iso --os-variant ubuntu-lts-latest --network default --virt-type=kvm
 
+or use virt-clone
+
+Put the virtual images on a bigger disk
+
+* sudo mkdir /hdd1/virt_image
+* Follow #### Create a directory based storage pool
+* sudo mkdir /hdd1/isos
+* sudo chown libvirt-qemu /hdd1
+* virt-install --name base_ubuntu_2204 --memory 2048 --vcpus 4 --disk size=20 --cdrom /hdd1/isos/ubuntu-22.04.2-live-server-amd64.iso --os-variant ubuntu-lts-latest --network default --virt-type=kvm
+* virt-clone  --connect qemu:///system --original base_ubuntu_2204 --name alpha_master --file /hdd1/virt_images/alpha_master.qcow2
+* virt-sysprep --hostname alphamaster -a /hdd1/virt_images/alpha_master.qcow2
+* sudo virt-sysprep -d alpha_master --hostname alphamaster
+* boot
+* login
+* sudo ssh-keygen -A
+* sudo systemctl restart ssh
+* systemctl status ssh
+* exit
+* ssh cadm@IP_ADDR
+* sudo apt update
+* sudo apt install -y vim htop
+* sudo vi /etc/fstab
+  * remove the swap entry
+* sudo reboot
+* wait a few secods
+* ssh cadm@IP_ADDR
+* sudo kubeadm init
+  * for a single node control plane
+
 For each VM
 
 * on the console for the VM; login as ubuntu
@@ -210,7 +240,7 @@ For each VM
     * ip a
     * sudo vi /etc/hosts
   * Change the hostname on each VM
-    * sudo hostnamectl set-hostna/media/hck/3D_PRINTS/
+    * sudo hostnamectl set-hostname XXX
 * Install the container runtime, on each server
   * [container-runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
     * sudo apt install containerd
@@ -270,6 +300,22 @@ For each VM
     * kubectl get pod -o wide
     * kubectl run test2 --image=nginx
     * you should see the second test comming up on the other worker.
+* Copy the cluster and user informatio to your laptop
+* run the diagnostic tool [Sonobuoy](https://github.com/vmware-tanzu/sonobuoy)
+  * git clone https://github.com/vmware-tanzu/sonobuoy.git
+  * cd sonobuoy
+  * sudo apt install make golang-go
+  * make build
+  * ./sonobuoy version
+  * ./sonobuoy run --mode quick --wait
+    * This takes about 10 minutes.
+    * ./sonobuoy logs
+  * ./sonobuoy retrieve
+    * retrieves a .tar.gz of the logs
+    * ./sonobuoy results 202305191219_sonobuoy_cb9dd66e-0d22-4103-b881-04f4e6b6badf.tar.gz
+  * ./sonobuoy status
+  * ./sonobuoy delete --wait
+  * ./sonobuoy run --wait
 * Add loadbalancer and external access
 
 ### kubeadm init output
@@ -1304,6 +1350,22 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
 * Prep(Nan20, 20.2)
   * alias k=kubectl
   * export do="--dry-run=client -o yaml"
+  * alias kdp='kubectl delete pod --force --grace-period=0'
+    * k delete pod
+  * alias kgc='kubectl config current-context'
+    * k get current context
+  * stup autocomplete
+
+* Every time, copy the context command and paste it into the terminal, then verify it
+* Check the percentage that answering the question, gives you.
+* You need time in the end for installation and troubleshooting
+* Split the question into sub tasks and execute them
+* for each question, verify your answer
+* always exit the ssh
+* flag question you couldn't answer
+* Track your score
+* If you have time at the end, review the answers
+* Don't panic
 
 * kubectl run mypod --image=nginx
 * kubectl create deployment nginx-deployment --image=nginx --replicas=2
@@ -1341,13 +1403,13 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
   * Answers
     * k8s resources
     * text files
-      * Answer are saved into you initial environment(Nan20, 20.2) SO REMEMBER TTO PAY ATTTENTION to where you are at any given time
+      * Answer are saved into you initial environment(Nan20, 20.2) SO REMEMBER TO PAY ATTTENTION to where you are at any given time
   * When you answer a question then you will be given a context switch command to use. Make sure that context switch is successful before proceeding
   * You can only use the official browser page, and only a single page is allowed, no other sites, and only one tab(Nan20, 20.3)
   * learn how to use the official documentation(Nan20, 20.3)
     * use that as the only source(Nan20, 20.3)
   * other
-    * maifest files of control plane components
+    * manifest files of control plane components
     * certificate creation
 
 * Addition topics?
@@ -1358,6 +1420,8 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
   * external connection so the cluster is accessible from the outside world
 
 ## Volumes
+
+[Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
 
 (Nan20, 8.2)
 
@@ -1395,21 +1459,6 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
   * The user simply use PVC(Nan20, 8.2)
 
 TODO what happens to a PV/SC when a node/pod crashes or is deleted?
-
-### ConfigMap and Secret
-
-* local volumes(Nan20, 8.2)
-* not created vi PC and PVC(Nan20, 8.2)
-* managed by k8s(Nan20, 8.2)
-* used for
-  * configuration file for your pod(Nan20, 8.2)
-  * certificate file for your pod(Nan20, 8.2)
-
-How it works
-
-* 1 create ConfigMap and/or Secret component(Nan20, 8.2)
-* 2 mount that into your pod or container(Nan20, 8.2)
-  * Same way as PVC(Nan20, 8.2)
 
 ### Storage Class(SC)
 
@@ -1560,6 +1609,21 @@ The side-car is able to see the nginx /var/log in /var/sidecar
         emptyDir: {}    
 ```
 
+### ConfigMap and Secret
+
+* local volumes(Nan20, 8.2)
+* not created vi PV and PVC(Nan20, 8.2)
+* managed by k8s(Nan20, 8.2)
+* used for
+  * configuration file for your pod(Nan20, 8.2)
+  * certificate file for your pod(Nan20, 8.2)
+
+How it works
+
+* 1 create ConfigMap and/or Secret component(Nan20, 8.2)
+* 2 mount that into your pod or container(Nan20, 8.2)
+  * Same way as PVC(Nan20, 8.2)
+
 ## Resources
 
 * kubectl get pod -o jsonpath="{range .items[*]} {.metadata.name}{.spec.containers[*].resources}{'\n'}"
@@ -1567,6 +1631,29 @@ The side-car is able to see the nginx /var/log in /var/sidecar
 
 * When a node is running out of resources and has to evict a pod, it will start with pods without resource definitions.
 
+## Metrics
+
+* [Metrics For Kubernetes System Components](https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/)
+* [Resource metrics pipeline](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/)
+* [kubectl top](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#top)
+* [Metrics server](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#metrics-server)
+
+* kubectl top requires 'Metrics Server'
+
+* kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+  * [kubernetes-sigs/metrics-server](https://github.com/kubernetes-sigs/metrics-server)
+
+* `k top nodes`
+  * error: Metrics API not available
+
+[How to Install Kubernetes (K8s) Metrics Server Step by Step](https://www.linuxtechi.com/how-to-install-kubernetes-metrics-server/)
+
+* Install on Single control plane
+  * wget https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+  * vi components.yaml'
+    * Add to args section of the metrics-server: `- --kubelet-insecure-tls`
+    * add to spec section: `hostNetwork: true`
+      * Same level as 'containers:'
 ## Security
 
 * Bastion

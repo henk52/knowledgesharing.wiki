@@ -4,176 +4,179 @@
 
 ### References
 
-* https://fedoraproject.org/wiki/Getting_started_with_virtualization?rd=Virtualization_Quick_Start
-* http://virt-tools.org/learning/install-with-command-line/
-* http://www.linux-kvm.org/page/HOWTO
-* http://wiki.gentoo.org/wiki/QEMU
-* http://opcrennebula.org
-* https://www.centos.org/docs/5/html/5.2/Virtualization/chap-Virtualization-Managing_guests_with_virsh.html#form-Virtualization-Managing_guests_with_virsh-Configuring_an_XML_dump_
-* http://www.linuxquestions.org/questions/blog/druuna-60084/rhel-local-dvd-repo-35469/
-* http://www.cyberciti.biz/faq/centos-rhel-linux-kvm-virtulization-tutorial/
-* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Guest_virtual_machine_disk_access_with_offline_tools-Using_virt_sysprep.html
-* http://www.ducea.com/2011/07/06/howto-improve-io-performance-for-kvm-guests/
-* https://www.kernel.org/doc/Documentation/virtual/kvm/api.txt
-* http://wiki.mikrotik.com/wiki/Manual:KVM#Configuring_a_virtual_network
-* https://help.ubuntu.com/community/KVM/CreateGuests
-* http://cloudstack-installation.readthedocs.org/en/latest/qig.html
-* http://www.linux-kvm.org/page/Documents
-* http://docs.slackware.com/howtos:general_admin:kvm_libvirt
-* http://www.linux4beginners.info/node/xen-LVM-PVM-install
-* https://tweak4u.wordpress.com/virtulization/
-* http://dachary.org/?p=1318 - OpenStack nested virtual machines
-* https://blog.codecentric.de/en/2012/02/automated-virtual-test-environments-with-vagrant-and-puppet/
-* http://jensd.be/?p=207 - Install and use CentOS 7 or RHEL 7 as KVM virtualisation host
-* https://wiki.inf.ed.ac.uk/DICE/SimpleKVMHost
-* http://wordeology.com/computer/complete-guide-to-setting-up-an-openstack-development-environment-devstack-in-kvm-with-kvm-in-kvm-for-guests.html
-* http://support.c2c.com/2014/05/21/howto-migrate-repositories-from-cloud-storage-to-local-storage/
+* [](https://fedoraproject.org/wiki/Getting_started_with_virtualization?rd=Virtualization_Quick_Start)
+* [](http://virt-tools.org/learning/install-with-command-line/)
+* [](http://www.linux-kvm.org/page/HOWTO)
+* [](http://wiki.gentoo.org/wiki/QEMU)
+* [](http://opcrennebula.org)
+* [](https://www.centos.org/docs/5/html/5.2/Virtualization/chap-Virtualization-Managing_guests_with_virsh.html#form-Virtualization-Managing_guests_with_virsh-Configuring_an_XML_dump_)
+* [](http://www.linuxquestions.org/questions/blog/druuna-60084/rhel-local-dvd-repo-35469/)
+* [](http://www.cyberciti.biz/faq/centos-rhel-linux-kvm-virtulization-tutorial/)
+* [](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Guest_virtual_machine_disk_access_with_offline_tools-Using_virt_sysprep.html)
+* [](http://www.ducea.com/2011/07/06/howto-improve-io-performance-for-kvm-guests/)
+* [](https://www.kernel.org/doc/Documentation/virtual/kvm/api.txt)
+* [](http://wiki.mikrotik.com/wiki/Manual:KVM#Configuring_a_virtual_network)
+* [](https://help.ubuntu.com/community/KVM/CreateGuests)
+* [](http://cloudstack-installation.readthedocs.org/en/latest/qig.html)
+* [](http://www.linux-kvm.org/page/Documents)
+* [](http://docs.slackware.com/howtos:general_admin:kvm_libvirt)
+* [](http://www.linux4beginners.info/node/xen-LVM-PVM-install)
+* [](https://tweak4u.wordpress.com/virtulization/)
+* [](http://dachary.org/?p=1318 - OpenStack nested virtual machines)
+* [](https://blog.codecentric.de/en/2012/02/automated-virtual-test-environments-with-vagrant-and-puppet/)
+* [](http://jensd.be/?p=207 - Install and use CentOS 7 or RHEL 7 as KVM virtualisation host)
+* [](https://wiki.inf.ed.ac.uk/DICE/SimpleKVMHost)
+* [](http://wordeology.com/computer/complete-guide-to-setting-up-an-openstack-development-environment-devstack-in-kvm-with-kvm-in-kvm-for-guests.html)
+* [](http://support.c2c.com/2014/05/21/howto-migrate-repositories-from-cloud-storage-to-local-storage/)
 
 * Virtual routers
-  * http://hackstack.org/x/blog/2014/08/17/openwrt-images-for-openstack/
+  * [](http://hackstack.org/x/blog/2014/08/17/openwrt-images-for-openstack/)
   * Quagga
 
 * Libvirt API
-  * http://search.cpan.org/dist/Sys-Virt/lib/Sys/Virt.pm
+  * [](http://search.cpan.org/dist/Sys-Virt/lib/Sys/Virt.pm)
 
 * virt-clone
-  * http://serverfault.com/questions/590078/how-to-clone-a-vm-on-lvm-to-another-in-kvm
-  * http://www.dedoimedo.com/computers/kvm-clone.html
-  * http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
-  * http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
-  * http://ostolc.org/kvm-clone-guests-from-template-image.html
+  * [](http://serverfault.com/questions/590078/how-to-clone-a-vm-on-lvm-to-another-in-kvm)
+  * [](http://www.dedoimedo.com/computers/kvm-clone.html)
+  * [](http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html)
+  * [](http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write)
+  * [](http://ostolc.org/kvm-clone-guests-from-template-image.html)
 
 * virt-convert
   * converts e.g. .ovf to running vm. img conversion is done by qemu-img.
 
 * Virtual nesting
-  * http://kashyapc.com/2012/01/14/nested-virtualization-with-kvm-intel/
+  * [](http://kashyapc.com/2012/01/14/nested-virtualization-with-kvm-intel/)
 
 * vSwitch
-  * http://blog.scottlowe.org/2015/02/17/vagrant-box-ovs/
+  * [](http://blog.scottlowe.org/2015/02/17/vagrant-box-ovs/)
 
 * Quemu
-  * https://www.packer.io/docs/builders/qemu.html
+  * [](https://www.packer.io/docs/builders/qemu.html)
 
 * LXC
-  * https://wiki.deimos.fr/LXC_:_Install_and_configure_the_Linux_Containers
+  * [](https://wiki.deimos.fr/LXC_:_Install_and_configure_the_Linux_Containers)
 
 * Console
-  * http://serverfault.com/questions/257962/kvm-guest-installed-from-console-but-how-to-get-to-the-guests-console
-  * http://serverfault.com/questions/322374/kickstart-virtual-console-no-shell-prompt-at-alt-f2
+  * [](http://serverfault.com/questions/257962/kvm-guest-installed-from-console-but-how-to-get-to-the-guests-console)
+  * [](http://serverfault.com/questions/322374/kickstart-virtual-console-no-shell-prompt-at-alt-f2)
 
 * Network
-  * https://forge.puppetlabs.com/thias/libvirt
-  * https://help.ubuntu.com/community/KVM/Networking
-  * http://www.wagemakers.be/english/doc/linux_kvm_private_virtual_switch
-  * http://www.linux-kvm.org/page/Networking
-  * http://ubuntuforums.org/showthread.php?t=2244446
-  * http://www.dedoimedo.com/computers/kvm-bridged.html
-  * http://packetlife.net/blog/2008/sep/24/169-254-0-0-addresses-explained/
-  * http://en.wikipedia.org/wiki/Link-local_address
-  * http://en.wikipedia.org/wiki/Zero-configuration_networking
-  * http://en.wikipedia.org/wiki/Private_network
+  * [](https://forge.puppetlabs.com/thias/libvirt)
+  * [](https://help.ubuntu.com/community/KVM/Networking)
+  * [](http://www.wagemakers.be/english/doc/linux_kvm_private_virtual_switch)
+  * [](http://www.linux-kvm.org/page/Networking)
+  * [](http://ubuntuforums.org/showthread.php?t=2244446)
+  * [](http://www.dedoimedo.com/computers/kvm-bridged.html)
+  * [](http://packetlife.net/blog/2008/sep/24/169-254-0-0-addresses-explained/)
+  * [](http://en.wikipedia.org/wiki/Link-local_address)
+  * [](http://en.wikipedia.org/wiki/Zero-configuration_networking)
+  * [](http://en.wikipedia.org/wiki/Private_network)
 
 * Cloud
-  * http://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud
+  * [](http://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud)
 
 * Puppet
-  * http://joejulian.name/blog/how-i-do-vm-management-using-puppet-kvm-and-glusterfs-on-rhelcentos/
+  * [](http://joejulian.name/blog/how-i-do-vm-management-using-puppet-kvm-and-glusterfs-on-rhelcentos/)
 
 * cloud-init
-  * http://cloudinit.readthedocs.org/en/latest/topics/examples.html#setup-and-run-puppet
-  * http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
-  * http://cloudinit.readthedocs.org/en/latest/topics/datasources.html - good overview of how it works with some sort of web server on the 169 net.
-  * https://coreos.com/docs/sdk-distributors/distributors/notes-for-distributors/
-  * http://www.projectatomic.io/blog/2014/10/getting-started-with-cloud-init/ - example of how to use an ISO for KVM virtual machine configuration.
-  * http://cloudinit.readthedocs.org/en/latest/topics/examples.html#yaml-examples - example of cloud-config data.
-  * http://people.redhat.com/mskinner/rhug/q3.2014/cloud-init.pdf - very nice overview.
-  * https://developer.rackspace.com/blog/using-cloud-init-with-rackspace-cloud/
-  * http://johnleach.co.uk/downloads/slides/cloud-init-talk-slides.pdf
-  * http://www.scalehorizontally.com/2013/02/24/introduction-to-cloud-init/
-  * https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
-  * http://stackoverflow.com/questions/23236640/when-is-cloud-init-run-and-how-does-it-find-its-data
-  * https://help.ubuntu.com/community/CloudInit
-  * https://github.com/coreos/coreos-overlay/blob/master/coreos-base/oem-rackspace/files/cloud-config.yml
-  * http://docs.openstack.org/user-guide/content/user-data-boot-scripts-and-cloud-init.html
-  * http://www.projectatomic.io/blog/2014/10/getting-started-with-cloud-init/
-  * https://help.ubuntu.com/community/CloudInit
-  * https://cloudinit.readthedocs.org/en/latest/
-  * http://docs.aws.amazon.com/AWSEC2/2007-03-01/DeveloperGuide/AESDG-chapter-instancedata.html
-  * http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
+  * [](http://cloudinit.readthedocs.org/en/latest/topics/examples.html#setup-and-run-puppet)
+  * [](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html)
+  * [](http://cloudinit.readthedocs.org/en/latest/topics/datasources.html) - good overview of how it works with some sort of web server on the 169 net.
+  * [](https://coreos.com/docs/sdk-distributors/distributors/notes-for-distributors/)
+  * [](http://www.projectatomic.io/blog/2014/10/getting-started-with-cloud-init/) - example of how to use an ISO for KVM virtual machine configuration.
+  * [](http://cloudinit.readthedocs.org/en/latest/topics/examples.html#yaml-examples) - example of cloud-config data.
+  * [](http://people.redhat.com/mskinner/rhug/q3.2014/cloud-init.pdf) - very nice overview.
+  * [](https://developer.rackspace.com/blog/using-cloud-init-with-rackspace-cloud/)
+  * [](http://johnleach.co.uk/downloads/slides/cloud-init-talk-slides.pdf)
+  * [](http://www.scalehorizontally.com/2013/02/24/introduction-to-cloud-init/)
+  * [](https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/)
+  * [](http://stackoverflow.com/questions/23236640/when-is-cloud-init-run-and-how-does-it-find-its-data)
+  * [](https://help.ubuntu.com/community/CloudInit)
+  * [](https://github.com/coreos/coreos-overlay/blob/master/coreos-base/oem-rackspace/files/cloud-config.yml)
+  * [](http://docs.openstack.org/user-guide/content/user-data-boot-scripts-and-cloud-init.html)
+  * [](http://www.projectatomic.io/blog/2014/10/getting-started-with-cloud-init/)
+  * [](https://help.ubuntu.com/community/CloudInit)
+  * [](https://cloudinit.readthedocs.org/en/latest/)
+  * [](http://docs.aws.amazon.com/AWSEC2/2007-03-01/DeveloperGuide/AESDG-chapter-instancedata.html)
+  * [](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html)
 
-  * http://www.chrismoos.com/2014/05/28/coreos-with-cloud-config-on-vmware-esxi
-  * https://www.digitalocean.com/community/tutorials/an-introduction-to-cloud-config-scripting
-  * https://access.redhat.com/articles/rhel-atomic-cloud-init-faq
-  * http://tech.flyclops.com/cloud-init-in-vagrant-with-ubuntu-12-10-and-13-04-340 - Cloud-init with Vagrant
-  * https://www.zetta.io/en/help/documentation/documentation/cloud-init-reference/
-  * http://brandon.fuller.name/archives/2011/05/02/06.40.57/
+  * [](http://www.chrismoos.com/2014/05/28/coreos-with-cloud-config-on-vmware-esxi)
+  * [](https://www.digitalocean.com/community/tutorials/an-introduction-to-cloud-config-scripting)
+  * [](https://access.redhat.com/articles/rhel-atomic-cloud-init-faq)
+  * [](http://tech.flyclops.com/cloud-init-in-vagrant-with-ubuntu-12-10-and-13-04-340) - Cloud-init with Vagrant
+  * [](https://www.zetta.io/en/help/documentation/documentation/cloud-init-reference/)
+  * [](http://brandon.fuller.name/archives/2011/05/02/06.40.57/)
 
-  * https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
-  * http://stackoverflow.com/questions/23236640/when-is-cloud-init-run-and-how-does-it-find-its-data
-  * https://coreos.com/docs/running-coreos/cloud-providers/ec2/
+  * [](https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/)
+  * [](http://stackoverflow.com/questions/23236640/when-is-cloud-init-run-and-how-does-it-find-its-data)
+  * [](https://coreos.com/docs/running-coreos/cloud-providers/ec2/)
 
 * AWS
-  * http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/RootDeviceStorage.html
-  * https://coreos.com/docs/quickstart/
+  * [](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/RootDeviceStorage.html)
+  * [](https://coreos.com/docs/quickstart/)
 
-* Node configuration 
-  * https://docs.puppetlabs.com/guides/external_nodes.html
-  * http://www.chriscowley.me.uk/blog/2014/01/24/nfs-with-puppet-and-an-enc/
+* Node configuration
+  * [](https://docs.puppetlabs.com/guides/external_nodes.html)
+  * [](http://www.chriscowley.me.uk/blog/2014/01/24/nfs-with-puppet-and-an-enc/)
 
 * Hyperthreading
-  * https://forge.puppetlabs.com/jhoblitt/hyperctl
+  * [](https://forge.puppetlabs.com/jhoblitt/hyperctl)
 
 * Networking
-  * Tunelling: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Virtual_Networking-Creating_Tunnels.html#sect-Creating_Tunnels-Creating_Multicast_tunnels
+  * Tunelling: [](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Virtual_Networking-Creating_Tunnels.html#sect-Creating_Tunnels-Creating_Multicast_tunnels)
+* Performance
+  * [](https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/)
 
-  * http://askubuntu.com/questions/585421/configure-private-network-within-a-ubuntu-14-04-lts-kvm-host
-  * http://serverfault.com/questions/589375/proxmox-private-network-between-kvm-and-vz
-  * https://jaredkipe.com/blog/programming/general/ubuntu-kvm-4-second-network-interface/
-  * http://www.dedoimedo.com/computers/kvm-bridged.html
-  * http://www.cyberciti.biz/faq/rhel-linux-kvm-virtualization-bridged-networking-with-libvirt/
-  * http://www.linux-kvm.org/page/Networking
+
+  * [](http://askubuntu.com/questions/585421/configure-private-network-within-a-ubuntu-14-04-lts-kvm-host)
+  * [](http://serverfault.com/questions/589375/proxmox-private-network-between-kvm-and-vz)
+  * [](https://jaredkipe.com/blog/programming/general/ubuntu-kvm-4-second-network-interface/)
+  * [](http://www.dedoimedo.com/computers/kvm-bridged.html)
+  * [](http://www.cyberciti.biz/faq/rhel-linux-kvm-virtualization-bridged-networking-with-libvirt/)
+  * [](http://www.linux-kvm.org/page/Networking)
 
 * LVM
-  * https://rhcelinuxguide.wordpress.com/2006/06/03/create-logical-volume-manager-lvm-partitions-using-kickstart/
-  * https://forge.puppetlabs.com/puppetlabs/lvm
+  * [](https://rhcelinuxguide.wordpress.com/2006/06/03/create-logical-volume-manager-lvm-partitions-using-kickstart/)
+  * [](https://forge.puppetlabs.com/puppetlabs/lvm)
 
 * Quick provisioning
-  * http://kashyapc.com/2012/10/04/creating-rapid-thin-provisioned-guests-using-qemu-backing-files/
-  * https://kashyapc.fedorapeople.org/virt/thin-provisioinig-demo.txt
-  * http://serverfault.com/questions/502995/how-to-create-multiple-clones-of-a-vm-in-kvm-libvirt
-  * http://captainkvm.com/2011/11/dont-kickstart-clone/
-  * http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
-  * https://github.com/lzap/snap-guest
+  * [](http://kashyapc.com/2012/10/04/creating-rapid-thin-provisioned-guests-using-qemu-backing-files/)
+  * [](https://kashyapc.fedorapeople.org/virt/thin-provisioinig-demo.txt)
+  * [](http://serverfault.com/questions/502995/how-to-create-multiple-clones-of-a-vm-in-kvm-libvirt)
+  * [](http://captainkvm.com/2011/11/dont-kickstart-clone/)
+  * [](http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html)
+  * [](https://github.com/lzap/snap-guest)
 
 * OVF
-  * http://www.dmtf.org/standards/ovf
-  * http://opennodecloud.com/howto/2013/12/25/howto-ON-ovf-reference.html
-  * http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/
-  * http://stackoverflow.com/questions/15891515/does-qemu-kvm-support-ovf
-  * https://fedoraproject.org/wiki/Changes/Move_to_ImageFactory_For_Cloud_Image_Creation
-  * http://imgfac.org/
-  * https://github.com/redhat-imaging/imagefactory
-  * https://github.com/imcleod/imagefactory-examples
-  * https://en.wikipedia.org/wiki/Open_Virtualization_Format
-  * https://spin.atomicobject.com/2013/06/03/ovf-virtual-machine/
+  * [](http://www.dmtf.org/standards/ovf)
+  * [](http://opennodecloud.com/howto/2013/12/25/howto-ON-ovf-reference.html)
+  * [](http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/)
+  * [](http://stackoverflow.com/questions/15891515/does-qemu-kvm-s
+* Performance
+  * [](https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/)
+
+  * [](https://github.com/imcleod/imagefactory-examples)
+  * [](https://en.wikipedia.org/wiki/Open_Virtualization_Format)
+  * [](https://spin.atomicobject.com/2013/06/03/ovf-virtual-machine/)
 
 * Workflow
-  * http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html
+  * [](http://www.greenhills.co.uk/2013/03/24/cloning-vms-with-kvm.html)
 
 * ACPI
-  * http://www.linuxquestions.org/questions/linux-software-2/difference-between-noapic-and-acpi%3Doff-kernel-parameters-454675/
-  * https://wiki.ubuntu.com/DebuggingACPI
-  * http://www.linux-noob.com/forums/index.php?/topic/2601-why-did-acpiht-fix-my-network-problem/
-  * https://wiki.ubuntu.com/DebuggingACPI
-  * http://en.wikipedia.org/wiki/Advanced_Configuration_and_Power_Interface
-  * http://serverfault.com/questions/406338/libvirt-cant-shutdown-or-reboot-virtual-guest
+  * [](http://www.linuxquestions.org/questions/linux-software-2/difference-between-noapic-and-acpi%3Doff-kernel-parameters-454675/)
+  * [](https://wiki.ubuntu.com/DebuggingACPI)
+  * [](http://www.linux-noob.com/forums/index.php?/topic/2601-why-did-acpiht-fix-my-network-problem/)
+  * [](https://wiki.ubuntu.com/DebuggingACPI)
+  * [](http://en.wikipedia.org/wiki/Advanced_Configuration_and_Power_Interface)
+  * [](http://serverfault.com/questions/406338/libvirt-cant-shutdown-or-reboot-virtual-guest)
 
 * Kernel configuration
-  * https://www.kernel.org/doc/Documentation/kernel-parameters.txt
+  * [](https://www.kernel.org/doc/Documentation/kernel-parameters.txt)
 
 * Performance
-  * https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/
+  * [](https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/)
 
 * VirtualBox
   * VBoxManage clonehd /path/to/image.vdmk /path/to/newimage.raw --format RAW
@@ -187,7 +190,7 @@
 * How do I crate VLANs on the vNICs
 * How do I change the network connections for a guest-vm
 
-* Hot to use kubernetes/atomic
+* How to use kubernetes/atomic
   * http://ostolc.org/kvm-clone-guests-from-template-image.html
   * http://www.projectatomic.io/download/
 
@@ -221,10 +224,12 @@
 
 ### virt- commands
 
-* virt-clone 
+* virt-clone
   * virt-clone --connect qemu:///system --original baseks --name clone1 --file /var/lib/libvirt/images/clone1.qcow2
   * time virt-clone  --connect qemu:///system --original basecow --name vroute1 --file /virt_images/vroute1.qcow2
     * ~1m10s
+  * time virt-clone  --connect qemu:///system --original base_ubuntu_2204 --name alphaworker2 --file /hdd1/virt_images/alphaworker2.qcow2
+    * real	0m6.890s
   * With LVM: http://askaralikhan.blogspot.dk/2011/07/clone-kvm-with-virt-clone.html
     * virsh vol-clone baseks-1 cloen1 --pool vg_images
       * Took ~ 8 min to clone 10GB
@@ -234,7 +239,7 @@
   * lvm method
     * time lvcreate --name clone1 --size 20G vg_images
     * time virt-resize --expand vda2 /dev/vg_images/baseks /dev/vg_images/clone1 
-      * real	8m10.571s
+      * real 8m10.571s
     * time virt-resize --resize-force vda2=4G /dev/vg_images/baseks /dev/vg_images/clone1b
       * ~4m, there was a block writing error.
     * virsh dumpxml baseks > clone1.xml
@@ -243,7 +248,7 @@
 * virt-install
 * virt-manager - GUI admin app
 * virt-sysprep
-  * http://libguestfs.org/virt-sysprep.1.html
+  * [virt-sysprep man page](http://libguestfs.org/virt-sysprep.1.html)
 
 ### brctl
 
@@ -258,7 +263,11 @@
 
 ### Installing kvm on Ubuntu
 
-See: https://ubuntu.com/blog/kvm-hyphervisor
+See: [KVM hypervisor: a beginners’ guide](https://ubuntu.com/blog/kvm-hyphervisor)
+
+1. sudo apt -y install bridge-utils cpu-checker libvirt-clients libvirt-daemon qemu-kvm
+2. kvm-ok
+3. sudo apt install virt-manager
   
 ## testing
 
@@ -336,14 +345,15 @@ http://forums.fedoraforum.org/showthread.php?t=292912
 #### Cloning VMs
 
 * virt-sysprep
-  * virt-sysprep -a /virt_images/baseks.qcow2 
+  * sudo virt-sysprep -d alpha_master --hostname alphamaster
+  * See: [How to reset a KVM clone virtual Machines with virt-sysprep on Linux](https://www.cyberciti.biz/faq/reset-a-kvm-clone-virtual-machines-with-virt-sysprep-on-linux/)
 
 ### VM Image manipulation
 
 #### Accessing the VM qcow2 image from the host
 
-See also: https://www.kumari.net/index.php/system-adminstration/49-mounting-a-qemu-image
-http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the-host
+See also: [](https://www.kumari.net/index.php/system-adminstration/49-mounting-a-qemu-image)
+[](http://www.jamescoyle.net/how-to/1818-access-a-qcow2-virtual-disk-image-from-the-host)
 
 * login to the host
 * sudo modprobe nbd max_part=8
@@ -503,6 +513,34 @@ e.g.
 52:54:00:68:0c:1e
 # arp -n | grep 52:54:00:68:0c:1e
 192.168.122.44           ether   52:54:00:68:0c:1e   C                     virbr0
+```
+
+#### Assigning static IP addresses to guests
+
+[Static IP addresses in a KVM network](https://tqdev.com/2020-kvm-network-static-ip-addresses)
+
+* `virsh net-update default delete ip-dhcp-range "<range start='192.168.122.2' end='192.168.122.254'/>" --live --config`
+* `virsh net-update default add ip-dhcp-range "<range start='192.168.122.100' end='192.168.122.254'/>" --live --config`
+* `virsh net-update default add-last ip-dhcp-host "<host mac='52:54:00:a0:c8:11' name='alphamaster' ip='192.168.122.72'/>" --live --config`
+* In guest
+  * sudo dhclient -r && sudo dhclient
+
+```text
+<network>
+  <name>default</name>
+  <uuid>1750ec86-c43d-4cb5-bd36-01a8e7abc9e6</uuid>
+  <forward mode='nat'/>
+  <bridge name='virbr0' stp='on' delay='0'/>
+  <mac address='52:54:00:a6:cd:a6'/>
+  <ip address='192.168.122.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.122.100' end='192.168.122.254'/>
+      <host mac='52:54:00:a0:c8:11' name='alphamaster' ip='192.168.122.72'/>
+      <host mac='52:54:00:d1:a0:57' name='alphaworker1' ip='192.168.122.73'/>
+      <host mac='52:54:00:67:fb:f8' name='alphaworker2' ip='192.168.122.74'/>
+    </dhcp>
+  </ip>
+</network>
 ```
 
 ## Pools

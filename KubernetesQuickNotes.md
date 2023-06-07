@@ -73,6 +73,7 @@ TODO look at these pages:
 * Federation - sync accross clusters
   * [cluster federation in k8s](http://blog.kubernetes.io/2016/12/cluster-federation-in-kubernetes-1.5.html)
   * [set-up cluster federation](https://kubernetes.io/docs/tasks/federation/set-up-cluster-federation-kubefed/)
+* headless service - a service that returns the IP of every attached pod, rather than just a random one [great description](https://stackoverflow.com/questions/52707840/what-is-a-headless-service-what-does-it-do-accomplish-and-what-are-some-legiti)
 * helm - installation and management of kubernetes apploications.
   * [Helm chart](https://github.com/kubernetes/helm/blob/master/docs/charts.md)
   * [Stable charts](https://github.com/kubernetes/charts/tree/master/stable)
@@ -190,6 +191,24 @@ basic Troubleshooting
   * kubectl get pods -o=jsonpath="{..image}" -l env=staging -n cart
     * [jsonpath](https://kubernetes.io/docs/reference/kubectl/jsonpath/)
 * kubectl proxy - opens up a proxy to the Kubernets REST API(Hec18,p43)
+
+#### kubectl get sorting by field
+
+* kubectl get pods --sort-by='{metadata.uid}'
+
+#### kubectl get formating output
+
+* kubectl get pod -o jsonpath='{.items[0].metadata}' | jq
+* kubectl get pod -o jsonpath='{.items[*].metadata.name}'
+* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}'
+* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.podIP}{"\n"}{end}'
+* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.podIP}{"\t"}{.status.startTime}{"\n"}{end}'
+  * (Nan20, 6.4)
+  * write these jsonpath ops as scripts
+* kubectl get pod -o custom-columns=POD_NAME:.metadata.name
+* kubectl get pod -o custom-columns=POD_NAME:.metadata.name,POD_IP:.status.podIP,CREATE_AT:.status.startTime
+
+
 
 #### Installing kubectl
 
@@ -800,6 +819,26 @@ erDiagram
 
 * DB can't be replicated via deployment, due to has a state(, 1.2)
 * DB are often hosted outside of the k8s cluster, due to the challanges of persistency(, 1.2)
+* or use statefulsets
+
+### Statefulsets
+
+[Kubernetes Tutorial: Why Do You Need StatefulSets in Kubernetes?](https://www.youtube.com/watch?v=Vrxr-7rjkvM)
+
+* When you define a number of replicas, those will be started up in sequence, not parallel.
+  * pod-0 will be started first
+  * pod-1 will be started when pod-0 is fully operational(readiness probe reports ok)
+* stateful sets are closed down in reverse order, in sequence
+  * sort pod-2 will be stopped first
+  * when pod-2 is completely removed, pod-1 will be stopped and removed.
+* This sequential way of starting and stopping is probably to support DB and DB replication
+  * pod-0 will be the master; and will be able to both read and write to the database.
+  * pod-1 will be the first db replica; it will only have read access and it will be replicated from pod-0
+  * pod-2 will be a db replica, it will only have read acess and it will be replicated from pod-1 when starting up, then sync from master
+    * pod-2 is replicating the db from pod-1 to reduce the network load on pod-0
+    * once the db has been completely replicated from pod-1, then pod-2 is set to sync from pod-0
+  * The replica pods knows the address of the master(pod-0)
+    * we can't depende on the IP address since that is randomly assigned, but in stateless, the pod names are static: `<pod_name>-<instance_id>`
 
 ### multiple containers in a deployment
 
@@ -1506,6 +1545,8 @@ spec:
     * The PV is mounted into the pod(Nan20, 8.2)
     * the Volume is mounted into the container(Nan20, 8.2)
 
+For more information on Volumes please see k8s_admin.md
+
 ## Troubleshooting
 
 ### Troubleshooting applications
@@ -1536,16 +1577,7 @@ spec:
   * curlimages/curl
 
 * kubectl run -it debug-pod --image=busybox sh
-
-* kubectl get pod -o jsonpath='{.items[0].metadata}' | jq
-* kubectl get pod -o jsonpath='{.items[*].metadata.name}'
-* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}'
-* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.podIP}{"\n"}{end}'
-* kubectl get pod -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.podIP}{"\t"}{.status.startTime}{"\n"}{end}'
-  * (Nan20, 6.4)
-  * write these jsonpath ops as scripts
-* kubectl get pod -o custom-columns=POD_NAME:.metadata.name
-* kubectl get pod -o custom-columns=POD_NAME:.metadata.name,POD_IP:.status.podIP,CREATE_AT:.status.startTime
+* kubectl run -it rubleguf --image=busybox -- sh
 
 ### ingress troubleshooting
 
@@ -1652,3 +1684,21 @@ See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67
   * [HA](https://www.youtube.com/watch?v=M5y92imCkh0)
 
 * [Lightning Talk: Is Your Kubernetes Cluster's DNS Working? - Jonathan Perry, Flowmill](https://www.youtube.com/watch?v=thBCB7YeZ2g)
+
+#### networkPlugin cni failed to set up pod
+
+```text
+  Warning  FailedCreatePodSandBox  2m54s  kubelet  Failed to create pod sandbox: rpc error: code = Unknown desc = [failed to set up sandbox container "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" network for pod "jellyfin-774bf5c5f5-25ghj": networkPlugin cni failed to set up pod "jellyfin-774bf5c5f5-25ghj_default" network: plugin type="bridge" failed (add): failed to list chains: running [/usr/sbin/iptables -t nat -S --wait]: exit status -1: , failed to clean up sandbox container "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" network for pod "jellyfin-774bf5c5f5-25ghj": networkPlugin cni failed to teardown pod "jellyfin-774bf5c5f5-25ghj_default" network: plugin type="bridge" failed (delete): running [/usr/sbin/iptables -t nat -D POSTROUTING -s 10.244.0.77 -j CNI-b709f8a535ef389e6eb8a578 -m comment --comment name: "bridge" id: "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" --wait]: exit status 2: iptables v1.8.4 (nf_tables): Chain 'CNI-b709f8a535ef389e6eb8a578' does not exist
+Try `iptables -h' or 'iptables --help' for more information.
+]
+  Normal   SandboxChanged  2m53s (x2 over 2m59s)  kubelet  Pod sandbox changed, it will be killed and re-created.
+  Normal   Pulled          2m50s                  kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.622279833s (1.622316059s including waiting)
+  Normal   Pulled          2m24s                  kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.493817959s (1.493842797s including waiting)
+  Normal   Started         103s (x3 over 2m49s)   kubelet  Started container jellyfin
+  Normal   Pulled          103s                   kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.426937997s (1.427029788s including waiting)
+  Warning  BackOff         58s (x7 over 2m39s)    kubelet  Back-off restarting failed container jellyfin in pod jellyfin-774bf5c5f5-25ghj_default(9fa7cf8b-3fdd-4771-8983-1f7099ce1acc)
+  Normal   Pulling         43s (x4 over 2m51s)    kubelet  Pulling image "jellyfin/jellyfin"
+  Normal   Created         41s (x4 over 2m50s)    kubelet  Created container jellyfin
+  Normal   Pulled          41s                    kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.40893274s (1.40896079s including waiting)
+
+```
