@@ -85,11 +85,17 @@ TODO look at these pages:
 * Kompose - tool to convert Docker Compose files into Kubernetes objects.
 * kops - Kubernetes Operations.
   * Allow you to create, destroy, maintain kubernetes clusters from the command line.
+* Maturity - ??? [Kubernetes Operators Explained](https://www.youtube.com/watch?v=i9V4oCa5f9I)
+  * 1 - basic install
+  * 2 - upgrades
+  * 3 - lifecycle
+  * 4 - insights
+  * 5 - auto-pilot
 * minikube - VM with a master in it, for testing out stuff.
 * Namespaces - Pods are collected into namespaces, which are used to group Pods together for a variety of purposes(Hec18,p16).
 * Node - a machine(physical or VM) that has been added to the Kubernetes
 cluster(Hec18,p17).
-* Secret - Used to store secret data. Stored in base64. Meant to be encrypted by 3rd party app.
+* Operator - automate handling of statefulsets [Kubernetes Operator simply explained in 10 mins](https://youtu.be/ha3LjlD6g7g)
 * pod - made up of one or more containers and information assuciated with those container(Hec18, p15) Like affinity, how k8s should react if the container fails
   * Smalletst unit in kubernetes(,1.2)
 * PV - Persistent Volume
@@ -97,6 +103,7 @@ cluster(Hec18,p17).
 * ReplicaSet - wraps Pods, defining how many need to run in parallel(Hec18,p19). represent horizontal scaling
   * A ReplicaSet is associated with a Pod and indicates how many instances of that Pod should be running within the cluster(Hec18,p19).
 * SC - Storage Class
+* Secret - Used to store secret data. Stored in base64. Meant to be encrypted by 3rd party app.
 * service - permanent IP address and load balancer.
 * StatfulSet - meant for e.g. databases(, 1.2)
 * terraform -
@@ -208,8 +215,6 @@ basic Troubleshooting
 * kubectl get pod -o custom-columns=POD_NAME:.metadata.name
 * kubectl get pod -o custom-columns=POD_NAME:.metadata.name,POD_IP:.status.podIP,CREATE_AT:.status.startTime
 
-
-
 #### Installing kubectl
 
 See: [Install using native package management](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-using-native-package-management)
@@ -290,12 +295,11 @@ users:
   * ~/.minikube/profiles/minikube/client.crt
   * ~/.minikube/profiles/minikube/client.key
 
-* kubectl config set-cluster isrock_minkube --certificate-authority=/home/USER/.k8s_certs/minkube_isrock/ca.crt --server=https://192.168.1.144:6443
+* `kubectl config set-cluster isrock_minkube --certificate-authority=/home/USER/.k8s_certs/minkube_isrock/ca.crt --server=https://192.168.1.144:6443`
 * kubectl config set-credentials isrock-admin --client-certificate=/home/USER/.k8s_certs/client.crt --client-key=/home/USER/.k8s_certs/client.key
 * kubectl config set-context isrock --user=isrock-admin --cluster=isrock_minkube --namespace=default
 * kubectl config use-context isrock
 * kubectl config current-context
-
 
 ```text
 couldn't get current server API group list: Get "https://192.168.1.144:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate is valid for 192.168.49.2, 10.96.0.1, 127.0.0.1, 10.0.0.1, not 192.168.1.144
@@ -839,6 +843,11 @@ erDiagram
     * once the db has been completely replicated from pod-1, then pod-2 is set to sync from pod-0
   * The replica pods knows the address of the master(pod-0)
     * we can't depende on the IP address since that is randomly assigned, but in stateless, the pod names are static: `<pod_name>-<instance_id>`
+
+#### Operators
+
+* [Kubernetes Operator simply explained in 10 mins](https://youtu.be/ha3LjlD6g7g)
+* [Kubernetes Operators Explained](https://www.youtube.com/watch?v=i9V4oCa5f9I)
 
 ### multiple containers in a deployment
 
@@ -1599,6 +1608,24 @@ add this to the 'metadata:' section
 I0208 12:43:32.718472       7 store.go:425] "Ignoring ingress because of error while validating ingress class" ingress="default/rest-ingress" error="no object matching key \"rest-example\" in local store"
 ```
 
+#### networkPlugin cni failed to set up pod
+
+```text
+  Warning  FailedCreatePodSandBox  2m54s  kubelet  Failed to create pod sandbox: rpc error: code = Unknown desc = [failed to set up sandbox container "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" network for pod "jellyfin-774bf5c5f5-25ghj": networkPlugin cni failed to set up pod "jellyfin-774bf5c5f5-25ghj_default" network: plugin type="bridge" failed (add): failed to list chains: running [/usr/sbin/iptables -t nat -S --wait]: exit status -1: , failed to clean up sandbox container "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" network for pod "jellyfin-774bf5c5f5-25ghj": networkPlugin cni failed to teardown pod "jellyfin-774bf5c5f5-25ghj_default" network: plugin type="bridge" failed (delete): running [/usr/sbin/iptables -t nat -D POSTROUTING -s 10.244.0.77 -j CNI-b709f8a535ef389e6eb8a578 -m comment --comment name: "bridge" id: "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" --wait]: exit status 2: iptables v1.8.4 (nf_tables): Chain 'CNI-b709f8a535ef389e6eb8a578' does not exist
+Try `iptables -h' or 'iptables --help' for more information.
+]
+  Normal   SandboxChanged  2m53s (x2 over 2m59s)  kubelet  Pod sandbox changed, it will be killed and re-created.
+  Normal   Pulled          2m50s                  kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.622279833s (1.622316059s including waiting)
+  Normal   Pulled          2m24s                  kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.493817959s (1.493842797s including waiting)
+  Normal   Started         103s (x3 over 2m49s)   kubelet  Started container jellyfin
+  Normal   Pulled          103s                   kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.426937997s (1.427029788s including waiting)
+  Warning  BackOff         58s (x7 over 2m39s)    kubelet  Back-off restarting failed container jellyfin in pod jellyfin-774bf5c5f5-25ghj_default(9fa7cf8b-3fdd-4771-8983-1f7099ce1acc)
+  Normal   Pulling         43s (x4 over 2m51s)    kubelet  Pulling image "jellyfin/jellyfin"
+  Normal   Created         41s (x4 over 2m50s)    kubelet  Created container jellyfin
+  Normal   Pulled          41s                    kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.40893274s (1.40896079s including waiting)
+
+```
+
 ### xx
 
 #### The connection to the server localhost:8080 was refused - did you specify the right host or port?
@@ -1684,21 +1711,3 @@ See: <https://medium.com/@k8spin/rootless-containers-on-kubernetes-part-2-dfff67
   * [HA](https://www.youtube.com/watch?v=M5y92imCkh0)
 
 * [Lightning Talk: Is Your Kubernetes Cluster's DNS Working? - Jonathan Perry, Flowmill](https://www.youtube.com/watch?v=thBCB7YeZ2g)
-
-#### networkPlugin cni failed to set up pod
-
-```text
-  Warning  FailedCreatePodSandBox  2m54s  kubelet  Failed to create pod sandbox: rpc error: code = Unknown desc = [failed to set up sandbox container "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" network for pod "jellyfin-774bf5c5f5-25ghj": networkPlugin cni failed to set up pod "jellyfin-774bf5c5f5-25ghj_default" network: plugin type="bridge" failed (add): failed to list chains: running [/usr/sbin/iptables -t nat -S --wait]: exit status -1: , failed to clean up sandbox container "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" network for pod "jellyfin-774bf5c5f5-25ghj": networkPlugin cni failed to teardown pod "jellyfin-774bf5c5f5-25ghj_default" network: plugin type="bridge" failed (delete): running [/usr/sbin/iptables -t nat -D POSTROUTING -s 10.244.0.77 -j CNI-b709f8a535ef389e6eb8a578 -m comment --comment name: "bridge" id: "7325f5903e2f95f438b175ddddf826da5dc6dbbabc42fd6d4901fd25bc72aa19" --wait]: exit status 2: iptables v1.8.4 (nf_tables): Chain 'CNI-b709f8a535ef389e6eb8a578' does not exist
-Try `iptables -h' or 'iptables --help' for more information.
-]
-  Normal   SandboxChanged  2m53s (x2 over 2m59s)  kubelet  Pod sandbox changed, it will be killed and re-created.
-  Normal   Pulled          2m50s                  kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.622279833s (1.622316059s including waiting)
-  Normal   Pulled          2m24s                  kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.493817959s (1.493842797s including waiting)
-  Normal   Started         103s (x3 over 2m49s)   kubelet  Started container jellyfin
-  Normal   Pulled          103s                   kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.426937997s (1.427029788s including waiting)
-  Warning  BackOff         58s (x7 over 2m39s)    kubelet  Back-off restarting failed container jellyfin in pod jellyfin-774bf5c5f5-25ghj_default(9fa7cf8b-3fdd-4771-8983-1f7099ce1acc)
-  Normal   Pulling         43s (x4 over 2m51s)    kubelet  Pulling image "jellyfin/jellyfin"
-  Normal   Created         41s (x4 over 2m50s)    kubelet  Created container jellyfin
-  Normal   Pulled          41s                    kubelet  Successfully pulled image "jellyfin/jellyfin" in 1.40893274s (1.40896079s including waiting)
-
-```

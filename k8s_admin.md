@@ -9,6 +9,7 @@ Describe the administration aspects of Kubernetes.
 ### References
 
 * [Kubernetes documentation](https://kubernetes.io/docs/home/)
+* [Kubernetes source code](https://github.com/kubernetes/kubernetes)
 * [Yaml references?](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/daemon-set-v1/)
 * Nan20: k8s admin course.
 * Lig21: [Kubernetes Multi Master Setup with LoadBalancer on Ubuntu](https://www.youtube.com/watch?v=Zxozz8P_l5M)
@@ -20,11 +21,14 @@ Describe the administration aspects of Kubernetes.
 
 * CNI - Container Networking Interface
 * Container run-time - containerd,
+* CRD - Custom Resource Definitions[Kubernetes Operator simply explained in 10 mins](https://youtu.be/ha3LjlD6g7g?t=418)
+  * Extend the k8s API
 * CRI - Container Runtime Interface.
   * An interface that allows k8s to talk to the container run-time, like docker or (Nan20,2.7)
 * dockershim - a layer that talks to docker runtime and presents as a CRI to kubelet(no longer available as of 1.23)
 * pki - public key infrastructure
 * RBAC - Role Based Access Control
+* storage class - a designation that a can apply to a persistent volume to indicate to the user the type/speed/quality of the storage [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/). k8s does not have an opinion on what classes mean.
 
 ### Overview
 
@@ -302,7 +306,7 @@ For each VM
     * you should see the second test comming up on the other worker.
 * Copy the cluster and user informatio to your laptop
 * run the diagnostic tool [Sonobuoy](https://github.com/vmware-tanzu/sonobuoy)
-  * git clone https://github.com/vmware-tanzu/sonobuoy.git
+  * `git clone https://github.com/vmware-tanzu/sonobuoy.git`
   * cd sonobuoy
   * sudo apt install make golang-go
   * make build
@@ -1041,7 +1045,7 @@ Default: /etc/haproxy/haproxy.cfg
 
 * frontend
   * mode tcp - passthrough, no certificate validation is done for the incomming traffic, it is simply passed through to the backend
-    * [[ Kube 1.3 ] Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=388)
+    * [Kube 1.3 - Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=388)
 
 * Links to clean out
   * [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
@@ -1067,7 +1071,7 @@ Default: /etc/haproxy/haproxy.cfg
 #### Set-up haproxy and k8s with passthrough
 
 * For the kubeadm the parameter needs to be added: `--apiserver-advertise-address=<HAPROXY_FRONT_END_ADDRESS>
-  * [[ Kube 1.3 ] Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=680)
+  * [Kube 1.3 - Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=680)
   * The IP address the API Server will advertise it's listening on. If not set the default network interface will be used. [k8s doc](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
   * 172.16.16.100
 
@@ -1168,8 +1172,7 @@ Default: /etc/haproxy/haproxy.cfg
 * Client Connects to server
 * CA stuff?
   * the server sends server certificate(signed with the root certificate)
-    * optionally the server certificate can also have IP addresses or server names in it []()
-  * 
+    * optionally the server certificate can also have IP addresses or server names in it
 * Symteric key stuff
   * The server generates an asymetric key pair and sends the public part to the client
   * The client generates a symetric key
@@ -1180,11 +1183,11 @@ Default: /etc/haproxy/haproxy.cfg
 
 #### Cert troubleshooting
 
-* couldn't get current server API group list: Get "https://192.168.122.205:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+* `couldn't get current server API group list: Get "https://192.168.122.205:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority`
   * When using the ca.crt from minikube, against the KVM k8s setup
 * the server has asked for the client to provide credentials
   * when using the ca.crt from the k8s kvm, but the client.crt from minikube
-* couldn't get current server API group list: Get "https://192.168.44.144:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate is valid for 192.168.49.2, 10.96.0.1, 127.0.0.1, 10.0.0.1, not 192.168.1.144
+* `couldn't get current server API group list: Get "https://192.168.44.144:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate is valid for 192.168.49.2, 10.96.0.1, 127.0.0.1, 10.0.0.1, not 192.168.1.144`
   * when trying to access the remote minikube, via haproxy on the remote machine
   * I think this is when validating the minikub apiserver certificate: /var/lib/minikube/certs/apiserver.crt
     * X509v3 Subject Alternative Name:
@@ -1274,7 +1277,6 @@ IP.1 = 192.168.1.144
 Fix the server ca set-up for haproxy
 
 * sudo cp .minikube/certs/ca.pem /etc/ssl/certs/minikube_ca.pem
-* 
 
 * openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/ca.crt -CAkey ~/.minikube/ca.key -CAcreateserial -out haproxy_cert.crt -days 100
 
@@ -1640,7 +1642,7 @@ How it works
 
 * kubectl top requires 'Metrics Server'
 
-* kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+* `kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml`
   * [kubernetes-sigs/metrics-server](https://github.com/kubernetes-sigs/metrics-server)
 
 * `k top nodes`
@@ -1649,11 +1651,12 @@ How it works
 [How to Install Kubernetes (K8s) Metrics Server Step by Step](https://www.linuxtechi.com/how-to-install-kubernetes-metrics-server/)
 
 * Install on Single control plane
-  * wget https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+  * `wget https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml`
   * vi components.yaml'
     * Add to args section of the metrics-server: `- --kubelet-insecure-tls`
     * add to spec section: `hostNetwork: true`
       * Same level as 'containers:'
+
 ## Security
 
 * Bastion
@@ -1731,4 +1734,87 @@ Here is one example how you may list all running Kubernetes containers by using 
   - 'crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock logs CONTAINERID'
 error execution phase wait-control-plane: couldn't initialize a Kubernetes cluster
 To see the stack trace of this error execute with --v=5 or higher
+```
+
+### Troubleshoot volumes
+
+#### pvc fail with no persistent volumes available for this claim and no storage class is set
+
+I had to add `storageClassName: slow` to the spec: section of the volume claim.
+
+```yaml
+  volumeClaimTemplates:
+  - metadata:
+      name: www
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: slow
+      resources:
+        requests:
+          storage: 1Gi
+```
+
+Administrators can specify a default StorageClass only for PVCs that don't request any particular class to bind to: see the [PersistentVolumeClaim section](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims) for details.
+
+```text
+k get pvc
+NAME        STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+www-web-0   Pending
+
+k describe pvc www-web-0
+Name:          www-web-0
+Namespace:     default
+StorageClass:
+Status:        Pending
+Volume:
+Labels:        app=nginx
+Annotations:   <none>
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:
+Access Modes:  
+VolumeMode:    Filesystem
+Used By:       web-0
+Events:
+  Type    Reason         Age                  From                         Message
+  ----    ------         ----                 ----                         -------
+  Normal  FailedBinding  8h (x3042 over 21h)  persistentvolume-controller  no persistent volumes available for this claim and no storage class is set
+  Normal  FailedBinding  4s (x2 over 19s)     persistentvolume-controller  no persistent volumes available for this claim and no storage class is set
+
+
+k describe pv nfs-pv-01
+Name:            nfs-pv-01
+Labels:          <none>
+Annotations:     <none>
+Finalizers:      [kubernetes.io/pv-protection]
+StorageClass:    slow
+Status:          Available
+Claim:
+Reclaim Policy:  Recycle
+Access Modes:    RWO
+VolumeMode:      Filesystem
+Capacity:        5Gi
+Node Affinity:   <none>
+Message:
+Source:
+    Type:      NFS (an NFS mount that lasts the lifetime of a pod)
+    Server:    192.168.1.108
+    Path:      /hdd1/nfs_share/nfsvol01
+    ReadOnly:  false
+Events:        <none>
+```
+
+#### bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program.
+
+```yaml
+  mountOptions:
+    - hard
+    - nfsvers=4.1
+```
+
+```text
+  Warning  FailedMount       25s (x8 over 89s)  kubelet            MountVolume.SetUp failed for volume "nfs-pv-02" : mount failed: exit status 32
+Mounting command: mount
+Mounting arguments: -t nfs -o hard,nfsvers=4.1 192.168.1.108:/hdd1/nfs_share/nfsvol02 /var/lib/kubelet/pods/b475fc5c-0d1e-483b-97df-de65feab09c9/volumes/kubernetes.io~nfs/nfs-pv-02
+Output: mount: /var/lib/kubelet/pods/b475fc5c-0d1e-483b-97df-de65feab09c9/volumes/kubernetes.io~nfs/nfs-pv-02: bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program.
+cadm@cluster1:~/statfulset_k8s$
 ```

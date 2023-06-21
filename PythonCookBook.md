@@ -246,7 +246,7 @@ sudo apt install python3-pip
 
 ### Something intelligent here
 
-#### Default installation paths:
+#### Default installation paths
 
 * /usr/lib/python2.7
 * /usr/local/python2.7
@@ -376,7 +376,7 @@ onlyfiles = [f for f in listdir(mypath) if isfile(join(mypath, f))]
 
 #### Read json file
 
-https://stackoverflow.com/questions/12934699/selecting-fields-from-json-output
+[selecting-fields-from-json-output](https://stackoverflow.com/questions/12934699/selecting-fields-from-json-output)
 
 ```python
 import json
