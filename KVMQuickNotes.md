@@ -2,6 +2,10 @@
 
 ## Introduction
 
+### Vocabulary
+
+* domain - VM is called a domain.
+
 ### References
 
 * [](https://fedoraproject.org/wiki/Getting_started_with_virtualization?rd=Virtualization_Quick_Start)
@@ -129,7 +133,6 @@
 * Performance
   * [](https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/)
 
-
   * [](http://askubuntu.com/questions/585421/configure-private-network-within-a-ubuntu-14-04-lts-kvm-host)
   * [](http://serverfault.com/questions/589375/proxmox-private-network-between-kvm-and-vz)
   * [](https://jaredkipe.com/blog/programming/general/ubuntu-kvm-4-second-network-interface/)
@@ -216,11 +219,13 @@
 * virsh undefine
 * virsh dominfo
 * virsh shutdown
-* virsh autostart 
-  * virsh autostart –disable 
+* virsh autostart
+  * virsh autostart –disable
 * virsh attach-disk vm1 /dev/sdb vdb --driver qemu --mode shareable
 * virsh detach-disk vm1 vdb
 * virsh attach-disk vm1 /some.iso hdc --type cdrom
+* virsh pool-dumpxml default
+  * show path where the pool is stored.
 
 ### virt- commands
 
@@ -249,6 +254,7 @@
 * virt-manager - GUI admin app
 * virt-sysprep
   * [virt-sysprep man page](http://libguestfs.org/virt-sysprep.1.html)
+  * virt-sysprep --list-operations
 
 ### brctl
 
@@ -307,6 +313,14 @@ See: [KVM hypervisor: a beginners’ guide](https://ubuntu.com/blog/kvm-hyphervi
 #### Creating VMs
 
 * https://raymii.org/s/articles/virt-install_introduction_and_copy_paste_distro_install_commands.html
+
+#### Create an image for use with terraform
+
+* virt-clone --connect qemu:///system --original baseks --name base_ubuntu_2204 --file /var/lib/libvirt/images/base_ubuntu_2204.qcow2
+* virsh list --all | grep base_ubuntu_2204
+* virt-sysprep -d base_ubuntu_2204
+  * virt-sysprep -d base_ubuntu_2204 --run-command "sed -i 's/enp1s0/ens3/' /etc/netplan/00-installer-config.yaml"
+  * virt-sysprep -a ~/base_ubuntu_2204.qcow2 --run-command 'sed -i s/enp1s0/ens3/ /etc/netplan/00-installer-config.yaml'
 
 #### Phone home with netcat(NC)
 
@@ -828,3 +842,43 @@ otherwise, please restart your installation.
 #### Unable to retrieve  http://10.1.233.3:/images/rhel-6Server-x86_64/images/install.img
 
 * A: Remove the ':' after the '.3'
+sudo virt-sysprep -d base_ubuntu_2204 --run-command "sed -i 's/enp1s0/ens3/' /etc/netplan/00-installer-config.yaml"
+[sudo] password for hck: 
+[   0.0] Examining the guest ...
+virt-sysprep: warning: mount_options: mount_options_stub: 
+/dev/disk/by-id/dm-uuid-LVM-mKPAMvrjMnz1ZtDk79zsc3UUDsiI59SEGwHkFWHpYjw7E9TiNsj7dpEtM5RnsiKr: 
+No such file or directory (ignored)
+virt-sysprep: warning: mount_options: mount: /boot: mount point is not a 
+directory (ignored)
+[   2.6] Performing "abrt-data" ...
+virt-sysprep: error: libguestfs error: glob_expand: glob_expand_stub: you 
+must call 'mount' first to mount the root filesystem
+
+If reporting bugs, run virt-sysprep with debugging enabled and include the 
+complete output:
+
+  virt-sysprep -v -x [...]
+
+#### can't use '--run-command'
+
+the command works with cloud image downloaded from the internet...
+[scripts](https://gist.github.com/nkabir/71bf64e45013dcd965374fdaec95613d)
+
+```text
+sudo virt-sysprep -d base_ubuntu_2204 --run-command "sed -i 's/enp1s0/ens3/' /etc/netplan/00-installer-config.yaml"
+[sudo] password for hck: 
+[   0.0] Examining the guest ...
+virt-sysprep: warning: mount_options: mount_options_stub: 
+/dev/disk/by-id/dm-uuid-LVM-mKPAMvrjMnz1ZtDk79zsc3UUDsiI59SEGwHkFWHpYjw7E9TiNsj7dpEtM5RnsiKr: 
+No such file or directory (ignored)
+virt-sysprep: warning: mount_options: mount: /boot: mount point is not a 
+directory (ignored)
+[   2.6] Performing "abrt-data" ...
+virt-sysprep: error: libguestfs error: glob_expand: glob_expand_stub: you 
+must call 'mount' first to mount the root filesystem
+
+If reporting bugs, run virt-sysprep with debugging enabled and include the 
+complete output:
+
+  virt-sysprep -v -x [...]
+```

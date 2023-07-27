@@ -1,4 +1,4 @@
-# Introduction
+  # Introduction
 
 ## Vocabulary
 
@@ -9,9 +9,12 @@
 * BSIMM - Building Security In Maturity Model. (leasons learned)
 * CAPTCHA - Completely Automated Public Turing test to tell Computers and Humans Apart
 * CC - The Common Criteria for information tehcnology security education
+* CIS - [Center for Internet Security, Inc.](https://www.cisecurity.org/)
+* CISA - Cybersecurity and Infrastructure Security Agency
 * CLASP - Comprehensive Lghtweight Application Security Process.
 * CORS- Cross-Origin Resource Sharing.
 * CSA - Cloud Security Alliance
+* CSF - The Cybersecurity Framework
 * CSP - Content Security Policy
 * CVE: (risk management framework)
 * CVSS: Common Vulnerability Scoring System. Standardized risk rating system.
@@ -21,11 +24,13 @@
 * Fault injection - Compile time or Run time.
 * FIPS - Federal Information Processing Standard.
 * Fuzzing - fault injection at run time.
+* HVA - High Value Asset
 * IDS - Intrusion Detecion System
 * IPS - Intrusion Prevention Systems
 * MFA - Multifactor Authentication
 * NEAT - Necessary, Explained, Actionable, and Tested
 * NIST - U.S. National Institute of Standards and Technology.
+* NVD - [National Vulnerability Database](https://nvd.nist.gov/)
 * OCTAVE: Operationally Critical Threat, Asset and Vulnerability Evaluation.(risk management framework)
 * OWASP - Open Web Application Security Project
 * PA-DSS - Payment Application Data Security Standard.
@@ -85,12 +90,13 @@
 
 ## References
 
-* Python Security: Top 5 Best Practices: https://dev.to/leahfb/python-security-top-5-best-practices-2of3
+* [Python Security: Top 5 Best Practices](https://dev.to/leahfb/python-security-top-5-best-practices-2of3)
+* [LFS260 - Linux Foundation k8s security training](https://trainingportal.linuxfoundation.org/learn/course/kubernetes-security-essentials-lfs260/cloud-security-overview/cloud-security?page=3)
 
-# Process
+## Process
 
 * See: <https://docs.microsoft.com/en-us/previous-versions/windows/desktop/ee790621(v=msdn.10)>
-* https://www.microsoft.com/en-us/securityengineering/sdl/practices
+* [](https://www.microsoft.com/en-us/securityengineering/sdl/practices)
 
 There are three categories:
 
@@ -111,7 +117,7 @@ Special areas of consideration include:
 * Exceptions
 * Final security reviews
 
-## One-Time practices - getting started
+### One-Time practices - getting started
 
 1. Core security training
 2. Identify Security Objectives
@@ -127,12 +133,12 @@ Special areas of consideration include:
 
 * Using the latest compiler
 
-### Core security training
+#### Core security training
 
 * TODO what trainig does whom need?
 * TODO Where can we find the training?
 
-## Every sprint
+### Every sprint
 
 * Creating threat models
 * performing static code analysis
@@ -145,7 +151,7 @@ Special areas of consideration include:
   * No security bug that ranks higher than the designated sprint bug bar is open
 * Conduct security deployment reviews(eng211)
 
-## Bucket practices
+### Bucket practices
 
 * Creating bug bars
 * Conducting attack surface reviews
@@ -174,11 +180,11 @@ Special areas of consideration include:
     * Relevant - Associated with a vulnerability that is known to affect real applications
     * Impactful - Represents key engineering decisions that will have wide-ranging impact; design mistakes can have a cascading impact on your development life cycle
 
-# Methodologies
+## Methodologies
 
 See also: https://www.microsoft.com/en-us/securityengineering/sdl/practices
 
-## Create the Architecture diagrams
+### Create the Architecture diagrams
 
 This is required for 'Attack surface analysis' and 'Threat modeling'
 
@@ -454,6 +460,7 @@ See:
 * https://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sample
 
 #### recognize when to accept risk
+
 ENG301
 
 * Critical:
@@ -5382,3 +5389,57 @@ A server and client will negotiate a cipher suite that both ends can support and
   * a hashing algorithm.
     * hash messages to assure integrity by preventing tampering.
     * The recommended algorithms are SHA256, SHA384, and SHA512.
+
+## LFS260 k8s sec notes
+
+* Basic principles
+  * Assessment
+    * Determine the value of assets and the cost of implementing security to protect those assets.(sounds like 'threat modeling' fits in here.)
+  * Prevention
+  * Detection
+    * Detection involves monitoring through the use of various technologies, such as remote logging, system statistics, and performance metrics.(LFS260)
+    * Intrusion Detection and Prevention Systems (IDPS) are used to identify possible incidents, create a consistent audit trail, and report attempted intrusions(LFS260).
+  * Reaction
+* A passive attack attempts to learn or make use of information from the system, but does not affect system resources; it compromises Confidentiality(LFS260).
+* An attack is referred to as active when it attempts to alter system resources or affect their operation so it compromises Integrity or Availability(LFS260).
+* The 4Cs of Security
+  * Code
+  * Container
+  * Cluster
+  * Cloud
+
+### NIST Cybersecurity framework
+
+* Identify
+  * Asset Management
+  * Business Environment
+  * Governance
+  * Risk Assessment
+  * Risk Management Strategy
+  * Supply Chain Risk Management.
+* Protect
+* Detect
+* Respond
+* Recovery
+
+1. Identity management, credentials, and access
+2. Ongoing Administration
+3. Risk management process
+4. Responding to an security issue
+5. Securing data
+6. Network Security
+7. System Security
+8. Application Security
+
+* [](https://csrc.nist.gov/publications/fips)
+* [](https://forum.linuxfoundation.org/categories/lfs260-class-forum)
+* [](https://nvd.nist.gov/vuln/search)
+
+* `wget https://training.linuxfoundation.org/cm/LFS260/LFS260_V2023-06-22_SOLUTIONS.tar.xz --user=XXX --password=XXX``
+* tar -xvf LFS260_V2023-06-22_SOLUTIONS.tar.xz
+
+* gVisor is a Go-written sandbox often used along with rule-based execution tools such as SELinux or seccomp.
+* Kata leverages hardware virtualization, to provide per-container kernels.
+* [TUF - The Update Framework](https://theupdateframework.io/) - designed to provide a verifiable record of the state of the software to avoid attacks which provide older or unapproved files. TUF is a graduated project of CNCF
+* [OPA -  Open Policy Agent](https://www.openpolicyagent.org/)
+* Gatekeeper also have a validating admission controller which handles connection from the API server to OPA.

@@ -152,7 +152,7 @@ See: [](https://askubuntu.com/questions/337204/cron-daily-jobs-not-running)
 
 ### IP addresses
 
-#### Hardcode IP addresses in Ubntu 20.04
+#### Hardcode IP addresses in Ubuntu 20.04
 
 * sudo vi /etc/netplan/00-installer-config.yaml
   * See below for content

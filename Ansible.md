@@ -15,12 +15,26 @@ Provide information on how to use ansible.
 
 * Ansible inventory - for client host organization
 * Ansible playbooks -
+* Ansible ad hoc - when running the command directly, without a playbook(Ali18,64).
+* roles
 
 ### Commands
 
 * docker run -it --rm --entrypoint sh ansible_host:0.1.0
 * ansible --version
 * ansible-config
+* ansible-doc
+  * ansible-doc apt
+  * ansible-doc -l
+
+### Modules
+
+* community.docker
+
+### TODOs
+
+* where are the collected facts stored? (Ali18,p91)
+* How to generate a docker image using Ansible
 
 ## Overview
 
@@ -36,6 +50,23 @@ Provide information on how to use ansible.
 applications installed(Ali18,p44):
   * PowerShell 3.0 or higher
   * .NET 4.0
+
+Configuration should be done on the master node to create an SSH key that is then copied to all the client hosts to enable passwordless remote access(Ali18, 46)
+
+Where should this be installed, master or target
+
+* sudo apt install -y expect
+
+### ansible.cfg
+
+* retry_files_enabled = False
+* host_key_checking = False
+* pipelining = True
+  * improve Ansible's performance greatly. It requires having requiretty disabled in /etc/sudoers on all the managed hosts.
+* scp_if_ssh = smart
+* transfer_method = smart
+* connect_timeout = 30
+* connect_retry_timeout = 15
 
 ## Getting started
 
@@ -117,10 +148,41 @@ Disabling this parameter will make Ansible ignore the error messages related to 
 * changed = yellow
 * skip = cyan
 
+
+Ali18, 52
+/etc/ansible/hosts
+
+[servers]
+Node[0:4].lab.edu
+
 ## Troubleshooting
+
+### troubleshooting ansible first runs
 
 #### "[Errno 99] Address not available"
 
 Missing SSH server?
 
 [Docker not running SSH](https://github.com/inhumantsar/docker-ansible/issues/10)
+
+#### Could not match supplied host pattern, ignoring
+
+```text
+ansible -m ping 172.17.0.4
+[WARNING]: Could not match supplied host pattern, ignoring: 172.17.0.4
+[WARNING]: No hosts matched, nothing to do
+```
+
+Update /etc/ansible/hosts
+
+```cfg
+[linux]
+
+172.17.0.2
+172.17.0.4
+
+[linux:vars]
+
+ansible_user=ansible
+
+```

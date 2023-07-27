@@ -1803,7 +1803,7 @@ Source:
 Events:        <none>
 ```
 
-#### bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program.
+#### bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount. `<type>` helper program
 
 ```yaml
   mountOptions:
