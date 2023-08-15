@@ -8,9 +8,7 @@ Common for both Debian and RedHat
 
 ### References
 
-* http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html
-
-# Tools
+* [CPU flame graphs](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)
 
 ## Network tools
 
@@ -41,7 +39,6 @@ See: https://danielmiessler.com/study/tcpdump/
 * Do not convert IP to names: -n
 * Do not convert port numbers to names: -nn
 
-
 #### tshark - cli wireshark?
 
 1. dumpcap -D -M
@@ -61,7 +58,7 @@ See: https://github.com/veithen/knetstat
 2. sudo insmode knetstat.ko
 3. cat /proc/net/tcpstat
 
-# Terminal
+## Terminal
 
 #### Fix terminal with garbled font/text
 
@@ -69,11 +66,37 @@ See: https://github.com/veithen/knetstat
 
 See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displaying-a-binary-file
 
-# Systemd
+## volume tools
 
-## Systemd introduciton
+### fdisk - cli interactive disk partition
 
-### systemd references
+### sfdisk - cli scriptable disk partioning tool
+
+[Auto partition via script](https://unix.stackexchange.com/questions/583351/auto-partition-via-script)
+
+```bash
+#!/bin/bash
+
+DISK_DEV="/dev/vdb"
+DATA_SIZE=40960
+
+echo "label: dos
+device: ${DISK_DEV}
+unit: sectors
+sector-size: 512
+
+${DISK_DEV}1 : size=${DATA_SIZE}MiB, type=83" | sfdisk ${DISK_DEV}
+```
+
+### mkfs - create file system
+
+sudo mkfs -t ext4 /dev/vdb1
+
+## Systemd
+
+### Systemd introduciton
+
+#### systemd references
 
 * Systemd
   * https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
@@ -92,8 +115,7 @@ See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displayin
   * /lib/systemd/system - where systemd files are stored
   * /etc/systemd/system - where systemd files are copied after systemd enable
 
-
-## Systemd commands
+### Systemd commands
 
 * systemctl daemon-reload
   * Always run the systemctl daemon-reload command after creating new unit files or modifying existing unit files
@@ -115,7 +137,7 @@ See: https://unix.stackexchange.com/questions/79684/fix-terminal-after-displayin
 * systemd -delta
 * systemdctl restart - Service restart requests are implemented as stop operations followed by start operations. This means that ExecStop= and ExecStopPost= are executed during a service restart operation.
 
-## Systemd Target units
+### Systemd Target units
 
 Content of the unit.service file
 
@@ -135,9 +157,11 @@ http://www.dsm.fordham.edu/cgi-bin/man-cgi.pl?topic=systemd.unit&ampsect=5
   * If the given unit doesn't start successfully, this unit is still started.
 
 #### [Install] - This section is optional and is used to define the behavior or a unit if it is enabled or disabled
+
 See: https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
 
 #### [Service] - is used to provide configuration that is only applicable for services
+
 See: https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files
 
 * Type= -
@@ -146,14 +170,14 @@ See: https://www.digitalocean.com/community/tutorials/understanding-systemd-unit
   * oneshot - used for one-off tasks.
 * User=
 
-
 #### xorp example
 
 * /usr/bin/systemctl preset xorp.service
 * /usr/bin/systemctl enable xorp.service
 * /usr/bin/systemctl start xorp
   * See also: http://0pointer.de/public/systemd-man/systemd.unit.html
-```
+
+```ini
 [Unit]
 Description=XORP softrouter.
 After=network.target
@@ -175,7 +199,7 @@ WantedBy=multi-user.target
 
 See also: https://alesnosek.com/blog/2016/12/04/controlling-a-multi-service-application-with-systemd/
 
-```
+```ini
 [Unit]
 Description=My owner App
 After=network.target app1.service app2.service
@@ -194,8 +218,9 @@ Restart=no
 WantedBy=multi-user.target
 ```
 
-# Kernel concepts
-## Shared memory
+## Kernel concepts
+
+### Shared memory
 
 * http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/proc.html
 * https://github.com/torvalds/linux
@@ -225,12 +250,11 @@ WantedBy=multi-user.target
   * I looks like the "inode" for shm is actually the shmid (not the key)
     * it seems that all the /SYSV are shared memory.
 
-# other tools
+## Logging
 
-## logrotation
+### logrotation
 
 #### prevent syslog et al. to fill up the /var partition
-
 
 * Add 'maxsize 1G' to '/var/log/syslog' section of /etc/logrotate.d/rsyslog
 * sudo mv /etc/cron.daily/logrotate /etc/cron.hourly/
@@ -242,7 +266,8 @@ WantedBy=multi-user.target
 Update using augtool:
 
 This assumes that the first entry is for '/var/log/syslog'
-```
+
+```text
 sudo augtool set /files/etc/logrotate.d/rsyslog/rule[1]/rotate 3
 sudo augtool set /files/etc/logrotate.d/rsyslog/rule[1]/schedule "daily"
 sudo augtool set /files/etc/logrotate.d/rsyslog/rule[1]/maxsize "1G"
@@ -271,7 +296,7 @@ Examples:
 
 See: https://unix.stackexchange.com/questions/79673/augeas-in-shell-script
 
-```
+```bash
 #!/usr/bin/augtool -f
 print /files/etc/logrotate.d/rsyslog
 set /files/etc/logrotate.d/rsyslog/rule[1]/rotate 3
@@ -280,10 +305,10 @@ set /files/etc/logrotate.d/rsyslog/rule[1]/maxsize "1G"
 save
 ```
 
-# Lightning rounds
+## Lightning rounds
 
 #### Have root run a command as a specific user
 
-```
+```text
 su --login --command \"SCRIPT_TO_RUN SCRIPT_PARM_1\" USER_NAME
 ```

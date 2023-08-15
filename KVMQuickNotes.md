@@ -26,9 +26,9 @@
 * [](http://docs.slackware.com/howtos:general_admin:kvm_libvirt)
 * [](http://www.linux4beginners.info/node/xen-LVM-PVM-install)
 * [](https://tweak4u.wordpress.com/virtulization/)
-* [](http://dachary.org/?p=1318 - OpenStack nested virtual machines)
+* [OpenStack nested virtual machines](http://dachary.org/?p=1318)
 * [](https://blog.codecentric.de/en/2012/02/automated-virtual-test-environments-with-vagrant-and-puppet/)
-* [](http://jensd.be/?p=207 - Install and use CentOS 7 or RHEL 7 as KVM virtualisation host)
+* [Install and use CentOS 7 or RHEL 7 as KVM virtualisation host](http://jensd.be/?p=207)
 * [](https://wiki.inf.ed.ac.uk/DICE/SimpleKVMHost)
 * [](http://wordeology.com/computer/complete-guide-to-setting-up-an-openstack-development-environment-devstack-in-kvm-with-kvm-in-kvm-for-guests.html)
 * [](http://support.c2c.com/2014/05/21/howto-migrate-repositories-from-cloud-storage-to-local-storage/)
@@ -156,7 +156,7 @@
   * [](http://www.dmtf.org/standards/ovf)
   * [](http://opennodecloud.com/howto/2013/12/25/howto-ON-ovf-reference.html)
   * [](http://virtuallyhyper.com/2013/06/migrate-from-libvirt-kvm-to-virtualbox/)
-  * [](http://stackoverflow.com/questions/15891515/does-qemu-kvm-s
+  * [](http://stackoverflow.com/questions/15891515/does-qemu-kvm-s)
 * Performance
   * [](https://major.io/2014/06/22/performance-benchmarks-kvm-vs-xen/)
 
@@ -194,8 +194,8 @@
 * How do I change the network connections for a guest-vm
 
 * How to use kubernetes/atomic
-  * http://ostolc.org/kvm-clone-guests-from-template-image.html
-  * http://www.projectatomic.io/download/
+  * [](http://ostolc.org/kvm-clone-guests-from-template-image.html)
+  * [](http://www.projectatomic.io/download/)
 
 ### Concepts
 
@@ -234,8 +234,8 @@
   * time virt-clone  --connect qemu:///system --original basecow --name vroute1 --file /virt_images/vroute1.qcow2
     * ~1m10s
   * time virt-clone  --connect qemu:///system --original base_ubuntu_2204 --name alphaworker2 --file /hdd1/virt_images/alphaworker2.qcow2
-    * real	0m6.890s
-  * With LVM: http://askaralikhan.blogspot.dk/2011/07/clone-kvm-with-virt-clone.html
+    * real 0m6.890s
+  * With LVM: [](http://askaralikhan.blogspot.dk/2011/07/clone-kvm-with-virt-clone.html)
     * virsh vol-clone baseks-1 cloen1 --pool vg_images
       * Took ~ 8 min to clone 10GB
     * virt-clone --connect qemu:///system --original baseks --name clone1 --file /dev/vg_images/cloen1
@@ -243,7 +243,7 @@
       * virsh create clone.xml --paused
   * lvm method
     * time lvcreate --name clone1 --size 20G vg_images
-    * time virt-resize --expand vda2 /dev/vg_images/baseks /dev/vg_images/clone1 
+    * time virt-resize --expand vda2 /dev/vg_images/baseks /dev/vg_images/clone1
       * real 8m10.571s
     * time virt-resize --resize-force vda2=4G /dev/vg_images/baseks /dev/vg_images/clone1b
       * ~4m, there was a block writing error.
@@ -263,7 +263,7 @@
 * deleting a bridge
   * ifconfig virbr18 down
   * brctl delbr virbr18
-  * See: http://unix.stackexchange.com/questions/62751/cannot-delete-bridge-bridge-br0-is-still-up-cant-delete-it
+  * See: [](http://unix.stackexchange.com/questions/62751/cannot-delete-bridge-bridge-br0-is-still-up-cant-delete-it)
 
 ## Installation
 
@@ -277,34 +277,34 @@ See: [KVM hypervisor: a beginners’ guide](https://ubuntu.com/blog/kvm-hyphervi
   
 ## testing
 
-* virt-install --name baseks --memory 768 --disk "pool=vg_images,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
-  * QCOW2 version: virt-install --name baseks --memory 768 --disk "pool=qcows,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
-* virt-install --name baseks --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:br0
-* virt-install --name baseks --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_host.cfg" --network bridge:br0
-* virt-install --name base --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/18/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200"  --network bridge:br0
-  * --extra-args="ks=http://my.server.com/pub/ks.cfg console=tty0 console=ttyS0,115200”
+* `virt-install --name baseks --memory 768 --disk "pool=vg_images,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0`
+  * QCOW2 version: `virt-install --name baseks --memory 768 --disk "pool=qcows,bus=virtio,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0`
+* `virt-install --name baseks --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:br0`
+* `virt-install --name baseks --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_host.cfg" --network bridge:br0`
+* `virt-install --name base --memory 768 --disk size=10  --vcpus 1 --location http://10.1.233.3/images/linux/releases/18/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200"  --network bridge:br0`
+  * `--extra-args="ks=http://my.server.com/pub/ks.cfg console=tty0 console=ttyS0,115200”`
 
-* virt-install --name=base --memory=768 --vcpus=1 --location=http://10.1.2.3/linux/releases/18/Fedora/x86_64/os --pxe --os-variant=fedora20 --disk size=10 --network=default --paravirt --virt-type=kvm
+* `virt-install --name=base --memory=768 --vcpus=1 --location=http://10.1.2.3/linux/releases/18/Fedora/x86_64/os --pxe --os-variant=fedora20 --disk size=10 --network=default --paravirt --virt-type=kvm`
 
-* virt-install --name k8s_worker --memory 2048 --vcpus 4 --disk size=1024 --cdrom $HOME/Downloads/ubuntu-22.04.2-live-server-amd64.iso --os-variant ubuntu-lts-latest --network default --virt-type=kvm
-* virt-install --name k8s_worker --memory 2048 --vcpus 4 --disk size=1024 --cdrom $HOME/Downloads/ubuntu-22.04.2-live-server-amd64.iso --os-variant ubuntu-lts-latest --network bridge:virbr0
+* `virt-install --name k8s_worker --memory 2048 --vcpus 4 --disk size=1024 --cdrom $HOME/Downloads/ubuntu-22.04.2-live-server-amd64.iso --os-variant ubuntu-lts-latest --network default --virt-type=kvm`
+* `virt-install --name k8s_worker --memory 2048 --vcpus 4 --disk size=1024 --cdrom $HOME/Downloads/ubuntu-22.04.2-live-server-amd64.iso --os-variant ubuntu-lts-latest --network bridge:virbr0`
   * paravirt
 
 ## libvirt
 
-* http://blog.scottlowe.org/2013/11/27/linux-containers-via-lxc-and-libvirt/
-* https://help.ubuntu.com/lts/serverguide/lxc.html
-* https://libvirt.org/drvlxc.html
-* https://libvirt.org/uri.html
-  * http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html
-* https://major.io/2015/04/11/run-virsh-and-access-libvirt-as-a-regular-user/
+* [](http://blog.scottlowe.org/2013/11/27/linux-containers-via-lxc-and-libvirt/)
+* [](https://help.ubuntu.com/lts/serverguide/lxc.html)
+* [](https://libvirt.org/drvlxc.html)
+* [](https://libvirt.org/uri.html)
+  * [](http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html)
+* [](https://major.io/2015/04/11/run-virsh-and-access-libvirt-as-a-regular-user/)
 
 * virsh -c lxc:/// list
   * Will only list containers that was started with libvirt, not containers started with `lxc-start -n somethingelse`
 
 * sudo apt-get install libvirt-bin
 * virsh -c lxc+ssh://root@HOSTNAME/ list
-  * http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html
+  * [](http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html)
 
 ## Cookbook
 
@@ -312,7 +312,7 @@ See: [KVM hypervisor: a beginners’ guide](https://ubuntu.com/blog/kvm-hyphervi
 
 #### Creating VMs
 
-* https://raymii.org/s/articles/virt-install_introduction_and_copy_paste_distro_install_commands.html
+* [](https://raymii.org/s/articles/virt-install_introduction_and_copy_paste_distro_install_commands.html)
 
 #### Create an image for use with terraform
 
@@ -324,25 +324,25 @@ See: [KVM hypervisor: a beginners’ guide](https://ubuntu.com/blog/kvm-hyphervi
 
 #### Phone home with netcat(NC)
 
-* http://www.thegeekstuff.com/2012/04/nc-command-examples/
-* http://www.g-loaded.eu/2006/11/06/netcat-a-couple-of-useful-examples/
+* [](http://www.thegeekstuff.com/2012/04/nc-command-examples/)
+* [](http://www.g-loaded.eu/2006/11/06/netcat-a-couple-of-useful-examples/)
 
 #### KS Install Fedora 23 KVM guest on qcow2
 
-* virt-install --name base_f23_x86_64 --memory 1024 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/mirrors/fedora23/linux/releases/23/Server/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-23-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
+* `virt-install --name base_f23_x86_64 --memory 1024 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/mirrors/fedora23/linux/releases/23/Server/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-23-x86_64_http_kvm_guest.cfg" --network bridge:virbr0`
 
 #### KS Install Fedora 20 KVM guest on qcow2
 
-* virt-install --name base_f20_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://dm/mirrors/f20/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://dm/configs/ks_fedora-20-x86_64_http_kvm_guest_no_cloud_init.cfg" --network bridge:virbr0
+* `virt-install --name base_f20_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://dm/mirrors/f20/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://dm/configs/ks_fedora-20-x86_64_http_kvm_guest_no_cloud_init.cfg" --network bridge:virbr0`
 
 #### KS Install RedHat 6.6 KVM guest on qcow2
 
-* virt-install --name base_rhel6_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/images/rhel-6Server-x86_64 --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_rhel66-x86_64_http_kvm_guest_no_cloud_init.cfg"  --network bridge:virbr0
+* `virt-install --name base_rhel6_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/images/rhel-6Server-x86_64 --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_rhel66-x86_64_http_kvm_guest_no_cloud_init.cfg"  --network bridge:virbr0`
 
 #### Creating a instance based on a base image using qcow2 images
 
-See: http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write
-http://forums.fedoraforum.org/showthread.php?t=292912
+See: [](http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write)
+[](http://forums.fedoraforum.org/showthread.php?t=292912)
 
 * qemu-img create -f qcow2 -o backing_file=/virt_images/baseks-1.qcow2 /virt_images/vrouter.qcow2
 * virsh define --file /opt/gas/vrouter.xml
@@ -351,10 +351,10 @@ http://forums.fedoraforum.org/showthread.php?t=292912
 
 #### define a CDROM ISO image in the domain XML file
 
-* http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html
-* http://serverfault.com/questions/373372/how-to-connect-a-cdrom-device-to-a-kvm-qemu-domain-using-command-line-tools
-* https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/5/html/Para-virtualized_Windows_Drivers_Guide/appe-Para-virtualized_Windows_Drivers_Guide-Using_virsh_to_mount_a_CD_ROM_image_on_an_inactive_domain.html
-* http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html
+* [](http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html)
+* [](http://serverfault.com/questions/373372/how-to-connect-a-cdrom-device-to-a-kvm-qemu-domain-using-command-line-tools)
+* [](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/5/html/Para-virtualized_Windows_Drivers_Guide/appe-Para-virtualized_Windows_Drivers_Guide-Using_virsh_to_mount_a_CD_ROM_image_on_an_inactive_domain.html)
+* [](http://mycfg.net/articles/booting-from-a-cdrom-in-a-kvm-guest-with-libvirt.html)
 
 #### Cloning VMs
 
@@ -384,14 +384,15 @@ See also: [](https://www.kumari.net/index.php/system-adminstration/49-mounting-a
 * create a vmdk
   * qemu-img convert -O vmdk base.qcow2 base.vmdk
   * or: qemu-img convert -f qcow2 -O vmdk -o adapter_type=lsilogic,subformat=streamOptimized,compat6 SC-1.qcow2 SC-1.vmdk
-    * https://stackoverflow.com/questions/37794846/convert-qcow2-to-vmdk-and-make-it-esxi-6-0-compatible
+    * [](https://stackoverflow.com/questions/37794846/convert-qcow2-to-vmdk-and-make-it-esxi-6-0-compatible)
 * write the .ovf
 * write the manifest.md
 * generate the ova
 
 See also:
-* https://superuser.com/questions/1002764/how-to-convert-qcow2-to-vmdk-in-openstack-kilo
-* http://blog.yolo.pro/converting-qcow2-disks-for-use-with-vmware-vsphere/
+
+* [](https://superuser.com/questions/1002764/how-to-convert-qcow2-to-vmdk-in-openstack-kilo)
+* [](http://blog.yolo.pro/converting-qcow2-disks-for-use-with-vmware-vsphere/)
 
 #### the ova format
 
@@ -408,17 +409,17 @@ Order:
 
 #### the minimal OVF 1.1
 
-It seems that VMWare only supports OVF 1.0.0 and 1.1.0 (https://www.virtualbox.org/ticket/7982)
+It seems that VMWare only supports OVF 1.0.0 and 1.1.0 [](https://www.virtualbox.org/ticket/7982)
 
-* DSP0004:  http://www.dmtf.org/standards/cim
+* DSP0004:  [](http://www.dmtf.org/standards/cim)
 
 ### Convert from other Hypervisors to KVM
 
 #### Convert from OVA to KVM
 
-* https://access.redhat.com/solutions/2110391
-* https://access.redhat.com/articles/1351963
-* https://access.redhat.com/articles/1351473
+* [](https://access.redhat.com/solutions/2110391)
+* [](https://access.redhat.com/articles/1351963)
+* [](https://access.redhat.com/articles/1351473)
 
 * export LIBGUESTFS_BACKEND=direct
 * virt-v2v -v -x -i ova MY.ova -o libvirt -of qcow2 -os qcowpool
@@ -432,20 +433,20 @@ Tried
 
 * Set VMDK version 3 for foo.vmdk
 $ printf '\x03' | dd conv=notrunc of=foo.vmdk bs=1 seek=$((0x4))
-https://bugzilla.redhat.com/show_bug.cgi?id=1299185
-https://patchwork.ozlabs.org/patch/359685/
-https://bugs.launchpad.net/ubuntu/+source/qemu-kvm/+bug/1006655
-http://cot.readthedocs.org/en/latest/_modules/COT/helpers/qemu_img.html
+[](https://bugzilla.redhat.com/show_bug.cgi?id=1299185)
+[](https://patchwork.ozlabs.org/patch/359685/)
+[](https://bugs.launchpad.net/ubuntu/+source/qemu-kvm/+bug/1006655)
+[](http://cot.readthedocs.org/en/latest/_modules/COT/helpers/qemu_img.html)
 
 Use qemu-img info *.vmdk to see 'create type: monolithicSparse'
 
-https://patchwork.ozlabs.org/patch/359685/
+[](https://patchwork.ozlabs.org/patch/359685/)
 
 See also:
 
-* https://en.wikibooks.org/wiki/QEMU/Images
-* http://sanbarrow.com/vmdk-basics.html#monolithicFlat
-* http://sanbarrow.com/vmdk-basics.html
+* [](https://en.wikibooks.org/wiki/QEMU/Images)
+* [](http://sanbarrow.com/vmdk-basics.html#monolithicFlat)
+* [](http://sanbarrow.com/vmdk-basics.html)
 
 On ESXi 5.1
 The vmdk was created with qemu-img version 2.4.1
@@ -460,7 +461,7 @@ VD: error VERR_VD_VMDK_INVALID_HEADER opening image file 'disk1.vmdk' (VERR_VD_V
 
 #### capacity of uploaded disk is larger than requested
 
-https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2094607
+[](https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2094607)
 
 The 'ovf:capacityAllocationUnits' was wrong (it was 2^10).
  <Disk ovf:capacity="10" ovf:capacityAllocationUnits="byte * 2^30" ...
@@ -469,8 +470,8 @@ The 'ovf:capacityAllocationUnits' was wrong (it was 2^10).
 
 #### Creating a private network
 
-* http://serverfault.com/questions/383208/creating-a-private-network-for-two-vms
-* https://help.ubuntu.com/community/KVM/Networking
+* [](http://serverfault.com/questions/383208/creating-a-private-network-for-two-vms)
+* [](https://help.ubuntu.com/community/KVM/Networking)
 
 I finally tracked down a solution. The following sysctl variables have to be set:
 
@@ -480,7 +481,7 @@ net.bridge.bridge-nf-call-ip6tables = 0,
 net.bridge.bridge-nf-call-iptables = 0
 ```
 
-From: https://bugzilla.redhat.com/show_bug.cgi?id=512206
+From: [](https://bugzilla.redhat.com/show_bug.cgi?id=512206)
 
 * Create a virtual bridge.
 * Define the private network and set it to forward to the relevant virtual bridge
@@ -515,7 +516,7 @@ network::if::bridge { "$szSecondInterface":
 
 #### Getting the IP address of a Guest VM
 
-See: http://stackoverflow.com/questions/19057915/libvirt-fetch-ipv4-address-from-guest
+See: [](http://stackoverflow.com/questions/19057915/libvirt-fetch-ipv4-address-from-guest)
 
 * virsh domiflist VM_NAME
 * arp -n
@@ -573,7 +574,7 @@ e.g.
 
 #### Create lvm pool
 
-See: http://tjjr.fi/log/libvirt-kvm-lvm/
+See: [](http://tjjr.fi/log/libvirt-kvm-lvm/)
 
 * vg_images: The name of the Volume group: `vgdisplay`
   * Create using: `vgcreate vg_images`
@@ -597,7 +598,7 @@ Possible errors:
 
 #### run a script at startup
 
-See: http://www.linuxquestions.org/questions/fedora-35/fedora-17-systemd-how-to-get-a-startup-script-to-execute-4175520648/
+See: [](http://www.linuxquestions.org/questions/fedora-35/fedora-17-systemd-how-to-get-a-startup-script-to-execute-4175520648/)
 
 ```text
 [Unit]
@@ -618,33 +619,35 @@ WantedBy=multi-user.target
 
 #### Enabling hyper threading
 
-See: http://arstechnica.com/civis/viewtopic.php?f=16&t=1245161
+See: [](http://arstechnica.com/civis/viewtopic.php?f=16&t=1245161)
 
 `acpi=ht` i needed.
 
-This should be simple enough with Grub2. You don't want to modify /boot/grub/grub.conf ever, and you never want Puppet trying to install a configuration that the OS may overwrite, leading to inconsistent states. 
+This should be simple enough with Grub2. You don't want to modify /boot/grub/grub.conf ever, and you never want Puppet trying to install a configuration that the OS may overwrite, leading to inconsistent states.
 
-You should be able to simply add your modifications to /etc/default/grub on the GRUB_CMDLINE_LINUX line. 
+You should be able to simply add your modifications to /etc/default/grub on the GRUB_CMDLINE_LINUX line.
 
 Then execute `/sbin/grub2-mkconfig -o /boot/grub2/grub.cfg`
 
-If you want to get fancy, add an exec resource that is only refreshed when your file resource updates /etc/default/grub to run grub2-mkconfig. Otherwise, your cmdline changes won't take effect until the next kernel update, which runs grub2-mkconfig. 
+If you want to get fancy, add an exec resource that is only refreshed when your file resource updates /etc/default/grub to run grub2-mkconfig. Otherwise, your cmdline changes won't take effect until the next kernel update, which runs grub2-mkconfig.
 
 ## Post boot configuration
 
-* http://daniel.haxx.se/docs/curl-vs-wget.html - wget or curl
+* [wget or curl](http://daniel.haxx.se/docs/curl-vs-wget.html)
   * If using curl, have a manifest file, that describes what to get?
   * Probably just use wget to get the recursive thing going.
 
 ## cloud-init
 
+### cloud-init information provisioning
+
 #### user-data
 
 See also:
 
-* https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
-* https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/
-* https://www.digitalocean.com/community/tutorials/how-to-use-cloud-config-for-your-initial-server-setup
+* [](https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/)
+* [](https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config/)
+* [](https://www.digitalocean.com/community/tutorials/how-to-use-cloud-config-for-your-initial-server-setup)
 
 ```yaml
 #cloud-config
@@ -682,7 +685,7 @@ write_files:
 * virsh pool-autostart qcows
 * virsh pool-start qcows
 * virsh pool-list
-* virt-install --name basecow --memory 768 --disk "pool=qcows,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="acpi=on console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0
+* `virt-install --name basecow --memory 768 --disk "pool=qcows,size=10" --vcpus 1 --location http://10.1.233.3/images/linux/releases/20/Fedora/x86_64/os --graphics none --extra-args="acpi=on console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-20-x86_64_http_kvm_guest.cfg" --network bridge:virbr0`
 
 ## Converting images
 
@@ -691,7 +694,7 @@ write_files:
 * time qemu-img convert -O qcow2 junos-vsrx-12.1X47-D20.7-domestic-disk1.vmdk junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3
 * time qemu-img convert -f qcow2 -O qcow2 -o compat=0.10 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2.3 junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2
 
-http://blog.wikichoon.com/2014/12/virt-manager-10-creates-qcow2-images.html
+[](http://blog.wikichoon.com/2014/12/virt-manager-10-creates-qcow2-images.html)
 
 ```text
 Error starting domain: internal error process exited while connecting to monitor: qemu-kvm: -drive file=/opt/zones/disks/junos-vsrx-12.1X47-D20.7-domestic-disk1.qcow2,if=none,id=drive-virtio-disk0,format=qcow2,cache=none: 'drive-virtio-disk0' uses a qcow2 feature which is not supported by this qemu version: QCOW version 3
@@ -713,7 +716,7 @@ qemu-kvm: -drive file=/opt/zones/disks/junos-vsrx-12.1X47-D20.7-domestic-disk1.q
 
 ## Troubleshooting
 
-### cloud-init
+### Troubleshooting cloud-init
 
 #### cloud-init takes 500 seconds to start
 
@@ -739,8 +742,8 @@ Cloud-init v. 0.7.5 running 'modules:final' at Mon, 06 Apr 2015 22:29:03 +0000. 
 
 #### first NIC is eth1, not eth0
 
-* http://ubuntuforums.org/showthread.php?t=1548254
-* http://www.sysarchitects.com/em1_to_eth0
+* [](http://ubuntuforums.org/showthread.php?t=1548254)
+* [](http://www.sysarchitects.com/em1_to_eth0)
 
 Fixed it:
 
@@ -760,7 +763,7 @@ Error starting domain: internal error: network 'alpha' uses a direct mode, but h
 
 * A: ip forwarding has to be enabled on the host.
   * Temporary: sysctl -w net.ipv4.ip_forward=1
-    * See: http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/
+    * See: [](http://www.ducea.com/2006/08/01/how-to-enable-ip-forwarding-in-linux/)
   * Permanent: vi /etc/sysctl.conf:
     * net.ipv4.ip_forward = 1
 
@@ -769,7 +772,7 @@ Error starting domain: internal error: network 'alpha' uses a direct mode, but h
 #### ERROR    Error validating install location: Opening URL
 
 The HTTP server had not enabled directory listing.
-E.g. for lighttpd: 
+E.g. for lighttpd:
 
 * `dir-listing.activate = "enable"`
 * /etc/lighttpd/conf.d/dirlisting.conf
@@ -781,7 +784,7 @@ ERROR    Error validating install location: Opening URL http://169.254.0.3/image
 
 #### guest VM doesn't power down after finished KS
 
-See: http://forum.proxmox.com/threads/6688-Shutdown-on-KVM-Ubuntu-guests-doesn-t-complete
+See: [](http://forum.proxmox.com/threads/6688-Shutdown-on-KVM-Ubuntu-guests-doesn-t-complete)
 
 acpid
 
@@ -807,7 +810,7 @@ If it was, you can restart your domain by running:
 otherwise, please restart your installation.
 ```
 
-See also: http://www.linuxquestions.org/questions/linux-virtualization-and-cloud-90/virt-install-error-host-does-not-support-any-virtualization-options-4175483456/page2.html
+See also: [](http://www.linuxquestions.org/questions/linux-virtualization-and-cloud-90/virt-install-error-host-does-not-support-any-virtualization-options-4175483456/page2.html)
 
 ```text
 # virt-install --name base --memory 768 --vcpus 1 --location http://10.1.2.3/linux/releases/18/Fedora/x86_64/os --pxe --os-variant fedora20 --disk size=10 --network default --paravirt --virt-type kvm 
@@ -839,22 +842,22 @@ otherwise, please restart your installation.
 * A1: The 'dm' is not resolved inside the virtual machine.
 * A2: In one instance I was missing the ':' after the ip address.
 
-#### Unable to retrieve  http://10.1.233.3:/images/rhel-6Server-x86_64/images/install.img
+#### Unable to retrieve  `http://10.1.233.3:/images/rhel-6Server-x86_64/images/install.img`
 
 * A: Remove the ':' after the '.3'
 sudo virt-sysprep -d base_ubuntu_2204 --run-command "sed -i 's/enp1s0/ens3/' /etc/netplan/00-installer-config.yaml"
-[sudo] password for hck: 
+[sudo] password for hck:
 [   0.0] Examining the guest ...
-virt-sysprep: warning: mount_options: mount_options_stub: 
-/dev/disk/by-id/dm-uuid-LVM-mKPAMvrjMnz1ZtDk79zsc3UUDsiI59SEGwHkFWHpYjw7E9TiNsj7dpEtM5RnsiKr: 
+virt-sysprep: warning: mount_options: mount_options_stub:
+/dev/disk/by-id/dm-uuid-LVM-mKPAMvrjMnz1ZtDk79zsc3UUDsiI59SEGwHkFWHpYjw7E9TiNsj7dpEtM5RnsiKr:
 No such file or directory (ignored)
-virt-sysprep: warning: mount_options: mount: /boot: mount point is not a 
+virt-sysprep: warning: mount_options: mount: /boot: mount point is not a
 directory (ignored)
 [   2.6] Performing "abrt-data" ...
-virt-sysprep: error: libguestfs error: glob_expand: glob_expand_stub: you 
+virt-sysprep: error: libguestfs error: glob_expand: glob_expand_stub: you
 must call 'mount' first to mount the root filesystem
 
-If reporting bugs, run virt-sysprep with debugging enabled and include the 
+If reporting bugs, run virt-sysprep with debugging enabled and include the
 complete output:
 
   virt-sysprep -v -x [...]

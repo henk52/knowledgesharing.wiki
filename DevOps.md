@@ -24,6 +24,8 @@
 * Continuous Integration(CI): the practice of integrating and testing new code against the existing code base with every change, and it’s a necessary part of the continuous delivery process(pup17b,6)
 * Continuous Deployment: automatically deploying code that has successfully passed through the testing stage(pup17b,6)
   * Continuous deployment is the ultimate version of continuous delivery, in which every change that makes it through automated tests is automatically deployed to production(pub17b,10)
+* IDP - Internal Development Platform. ()
+* Platform Engineering - [What is Platform Engineering and how it fits into DevOps and Cloud world](https://www.youtube.com/watch?v=ghzsBm8vOms). Takes care of setting up the DevOps servers and provides templates etc.
 * pull-based architecture: prevents you from inadvertently passing code that fails automated tests to the next stage of
 development(pub17b,4).
 * SRE - Site Reliability Engineering
@@ -190,6 +192,24 @@ Release software fast with quality.
 * 2. Identify what to automate first:
   * Which steps take the most time?
   * Which steps are the most error-prone and/or require the most human intervention?
+
+## Introducing Platform engineering
+
+* Start with providing something at least one team needs right now(e.g. k8s cluster)
+* Identify common tools used [How to implement IDP succesfully](https://youtu.be/ghzsBm8vOms?t=1677)
+  * Look at what tools each team is using, these tools could then be the first tools offered as a service
+  * You need to work closely with the app teams
+  * Teams are happy to work with you if they see you are solving an issue or removing a bottleneck.
+  * Don't star by e.g. forcing them to move to a new CI/CD tool, that you want to standardize. You are then adding to their workload.
+
+[I do wonder, is this following the DevOps summary papers sugestions on rolling out devops?]
+
+* v1.0 - taking load off developers
+  * Prove that you make their work easier.
+* v2.0 - work on consistency
+
+* Teams Use pre-configured services via the IDP
+* Best practices are then backed into the services
 
 ## State of Devops reports summaries
 
