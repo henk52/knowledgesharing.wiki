@@ -4,102 +4,102 @@
 
 ### References
 
-* https://docs.microsoft.com/en-us/learn/azure/
-* https://microsoftcloudworkshop.com/
-* https://www.aksworkshop.io/
-* https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/build/gradle?view=azure-devops - List of modules available
+* [](https://docs.microsoft.com/en-us/learn/azure/)
+* [](https://microsoftcloudworkshop.com/)
+* [](https://www.aksworkshop.io/)
+* [](https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/build/gradle?view=azure-devops) - List of modules available
 * Azure CLI
-  * https://docs.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli?view=azure-cli-latest
+  * [](https://docs.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli?view=azure-cli-latest)
 * Azure built in variables:
-  * https://docs.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops&tabs=yaml
-* Resource manager: 
-  * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-overview
-  * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-keyvault-parameter
-  * https://docs.microsoft.com/en-us/azure/azure-resource-manager/template-best-practices
-  * https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4
-  * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-register-provider-errors
-  * https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-template-deploy-cli
-* Key vault: 
-  * https://docs.microsoft.com/en-us/azure/key-vault/quick-create-cli
-  * https://docs.microsoft.com/en-us/azure/data-factory/store-credentials-in-key-vault
-  * https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4
+  * [](https://docs.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops&tabs=yaml)
+* Resource manager:
+  * [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-overview)
+  * [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-keyvault-parameter)
+  * [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/template-best-practices)
+  * [](https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4)
+  * [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-manager-register-provider-errors)
+  * [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-template-deploy-cli)
+* Key vault:
+  * [](https://docs.microsoft.com/en-us/azure/key-vault/quick-create-cli)
+  * [](https://docs.microsoft.com/en-us/azure/data-factory/store-credentials-in-key-vault)
+  * [](https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4)
 * pipelines
-  * Troubleshooting: https://docs.microsoft.com/en-us/azure/devops/pipelines/troubleshooting?view=azure-devops
-  * CLI task: https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4
-  * https://docs.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands?view=azure-devops&tabs=bash
-  * https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch
-  * Azure Key Vault task: https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/deploy/azure-key-vault?view=azure-devops
-  * YAML schema reference: https://docs.microsoft.com/en-us/azure/devops/pipelines/yaml-schema?view=azure-devops&tabs=schema#checkout
-  * https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/deploy/kubernetes?view=azure-devops
-  * https://docs.microsoft.com/en-us/azure/devops/pipelines/process/phases?view=azure-devops&tabs=yaml
+  * Troubleshooting: [](https://docs.microsoft.com/en-us/azure/devops/pipelines/troubleshooting?view=azure-devops)
+  * CLI task: [](https://docs.microsoft.com/bs-latn-ba/azure/machine-learning/service/how-to-create-workspace-template?view=azurekeyvaultwebkey-2.0.4)
+  * [](https://docs.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands?view=azure-devops&tabs=bash)
+  * [](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&tabs=yaml%2Cbatch)
+  * Azure Key Vault task: [](https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/deploy/azure-key-vault?view=azure-devops)
+  * YAML schema reference: [](https://docs.microsoft.com/en-us/azure/devops/pipelines/yaml-schema?view=azure-devops&tabs=schema#checkout)
+  * [](https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/deploy/kubernetes?view=azure-devops)
+  * [](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/phases?view=azure-devops&tabs=yaml)
 
 * PostGreSQL
-  * https://docs.microsoft.com/en-us/azure/postgresql/concepts-ssl-connection-security
-  * https://docs.microsoft.com/en-us/azure/postgresql/tutorial-design-database-using-azure-cli
-  * https://www.postgresql.org/docs/11/sql-commands.html
-  * https://docs.microsoft.com/en-us/cli/azure/postgres/server?view=azure-cli-latest#az-postgres-server-wait
-  * https://docs.microsoft.com/en-us/azure/postgresql/howto-restore-server-cli
-  * https://docs.microsoft.com/en-us/azure/postgresql/concepts-firewall-rules
-  * https://docs.microsoft.com/en-us/azure/postgresql/howto-manage-firewall-using-portal
+  * [](https://docs.microsoft.com/en-us/azure/postgresql/concepts-ssl-connection-security)
+  * [](https://docs.microsoft.com/en-us/azure/postgresql/tutorial-design-database-using-azure-cli)
+  * [](https://www.postgresql.org/docs/11/sql-commands.html)
+  * [](https://docs.microsoft.com/en-us/cli/azure/postgres/server?view=azure-cli-latest#az-postgres-server-wait)
+  * [](https://docs.microsoft.com/en-us/azure/postgresql/howto-restore-server-cli)
+  * [](https://docs.microsoft.com/en-us/azure/postgresql/concepts-firewall-rules)
+  * [](https://docs.microsoft.com/en-us/azure/postgresql/howto-manage-firewall-using-portal)
 
 * Latency
-  * https://docs.microsoft.com/en-us/azure/networking/azure-network-latency
-  * https://docs.microsoft.com/en-us/azure/virtual-network/virtual-network-test-latency
+  * [](https://docs.microsoft.com/en-us/azure/networking/azure-network-latency)
+  * [](https://docs.microsoft.com/en-us/azure/virtual-network/virtual-network-test-latency)
 
 * Powershell
-  * https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-core-on-linux?view=powershell-7
+  * [](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell-core-on-linux?view=powershell-7)
 
-* Azure training 
-  * https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2PjDI
+* Azure training
+  * [](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2PjDI)
   * Certificates path to deveops
-    * 73h - AZ-103: Microsoft Azure Administrator - https://docs.microsoft.com/en-us/learn/certifications/exams/az-103?WT.mc_id=certposter_poster-wwl
-      * 11h - https://docs.microsoft.com/en-us/learn/paths/administer-infrastructure-resources-in-azure/
-      * 6h - https://docs.microsoft.com/en-us/learn/paths/architect-storage-infrastructure/
-      * 9h - https://docs.microsoft.com/en-us/learn/paths/architect-network-infrastructure/
-      * 4h - https://docs.microsoft.com/en-us/learn/paths/architect-infrastructure-operations/
-      * 7h - https://docs.microsoft.com/en-us/learn/paths/architect-compute-infrastructure/
-      * 7h - https://docs.microsoft.com/en-us/learn/paths/architect-migration-bcdr/
-      * 5h - https://docs.microsoft.com/en-us/learn/paths/manage-resources-in-azure/
-      * 6h - https://docs.microsoft.com/en-us/learn/paths/manage-identity-and-access/
-      * 7h - https://docs.microsoft.com/en-us/learn/paths/manage-security-operations/
-      * 5h - https://docs.microsoft.com/en-us/learn/paths/implement-resource-mgmt-security/
-      * 5h - https://docs.microsoft.com/en-us/learn/paths/administer-containers-in-azure/
-      * h - 
-    * AZ-204: Developing Solutions for Microsoft Azure - https://docs.microsoft.com/en-us/learn/certifications/exams/az-204?WT.mc_id=certposter_poster-wwl
-    * 26h - AZ-400: Microsoft Azure DevOps Solutions - https://docs.microsoft.com/en-us/learn/certifications/exams/az-400?WT.mc_id=certposter_poster-wwl
-      * 2h - https://docs.microsoft.com/en-us/learn/paths/evolve-your-devops-practices/
-      * 9h - https://docs.microsoft.com/en-us/learn/paths/build-applications-with-azure-devops/
-      * 7h - https://docs.microsoft.com/en-us/learn/paths/deploy-applications-with-azure-devops/
-      * 4h - https://docs.microsoft.com/en-us/learn/paths/automate-deployments-azure-devops/
-      * 2h - https://docs.microsoft.com/en-us/learn/paths/capture-feedback-monitoring/
-    * 36h - AZ-500: Microsoft Azure Security Technologies - https://docs.microsoft.com/en-us/learn/certifications/exams/az-500?WT.mc_id=certposter_poster-wwl
-      * 6h - https://docs.microsoft.com/en-us/learn/paths/secure-your-cloud-apps/
-      * 5h - https://docs.microsoft.com/en-us/learn/paths/implement-resource-mgmt-security/
-      * 6h - https://docs.microsoft.com/en-us/learn/paths/implement-network-security/
-      * 6h - https://docs.microsoft.com/en-us/learn/paths/implement-host-security/
-      * 6h - https://docs.microsoft.com/en-us/learn/paths/manage-identity-and-access/
-      * 7h - https://docs.microsoft.com/en-us/learn/paths/manage-security-operations/
-    * AZ-300: Microsoft Azure Architect Technologies - https://docs.microsoft.com/en-us/learn/certifications/exams/az-300?WT.mc_id=certposter_poster-wwl
+    * 73h - AZ-103: Microsoft Azure Administrator - [](https://docs.microsoft.com/en-us/learn/certifications/exams/az-103?WT.mc_id=certposter_poster-wwl)
+      * 11h - [](https://docs.microsoft.com/en-us/learn/paths/administer-infrastructure-resources-in-azure/)
+      * 6h - [](https://docs.microsoft.com/en-us/learn/paths/architect-storage-infrastructure/)
+      * 9h - [](https://docs.microsoft.com/en-us/learn/paths/architect-network-infrastructure/)
+      * 4h - [](https://docs.microsoft.com/en-us/learn/paths/architect-infrastructure-operations/)
+      * 7h - [](https://docs.microsoft.com/en-us/learn/paths/architect-compute-infrastructure/)
+      * 7h - [](https://docs.microsoft.com/en-us/learn/paths/architect-migration-bcdr/)
+      * 5h - [](https://docs.microsoft.com/en-us/learn/paths/manage-resources-in-azure/)
+      * 6h - [](https://docs.microsoft.com/en-us/learn/paths/manage-identity-and-access/)
+      * 7h - [](https://docs.microsoft.com/en-us/learn/paths/manage-security-operations/)
+      * 5h - [](https://docs.microsoft.com/en-us/learn/paths/implement-resource-mgmt-security/)
+      * 5h - [](https://docs.microsoft.com/en-us/learn/paths/administer-containers-in-azure/)
+      * h -
+    * AZ-204: Developing Solutions for Microsoft Azure - [](https://docs.microsoft.com/en-us/learn/certifications/exams/az-204?WT.mc_id=certposter_poster-wwl)
+    * 26h - AZ-400: Microsoft Azure DevOps Solutions - [](https://docs.microsoft.com/en-us/learn/certifications/exams/az-400?WT.mc_id=certposter_poster-wwl)
+      * 2h - [](https://docs.microsoft.com/en-us/learn/paths/evolve-your-devops-practices/)
+      * 9h - [](https://docs.microsoft.com/en-us/learn/paths/build-applications-with-azure-devops/)
+      * 7h - [](https://docs.microsoft.com/en-us/learn/paths/deploy-applications-with-azure-devops/)
+      * 4h - [](https://docs.microsoft.com/en-us/learn/paths/automate-deployments-azure-devops/)
+      * 2h - [](https://docs.microsoft.com/en-us/learn/paths/capture-feedback-monitoring/)
+    * 36h - AZ-500: Microsoft Azure Security Technologies - [](https://docs.microsoft.com/en-us/learn/certifications/exams/az-500?WT.mc_id=certposter_poster-wwl)
+      * 6h - [](https://docs.microsoft.com/en-us/learn/paths/secure-your-cloud-apps/)
+      * 5h - [](https://docs.microsoft.com/en-us/learn/paths/implement-resource-mgmt-security/)
+      * 6h - [](https://docs.microsoft.com/en-us/learn/paths/implement-network-security/)
+      * 6h - [](https://docs.microsoft.com/en-us/learn/paths/implement-host-security/)
+      * 6h - [](https://docs.microsoft.com/en-us/learn/paths/manage-identity-and-access/)
+      * 7h - [](https://docs.microsoft.com/en-us/learn/paths/manage-security-operations/)
+    * AZ-300: Microsoft Azure Architect Technologies - [](https://docs.microsoft.com/en-us/learn/certifications/exams/az-300?WT.mc_id=certposter_poster-wwl)
       * Will become AZ-303
-    * AZ-301: Microsoft Azure Architect Design - https://docs.microsoft.com/en-us/learn/certifications/exams/az-301?WT.mc_id=certposter_poster-wwl
+    * AZ-301: Microsoft Azure Architect Design - [](https://docs.microsoft.com/en-us/learn/certifications/exams/az-301?WT.mc_id=certposter_poster-wwl)
       * Will become AZ-304
 
-  * on linked in: https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp
-  * https://docs.microsoft.com/en-us/learn/browse/?products=azure
-  * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
-  * https://azuredevopslabs.com/labs/vstsextend/azurekeyvault/
-  * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/
-  * https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent
+  * on linked in: [](https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp)
+  * [](https://docs.microsoft.com/en-us/learn/browse/?products=azure)
+  * [](https://docs.microsoft.com/en-us/learn/modules/host-build-agent/)
+  * [](https://azuredevopslabs.com/labs/vstsextend/azurekeyvault/)
+  * [](https://docs.microsoft.com/en-us/learn/modules/host-build-agent/)
+  * [](https://docs.microsoft.com/en-us/learn/modules/host-build-agent/4-create-build-agent)
 
 * az account list --output table
-  * https://docs.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest
+  * [](https://docs.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest)
 
 ### Vocabulary
 
 * ACL - Access Control List
 * Availability sets - spread accrous fault domains.
 * BGP - ?
-* ExpressRoutes - 
+* ExpressRoutes -
 * Fault domain - Servers that share networking and power resources(e.g. a rack)
 * GRS - Geo-Redundant Storage. Data is replicated to another region.
 * IAC - Infrastructure as code.
@@ -151,7 +151,7 @@
   * Bandwidth restrictions
   * Backups
 
-  See also: https://www.linkedin.com/learning/azure-administration-deploy-and-manage-virtual-machines/availability-set-overview
+  See also: [](https://www.linkedin.com/learning/azure-administration-deploy-and-manage-virtual-machines/availability-set-overview)
 
 #### Best practices
 
@@ -195,10 +195,10 @@ MS SLA for VMs
 
 ## Networking
 
-#### DNS
+### DNS
 
 * Azure provided DNS
-  * https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp?u=2203402
+  * [](https://www.linkedin.com/learning/microsoft-azure-architecting-azure-infrastructure/define-dns-and-dhcp?u=2203402)
 * Bringing your own DNS
 
 ### Azure Gateways
@@ -225,7 +225,6 @@ Subnets:
   * three for internal (Azure) use.
 * You need to delete and recreate subnets that are undersized.
 * Virtual appliances and gateways require their own subnet.
-
 
 #### ExpressRoute
 
@@ -260,7 +259,7 @@ If you are using ExpressRoute, you need to use force tunneling via BGP not UDR.
   * Site to site only
   * Only one tunnel
 * Route based VPN
-  * will 
+  * will
 
 Types:
 
@@ -286,14 +285,13 @@ Types:
       * Existing CA solution
 * VNet to VNet
   * IPsec/IKE VPN tunnel
-  * Used for 
+  * Used for
     * connecting sites in different regions
     * networks in different subscriptions
 * VNet peering
   * Same region
   * Networks must not have overlapping IPs
   * ARM to classic
-
 
 ### Azure application gateway
 
@@ -338,10 +336,9 @@ Differences between Load Balancers:
 * Traffic Manager - DNS
   * Any protocol.
 
-
 ### Load balancing
 
-* https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+* [](https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-overview)
 
 See also application gateway
 
@@ -349,36 +346,38 @@ See also application gateway
   * source IP is also unmodified
 
 Probes:
+
 * TCP: The minimum probe interval is 5 seconds and the minimum number of unhealthy responses is 2. The total duration of all intervals cannot exceed 120 seconds.
 * HTTP(s): The minimum probe interval is 5 seconds. The total duration of all intervals cannot exceed 120 seconds.
 
-Load Balancer uses a distributed probing service for its internal health model. The probing service resides on each host where VMs and can be programmed on-demand to generate health probes per the customer's configuration. 
+Load Balancer uses a distributed probing service for its internal health model. The probing service resides on each host where VMs and can be programmed on-demand to generate health probes per the customer's configuration.
 
-Load Balancer health probes originate from the IP address 168.63.129.16 as their source. 
+Load Balancer health probes originate from the IP address 168.63.129.16 as their source.
 
-# VMs
+## VMs
 
-## Azure ARM templates
+### Azure ARM templates
 
-See: https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-syntax
+See: [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-syntax)
 
-Functions, like e.g. 'concat': https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-functions-array?tabs=json#concat
+Functions, like e.g. 'concat': [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-functions-array?tabs=json#concat)
 
-### Resources in Azure ARM templates
+#### Resources in Azure ARM templates
 
-See: https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-syntax
+See: [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-syntax)
 
 #### datadisks
 
-See: https://docs.microsoft.com/en-us/azure/virtual-machines/using-managed-disks-template-deployments
+See: [](https://docs.microsoft.com/en-us/azure/virtual-machines/using-managed-disks-template-deployments)
 
-### Functions in Azure ARM templates
+#### Functions in Azure ARM templates
 
 #### copyIndex()
 
-See: 
-* https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/copy-resources
-* https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-functions-numeric?tabs=json#copyindex
+See:
+
+* [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/copy-resources)
+* [](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-functions-numeric?tabs=json#copyindex)
 
 The offset is added to the index number of the copy look.
 The copy loop starts with 0 as index.
@@ -388,9 +387,9 @@ and you have copyIndex(1), then you get: 1,2,3
 
 Requires a 'copy' section in the resource section.
 
-## Storage
+### Storage
 
-### Storage components
+#### Storage components
 
 * MS Azure Storage Explorer
 
@@ -406,7 +405,6 @@ Requires a 'copy' section in the resource section.
 provides access to objects in Azure storage for a specific subscription.
 
 VMs always have one or more storage accounts to hold each attached virtual disk.
-
 
 * A single storage account has a fixed-rate limit of 20,000 I/O operations/sec
   * This means that a storage account is capable of supporting 40 standard virtual hard disks at full utilization.
@@ -431,13 +429,13 @@ VMs always have one or more storage accounts to hold each attached virtual disk.
 * Queue service
 * Table service
 
-#### Storage
+#### Storage 2
 
 The data for the VHD' is held in Azure Storage as page blobs
 
 * Unmanaged disks: you are responsible for the storage accounts that are used to hold the VHDs that correspond to your VM disks.
 * Managed disks: putting the burden of managing the storage accounts onto Azure. You specify the size of the disk, up to 4 TB, and Azure creates and manages both the disk and the storage. You don't have to worry about storage account limits, which makes managed disks easier to scale out.
-  * https://docs.microsoft.com/en-gb/azure/virtual-machines/managed-disks-overview?toc=/azure/virtual-machines/linux/toc.json&bc=/azure/virtual-machines/linux/breadcrumb/toc.json
+  * [](https://docs.microsoft.com/en-gb/azure/virtual-machines/managed-disks-overview?toc=/azure/virtual-machines/linux/toc.json&bc=/azure/virtual-machines/linux/breadcrumb/toc.json)
 
 #### Types of storage
 
@@ -447,24 +445,24 @@ The data for the VHD' is held in Azure Storage as page blobs
 
 #### Add data disk to a VM, from scratch
 
-1. Create the disk image
-  1. Log in to https://portal.azure.com/
-  2. The easiest way seems to be to create the disk as part of a VM
-2. Attach the disk image to a VM
-3. Format the disk image
-4. Automatically attach image to a VM
+* Create the disk image
+  * Log in to [](https://portal.azure.com/)
+  * The easiest way seems to be to create the disk as part of a VM
+* Attach the disk image to a VM
+* Format the disk image
+* Automatically attach image to a VM
 
-See: https://docs.microsoft.com/en-gb/azure/virtual-machines/linux/add-disk
+See: [](https://docs.microsoft.com/en-gb/azure/virtual-machines/linux/add-disk)
 
-# Troubleshooting
+## Troubleshooting
 
-## Troubleshooting Pipelines
+### Troubleshooting Pipelines
 
 ### Troubleshooting AzureCLI
 
 #### debconf: unable to initialize frontend: Dialog
 
-```
+```text
 debconf: unable to initialize frontend: Dialog
 debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
 debconf: falling back to frontend: Readline
@@ -475,15 +473,15 @@ debconf: falling back to frontend: Teletype
 
 #### WARNING: terminal is not fully functional
 
-    export TERM=xterm
+`export TERM=xterm``
 
-See: http://blog.rtwilson.com/how-to-fix-warning-terminal-is-not-fully-functional-error-on-windows-with-cygwinmsysgit/
+See: [](http://blog.rtwilson.com/how-to-fix-warning-terminal-is-not-fully-functional-error-on-windows-with-cygwinmsysgit/)
 
 #### dpkg-preconfigure: unable to re-open stdin: No such file or directory
 
-See: https://serverfault.com/questions/500764/dpkg-reconfigure-unable-to-re-open-stdin-no-file-or-directory
+See: [](https://serverfault.com/questions/500764/dpkg-reconfigure-unable-to-re-open-stdin-no-file-or-directory)
 
-```
+```text
 export LANGUAGE=en_US.UTF-8
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
@@ -493,4 +491,3 @@ export DEBIAN_FRONTEND=noninteractive
 ```
 
 The DEBIAN_FRONTEND may or may not have an effect.
-

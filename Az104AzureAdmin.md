@@ -1,9 +1,9 @@
 # AZ-104 Azure Admin
 
 * [Microsoft Azure Administrator](https://learn.microsoft.com/en-us/training/courses/az-104t00)
-  * https://learn.microsoft.com/en-us/users/collinschedler-0717/collections/w1n3tymqjggp88
-  * https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/
-  * https://learn.microsoft.com/en-us/training/paths/az-400-get-started-devops-transformation-journey/
+  * [](https://learn.microsoft.com/en-us/users/collinschedler-0717/collections/w1n3tymqjggp88)
+  * [](https://learn.microsoft.com/en-us/training/paths/az-104-administrator-prerequisites/)
+  * [](https://learn.microsoft.com/en-us/training/paths/az-400-get-started-devops-transformation-journey/)
 * [compile-a-checklist-for-creating-a-vm](https://docs.microsoft.com/en-us/learn/modules/intro-to-azure-virtual-machines/2-compile-a-checklist-for-creating-a-vm)
 
 ## Tools
