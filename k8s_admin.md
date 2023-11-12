@@ -26,8 +26,12 @@ Describe the administration aspects of Kubernetes.
 * CRI - Container Runtime Interface.
   * An interface that allows k8s to talk to the container run-time, like docker or (Nan20,2.7)
 * dockershim - a layer that talks to docker runtime and presents as a CRI to kubelet(no longer available as of 1.23)
+* [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) -  the mechanism that Kubernetes uses to let your Service scale to handle large numbers of backends, and allows the cluster to update its list of healthy backends efficiently.
+* Ingress -  lets you map (http/https?) traffic to different backends based on rules you define via the Kubernetes API.
+* [Ingress Controllers](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/) - In order for an Ingress to work in your cluster, there must be an ingress controller running.
 * pki - public key infrastructure
 * RBAC - Role Based Access Control
+* Service - Expose an application running in your cluster behind a single outward-facing endpoint, even when the workload is split across multiple backends.
 * storage class - a designation that a can apply to a persistent volume to indicate to the user the type/speed/quality of the storage [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/). k8s does not have an opinion on what classes mean.
 
 ### Overview
@@ -65,9 +69,27 @@ k8s requirements for CNI plugins(Nan20, 2.17)
 
 Modules:
 
-* flannel
-* cilium
-* weaveworks
+* [Suggestions for K8s CNI](https://www.reddit.com/r/kubernetes/comments/1110k8p/suggestions_for_k8s_cni/)
+* [Benchmark results of Kubernetes network plugins (CNI) over 10Gbit/s network](https://itnext.io/benchmark-results-of-kubernetes-network-plugins-cni-over-10gbit-s-network-updated-august-2020-6e1b757b9e49)
+
+* calico
+  * 2020-08 MTU has to be manually tuned.
+    * takes up abbout 6% of the cpu and provides 9500 mbits/s TCP
+    * takes up abbout 10%
+  * Security: wireguard
+    * CPU: 38%
+  * [I need a CNI for my standard cluster](https://itnext.io/benchmark-results-of-kubernetes-network-plugins-cni-over-10gbit-s-network-updated-august-2020-6e1b757b9e49)
+  * [Installing calico](https://docs.tigera.io/calico/latest/getting-started/kubernetes/self-managed-onprem/onpremises)
+* [cilium](https://github.com/cilium/cilium) - has a steep learning curve
+  * Secuirty: IPsec
+    * CPU: 11%
+  * [I need a CNI for my (very) large-scale cluster](https://itnext.io/benchmark-results-of-kubernetes-network-plugins-cni-over-10gbit-s-network-updated-august-2020-6e1b757b9e49)
+* [flannel](https://github.com/flannel-io/flannel#flannel)
+  * [I need a CNI for extra small nodes cluster OR I don’t care about security](https://itnext.io/benchmark-results-of-kubernetes-network-plugins-cni-over-10gbit-s-network-updated-august-2020-6e1b757b9e49)
+* [weaveworks](https://github.com/weaveworks/weave/releases) - latest version: 2.8.1 2021-01-25
+  * Secuirty: IPsec
+* Antrea
+  * Secuirty: IPsec
 * vmware NSX
 
 How it works
@@ -226,7 +248,7 @@ For each VM
     * choose the 'Security' tab
     * click the security groups link
     * click 'edit inbound rules'
-    * 6443 - external/media/hck/3D_PRINTS/
+    * 6443 - external/media/3D_PRINTS/
     * 10250-10252 - internal
   * security group for workers
     * 10250 - internal
@@ -943,7 +965,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: cicd-role
-  # if this is for a non-defaul namespace you would add 'namespace: my-app'
+  # if this is for a non-default namespace you would add 'namespace: my-app'
 rules:
 # "" indicate the core API group
 - apiGroups:
@@ -987,32 +1009,6 @@ rules:
   * RBAC - Role Based Access Control.
   * Webhook
 
-## Networking
-
-### Network policies
-
-(Nan20, 19.2)
-
-* Network Policy is defined in a NetworkPolicy resource in a k8s manifest(Nan20, 19.2)
-  * It configures the CNI application(Nan20, 19.2)
-  * The network plugin implements the network policies(Nan20, 19.2)
-    * Not all network plugins support network policies, e.g. Flannel does not support network policies(Nan20, 19.2)
-
-* Configuring Network Policies(Nan20, 19.2)
-  * Which applications are we affecting using 'podSelector'(Nan20, 19.2)
-    * if `podSelector: ""` is used then the network policy is applied to all pods in the given namespace(Nan20, 19.2)
-  * What rule types
-    * ingress - incomming traffic
-      * from where should the incomming traffic be allowed(Nan20, 19.2)
-    * egress - outgoing traffic
-      * to where should the outgoing traffic be allowed(Nan20, 19.2)
-      * only define rules for outgoing traffic that the pod initiates(Nan20, 19.3)
-  * if the source/destination pod is in a different namespace you need to add 'namespaceSelector:' to the configuration(Nan20, 19.2).
-    * be carefull that is is placed under 'podSelector' not next to 'podSelector'(Nan20, 19.2)
-
-* kubectl config set-context --current --namespace myapp
-* kubectl get networkpolicy
-
 ## Scratchpad
 
 * Static pods
@@ -1025,62 +1021,6 @@ rules:
 #### ssh to all nodes at once
 
 * clusterssh --options '-i ~/.ssh/AWS_KEY_PAIR.pem' ubuntu@IP_ADDR_1 ubuntu@IP_ADDR_2 ubuntu@IP_ADDR_3
-
-### Installing HA-Proxy for KVM
-
-* [Adding HAProxy as load balancer to the Kubernetes cluster](https://www.domstamand.com/adding-haproxy-as-load-balancer-to-the-kubernetes-cluster/)
-* [Using SSL Certificates with HAProxy](https://serversforhackers.com/c/using-ssl-certificates-with-haproxy)
-* [How to Configure a CA SSL Certificate in HAProxy](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
-
-* [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
-* [Custom load balancers](https://ubuntu.com/kubernetes/docs/custom-loadbalancer)
-* [Kubernetes Multi Master Setup with LoadBalancer on Ubuntu](https://www.learnitguide.net/2021/10/kubernetes-multi-master-setup-with.html)
-* [Getting started with Kubernetes Part 3 - Load Balancers](https://www.scaleway.com/en/docs/tutorials/get-started-kubernetes-loadbalancer/)
-
-* Say20, 349
-
-#### HAProxy config file
-
-Default: /etc/haproxy/haproxy.cfg
-
-* frontend
-  * mode tcp - passthrough, no certificate validation is done for the incomming traffic, it is simply passed through to the backend
-    * [Kube 1.3 - Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=388)
-
-* Links to clean out
-  * [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
-  * [HAProxy : SSL/TLS Setting](https://www.server-world.info/en/note?os=Ubuntu_20.04&p=haproxy&f=2)
-  * [Install and Configure HAProxy on RHEL 8 / CentOS 8 Linux](https://linuxconfig.org/install-and-configure-haproxy-on-redhat-8)
-  * [HAProxy-configs](https://github.com/HariSekhon/HAProxy-configs)
-  * [Kubernetes-configs](https://github.com/HariSekhon/Kubernetes-configs)
-  * [HAProxy 101](https://csemanit2015.medium.com/haproxy-101-b10abce5102d)
-  * [Create a PEM-formatted SSL Certificate File](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
-  * [Using SSL Certificates with HAProxy](https://serversforhackers.com/c/using-ssl-certificates-with-haproxy)
-  * [Troubleshooting SSL](https://docs.gitlab.com/omnibus/settings/ssl/ssl_troubleshooting.html)
-  * [kubeadm init options](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
-  * [minikube start options](https://minikube.sigs.k8s.io/docs/commands/start/#options)
-  * [Access Minikube Using Kubectl From Remote Machine](https://dzone.com/articles/access-minikube-using-kubectl-from-remote-machine)
-  * [Installing a Kubernetes cluster on VMware vSphere and what I’ve learned](https://www.domstamand.com/installing-a-kubernetes-cluster-on-vmware-vsphere-and-what-ive-learned/)
-  * [HAProxy Documentation](http://docs.haproxy.org/)
-  * [HAProxy Starter Guide](http://docs.haproxy.org/2.4/intro.html)
-  * [HAProxy Configuration Manual](http://docs.haproxy.org/2.4/configuration.html)
-  * [Adding HAProxy as load balancer to the Kubernetes cluster](https://www.domstamand.com/adding-haproxy-as-load-balancer-to-the-kubernetes-cluster/)
-
-  * [All The Troubles You Get Into When Setting up a Production-ready Kubernetes Cluster](https://s.itho.me/day/2017/k8s/1020-1100%20All%20The%20Troubles%20You%20Get%20Into%20When%20Setting%20Up%20a%20Production-ready%20Kubernetes%20Cluster.pdf)
-
-#### Set-up haproxy and k8s with passthrough
-
-* For the kubeadm the parameter needs to be added: `--apiserver-advertise-address=<HAPROXY_FRONT_END_ADDRESS>
-  * [Kube 1.3 - Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=680)
-  * The IP address the API Server will advertise it's listening on. If not set the default network interface will be used. [k8s doc](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
-  * 172.16.16.100
-
-#### Set-up haproxy and minikube with passthrough
-
-* minikube parameter [Minikube parameter](https://minikube.sigs.k8s.io/docs/commands/start/#options)
-  * --apiserver-ips ipSlice
-    * A set of apiserver IP Addresses which are used in the generated certificate for kubernetes.  This can be used if you want to make the apiserver available from outside the machine (default [])
-  * `minikube start --apiserver-ips=192.168.1.144`
 
 ### Of certs and keys
 
@@ -1180,105 +1120,6 @@ Default: /etc/haproxy/haproxy.cfg
   * client sends the encrypted symetric key,
   * The server will decrypt the symetric key package using the servers private key of the asymetric key pair
 * all communication between client and server will now be using the clients symetric key
-
-#### Cert troubleshooting
-
-* `couldn't get current server API group list: Get "https://192.168.122.205:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority`
-  * When using the ca.crt from minikube, against the KVM k8s setup
-* the server has asked for the client to provide credentials
-  * when using the ca.crt from the k8s kvm, but the client.crt from minikube
-* `couldn't get current server API group list: Get "https://192.168.44.144:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate is valid for 192.168.49.2, 10.96.0.1, 127.0.0.1, 10.0.0.1, not 192.168.1.144`
-  * when trying to access the remote minikube, via haproxy on the remote machine
-  * I think this is when validating the minikub apiserver certificate: /var/lib/minikube/certs/apiserver.crt
-    * X509v3 Subject Alternative Name:
-      * DNS:minikubeCA, DNS:control-plane.minikube.internal, DNS:kubernetes.default.svc.cluster.local, DNS:kubernetes.default.svc, DNS:kubernetes.default, DNS:kubernetes, DNS:localhost, IP Address:192.168.49.2, IP Address:10.96.0.1, IP Address:127.0.0.1, IP Address:10.0.0.1
-* E0424 10:19:44.309655 3161730 memcache.go:265] couldn't get current server API group list: the server has asked for the client to provide credentials
-  * I think this is because it is a new minikube has new client certs and keys.
-* `error during connect: Get "https://192.168.1.144:2376/v1.24/containers/json": x509: cannot validate certificate for 192.168.1.144 because it doesn't contain any IP SANs`
-  * maybe because the subjectAltName should be IP and not DNS
-  * after updates the .csr contain the extention `openssl req -text -noout -in haproxy_cert.csr`
-    * [Provide subjectAltName to openssl directly on the command line](https://security.stackexchange.com/questions/74345/provide-subjectaltname-to-openssl-directly-on-the-command-line)
-  * The copy_extensions directive is only understood by the openssl ca command. There is no way to copy extensions from a CSR to the certificate with the openssl x509 command.
-    * Instead, you should specify the exact extensions you want as part of the openssl x509 command, using the same directives you used for openssl req.
-    * [Subject Alternative Name is not copied to signed certificate](https://stackoverflow.com/questions/33989190/subject-alternative-name-is-not-copied-to-signed-certificate)
-* `error during connect: Get "https://192.168.1.144:2376/v1.24/containers/json": x509: certificate signed by unknown authority`
-  * had to use the ca-key.pem and ca.pem for crt signing
-* Error response from daemon: Client sent an HTTP request to an HTTPS server.
-  * possibly it is because haproxy is sending non TLS?
-    * [HAProxy to terminate SSL also send SSL to backend server](https://serverfault.com/questions/738045/haproxy-to-terminate-ssl-also-send-ssl-to-backend-server)
-* Server dockerd_backend/minikube_1 is DOWN, reason: Socket error, check duration: 29ms. 0 active and 0 backup servers left. 0 sessions active, 0 re>
-  * when setting server to ssl verify none
-  * see /var/log/haproxy.log
-
-#### haproxy no certs
-
-This does not work
-
-* sudo apt update
-* sudo apt upgrade
-* sudo apt install haproxy
-* cp /etc/haproxy/haproxy.cfg k8s_haproxy.cfg
-* find the host ip address with: `ip a`
-  * please note if your ip isn't hardcoded or locked on the dhcp server, then this IP address might change.
-* find the kubernetes control plane IP address(s)
-  * for minikube run: `minikube ip`
-    * e.g. 192.168.49.2
-* sudo haproxy -c -f k8s_haproxy.cfg
-* sudo cp k8s_haproxy.cfg /etc/haproxy/haproxy.cfg
-* sudo systemctl restart haproxy
-* systemctl status haproxy
-  * if there are problems run: `journalctl -u haproxy`
-
-#### haproxy with SSL termination
-
-* [HAProxy SSL Termination](https://www.haproxy.com/blog/haproxy-ssl-termination/)
-* [Create CSR with a configfile using OpenSSL on Ubuntu](https://www.terataki.net/2021/02/11/create-csr-with-a-configfile-using-openssl-on-ubuntu/)
-* [Create self-signed x509 certificates with Subject Alternative Names](https://github.com/chef-boneyard/openssl/issues/37)
-* [How to generate a self-signed SSL certificate for an IP address](https://medium.com/@antelle/how-to-generate-a-self-signed-ssl-certificate-for-an-ip-address-f0dd8dddf754)
-* [Generate Certificates Manually](https://kubernetes.io/docs/tasks/administer-cluster/certificates/#openssl)
-
-* login to haproxy host
-* mkdir ha_proxy_certs
-* cd ha_proxy_certs
-* vi haproxy_cert.cnf
-* openssl req -newkey rsa:2048 -keyout haproxy_cert.key -out haproxy_cert.csr -config  haproxy_cert.cnf -nodes
-  * Generate the key and the csr
-  * run on the host
-* openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/certs/ca.pem -CAkey ~/.minikube/certs/ca-key.pem -CAcreateserial -out haproxy_cert.crt -days 100
-  * This is the creation of the server certificate, this is being done by the CA
-  * The `-extensions v3_req -extfile haproxy_cert.cnf` are required on the CA to copy the 'subjectAltName' from the .csr to the .crt
-* cat haproxy_cert.crt haproxy_cert.key ~/.minikube/ca.crt > haproxy_cert.pem
-* chmod 600 haproxy_cert.pem
-* sudo cp haproxy_cert.pem /etc/ssl/certs/
-
-```text
-[req]
-default_bits  = 2048
-distinguished_name = req_distinguished_name
-x509_extensions = v3_req
-prompt = no
-
-[req_distinguished_name]
-countryName = VX
-stateOrProvinceName = N/A
-localityName = N/A
-organizationName = Self-signed certificate
-commonName = admin
-
-[v3_req]
-keyUsage = keyEncipherment, dataEncipherment
-extendedKeyUsage = serverAuth
-subjectAltName = @alt_names
-
-[alt_names]
-IP.1 = 192.168.1.144
-```
-
-Fix the server ca set-up for haproxy
-
-* sudo cp .minikube/certs/ca.pem /etc/ssl/certs/minikube_ca.pem
-
-* openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/ca.crt -CAkey ~/.minikube/ca.key -CAcreateserial -out haproxy_cert.crt -days 100
 
 ### REST API
 
@@ -1660,6 +1501,125 @@ How it works
 ## Security
 
 * Bastion
+* [LSM - Linux Security Modules](https://en.wikipedia.org/wiki/Linux_Security_Modules)
+
+### kube-bench verify CIS security settings
+
+* [kube-bench](https://github.com/aquasecurity/kube-bench)
+* [CIS Kubernetes Benchmark](https://www.cisecurity.org/benchmark/kubernetes)
+
+#### Installing kube-bench
+
+* `wget https://github.com/aquasecurity/kube-bench/releases/download/v0.6.17/kube-bench_0.6.17_linux_amd64.deb`
+* `wget https://github.com/aquasecurity/kube-bench/releases/download/v0.6.17/kube-bench_0.6.17_checksums.txt`
+* sha256sum -c kube-bench_0.6.17_checksums.txt
+* sudo apt install ./kube-bench_0.6.17_linux_amd64.deb
+* kube-bench version
+
+#### Installing Open Policy Agent(OPA)
+
+lsf260, 4.5
+
+* mkdir source
+* `git clone https://github.com/open-policy-agent/gatekeeper`
+* find . -name gatekeeper.yaml
+* kubectl create -f ./gatekeeper/deploy/gatekeeper.yaml
+* kubectl get ns
+* kubectl -n gatekeeper-system get pod
+
+## Networking
+
+* [Network plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)
+* [The kubernetes network model](https://kubernetes.io/docs/concepts/services-networking/#the-kubernetes-network-model)
+* [Container Network Interface (CNI) Specification](https://github.com/containernetworking/cni/blob/spec-v1.0.0/SPEC.md)
+* [Cluster networking](https://kubernetes.io/docs/concepts/cluster-administration/networking/#how-to-implement-the-kubernetes-networking-model)
+* [CNI - the Container Network Interface](https://github.com/containernetworking/cni)
+* [CIDR Update in Kubernetes](https://kubeops.net/blog/cidr-update-in-kubernetes)
+
+* The CRI is responsible for starting the CNI.
+  * As of 1.24 this is no longer in scope for the kubelet.
+  * it seems that e.g. the containerd is responsible for [loading the CNI](https://github.com/containerd/containerd/blob/main/script/setup/install-cni)
+
+The four areas of networking:
+
+* container-to-container(inside pods): localhost communication
+* pod-to-pod - Cluster networking provides communication between different Pods
+* pod-to-service
+* external-to-service
+
+* Every pod gets its own unique cluster-wide IP address.
+  * So each pod has full control over what ports to use.
+
+k8s fundamental requirements to the network plugin:
+
+* pods can communicate with all other pods on all other nodes without the use of NAT.
+* agents on a node can communicate with all pods on that node.
+  * e.g. kubelet
+* Kubernetes IP addresses exist at the Pod scope; this makes the IP network work the same for Pods and VMs.
+
+The Pod CIDR is different from the node cidr(Nan20, 2.17)
+
+### Pod to service
+
+* Each node runs a kube-proxy process which programs iptables rules to trap access to service IPs and redirect them to the correct backends. [Networkings design](https://github.com/kubernetes/design-proposals-archive/blob/main/network/networking.md)
+
+### External to internal
+
+The way this is generally implemented is to set up external load balancers (e.g. GCE's ForwardingRules or AWS's ELB) which target all nodes in a cluster. When traffic arrives at a node it is recognized as being part of a particular Service and routed to an appropriate backend Pod.
+This does mean that some traffic will get double-bounced on the network. Once cloud providers have better offerings we can take advantage of those.
+
+### Container Network Interface(CNI)
+
+* [CNI - the Container Network Interface](https://github.com/containernetworking/cni)
+
+CNI concerns itself only with network connectivity of containers and removing allocated resources when the container is deleted.
+
+### Network policies
+
+(Nan20, 19.2)
+
+* Network Policy is defined in a NetworkPolicy resource in a k8s manifest(Nan20, 19.2)
+  * It configures the CNI application(Nan20, 19.2)
+  * The network plugin implements the network policies(Nan20, 19.2)
+    * Not all network plugins support network policies, e.g. Flannel does not support network policies(Nan20, 19.2)
+
+* Configuring Network Policies(Nan20, 19.2)
+  * Which applications are we affecting using 'podSelector'(Nan20, 19.2)
+    * if `podSelector: ""` is used then the network policy is applied to all pods in the given namespace(Nan20, 19.2)
+  * What rule types
+    * ingress - incomming traffic
+      * from where should the incomming traffic be allowed(Nan20, 19.2)
+    * egress - outgoing traffic
+      * to where should the outgoing traffic be allowed(Nan20, 19.2)
+      * only define rules for outgoing traffic that the pod initiates(Nan20, 19.3)
+  * if the source/destination pod is in a different namespace you need to add 'namespaceSelector:' to the configuration(Nan20, 19.2).
+    * be carefull that is is placed under 'podSelector' not next to 'podSelector'(Nan20, 19.2)
+
+* kubectl config set-context --current --namespace myapp
+* kubectl get networkpolicy
+
+### Calico CNI
+
+* [Getting started with Kubernetes](https://docs.tigera.io/calico/latest/getting-started/kubernetes/)
+* [Calico github](https://github.com/projectcalico/calico)
+* [Quickstart for Calico on Kubernetes](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart)
+* [Install calicoctl](https://docs.tigera.io/calico/latest/operations/calicoctl/install)
+
+* [](https://docs.tigera.io/calico/latest/getting-started/kubernetes/self-managed-onprem/onpremises)
+* [Stand up Kubernetes](https://docs.tigera.io/calico/latest/getting-started/kubernetes/hardway/standing-up-kubernetes)
+* [How to Run Kubernetes with Calico](https://phoenixnap.com/kb/calico-kubernetes)
+
+### Installing calico cni
+
+* sudo kubeadm init --pod-network-cidr=[server-ip]/16
+  * e.g. `sudo kubeadm init --pod-network-cidr=10.42.0.0/16`
+* ususal kube stuff
+* `kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml`
+* `wget https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml`
+* vim custom-resources.yaml
+  * update the line 'cidr: e.g. `cidr: 10.42.0.0/16`
+* kubectl create -f custom-resources.yaml
+* watch kubectl get pods -n calico-system
 
 ## Troubleshooting
 
@@ -1734,6 +1694,18 @@ Here is one example how you may list all running Kubernetes containers by using 
   - 'crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock logs CONTAINERID'
 error execution phase wait-control-plane: couldn't initialize a Kubernetes cluster
 To see the stack trace of this error execute with --v=5 or higher
+```
+
+### Troubleshoot CNI
+
+#### Could not resolve CalicoNetwork IPPool and kubeadm configuration
+
+It seemed that I needed the '--pod-network-cidr' in `sudo kubeadm init --pod-network-cidr=[server-ip]/16`
+and updating the cidr in the custom file. See calico installation above.
+
+```json
+{"level":"error","ts":"2023-08-29T10:49:32Z","logger":"controller_installation","msg":"Error querying installation","Request.Namespace":"","Request.Name":"default","reason":"ResourceReadError","error":"Could not resolve CalicoNetwork IPPool and kubeadm configuration: kubeadm configuration is missing required podSubnet field","stacktrace":"github.com/tigera/operator/pkg/controller/status.(*statusManager).SetDegraded\n\t/go/src/github.com/tigera/operator/pkg/controller/status/status.go:406\ngithub.com/tigera/operator/pkg/controller/installation.(*ReconcileInstallation).Reconcile\n\t/go/src/github.com/tigera/operator/pkg/controller/installation/core_controller.go:872\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Reconcile\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.14.6/pkg/internal/controller/controller.go:122\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.14.6/pkg/internal/controller/controller.go:323\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.14.6/pkg/internal/controller/controller.go:274\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.14.6/pkg/internal/controller/controller.go:235"}
+{"level":"error","ts":"2023-08-29T10:49:32Z","msg":"Reconciler error","controller":"tigera-installation-controller","object":{"name":"default"},"namespace":"","name":"default","reconcileID":"6061a783-7373-4910-874c-f43856bc6789","error":"Could not resolve CalicoNetwork IPPool and kubeadm configuration: kubeadm configuration is missing required podSubnet field","stacktrace":"sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).reconcileHandler\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.14.6/pkg/internal/controller/controller.go:329\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).processNextWorkItem\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.14.6/pkg/internal/controller/controller.go:274\nsigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller).Start.func2.2\n\t/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.14.6/pkg/internal/controller/controller.go:235"}
 ```
 
 ### Troubleshoot volumes

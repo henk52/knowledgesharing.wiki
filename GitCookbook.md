@@ -33,7 +33,7 @@
 
 ### support multiple repo-users on same device
 
-See: [ultiple-github-accounts-on-the-same-computer](https://stackoverflow.com/questions/3860112/multiple-github-accounts-on-the-same-computer)
+See: [Multiple-github-accounts-on-the-same-computer](https://stackoverflow.com/questions/3860112/multiple-github-accounts-on-the-same-computer)
 
 * Generate an SSH-key `ssh-keygen -t rsa -b 2048 -f ~/.ssh/id_rsa_MY_USER`, follow the prompts and decide a name, e.g. id_rsa_doe_company.
 * Copy the SSH public-key to GitHub from ~/.ssh/id_rsa_doe_company.pub and tell ssh about the key: ssh-add ~/.ssh/id_rsa_doe_company.
@@ -41,12 +41,114 @@ See: [ultiple-github-accounts-on-the-same-computer](https://stackoverflow.com/qu
 * Add your remote:
   * `git remote add origin git@<github-doe-company>:<username>/<reponame>.git`
   * or change using `git remote set-url origin git@<github-doe-company>:<username>/<reponame>.git`
+* To clone a new repo
+  * `git clone git@<github-doe-company>:<username>/<reponame>.git`
+
+~/.ssh/config
 
 ```text
 Host github-doe-company
   HostName github.com
   User git
   IdentityFile ~/.ssh/id_rsa_doe_company
+```
+
+#### git push/clone hangs
+
+Was it my ISP that was the problem???
+
+### configure git globally
+
+* `git config --global -e`
+
+```text
+[push]
+  default = simple
+
+[alias]
+    a = add
+    # Amend the previous commit
+    amend = commit --amend --reset-author --verbose
+    # Commit and show diff in editor too
+    ci = commit --verbose
+    co = checkout
+    up = pull --ff-only
+    st = status
+    # Show status for current sub-directory only
+    s = status -- .
+    # List all branches (locally and remote)
+    br = branch -a
+    # Remove branch
+    rmbr = branch -d
+    # Remvoe remote branch (locally)
+    rmrbr = branch -d -r
+    # Remvoe remote branch (locally)
+    rmrbr = branch -d -r
+    # Show the staged/cached/indexed changes
+    idiff = diff --cached
+    # Show info about tree objects
+    ls = ls-tree HEAD
+    # Show info about all tree objects
+    list = ls-tree --full-tree -r HEAD
+    pick = cherry-pick
+
+    unstash = stash pop
+    # Unapply the changes recorded in the most resent stash
+    stash-unapply = !git stash show -p | git apply -R
+
+    # Show summary info about a commit
+    s = show --name-only --pretty=fuller
+
+    # Create a Work In Progress commit (alternative to stash)
+    wip = commit --all -m WIP
+
+    # Show commits that have not been pushed yet
+    # sc:  show commits (ahead)
+    # scg: show commits (ahead) graph
+    sc = log '@{upstream}'..HEAD --oneline --decorate
+    scg = log '@{upstream}'..HEAD --oneline --decorate --graph
+    # The same but with full commit messages
+    # scl:  show commits (ahead) long
+    # sclg: show commits (ahead) long graph
+    scl = log '@{upstream}'..HEAD --decorate
+    sclg = log '@{upstream}'..HEAD --decorate --graph
+
+    # Single-line or short log of everything
+    slog = log --graph --format=oneline --all
+    # Single-line or short branch log
+    blog = log --graph --format=oneline
+    # Single-line or short log of everything with more info
+    hist = log --pretty=format:\"%C(auto)%h %ad |%d %s [%Cblue%an%Creset]\" --graph --date=local --all
+    # Single-line or short branch log with more info
+    bhist = log --pretty=format:\"%C(auto)%h %ad |%d %s [%Cblue%an%Creset]\" --graph --date=local
+
+    # prune orphan commits / housekeeping
+    prune = gc --prune=now --aggressive
+    oldest-ancestor = !zsh -c 'diff --old-line-format= --new-line-format= <(git rev-list --first-parent \"${1:-master}\") <(git rev-list --first-parent \"${2:-HEAD}\") | head -1' -
+
+[color]
+    # Show colour on terminals
+    ui = auto
+
+[log]
+    # abbreviate commit hashes
+    abbrevCommit = true
+    # show tags, branches, etc. in logs
+    decorate = short
+
+[push]
+    # The default as of git 2.0, and the safest for beginners :)
+    default = simple
+
+[rerere]
+    # Record conflict resolutions
+    enabled = true
+
+[core]
+    pager = less -i -S
+    editor = vim
+[init]
+  defaultBranch = main
 ```
 
 ## Command overview
@@ -200,3 +302,41 @@ Parameters:
 3. git up
 4. git checkout FEATURE
 5. git rebase master
+
+## Structure
+
+### .git directory
+
+* config
+* description
+* HEAD
+
+#### .git/objectes directory
+
+git has its own files system, stored in the 'object' directory.
+
+Object types:
+
+* blop - Here git store all files of any types, both text and binary files.
+* tree - Store informations about directories
+* commit - store different version of the project
+* annotated tag - persistent text poitnres to specific commits
+
+#### Git low-level commands
+
+* git hash-object - create new object in git structure
+* git cat-file - read git objects
+* git mktree -
+
+* echo "Hello, Git" | git hash-object --stdin -w
+  * directory b7 and file .git/objects/b7/aec520dec0a7516c18eb4c68b64ae1eb9b5a5e
+
+* key in git equals the hash value
+* the hash of the file is used as the
+  * folder name - two first bytes of the hash
+  * filename - rest of the bytes of the hash
+* the hash function creates a fixed length hash from any variable length input
+* the same input will always create the same hash
+* git uses sha1 which is 160bit/40 hex decimal/80 bytes
+* max files in git: 2^160
+* two different files can produce the same hash; the probability is 1/320

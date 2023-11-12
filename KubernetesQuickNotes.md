@@ -1249,6 +1249,10 @@ you can also use readiness probes to temporarily remove pods that are overbooked
 
 ### Provide configuration to Pods/containers
 
+[Inject Data Into Applications](https://kubernetes.io/docs/tasks/inject-data-application/)
+[Kubernetes Patterns: The ConfigMap Pattern](https://www.weave.works/blog/kubernetes-patterns-the-configmap-pattern)
+[How To Create Config-Map Using K8s Python Client?](https://blog.knoldus.com/how-to-create-config-map-using-k8spython-client/)
+
 (Nan20, 9.1)
 
 * Pods can sonsume ConfigMaps or Secrets in two different ways

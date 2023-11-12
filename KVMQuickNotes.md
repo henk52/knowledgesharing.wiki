@@ -216,7 +216,7 @@
 * virsh destroy - stop
 * virsh console - connect to the serial port on the machine
   * Requires that the kernel has been given the extra args: `console=tty0 console=ttyS0,115200`
-* virsh undefine
+* virsh undefine - remove the vm
 * virsh dominfo
 * virsh shutdown
 * virsh autostart
@@ -274,6 +274,10 @@ See: [KVM hypervisor: a beginners’ guide](https://ubuntu.com/blog/kvm-hyphervi
 1. sudo apt -y install bridge-utils cpu-checker libvirt-clients libvirt-daemon qemu-kvm
 2. kvm-ok
 3. sudo apt install virt-manager
+
+* [](https://sysguides.com/create-and-manage-storage-pools-and-volumes-in-kvm/)
+
+* sudo usermod -a -G libvirt-qemu vmadm
   
 ## testing
 
@@ -885,3 +889,47 @@ complete output:
 
   virt-sysprep -v -x [...]
 ```
+
+#### Could not open '/hdd2/vmstoragepool/tf_cloudstack.qcow2': Permission denied
+
+* [](https://askubuntu.com/questions/741035/disabling-apparmor-for-kvm)
+* [](https://ubuntuforums.org/showthread.php?t=2489926&p=14154752)
+
+sudo vi /etc/apparmor.d/libvirt/TEMPLATE.qemu
+
+```text
+#
+# This profile is for the domain whose UUID matches this file.
+#
+
+#include <tunables/global>
+
+profile LIBVIRT_TEMPLATE flags=(attach_disconnected) {
+  #include <abstractions/libvirt-qemu>
+  file,
+}
+```
+
+```text
+root@kvm1:~# virsh start test
+error: Failed to start domain 'test'
+error: internal error: process exited while connecting to monitor: 2023-09-12T15:30:34.419358Z qemu-system-x86_64: -blockdev {"driver":"file","filename":"/hdd2/vmstoragepool/tf_cloudstack.qcow2","node-name":"libvirt-1-storage","auto-read-only":true,"discard":"unmap"}: Could not open '/hdd2/vmstoragepool/tf_cloudstack.qcow2': Permission denied
+```
+
+```text
+root@kvm1:~# dmesg | tail
+[  531.772025] virbr0: port 1(vnet2) entered disabled state
+[  531.772096] device vnet2 entered promiscuous mode
+[  531.772284] virbr0: port 1(vnet2) entered blocking state
+[  531.772288] virbr0: port 1(vnet2) entered listening state
+[  531.881076] audit: type=1400 audit(1694531960.505:33): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="libvirt-fda15f28-2602-4bcd-ba56-91b10200681d" pid=1921 comm="apparmor_parser"
+[  531.930961] audit: type=1400 audit(1694531960.557:34): apparmor="DENIED" operation="open" profile="libvirt-fda15f28-2602-4bcd-ba56-91b10200681d" name="/hdd2/vmstoragepool/tf_cloudstack.qcow2" pid=1923 comm="qemu-system-x86" requested_mask="r" denied_mask="r" fsuid=64055 ouid=64055
+[  531.962908] virbr0: port 1(vnet2) entered disabled state
+[  531.963348] device vnet2 left promiscuous mode
+[  531.963351] virbr0: port 1(vnet2) entered disabled state
+[  532.167875] audit: type=1400 audit(1694531960.793:35): apparmor="STATUS" operation="profile_remove" profile="unconfined" name="libvirt-fda15f28-2602-4bcd-ba56-91b10200681d" pid=1932 comm="apparmor_parser"
+```
+
+#### Two KVM VMs both gets the same IP address
+
+* [KVM Default Network Gives Same IP to Different Machines](https://stackoverflow.com/questions/75532207/kvm-default-network-gives-same-ip-to-different-machines)

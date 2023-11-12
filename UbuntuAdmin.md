@@ -42,6 +42,22 @@ If you need to force it:
 
 * sudo do-release-upgrade
 
+### Clean up /boot
+
+* [What is the safest way to clean up /boot partition?](https://askubuntu.com/questions/345588/what-is-the-safest-way-to-clean-up-boot-partition)
+
+* sudo uname -r
+* sudo dpkg --list 'linux-image*'|awk '{ if ($1=="ii") print $2}'|grep -v `uname -r`
+* sudo apt purge linux-image-5.15.0-78-generic
+* sudo apt-get -f install
+* sudo apt autoremove
+
+* if all else fails delete some of the old files in /boot
+* then
+  * sudo apt-get -f install
+  * sudo apt purge linux-image-5.15.0-78-generic
+  * sudo apt autoremove
+
 #### Core dumps
 
 To do a core dump:

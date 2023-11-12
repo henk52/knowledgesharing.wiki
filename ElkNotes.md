@@ -2,49 +2,50 @@
 
 ## References
 
-* https://www.elastic.co/guide/en/logstash/current/command-line-flags.html
-* https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html
-* https://www.elastic.co/blog/found-crash-elasticsearch
-* Scalability: https://www.elastic.co/guide/en/elasticsearch/reference/current/scalability.html
+* [](https://www.elastic.co/guide/en/logstash/current/command-line-flags.html)
+* [](https://www.elastic.co/guide/en/logstash/current/plugins-filters-grok.html)
+* [](https://www.elastic.co/blog/found-crash-elasticsearch)
+* [Scalability](https://www.elastic.co/guide/en/elasticsearch/reference/current/scalability.html)
 
 * Videos
   * Kibana
-    * https://www.youtube.com/watch?v=96og3aIgyrc&list=PLhLSfisesZIvA8ad1J2DSdLWnTPtzWSfI
-    * https://www.youtube.com/watch?v=96og3aIgyrc
+    * [](https://www.youtube.com/watch?v=96og3aIgyrc&list=PLhLSfisesZIvA8ad1J2DSdLWnTPtzWSfI)
+    * [](https://www.youtube.com/watch?v=96og3aIgyrc)
   * Time series
-    * https://www.youtube.com/watch?v=d9l2-3QeDTs#t=3.884807
+    * [](https://www.youtube.com/watch?v=d9l2-3QeDTs#t=3.884807)
   * Elasticsearch
-    * https://www.youtube.com/watch?v=PpX7J-G2PEo - Elasticsearch from the bottom up
+    * [Elasticsearch from the bottom up](https://www.youtube.com/watch?v=PpX7J-G2PEo)
 
 ## Vocabulary
 
-* Replicas: How many different nodes each index shard is copied to.(See also: https://stackoverflow.com/questions/15694724/shards-and-replicas-in-elasticsearch)
-* Shards: how many parts the an index is distributed to. (See also: https://stackoverflow.com/questions/15694724/shards-and-replicas-in-elasticsearch)
+* Replicas: How many different nodes each index shard is copied to.
+  * See also: [](https://stackoverflow.com/questions/15694724/shards-and-replicas-in-elasticsearch)
+* Shards: how many parts the an index is distributed to.
+  * See also: [](https://stackoverflow.com/questions/15694724/shards-and-replicas-in-elasticsearch)
 
-
-* https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html#plugins-filters-date-match
+* [](https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html#plugins-filters-date-match)
 
 ### Trying it out
 
 1. local logs
 2. filebeat, with fixed time stamps
-3. syslog plugin: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-syslog.html
-4. snmptrap: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-snmptrap.html
-5.  topbeat: https://www.elastic.co/downloads/beats/topbeat
+3. [syslog plugin](https://www.elastic.co/guide/en/logstash/current/plugins-inputs-syslog.html)
+4. [snmptrap](https://www.elastic.co/guide/en/logstash/current/plugins-inputs-snmptrap.html)
+5. [topbeat](https://www.elastic.co/downloads/beats/topbeat)
 
 ## Overview
 
-* An index can be thought of as an optimized collection of documents and each document is a collection of fields, which are the key-value pairs that contain your data. 
-  * see: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/documents-indices.html
+* An index can be thought of as an optimized collection of documents and each document is a collection of fields, which are the key-value pairs that contain your data.
+  * see: [](https://www.elastic.co/guide/en/elasticsearch/reference/7.7/documents-indices.html)
   * By default, Elasticsearch indexes all data in every field and each indexed field has a dedicated, optimized data structure.
     * For example, text fields are stored in inverted indices, and numeric and geo fields are stored in BKD trees.
-* When dynamic mapping is enabled, Elasticsearch automatically detects and adds new fields to the index. 
-  * This default behavior makes it easy to index and explore your data—​just start indexing documents and Elasticsearch will detect and map, to the appropriate Elasticsearch datatypes: 
+* When dynamic mapping is enabled, Elasticsearch automatically detects and adds new fields to the index.
+  * This default behavior makes it easy to index and explore your data—​just start indexing documents and Elasticsearch will detect and map, to the appropriate Elasticsearch datatypes:
     * booleans,
-    * floating point 
+    * floating point
     * integer values,
     * dates,
-    * strings 
+    * strings
 * You can define rules to control dynamic mapping and explicitly define mappings to take full control of how fields are stored and indexed.
   * Defining your own mappings enables you to:
     * Distinguish between full-text string fields and exact value string fields
@@ -53,60 +54,55 @@
     * Use custom date formats
     * Use data types such as geo_point and geo_shape that cannot be automatically detected
 
-* Bulk 
-  * The optimal batch size depends on a number of factors: 
-    * the document size and complexity, 
-    * the indexing and search load, 
+* Bulk
+  * The optimal batch size depends on a number of factors:
+    * the document size and complexity,
+    * the indexing and search load,
     * and the resources available to your cluster.
   * A good place to start is with batches of 1,000 to 5,000 documents and a total payload between 5MB and 15MB.
     * From there, you can experiment to find the sweet spot.
 
 * Index template
-  * https://www.elastic.co/guide/en/elasticsearch/reference/7.7/indices-templates.html
-  * curl -XGET http://localhost:9200/_template/logstash-MINE-index | json_pp | less
+  * [](https://www.elastic.co/guide/en/elasticsearch/reference/7.7/indices-templates.html)
+  * `curl -XGET http://localhost:9200/_template/logstash-MINE-index | json_pp | less`
     * After you have created it
-    * https://discuss.elastic.co/t/setting-index-number-of-replicas-0-by-default-in-es-5/138195
-
+    * [](https://discuss.elastic.co/t/setting-index-number-of-replicas-0-by-default-in-es-5/138195)
 
 ## Quick commands
 
 * Nodes
-  * curl -XGET http://localhost:9200/_nodes | json_pp | less
+  * `curl -XGET http://localhost:9200/_nodes | json_pp | less`
     * Get information on nodes
-    * https://www.elastic.co/guide/en/elasticsearch/reference/current/cluster-nodes-info.html
+    * [](https://www.elastic.co/guide/en/elasticsearch/reference/current/cluster-nodes-info.html)
 
-# Installation
+## elasticseach
 
-* https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04
-
-
-## installing the ELK host
+* [](https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04)
 
 ### Installing Elasticsearch
 
-1. sudo apt update
-2. sudo apt --with-new-pkgs upgrade 
-3. wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
-4. echo "deb https://artifacts.elastic.co/packages/7.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-7.x.list
-5. sudo apt update
-6. sudo apt install elasticsearch
-7. sudo nano /etc/elasticsearch/elasticsearch.yml
+* sudo apt update
+* sudo apt --with-new-pkgs upgrade
+* `wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -`
+* `echo "deb https://artifacts.elastic.co/packages/7.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-7.x.list`
+* sudo apt update
+* sudo apt install elasticsearch
+* `sudo nano /etc/elasticsearch/elasticsearch.yml`
   * network.host: 0.0.0.0
   * discovery.type: single-node
-8. sudo systemctl start elasticsearch
-9. sudo systemctl status elasticsearch
-10. sudo systemctl enable elasticsearch
-11. curl -X GET "localhost:9200"
-12. curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '{"index" : {"number_of_replicas" : 0, "number_of_shards" : 1}}'
+* sudo systemctl start elasticsearch
+* sudo systemctl status elasticsearch
+* sudo systemctl enable elasticsearch
+* curl -X GET "localhost:9200"
+* curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '{"index" : {"number_of_replicas" : 0, "number_of_shards" : 1}}'
   * This wont work until there is data in elasticsearch, like after installing kibana
   * number_of_shards seems to fail here
-
 
 #### installing on a single node elasticsearch
 
 Set the replicas to 0
 
-```
+```text
 curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
 {
     "index" : {
@@ -115,31 +111,228 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
 }'
 ```
 
+### Index Lifecycle Management
+
+* See: [](https://www.elastic.co/guide/en/kibana/7.3/index-lifecycle-policies.html)
+
+* You can manually apply a lifecycle policy when you create an index.
+  * For time series indices, you need to associate the lifecycle policy with the index template used to create new indices in the series.
+    * When an index rolls over, a manually-applied policy isn’t automatically applied to the new index.
+
+### Index templates
+
+1. `curl -XPUT http://localhost:9200/_ilm/policy/MyLogstash -H 'Content-Type: application/json' -d'{"policy" : {"phases" : {"delete" : {"actions" : {"delete" : {"delete_searchable_snapshot" : true}},"min_age" : "2d"}}}}'`
+2. `curl -XPUT http://localhost:9200/_template/logstash-index -H 'Content-Type: application/json' -d'{ "index_patterns" : ["logstash.mine.*"], "settings": { "number_of_replicas": 0, "index" : { "lifecycle" : {"name" : "MyLogstash"}  } } }'`
+
+Get full list of index templates:
+
+* `curl -s 'localhost:9200/_template' | json_pp | less`
+
+* [](https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-template.html)
+
+1. metricbeat export template > metricbeat.template.json
+2. `curl -XPUT -H 'Content-Type: application/json' http://localhost:9200/_template/metricbeat-7.9.2 -d@metricbeat.template.json`
+
+[Template syntax](https://www.elastic.co/guide/en/beats/metricbeat/current/configuration-template.html)
+
+* setup.template.enabled: true
+* setup.template.name: metricbeat
+  * so the final name is metricbeat-%{[agent.version]}
+* setup.template.pattern: metricbeat-*
+  * metricbeat-%{[agent.version]}-*
+* setup.template.overwrite: false
+
+[](https://www.elastic.co/guide/en/beats/metricbeat/current/ilm.html)
+
+ Does this require a license?
+
+* setup.ilm.enabled: true
+* setup.ilm.policy_name: metricbeat
+* setup.ilm.overwrite: false
+
+#### Template setting via the .yml
+
+See: [](https://www.elastic.co/guide/en/beats/filebeat/current/configuration-template.html)
+
+```text
+setup.template.overwrite: false
+setup.template.name: "template-name"
+setup.template.pattern: "template-pattern*"
+setup.template.index_patterns: [ "packetbeat-*" ]
+setup.template.settings:
+        index.number_of_shards: "0"
+        index.number_of_replicas: "0"
+        index.lifecycle.name: "packetbeat-ilm"
+        index.lifecycle.rollover_alias: "packetbeat-ilm"
+        index.analysis.analyzer.default.type: "whitespace"
+```
+
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html)
+
+#### mapping
+
+* mappings define how fields are interpreted by Elasticsearch.
+  * [](https://www.elastic.co/blog/logstash_lesson_elasticsearch_mapping)
+* "mapping," or telling Elasticsearch exactly how that data should be treated.
+
+### Analyzer
+
+#### term vs query
+
+* terms are exact,
+* queries have a more lax way of looking up things
+
+#### Choosing the analyzer
+
+See:
+
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-analyzers.html)
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/specify-analyzer.html#specify-index-field-analyzer)
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/specify-analyzer.html)
+
+```text
+PUT packetbeat.bolt-8.0.0-2021.01.06
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "default": {
+          "type": "whitespace"
+        }
+      }
+    }
+  }
+}
+```
+
+### elasticsearch api
+
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/date-math-index-names.html)
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/common-options.html)
+* [](https://www.elastic.co/guide/en/elasticsearch/guide/current/_who_should_read_this_book.html)
+
+#### Elasitcsearch PERL API
+
+* [](https://www.elastic.co/guide/en/elasticsearch/client/index.html)
+
+### elasticsearch cookbook
+
+* Get list of templates: curl -XGET localhost:9200/_template/?pretty
+* Get list of indices: curl 'localhost:9200/_cat/indices?v'
+* Put new template: `curl -XPUT 'http://localhost:9200/_template/topbeat' -d@/opt/filebeat-1.2.2-x86_64/filebeat.template.json`
+
+#### List size of indexes
+
+```text
+curl -X GET "localhost:9200/_cat/indices?v&s=store.size:desc"
+```
+
+#### Delete index
+
+```text
+curl -X DELETE "localhost:9200/packetbeat-8.0.0-2020.01.04-000001"
+```
+
+### Automated index rollover with Index Lifecycle Management (ILM)
+
+See: [](https://www.elastic.co/guide/en/elasticsearch/reference/7.7/getting-started-index-lifecycle-management.html)
+
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/master/ilm-explain-lifecycle.html)
+
+#### example
+
+* curl '172.21.0.3:9200/_cat/indices?v'
+  * `yellow open   csgo  _rkwBUoJSOGE6Q0vVfNRGA   1   1      26946            0      4.4mb          4.4mb`
+* curl -XGET 172.21.0.3:9200/csgo | json_pp
+* curl -XGET 172.21.0.3:9200/csgo/_mapping/field/action | json_pp
+
+### Elasticsearch query
+
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax)
+* [](https://www.elastic.co/blog/found-beginner-troubleshooting)
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html)
+
+* [](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html)
+
+You can design the query in kibana discover, then choose inspect( in the top left)
+The 'query' part of the json can then be used as a starting point.
+
+#### A field must have been analyzed before it can be filtered
+
+```text
+GET packetbeat*/_mapping
+```
+
+#### Simple elasticsearch query
+
+```text
+GET packetbeat*/_search
+{
+  "query": {
+    "query_string": {
+      "query": "(system:QUAKE AND type:BANDITS AND PlayerInfo.PlayerAlive:true AND @timestamp:[now-1m TO now])"
+    }
+  }
+}
+```
+
+#### elasticsearch match query
+
+[](https://stackoverflow.com/questions/39507005/query-with-match-by-multiple-fields)
+
+```text
+GET packetbeat*/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "system": "QUAKE"
+          }
+        },
+        {
+          "match": {
+            "type": "BANDITS"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+## Kibana
+
+* [](https://discuss.elastic.co/t/how-to-save-dashboard-as-json-file/24561)
+* [](https://www.elastic.co/guide/en/beats/libbeat/current/load-kibana-dashboards.html)
+
 ### Installing kibana
 
 Pre-requisite: elasticsearch has been installed(so repo etc is set-up)
 
-1. sudo apt install kibana
-2. sudo systemctl start kibana
-3. sudo systemctl status kibana
-4. sudo systemctl enable kibana
-5. sudo apt install nginx
+* sudo apt install kibana
+* sudo systemctl start kibana
+* sudo systemctl status kibana
+* sudo systemctl enable kibana
+* sudo apt install nginx
   * This is to allow access to kibana from outside the box
-6. sudo rm /etc/nginx/sites-enabled/default
-7. sudo nano /etc/nginx/sites-available/example.com
-8. sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/example.com
-9. echo "admin:`openssl passwd -apr1 YourPassword`" | sudo tee -a /etc/nginx/htpasswd.users
+* sudo rm /etc/nginx/sites-enabled/default
+* sudo nano /etc/nginx/sites-available/example.com
+* sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/example.com
+* echo "admin:`openssl passwd -apr1 YourPassword`" | sudo tee -a /etc/nginx/htpasswd.users
   * NOTE: Actually replace this with a real password and username
-10. sudo nginx -t
-11. sudo systemctl restart nginx
-12. sudo systemctl status nginx
-13. sudo systemctl enable nginx
-14. sudo ufw allow 'Nginx Full'
-15. curl http://localhost:5601/status
-16. Test it from outside
+* sudo nginx -t
+* sudo systemctl restart nginx
+* sudo systemctl status nginx
+* sudo systemctl enable nginx
+* sudo ufw allow 'Nginx Full'
+* `curl http://localhost:5601/status`
+* Test it from outside
 
 file: example.com
-```
+
+```text
 server {
     listen 80;
 
@@ -159,73 +352,59 @@ server {
 }
 ```
 
-## installing logstash
+### Kibana UI
 
-### install logstash plugins
+#### Kibana UI - Tables
 
-1. /opt/logstash/bin/logstash-plugin install  /root/logstash-filter-range-master/logstash-filter-range-2.0.4.gem 
-2. /opt/logstash/bin/logstash-plugin list | grep range
-3. /opt/logstash/bin/logstash -e 'filter {range {}}'
+You create multiple coloumns by adding sub buckets.
+(See also 'Mastring Kibana 6x' p91)
 
-* https://www.elastic.co/guide/en/logstash/current/working-with-plugins.html
-* https://github.com/logstash-plugins/logstash-filter-range
+#### Kibana UI - Vertical bars
 
-## Installing filebeat
+* Bucket: X-axis: time
+* Sub-bucket: Split time series - terms - testResult
 
-See: https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elastic-stack-on-ubuntu-22-04
+#### Kibana UI - plotting data
 
-1. sudo apt install filebeat
-  * or: curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-7.7.1-amd64.deb
-  * sudo dpkg -i filebeat-7.7.1-amd64.deb
-2. sudo vi /etc/filebeat/filebeat.yml
-3. sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
+* Select Lines
+* Y-axis
+  * Aggregation: Max
+  * Field: find name of field
+    * If you can't find your field
+      * Make sure it is identified as a number in the discovery section
+        * Make sure you send it as a number.
+        * If you have to change it from e.g. string to number in ELK, you probably have to delete the index? maybe more
+      * Maybe wait some minutes for it to show up.
+* Bucket
+  * X-axis: @timestamp
+  * Split series: e.g. testname or whatever it is you want it to group on.
 
-### Configuring filebeat
+## Logstash
 
-#### Configuring filebeat for reading the logs from the running docker containers
+### Installing logstash
 
-/etc/filebeat/filebeat.yml
-
-See also: https://www.sarulabs.com/post/5/2019-08-12/sending-docker-logs-to-elasticsearch-and-kibana-with-filebeat.html
-
-```
-filebeat.inputs:
-- type: container
-  id: my-filestream-id
-  enabled: true
-  paths:
-    - /var/lib/docker/containers/*/*.log
-filebeat.config.modules:
-  path: ${path.config}/modules.d/*.yml
-  reload.enabled: false
-setup.template.settings:
-  index.number_of_shards: 1
-setup.kibana:
-output.console:
-  pretty: true
-processors:
-  - add_host_metadata:
-      when.not.contains.tags: forwarded
-  - add_cloud_metadata: ~
-  - add_docker_metadata: ~
-  - add_kubernetes_metadata: ~
-```
-
-## Installing logstash
-
-See also: https://www.elastic.co/guide/en/logstash/current/installing-logstash.html
+See also: [](https://www.elastic.co/guide/en/logstash/current/installing-logstash.html)
 
 1. sudo apt install logstash
 2. sudo /usr/share/logstash/bin/logstash -f logstash.conf --config.test_and_exit
 3. sudo cp logstash.conf /etc/logstash/conf.d
 
-
 Patterns included with logstach: /usr/share/logstash/vendor/bundle/jruby/2.5.0/gems/logstash-patterns-core-4.1.2/patterns/grok-patterns
 
+#### install logstash plugins
+
+1. /opt/logstash/bin/logstash-plugin install  /root/logstash-filter-range-master/logstash-filter-range-2.0.4.gem
+2. /opt/logstash/bin/logstash-plugin list | grep range
+3. /opt/logstash/bin/logstash -e 'filter {range {}}'
+
+* [](https://www.elastic.co/guide/en/logstash/current/working-with-plugins.html)
+* [](https://github.com/logstash-plugins/logstash-filter-range)
+
 ### Developing the logstash conf
+
 Put this in the output section of the logstash.conf
 
-```
+```text
     file {
         path => "/tmp/logstash_debug_output.txt"
         codec => rubydebug
@@ -234,167 +413,24 @@ Put this in the output section of the logstash.conf
     stdout { codec => rubydebug }
 ```
 
-
 * sudo /usr/share/logstash/bin/logstash -f logstash.conf --config.reload.automatic
 * sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
 
-## Installing metricbeat
-See: https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation.html
+### logstash filters
 
-1. sudo apt install metricbeat
-2. sudo vi /etc/metricbeat/metricbeat.yml
-3. activate localhost for kibana
-4. sudo metricbeat test config -e
-5. sudo metricbeat setup --index-management -E output.logstash.enabled=false -E 'output.elasticsearch.hosts=["localhost:9200"]'
-6. sudo metricbeat setup --dashboards
-7. sudo service metricbeat start
-8. curl -XGET 'http://localhost:9200/metricbeat-*/_search?pretty'
-
-
-## New filters
-
-* https://www.elastic.co/guide/en/logstash/current/first-event.html
+* [](https://www.elastic.co/guide/en/logstash/current/first-event.html)
 
 #### Filter for how long something took
-* https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-elapsed.html
+
+* [](https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-elapsed.html)
 
 #### Filtering Json data
 
-* https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-json.html
+* [](https://www.elastic.co/guide/en/logstash/5.5/plugins-filters-json.html)
 
+#### logstash configuration
 
-### Index Lifecycle Management
-
-* See: https://www.elastic.co/guide/en/kibana/7.3/index-lifecycle-policies.html
-
-* You can manually apply a lifecycle policy when you create an index.
-  * For time series indices, you need to associate the lifecycle policy with the index template used to create new indices in the series.
-    * When an index rolls over, a manually-applied policy isn’t automatically applied to the new index.
-
-
-### Index templates
-
-1. curl -XPUT http://localhost:9200/_ilm/policy/MyLogstash -H 'Content-Type: application/json' -d'{"policy" : {"phases" : {"delete" : {"actions" : {"delete" : {"delete_searchable_snapshot" : true}},"min_age" : "2d"}}}}'
-2. curl -XPUT http://localhost:9200/_template/logstash-index -H 'Content-Type: application/json' -d'{ "index_patterns" : ["logstash.mine.*"], "settings": { "number_of_replicas": 0, "index" : { "lifecycle" : {"name" : "MyLogstash"}  } } }'
-
-Get full list of index templates:
-* curl -s 'localhost:9200/_template' | json_pp | less
-
-* https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-template.html
-
-1. metricbeat export template > metricbeat.template.json
-2. curl -XPUT -H 'Content-Type: application/json' http://localhost:9200/_template/metricbeat-7.9.2 -d@metricbeat.template.json
-
-Template syntax: https://www.elastic.co/guide/en/beats/metricbeat/current/configuration-template.html
-
-* setup.template.enabled: true
-* setup.template.name: metricbeat
-  * so the final name is metricbeat-%{[agent.version]}
-* setup.template.pattern: metricbeat-*
-  * metricbeat-%{[agent.version]}-*
-* setup.template.overwrite: false
-
-https://www.elastic.co/guide/en/beats/metricbeat/current/ilm.html
- Does this require a license?
-
-* setup.ilm.enabled: true
-* setup.ilm.policy_name: metricbeat
-* setup.ilm.overwrite: false
-
-#### Template setting via the .yml
-
-See: https://www.elastic.co/guide/en/beats/filebeat/current/configuration-template.html
-
-```
-setup.template.overwrite: false
-setup.template.name: "template-name"
-setup.template.pattern: "template-pattern*"
-setup.template.index_patterns: [ "packetbeat-*" ]
-setup.template.settings:
-        index.number_of_shards: "0"
-        index.number_of_replicas: "0"
-        index.lifecycle.name: "packetbeat-ilm"
-        index.lifecycle.rollover_alias: "packetbeat-ilm"
-        index.analysis.analyzer.default.type: "whitespace"
-```
-
-* https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html
-
-#### mapping
-
-* mappings define how fields are interpreted by Elasticsearch. 
-  * https://www.elastic.co/blog/logstash_lesson_elasticsearch_mapping
-* "mapping," or telling Elasticsearch exactly how that data should be treated.
-
-### Analyzer
-
-#### term vs query
-* terms are exact, 
-* queries have a more lax way of looking up things
-
-#### Choosing the analyzer
-
-See:
-  * https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-analyzers.html
-  * https://www.elastic.co/guide/en/elasticsearch/reference/current/specify-analyzer.html#specify-index-field-analyzer
-  * https://www.elastic.co/guide/en/elasticsearch/reference/current/specify-analyzer.html
-
-```
-PUT packetbeat.bolt-8.0.0-2021.01.06
-{
-  "settings": {
-    "analysis": {
-      "analyzer": {
-        "default": {
-          "type": "whitespace"
-        }
-      }
-    }
-  }
-}
-```
-
-## Extracting data
-
-
-### Filebeat
-
-#### filebeat configuration
-https://www.elastic.co/guide/en/beats/filebeat/current/config-filebeat-logstash.html
-
-./filebeat -e -c filebeat.yml -d "publish"
-
-```
-filebeat:
-  # List of prospectors to fetch data.
-  prospectors:
-    # Each - is a prospector. Below are the prospector specific configurations
-    -
-      # Paths that should be crawled and fetched. Glob based paths.
-      # For each file found under this path, a harvester is started.
-      paths:
-        - "/var/log/*.log"
-      input_type: log
-      fields:
-        environment: docker
-        service: test
-        zone: zone1
-
-  # Seting up the use of logstash
-  # https://www.elastic.co/guide/en/beats/libbeat/1.2/logstash-installation.html#logstash-setup
-output:
-  logstash:
-    hosts: ["10.0.3.199:5044"]
-
-    index: "filebeat"
-
-logging:
-  level: info
-```
-
-
-#### logstash configuration 
-```
+```text
  #syslog auth.log kern.log
  # See: http://logstash.net/docs/1.4.2//configuration
  #path => [ "/var/log/messages", "/var/log/*.log" ]
@@ -442,122 +478,121 @@ output {
 ### Logstash configuration
 
 #### Get timestamp from date 'Sep 14, 2017 00:00:46 -0500'
-```
+
+```text
  # https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html
     date {
       match => [ "DateTime", "MMM d, yyyy HH:mm:ss Z" ]
     }
 ```
 
-## elasticsearch
+## beats
 
-### elasticsearch api
-* https://www.elastic.co/guide/en/elasticsearch/reference/current/date-math-index-names.html
-* https://www.elastic.co/guide/en/elasticsearch/reference/current/common-options.html
-* https://www.elastic.co/guide/en/elasticsearch/guide/current/_who_should_read_this_book.html
+### Filebeat
 
-#### Elasitcsearch PERL API
-* https://www.elastic.co/guide/en/elasticsearch/client/index.html
+#### Installing filebeat
 
+See: [](https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elastic-stack-on-ubuntu-22-04)
 
-### elasticsearch cookbook
+* sudo apt install filebeat
+  * or: `curl -L -O https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-7.7.1-amd64.deb`
+  * sudo dpkg -i filebeat-7.7.1-amd64.deb
+* sudo vi /etc/filebeat/filebeat.yml
+* sudo /usr/share/filebeat/bin/filebeat -e -c /etc/filebeat/filebeat.yml  -d "publish"
 
-* Get list of templates: curl -XGET localhost:9200/_template/?pretty
-* Get list of indices: curl 'localhost:9200/_cat/indices?v'
-* Put new template: curl -XPUT 'http://localhost:9200/_template/topbeat' -d@/opt/filebeat-1.2.2-x86_64/filebeat.template.json
+### Configuring filebeat
 
+#### Configuring filebeat for reading the logs from the running docker containers
 
-#### List size of indexes
+/etc/filebeat/filebeat.yml
 
-```
-curl -X GET "localhost:9200/_cat/indices?v&s=store.size:desc"
-```
+See also: [](https://www.sarulabs.com/post/5/2019-08-12/sending-docker-logs-to-elasticsearch-and-kibana-with-filebeat.html)
 
-#### Delete index
-
-```
-curl -X DELETE "localhost:9200/packetbeat-8.0.0-2020.01.04-000001"
-```
-
-### Automated index rollover with Index Lifecycle Management (ILM)
-See: https://www.elastic.co/guide/en/elasticsearch/reference/7.7/getting-started-index-lifecycle-management.html
-
-* https://www.elastic.co/guide/en/elasticsearch/reference/master/ilm-explain-lifecycle.html
-
-### Elasticsearch query
-
-* https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax
-* https://www.elastic.co/blog/found-beginner-troubleshooting
-* https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html
-
-* https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html
-
-You can design the query in kibana discover, then choose inspect( in the top left)
-The 'query' part of the json can then be used as a starting point.
-
-#### A field must have been analyzed before it can be filtered
-
-```
-GET packetbeat*/_mapping
+```text
+filebeat.inputs:
+- type: container
+  id: my-filestream-id
+  enabled: true
+  paths:
+    - /var/lib/docker/containers/*/*.log
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+setup.template.settings:
+  index.number_of_shards: 1
+setup.kibana:
+output.console:
+  pretty: true
+processors:
+  - add_host_metadata:
+      when.not.contains.tags: forwarded
+  - add_cloud_metadata: ~
+  - add_docker_metadata: ~
+  - add_kubernetes_metadata: ~
 ```
 
+#### filebeat configuration
 
-#### Simple elasticsearch query
-```
-GET packetbeat*/_search
-{
-  "query": {
-    "query_string": {
-      "query": "(system:QUAKE AND type:BANDITS AND PlayerInfo.PlayerAlive:true AND @timestamp:[now-1m TO now])"
-    }
-  }
-}
+[](https://www.elastic.co/guide/en/beats/filebeat/current/config-filebeat-logstash.html)
+
+./filebeat -e -c filebeat.yml -d "publish"
+
+```text
+filebeat:
+  # List of prospectors to fetch data.
+  prospectors:
+    # Each - is a prospector. Below are the prospector specific configurations
+    -
+      # Paths that should be crawled and fetched. Glob based paths.
+      # For each file found under this path, a harvester is started.
+      paths:
+        - "/var/log/*.log"
+      input_type: log
+      fields:
+        environment: docker
+        service: test
+        zone: zone1
+
+  # Seting up the use of logstash
+  # https://www.elastic.co/guide/en/beats/libbeat/1.2/logstash-installation.html#logstash-setup
+output:
+  logstash:
+    hosts: ["10.0.3.199:5044"]
+
+    index: "filebeat"
+
+logging:
+  level: info
 ```
 
-#### elasticsearch match query
-https://stackoverflow.com/questions/39507005/query-with-match-by-multiple-fields
+### Installing metricbeat
 
-```
-GET packetbeat*/_search
-{
-  "query": {
-    "bool": {
-      "must": [
-        {
-          "match": {
-            "system": "QUAKE"
-          }
-        },
-        {
-          "match": {
-            "type": "BANDITS"
-          }
-        }
-      ]
-    }
-  }
-}
-```
-## Kibana
-* https://discuss.elastic.co/t/how-to-save-dashboard-as-json-file/24561
-* https://www.elastic.co/guide/en/beats/libbeat/current/load-kibana-dashboards.html
+See: [](https://www.elastic.co/guide/en/beats/metricbeat/current/metricbeat-installation.html)
+
+* sudo apt install metricbeat
+* sudo vi /etc/metricbeat/metricbeat.yml
+* activate localhost for kibana
+* sudo metricbeat test config -e
+* sudo metricbeat setup --index-management -E output.logstash.enabled=false -E 'output.elasticsearch.hosts=["localhost:9200"]'
+* sudo metricbeat setup --dashboards
+* sudo service metricbeat start
+* `curl -XGET 'http://localhost:9200/metricbeat-*/_search?pretty'`
 
 ## Other log handling tools
 
-* logstash: http://www.logwatch.org
-* petit: http://crunchtools.com/software/petit/
-* loggly: https://en.wikipedia.org/wiki/Loggly
+* [logstash](http://www.logwatch.org)
+* [petit](http://crunchtools.com/software/petit/)
+* [loggly](https://en.wikipedia.org/wiki/Loggly)
 * logwatch
 * logtools
-* graylog2 : 
-* swatch : http://swatch.sourceforge.net/
+* graylog2 :
+* [swatch](http://swatch.sourceforge.net/)
 * splunk
-* http://blog.takipi.com/the-7-log-management-tools-you-need-to-know/
-
+* [](http://blog.takipi.com/the-7-log-management-tools-you-need-to-know/)
 
 ## Docker run
 
-```
+```text
 version: '2.2'
 services:
   elasticsearch:
@@ -614,51 +649,20 @@ networks:
   esnet:
 ```
 
-* https://www.docker.elastic.co/#
-
+* [](https://www.docker.elastic.co/#)
 
 * docker-compose up
 * Check elasticsearch
-  * curl -XGET 'http://localhost:9200/_cat/health?v'
+  * `curl -XGET 'http://localhost:9200/_cat/health?v'`
 * Check logstash
-  * curl -XGET 'localhost:9600/?pretty'
+  * `curl -XGET 'localhost:9600/?pretty'`
 
-https://www.elastic.co/guide/en/logstash/6.8/docker-config.html
-
-
-# Kibana
-
-## Kibana UI
-
-### Kibana UI - Tables
-
-You create multiple coloumns by adding sub buckets.
-(See also 'Mastring Kibana 6x' p91)
-
-### Kibana UI - Vertical bars
-
-* Bucket: X-axis: time
-* Sub-bucket: Split time series - terms - testResult
-
-### Kibana UI - plotting data
-
-* Select Lines
-* Y-axis
-  * Aggregation: Max
-  * Field: find name of field
-    * If you can't find your field
-      * Make sure it is identified as a number in the discovery section
-        * Make sure you send it as a number.
-        * If you have to change it from e.g. string to number in ELK, you probably have to delete the index? maybe more
-      * Maybe wait some minutes for it to show up.
-* Bucket
-  * X-axis: @timestamp
-  * Split series: e.g. testname or whatever it is you want it to group on.
+[](https://www.elastic.co/guide/en/logstash/6.8/docker-config.html)
 
 ## Monitor your containers using the ELK stack
 
-* https://www.sarulabs.com/post/5/2019-08-12/sending-docker-logs-to-elasticsearch-and-kibana-with-filebeat.html
-* https://discuss.elastic.co/t/trying-to-start-filebeat-from-container/220664
+* [](https://www.sarulabs.com/post/5/2019-08-12/sending-docker-logs-to-elasticsearch-and-kibana-with-filebeat.html)
+* [](https://discuss.elastic.co/t/trying-to-start-filebeat-from-container/220664)
 
 docker/start_filebeat_with_owned_yaml.sh
 
@@ -671,6 +675,7 @@ chown root:root /usr/share/filebeat/filebeat_local.yml
 ```
 
 docker/filebeat.yml
+
 ```code
 filebeat.inputs:
 - type: container
@@ -699,6 +704,7 @@ logging.metrics.enabled: false
 ```
 
 docker/docker-compose.dev.yml
+
 ```code
 version: "3"
 services:
@@ -714,26 +720,24 @@ services:
 
 ```
 
-
-
 *************************************************************************
 
-# Trouble shooting
+## Trouble shooting
 
-* curl -XGET 'http://localhost:9200/_cat/health?v'
-* curl 'localhost:9200/_cat/indices?v'
-* curl -XGET 'http://localhost:9200/_cluster/allocation/explain' | json_pp
-* curl -s 'localhost:9200/_cat/shards'
-* curl -XGET 'http://localhost:9200/_cluster/health?level=shards' | json_pp | less
+* `curl -XGET 'http://localhost:9200/_cat/health?v'`
+* `curl 'localhost:9200/_cat/indices?v'`
+* `curl -XGET 'http://localhost:9200/_cluster/allocation/explain' | json_pp`
+* `curl -s 'localhost:9200/_cat/shards'`
+* `curl -XGET 'http://localhost:9200/_cluster/health?level=shards' | json_pp | less`
 
-## Troubleshooting kibana
+### Troubleshooting kibana
 
 #### 503 gateway issue
 
 turns out kibana wasn't running on the machine
 
 * systemctl status kibana
-* netstat -tulpn 
+* netstat -tulpn
   * look for port
     * 5601: kibana
     * 80: the nginx that connects the external world to kibana
@@ -745,7 +749,8 @@ for some reason the solution was rebooting.
 restarting elasticsearch was not enough.
 
 #### No spaces match search criteria
-See: https://github.com/wazuh/wazuh-kubernetes/issues/73
+
+See: [](https://github.com/wazuh/wazuh-kubernetes/issues/73)
 
 Workaround: rebooted and ran the shard fix again
 
@@ -757,12 +762,12 @@ It seems like the replica count was back to 1, instead of 0.
 
 Looking into is:
 
-* curl -XGET http://localhost:9200/.kibana/_settings | json_pp
-  * https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html
-
+* `curl -XGET http://localhost:9200/.kibana/_settings | json_pp`
+  * [](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules.html)
 
 Fix: Seemed to be Changing replicas to 0:
-```
+
+```text
 curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
 {
     "index" : {
@@ -772,10 +777,12 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
 ```
 
 #### Exiting: Initializing protocol analyzers failed: missing field accessing 'packetbeat.protocols.0.default_system_ID' (source:'packetbeat.yaml')
+
 '--E SYSTEM_ID=10' was missing.
 
 The yaml file has this content:
-```
+
+```text
 ...
 packetbeat.protocols:
 - type: quake
@@ -784,11 +791,9 @@ packetbeat.protocols:
 ...
 ```
 
+### Troubleshooting logstash
 
-
-## Troubleshooting logstash
-
-### Parsing failures
+#### Parsing failures
 
 To look for parsing failures:
 
@@ -798,33 +803,35 @@ To look for parsing failures:
 
 #### No data coming into elasticsearch
 
-Solution?: 
+Solution?:
 
 Date on logstash server was behind the date on the servers providing the logs.
 
 #### No data shown in logstash-web
 
 Fix:
-<verbatim>
+
+```text
   date {
     match => [ "date_time", "MM/dd/yy HH:mm:ss.SSS", "EEE MMM dd HH:mm:ss YYYY", "EEE MMM  d HH:mm:ss YYYY" ]
     timezone => "UTC"
   }
-</verbatim>
-See: 
-* http://stackoverflow.com/questions/25156517/logstash-date-parsing-as-timestamp-using-the-date-filter
-* http://stackoverflow.com/questions/20401663/logstash-replace-timestamp-with-syslog-date
-* https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html
+```
+
+See:
+
+* [](http://stackoverflow.com/questions/25156517/logstash-date-parsing-as-timestamp-using-the-date-filter)
+* [](http://stackoverflow.com/questions/20401663/logstash-replace-timestamp-with-syslog-date)
+* [](https://www.elastic.co/guide/en/logstash/current/plugins-filters-date.html)
 
 Try Change /etc/sysconfig/clock: ZONE="UTC"
  Didn't fix it.
-See: https://logstash.jira.com/browse/LOGSTASH-1897
+See: [](https://logstash.jira.com/browse/LOGSTASH-1897)
 
 It turned out that logstash converted the time so that the timestamp was 5h in the future.
 Changing the time range to include future time showed the data.
 
-
-## Troubleshootig elasticsearch
+### Troubleshootig elasticsearch
 
 #### master_not_discovered_exception
 
@@ -832,7 +839,7 @@ On a single node solution the elasticsearch.yml must contain: 'discovery.type: s
 
 #### index_not_found_exception
 
-```
+```text
 curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '{"index" : {"number_of_replicas" : 0, "number_of_shards" : 1}}'
 {
    "status" : 404,
@@ -854,11 +861,11 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '{"
 
 ```
 
-
-#### the shard cannot be allocated to the same node on which a copy of the shard already exists 
+#### the shard cannot be allocated to the same node on which a copy of the shard already exists
 
 Fix: Change replicas to 0:
-```
+
+```text
 curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
 {
     "index" : {
@@ -867,14 +874,13 @@ curl -XPUT -H 'Content-Type: application/json' 'localhost:9200/_settings' -d '
 }'
 ```
 
-
 #### cannot allocate because a previous copy of the primary shard existed but can no longer be found on the nodes in the cluster
 
-Output from: curl -XGET 'http://localhost:9200/_cluster/allocation/explain' | json_pp
+Output from: `curl -XGET 'http://localhost:9200/_cluster/allocation/explain' | json_pp`
 
-See: https://reece.tech/posts/elasticsearch-unassigned-shard/
+See: [](https://reece.tech/posts/elasticsearch-unassigned-shard/)
 
-```
+```bash
 #!/bin/bash
 
 nodeName="MY_NODE_NAME"
@@ -893,33 +899,32 @@ for line in $(curl -s 'localhost:9200/_cat/shards' | fgrep UNASSIGNED); do
   echo "DDD     Index: ${INDEX} Shard: ${SHARD} number: ${number}"
 
   curl -XPOST -H 'Content-Type: application/json' http://localhost:9200/_cluster/reroute? -d '{
-	  "commands" : [ {
-		  "allocate_empty_primary" :
-		  {
-		    "index" : '\"${INDEX}\"',
-		    "shard" : '\"${SHARD}\"',
-		    "node" : '\"${nodeName}\"',
-		    "accept_data_loss" : true
-		  }
-	}
-	]
+    "commands" : [ {
+    "allocate_empty_primary" :
+      {
+        "index" : '\"${INDEX}\"',
+        "shard" : '\"${SHARD}\"',
+        "node" : '\"${nodeName}\"',
+        "accept_data_loss" : true
+      }
+  }
+  ]
   }'
   echo "---"
 done
 ```
 
 #### {"error":"Content-Type header [application/x-www-form-urlencoded] is not supported","status":406}
-See: https://stackoverflow.com/questions/47544966/content-type-header-application-x-www-form-urlencoded-is-not-supported-on-elas
+
+See: [](https://stackoverflow.com/questions/47544966/content-type-header-application-x-www-form-urlencoded-is-not-supported-on-elas)
 
 Add: -H 'Content-Type: application/json'
 
-
-#### a copy of this shard is already allocated to this node 
+#### a copy of this shard is already allocated to this node
 
 #### filter returns nothing
 
 See:
-* https://stackoverflow.com/questions/22193024/elasticsearch-terms-filter-returns-no-results
-* https://www.elastic.co/blog/found-beginner-troubleshooting
 
-
+* [](https://stackoverflow.com/questions/22193024/elasticsearch-terms-filter-returns-no-results)
+* [](https://www.elastic.co/blog/found-beginner-troubleshooting)

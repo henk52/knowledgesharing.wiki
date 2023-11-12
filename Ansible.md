@@ -6,6 +6,10 @@
 
 Provide information on how to use ansible.
 
+### Open issues
+
+* TODO look into "diff alers"
+
 ### Refernces
 
 * Ali18 - Ansible quick start guide, Mohamed Alibi
@@ -13,7 +17,7 @@ Provide information on how to use ansible.
 
 ### Vocabulary
 
-* Ansible inventory - for client host organization
+* [Ansible inventory](https://docs.ansible.com/ansible/latest/cli/ansible-inventory.html) - for client host organization
 * Ansible modules -
 * Ansible playbooks -
   * uses the Ansible ad hoc commands in a more organized way(Ali18, p55)
@@ -33,6 +37,8 @@ Provide information on how to use ansible.
   * ansible-doc -l
 * ansible-playbook - execute a playbook
   * ansible-playbook --extra-vars "csgo_client_access_password=${csgo_client_access_password}" -v steam_client.yaml
+* ansible-inventory -
+  * ansible-inventory -i inventory.yaml --list clusternodes
 
 ### Modules
 
@@ -74,6 +80,64 @@ Where should this be installed, master or target
 * transfer_method = smart
 * connect_timeout = 30
 * connect_retry_timeout = 15
+
+### inventory and quick test
+
+* ansible -i inventory.yaml clusternodes -m ping
+* ansible --private-key private_ansible_cloud_init -i inventory.yaml clusternodes -m ping
+
+```yaml
+clusternodes:
+  hosts:
+    192.168.122.207:
+    192.168.122.76:
+
+controlplanes:
+  hosts:
+    192.168.122.207:
+
+workers:
+  hosts:
+    192.168.122.76:
+```
+
+### Run a playbook on a group of nodes
+
+[Playbook strategies](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_strategies.html)
+
+cat upgrade_node_playbook.yaml
+
+```yaml
+---
+#https://www.cyberciti.biz/faq/ansible-apt-update-all-packages-on-ubuntu-debian-linux/
+- name: playbook to upgrade a k8s node
+  hosts: clusternodes
+  tasks:
+    - name: use apt to update its cache
+      become: yes
+      apt:
+        update_cache: yes
+        upgrade: full
+
+```
+
+```text
+ansible-playbook -i inventory.yaml upgrade_node_playbook.yaml
+
+PLAY [playbook to upgrade a k8s node] *****************************************************************************************************************************************************************************
+
+TASK [Gathering Facts] ********************************************************************************************************************************************************************************************
+ok: [192.168.122.76]
+ok: [192.168.122.207]
+
+TASK [use apt to update its cache] ********************************************************************************************************************************************************************************
+changed: [192.168.122.207]
+changed: [192.168.122.76]
+
+PLAY RECAP ********************************************************************************************************************************************************************************************************
+192.168.122.207            : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+192.168.122.76             : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+```
 
 ## Getting started
 
@@ -233,6 +297,8 @@ sv_cheats 0 //This should always be set, so you know it's not on
 sv_lan {{one_for_local_zero_for_global}} //This should always be set, so you know it's not on
 ```
 
+#### run sed on a file
+
 ### git
 
 ```yaml
@@ -266,7 +332,7 @@ sv_lan {{one_for_local_zero_for_global}} //This should always be set, so you kno
 #### Add a user to a group
 
 ```yaml
-  - name: add steam users
+  - name: add steam user
     become: yes
     user:
       name: "steam"
@@ -285,6 +351,56 @@ sv_lan {{one_for_local_zero_for_global}} //This should always be set, so you kno
     apt:
       update_cache: true
       package: ['curl', 'htop', 'less', 'vim']
+```
+
+#### Install external repo with key
+
+[apt key module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/apt_key_module.html)
+
+```yaml
+  - name: Add docker-ce keyring
+    become: yes
+    ansible.builtin.apt_key:
+      url: https://download.docker.com/linux/ubuntu/gpg
+      keyring: /usr/share/keyrings/docker-archive-keyring.gpg
+  - name: Add docker-ce repo
+    become: yes
+    ansible.builtin.apt_repository:
+      repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+      state: present
+  - name: install docker-ce
+    become: yes
+    apt:
+      update_cache: true
+      package: ['docker-ce', 'docker-ce-cli', 'containerd.io']
+```
+
+From these instructions:
+
+```bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+```
+
+### swap operations
+
+#### Disable swap
+
+See: [Disabling Swap for Kubernetes in an Ansible Playbook](https://germaniumhq.com/2019/02/14/2019-02-14-Disabling-Swap-for-Kubernetes-in-an-Ansible-Playbook/)
+
+```yaml
+  - name: disable swap
+    blok:
+      - name: Disable SWAP since kubernetes can't work with swap enabled (1/2)
+        shell: |
+          swapoff -a
+      - name: Disable SWAP in fstab since kubernetes can't work with swap enabled (2/2)
+        replace:
+          path: /etc/fstab
+          regexp: '^([^#].*?\sswap\s+sw\s+.*)$'
+          replace: '# \1'
 ```
 
 ## Troubleshooting
@@ -581,4 +697,18 @@ fatal: [localhost]: FAILED! => {
         "Error! App '740' state is 0x202 after update job."
     ]
 }
+```
+
+#### Unable to read a file owned by root
+
+* [](https://superuser.com/questions/1522927/ansible-copy-module-become-permission-denied)
+
+TODO is seems 'copy' is used for copying from the local to the remote machine.
+lcoal is the machine running the playbook, remote is where the commands are being executed.
+so kind of like the 'COPY' command in Dockerfile?
+
+```text
+TASK [copy admin.conf to .kube/config] *************************************************************************************************************************************************************************************
+fatal: [localhost]: FAILED! => {"msg": "an error occurred while trying to read the file '/etc/kubernetes/admin.conf': [Errno 13] Permission denied: b'/etc/kubernetes/admin.conf'"}
+
 ```

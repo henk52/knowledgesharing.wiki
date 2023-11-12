@@ -1,6 +1,73 @@
 # Azure cook book
 
+## Introduction
+
+### Purpose
+
+### References
+
+* [Azure portal](https://portal.azure.com)
+
+### Vocabulary
+
+* [Service principals](https://learn.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli) - Service account
+
+## First use of Azure
+
+* Set two-factor for the azure login
+* Set two-factor for the mail service access for the account used for azure
+
+### Sign up for Azure
+
+### Create the first resources
+
+### access azure with az
+
+* [Azure CLI conceptual article list](https://learn.microsoft.com/en-us/cli/azure/reference-docs-index)
+* [Get started with Azure CLI](https://learn.microsoft.com/en-us/cli/azure/get-started-with-azure-cli)
+
+* az login
+
+### Install the azure cli az
+
+#### Installing az on Ubuntu
+
+See: [](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-apt)
+
+* sudo apt-get update
+* sudo apt-get install ca-certificates curl apt-transport-https lsb-release gnupg
+* sudo mkdir -p /etc/apt/keyrings
+* `curl -sLS https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /etc/apt/keyrings/microsoft.gpg`
+* sudo chmod go+r /etc/apt/keyrings/microsoft.gpg
+* AZ_REPO=$(lsb_release -cs)
+* echo "deb [arch=`dpkg --print-architecture` signed-by=/etc/apt/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/azure-cli/ $AZ_REPO main" | sudo tee /etc/apt/sources.list.d/azure-cli.list
+* sudo apt-get update
+* sudo apt-get install azure-cli
+
+#### Installing az on Windows 10
+
+See: [](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
+ Choose the second method, so that it becomes part of the repos and are auto updated with apt update/upgrade
+
+* Download installer from: [](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli)
+* run the azure-cli-*.msi installer
+* Accept license terms and click 'Install'
+* click 'Yes' to allow app to make changes to system.
+* click 'Finished' when done
+  * The installation take 5-8 minutes?
+
+### az commands
+
+* az account subscription list
+
 ## VM
+
+### Access VM
+
+* Set the NSG so only your ip is allowed to access the VM.
+* mv ~/Downloads/ubuntu1_key.pem ~/.ssh
+* chmod 600 ~/.ssh/ubuntu1_key.pem
+* ssh -i ~/.ssh/ubuntu1_key.pem azureuser@PUBLIC_IP
 
 ### VM creation
 

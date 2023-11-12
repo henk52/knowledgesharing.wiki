@@ -1,5 +1,7 @@
 # Visual Studio Code
 
+## Usage
+
 ### Shortcuts
 
 See: [Key Bindings for Visual Studio Code](https://code.visualstudio.com/docs/getstarted/keybindings)
@@ -12,8 +14,10 @@ See: [Key Bindings for Visual Studio Code](https://code.visualstudio.com/docs/ge
 ### Configuration
 
 #### Dark mode
+
 See: [Color Themes](https://code.visualstudio.com/docs/getstarted/themes)
-*  File > Preferences > Color Theme
+
+* File > Preferences > Color Theme
 
 #### Plugins
 
@@ -26,6 +30,7 @@ See: [Color Themes](https://code.visualstudio.com/docs/getstarted/themes)
 * Indent one space
 * Kubernetes
 * markdownlint
+* Markdown Preview Mermaid Support
 * Remote - SSH
 * vscode-proto3
 * YAML
@@ -34,4 +39,4 @@ See: [Color Themes](https://code.visualstudio.com/docs/getstarted/themes)
 
 ### Installation on Ubuntu
 
-* see: https://code.visualstudio.com/docs/setup/linux 
+* see: [](https://code.visualstudio.com/docs/setup/linux)

@@ -2,6 +2,14 @@
 
 ## Introduction
 
+### Vocabulary
+
+* hashmap
+  * In Python, “hashmap” and “dictionary” refer to the same data structure. 
+* dictionary - data type is implemented as a hash table, which allows for fast access to values using keys.
+  * Dictionaries are used to store key-value pairs, where each key must be unique and immutable.
+  * [](https://naiveskill.com/python-hashmap/)
+
 ### References
 
 * [](https://docs.python.org)

@@ -20,6 +20,10 @@ See terraform plugin at: [Azure VM](https://www.terraform.io/docs/providers/azur
 
 x. terraform destroy !!! it seems it also tries to delete the resource group :-(
 
+* tf workspace -h
+  * terraform workspace new NEW_WORKSPACE
+  * terraform workspace list
+
 #### File structure
 
 * .terraform/ - gets create when any plugin is initialized
@@ -45,7 +49,19 @@ so that Terraform can guarantee to make the same selections by default when
 you run "terraform init" in the future.
 ```
 
-### Libvirt
+### Azure provider
+
+* [Overview of Terraform on Azure](https://learn.microsoft.com/en-us/azure/developer/terraform/overview)
+* [Azure Provider Hashicorp documentation](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
+* [Install Terraform on Windows with Bash](https://learn.microsoft.com/en-us/azure/developer/terraform/get-started-windows-bash?tabs=bash)
+
+* Create the main.tf with the required provider, as per [Azure Provider documentation](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
+* terraform init
+* git add .terraform.lock.hcl
+* az login
+* az account show
+
+### Libvirt provider
 
 * [Libvirt Provider](https://registry.terraform.io/providers/multani/libvirt/latest/docs)
 * [Example](https://computingforgeeks.com/how-to-provision-vms-on-kvm-with-terraform/?expand_article=1)
@@ -297,6 +313,35 @@ data "template_file" "user_data" {
 ansible-playbook --extra-vars "ansible_var_namecsgo_client_access_password=${cloud_init_var_name_csgo_client_access_password}"
 ```
 
+### transferring files using cloud-init files
+
+* cloud-init part
+
+```yaml
+# provide the CNI deployment file.
+#  https://cloudinit.readthedocs.io/en/latest/reference/modules.html#write-files
+write_files:
+  - path: /home/ansible/cni_deamonset.yaml
+    content: !!binary |
+      ${cni_installation_file_base64}
+    permissions: '0640'
+```
+
+* terraform part
+
+```tf
+data "template_file" "control_plane_user_data" {
+  template = file("./cloud-init-actions.yaml")
+
+  # left hand var names are the var names used in the cloud-init yaml.
+  vars = {
+    ansible_ssh_public_key = file(var.ansible_ssh_public_key_filename)
+    node_type = "control_plane"
+    cni_installation_file_base64 = filebase64("weave-daemonset-k8s.yaml")
+  }
+}
+```
+
 ### Cloudinit disk operations
 
 #### prepare an extra disk
@@ -318,20 +363,52 @@ mounts:
 
 ## Troubleshooting
 
-### libvirt
+### troubleshooting libvirt
+
+#### Error: failed to dial libvirt: ssh: handshake failed: knownhosts: key mismatch
+
+Can you ssh to the server without challenge?
+Probably not, you need to be able to e.g. `ssh vmadm@192.168.1.102`
+
+```text
+│ Error: failed to dial libvirt: ssh: handshake failed: knownhosts: key mismatch
+│ 
+│   with provider["registry.terraform.io/dmacvicar/libvirt"],
+│   on main.tf line 16, in provider "libvirt":
+│   16: provider "libvirt" {
+│ 
+```
+
+#### domain 'cloudstack_vm' already exists with uuid b63b2a6f-2dc0-493f-af8d-5a5a7561a97a
+
+virsh list --all
+virsh undefine cloudstack_vm
+
+```text
+libvirt_volume.os-qcow2: Creation complete after 1m13s [id=/var/lib/libvirt/images/tf_cloudstack.qcow2]
+libvirt_cloudinit_disk.commoninit: Creation complete after 1m13s [id=/var/lib/libvirt/images/cloudstack_commoninit.iso;e5958a5a-8adc-4584-92f7-f7a8a617bb68]
+libvirt_domain.cloudstack-vm: Creating...
+╷
+│ Error: error defining libvirt domain: operation failed: domain 'cloudstack_vm' already exists with uuid b63b2a6f-2dc0-493f-af8d-5a5a7561a97a
+│ 
+│   with libvirt_domain.cloudstack-vm,
+│   on main.tf line 52, in resource "libvirt_domain" "cloudstack-vm":
+│   52: resource "libvirt_domain" "cloudstack-vm" {
+│ 
+```
 
 #### Could not open '/var/lib/libvirt/images/terraform_test.qcow2': Permission denied
 
 Solution: [How to fix Terraform libvirt permission denied on /var/lib/libvirt/images](https://cnygaard.com/2022/02/26/how-to-fix-terraform-libvirt-permission-denied-on-var-lib-libvirt-images.html)
 
-```bash
+* sudo vi /etc/apparmor.d/libvirt/TEMPLATE.qemu
+* sudo systemctl restart libvirtd
+
+```text
 │   with libvirt_domain.terraform-test-vm,
 │   on template.tf line 31, in resource "libvirt_domain" "terraform-test-vm":
 │   31: resource "libvirt_domain" "terraform-test-vm" {
 ```
-
-* vi /etc/apparmor.d/libvirt/TEMPLATE.qemu
-* sudo systemctl restart libvirtd
 
 ```text
 #
@@ -341,8 +418,8 @@ Solution: [How to fix Terraform libvirt permission denied on /var/lib/libvirt/im
 #include <tunables/global>
 
 profile LIBVIRT_TEMPLATE flags=(attach_disconnected) {
-  /var/lib/libvirt/images/**.qcow2 rwk,
-  /var/lib/libvirt/images/**.raw rwk,
+  #include <abstractions/libvirt-qemu>
+  /hdd2/vmstoragepool/**.qcow2 rwk,
 }
 ```
 
@@ -360,8 +437,121 @@ profile LIBVIRT_TEMPLATE flags=(attach_disconnected) {
 }
 ```
 
+```text
+Error: error creating libvirt domain: internal error: process exited while connecting to monitor: 2023-09-07T08:39:13.291493Z qemu-system-x86_64: -blockdev {"driver":"file","filename":"/var/lib/libvirt/images/tf_cloudstack.qcow2","node-name":"libvirt-2-storage","auto-read-only":true,"discard":"unmap"}: Could not open '/var/lib/libvirt/images/tf_cloudstack.qcow2': Permission denied
+```
+
+```text
+libvirt_domain.gitlab-os-vm: Creating...
+╷
+│ Error: error creating libvirt domain: internal error: process exited while connecting to monitor: 2023-11-07T08:34:22.172477Z qemu-system-x86_64: -blockdev {"driver":"file","filename":"/hdd2/vmstoragepool/gitlab.qcow2","node-name":"libvirt-1-storage","auto-read-only":true,"discard":"unmap"}: Could not open '/hdd2/vmstoragepool/gitlab.qcow2': Permission denied
+│ 
+│   with libvirt_domain.gitlab-os-vm,
+│   on gitlab.tf line 14, in resource "libvirt_domain" "gitlab-os-vm":
+│   14: resource "libvirt_domain" "gitlab-os-vm" {
+│ 
+╵```
+
 #### Error: error retrieving volume for disk: Storage volume not found: no storage vol with matching name 'csgo.qcow2'
 
 See: [Error retrieving volume for disk](https://github.com/dmacvicar/terraform-provider-libvirt/issues/949)
 
 * rm terraform.tfstate terraform.tfstate.backup
+
+#### Error: error creating libvirt domain: internal error: process exited while connecting to monitor Could not open qcow2 Permission denied
+
+[](https://github.com/dmacvicar/terraform-provider-libvirt/issues/715)
+
+[](https://computingforgeeks.com/use-virt-manager-as-non-root-user/)
+
+sudo usermod -a -G libvirt-qemu cadm
+
+```text
+│ Error: error creating libvirt domain: internal error: process exited while connecting to monitor: 2023-09-11T17:22:29.489038Z qemu-system-x86_64: -blockdev {"driver":"file","filename":"/var/lib/libvirt/images/lfs_worker_0.qcow2","node-name":"libvirt-2-storage","auto-read-only":true,"discard":"unmap"}: Could not open '/var/lib/libvirt/images/lfs_worker_0.qcow2': Permission denied
+```
+
+```text
+libvirt_volume.os-qcow2: Creation complete after 56s [id=/hdd2/vmstoragepool/tf_cloudstack.qcow2]
+libvirt_domain.cloudstack-vm: Creating...
+╷
+│ Error: error creating libvirt domain: internal error: process exited while connecting to monitor: 2023-09-12T14:24:30.727925Z qemu-system-x86_64: -blockdev {"driver":"file","filename":"/hdd2/vmstoragepool/tf_cloudstack.qcow2","node-name":"libvirt-1-storage","auto-read-only":true,"discard":"unmap"}: Could not open '/hdd2/vmstoragepool/tf_cloudstack.qcow2': Permission denied
+│ 
+│   with libvirt_domain.cloudstack-vm,
+│   on main.tf line 33, in resource "libvirt_domain" "cloudstack-vm":
+│   33: resource "libvirt_domain" "cloudstack-vm" {
+│ 
+╵
+```
+
+### troubleshoot azure
+
+#### Error: building account: could not acquire access token to parse claims: clientCredentialsToken: failed to build request
+
+```text
+Planning failed. Terraform encountered an error while generating this plan.
+
+╷
+│ Error: building account: could not acquire access token to parse claims: clientCredentialsToken: failed to build request: parse "https://login.microsoftonline.com/XXXXXXXXXXX\n/oauth2/v2.0/token": net/url: invalid control character in URL
+│ 
+│   with provider["registry.terraform.io/hashicorp/azurerm"],
+│   on main.tf line 32, in provider "azurerm":
+│   32: provider "azurerm" {
+```
+
+#### Error: Error ensuring Resource Providers are registered
+
+TODO what is "register Azure Resource Providers." see: [Azure Provider Note](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs#skip_provider_registration)
+
+??? Is it this thing of storring the state in azure cloud?
+
+Add
+
+```text
+provider "azurerm" {
+  skip_provider_registration = true # This is only required when the User, Service Principal, or Identity running Terraform lacks the permissions to register Azure Resource Providers.
+}
+```
+
+```text
+│ Error: Error ensuring Resource Providers are registered.
+│ 
+│ Terraform automatically attempts to register the Resource Providers it supports to
+│ ensure it's able to provision resources.
+│ 
+│ If you don't have permission to register Resource Providers you may wish to use the
+│ "skip_provider_registration" flag in the Provider block to disable this functionality.
+...
+│ More information on the "skip_provider_registration" flag can be found here:
+│ https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs#skip_provider_registration
+```
+
+#### The requested size for resource is currently not available in location
+
+Turns out the Basic_A0 was not available in that location
+
+`az vm list-skus --location northeurope --size Basic_ --all --output table`
+
+```text
+azurerm_network_interface_security_group_association.csgo_nsg_association: Creation complete after 1s [id=/subscriptions/XXX/resourceGroups/free_csgo_group/providers/Microsoft.Network/networkInterfaces/csgoNIC|/subscriptions/XXX/resourceGroups/free_csgo_group/providers/Microsoft.Network/networkSecurityGroups/csgo-nsg]
+╷
+│ Error: creating Linux Virtual Machine: (Name "csgoVM" / Resource Group "free_csgo_group"): compute.VirtualMachinesClient#CreateOrUpdate: Failure sending request: StatusCode=409 -- Original Error: Code="SkuNotAvailable" Message="The requested size for resource '/subscriptions/XXX/resourceGroups/free_csgo_group/providers/Microsoft.Compute/virtualMachines/csgoVM' is currently not available in location 'northeurope' zones '' for subscription 'XXX'. Please try another size or deploy to a different location or zones. See https://aka.ms/azureskunotavailable for details."
+│ 
+│   with azurerm_linux_virtual_machine.csgo_vm,
+│   on main.tf line 107, in resource "azurerm_linux_virtual_machine" "csgo_vm":
+│  107: resource "azurerm_linux_virtual_machine" "csgo_vm" {
+```
+
+### Troubleshooting the azure provisioner
+
+#### Inappropriate value for attribute "destination_port_range": string required
+
+this works: `destination_port_range     = "27015-27017"`
+
+```text
+│ Error: Incorrect attribute value type
+│ 
+│   on main.tf line 119, in resource "azurerm_network_security_group" "csgo_nsg":
+│  119:     destination_port_range     = ["27015-27017"]
+│ 
+│ Inappropriate value for attribute "destination_port_range": string required.
+```

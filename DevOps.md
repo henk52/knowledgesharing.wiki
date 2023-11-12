@@ -49,6 +49,7 @@ Release software fast with quality.
   * deploy
   * operate
   * monitor
+    * postmortem
 * Loop back to start
 
 ### Purpose of DevOps
@@ -58,14 +59,25 @@ Release software fast with quality.
 ### DevOps concepts
 
 * Planning tools
+  * jira
+  * wekan
 * Code repository
   * Version controle with git
+    * [How to Run Your Own Git Server](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-how-to-run-your-own-git-server)
+    * [gogs](https://github.com/gogs/gogs)
+    * [gitlab local](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-how-to-run-your-own-git-server)
+    * bitbucket
+    * github
 * Infrastructure
   * On-prem
   * cloud providers
     * Azure
     * aws
     * google cloud
+  * deployment automation
+    * foreman
+    * terraform
+    * ansible
 * Networking and security
   * Know this to the extent of being able to prepare the servers to run the application
     * but not to completely take over managing these servers.
@@ -83,6 +95,10 @@ Release software fast with quality.
     * package app
   * Artifact repository
     * dockerhub
+    * [How to Choose a Container Registry: The Top 9 Picks](https://bluelight.co/blog/how-to-choose-a-container-registry)
+      * [The Community Distribution of Quay](https://www.projectquay.io/)
+      * GitLab CR
+      * [Sonatype Nexus Repository](https://www.sonatype.com/products/sonatype-nexus-oss-vs-pro-features)
   * Build automation
     * Jenkins
 * Container orchestration

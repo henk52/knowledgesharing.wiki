@@ -2,16 +2,21 @@
 
 ## Introduction
 
+Helm seems to be like a container deployment like what puppet/ansible is for application deployment/installation.
+
 ### Open issues
 
 * Where are the charts stored locally
 * how does the helm thing map to `apt`
+* is it like terraform, but for k8s container instead of VMs?
+  * [](https://www.google.com/search?channel=fs&client=ubuntu-sn&q=when+is+helm+useful)
+  * [](https://circleci.com/blog/what-is-helm/)
 
 ### References
 
 * [Helm home page](https://helm.sh/)
 * Blo20 - 'Learning HELM' by Andrew Block and Austin Dewey, 2020 Packt Publishing
-* Nan20 - 
+* Nan20 -
 
 ### Vocabulary
 
@@ -49,7 +54,7 @@
 * helm upgrade first-chart .
 * helm history first-chart
 * helm repo add
-  * helm repo add bitnami https://charts.bitnami.com/bitnami
+  * `helm repo add bitnami https://charts.bitnami.com/bitnami`
   * helm search repo bitnami
   * helm search repo wordpress
   * helm search repo wordpress --versions
@@ -64,9 +69,9 @@
 #### Finding and installing a chart
 
 1. helm search hub wordpress --max-col-width=0 | grep bitnami
-2. put the URL into your web browser: https://artifacthub.io/packages/helm/bitnami/wordpress 
+2. put the URL into your web browser: `https://artifacthub.io/packages/helm/bitnami/wordpress`
 3. Go to the TL;DR; for the installation step
-4. helm repo add bitnami https://charts.bitnami.com/bitnami
+4. `helm repo add bitnami https://charts.bitnami.com/bitnami`
 5. helm install my-release bitnami/wordpress
 6. mk service list
 7. or `mk service my-release-wordpress` which will open the browser to the service
@@ -132,7 +137,7 @@ Other metadata
 * dependencies -
 * description -
 * home -
-* icon - an icon in SVG/PNG (TODO is this the content or a reference). Displayed in the chart's page on Helm hub[Bo20,p119]. 
+* icon - an icon in SVG/PNG (TODO is this the content or a reference). Displayed in the chart's page on Helm hub[Bo20,p119].
 * type - application/library[Blo20,p115]
 
 #### values.schema.json
@@ -161,13 +166,13 @@ dependencies:
 ```
 
 * name - [Required]Name of the dependency chart[Blo20,p121]
-* repository - [Required][Blo20,p121]
+* repository - [Required] [Blo20,p121]
 * version - [Required] version of the depency chart to include[Blo20,p121]
   * 7.x.x, which instructs Helm to download the latest version of the chart that matches the wildcard[Blo20,p121].
 * alias - [optional]  alternative name to give a dependency[Blo20,p121]
 * condition - [optional] A boolean value that determines whether the dependency should be included or not[Blo20,p121]
-* import-values - [optional][Blo20,p121]
-* tags - [optional][Blo20,p121]
+* import-values - [optional] [Blo20,p121]
+* tags - [optional] [Blo20,p121]
 
 #### Chart types application/library
 
@@ -187,7 +192,7 @@ dependencies:
 
 * creating CRDs requires escalated privileges, requiring the user to be a cluster administrator[Blo20,p116].
 
-#### templates/
+#### templates
 
 Helm templates are the 'brains' of your Helm chart and are used to generate Kubernetes resources[Bol20,p116].
 
@@ -196,9 +201,9 @@ Helm templates are the 'brains' of your Helm chart and are used to generate Kube
 It seems that '{{ }}' are referred to as Go templates(lrn103)
 
 * Go templates beginning with `.Values` will reference values defined in a values.yaml
-* https://helm.sh/docs/chart_template_guide/builtin_objects/
+* [](https://helm.sh/docs/chart_template_guide/builtin_objects/)
 
-See also https://helm.sh/docs/chart_template_guide/builtin_objects/
+See also [](https://helm.sh/docs/chart_template_guide/builtin_objects/)
 
 * .Capabilities.APIVersions - return a list of the API  versions available in the k8s cluster.[Blo20,p104]
   * TODO what is this used for?
@@ -215,9 +220,9 @@ See also https://helm.sh/docs/chart_template_guide/builtin_objects/
 
 * The dot (.) prefixed to each object represents the object scope[Blo20,p104].
   * A dot followed by an object name limits the scope to that object.
-    * For example, 
+    * For example,
       * the .Values scope only makes a chart's values visible;
-      * the .Release scope only makes fields under the Release object visible; 
+      * the .Release scope only makes fields under the Release object visible;
       * the . scope represents global scope, making all of these objects visible, plus the common objects defined in the preceding table
 
 #### Template variables
@@ -236,8 +241,8 @@ data:
 
 [Blo20,p110]
 
-* https://golang.org/pkg/text/template/#hdr-Functions
-* http://masterminds.github.io/sprig/
+* [](https://golang.org/pkg/text/template/#hdr-Functions)
+* [](http://masterminds.github.io/sprig/)
 
 #### Enabling code reuse with named templates
 
@@ -290,6 +295,8 @@ memory: {{ .memory }}
 
 ## Scratch pad
 
+### base structure
+
 #### templates/
 
 It seems like this contains the .yaml files you would normally use for kubernetes, like configmap.yaml, service.yaml etc.
@@ -302,15 +309,15 @@ This file declares all of a chart's default values, which are referenced by Go t
 
 ### Installing Helm
 
-1. curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -
+1. `curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -`
 2. sudo apt-get install apt-transport-https --yes
-3. echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
+3. `echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list`
 4. sudo apt-get update
 5. sudo apt-get install helm
 
 ### Using an existing chart
 
-* helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx(Nan20, 4.6)
+* `helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx(Nan20, 4.6)`
 * helm repo update
 * helm install ingress-nginx ingress-nginx/ingress-nginx
   * helm install <release_name> <chart_name>
