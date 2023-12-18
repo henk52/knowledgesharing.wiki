@@ -396,9 +396,16 @@ pipelines. p73
 
 ## Telemetry
 
+* Mastering distributed tracing
 * [Netflix Atlas Telemetry: A Platform Begets an Ecosystem](https://www.youtube.com/watch?v=cd-5ADtsTK4)
 * [Netflix atlas wiki](https://github.com/Netflix/atlas/wiki)
 * [Netflix atlas getting started](https://github.com/Netflix/atlas/wiki/Getting-Started)
+* Jaeger
+  * [](https://blog.openshift.com/getting-started-with-istio-and-jaeger-on-your-laptop/)
+* [Jaeger: Front end for OpenTracing?](https://www.youtube.com/watch?v=D7XakRQaEk0)
+  * [](https://medium.com/velotio-perspectives/a-comprehensive-tutorial-to-implementing-opentracing-with-jaeger-a01752e1a8ce)
+* [Kiali: (Jaeger and OpenTracing)](https://www.kiali.io/documentation/architecture/)
+* [OpenTracing: Vendor-neutral APIs and instrumentation for distributed tracing](https://opentracing.io/)
 
 ## Planning tools
 

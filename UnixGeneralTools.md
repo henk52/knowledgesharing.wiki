@@ -373,6 +373,7 @@ Default: /etc/haproxy/haproxy.cfg
 
   * [All The Troubles You Get Into When Setting up a Production-ready Kubernetes Cluster](https://s.itho.me/day/2017/k8s/1020-1100%20All%20The%20Troubles%20You%20Get%20Into%20When%20Setting%20Up%20a%20Production-ready%20Kubernetes%20Cluster.pdf)
   * [Route SSH Connections with HAProxy](https://www.haproxy.com/blog/route-ssh-connections-with-haproxy)
+  * [Setting up SSH port forwarding](https://confluence.atlassian.com/bitbucketserver/setting-up-ssh-port-forwarding-776640364.html)
 
 #### installing haproxy
 
@@ -511,6 +512,72 @@ backend dockerd_backend
    # ssl
    #
 ```
+
+#### /etc/haproxy/haproxy.cfg for simple ssh pass-through
+
+```text
+global
+ log /dev/log local0
+ log /dev/log local1 notice
+ chroot /var/lib/haproxy
+ stats socket /run/haproxy/admin.sock mode 660 level admin expose-fd listeners
+ stats timeout 30s
+ user haproxy
+ group haproxy
+ daemon
+
+ # Default SSL material locations
+ ca-base /etc/ssl/certs
+ crt-base /etc/ssl/private
+
+ # See: https://ssl-config.mozilla.org/#server=haproxy&server-version=2.0.3&config=intermediate
+        ssl-default-bind-ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384
+        ssl-default-bind-ciphersuites TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
+        ssl-default-bind-options ssl-min-ver TLSv1.2 no-tls-tickets
+
+defaults
+ log global
+ mode http
+ option httplog
+ option dontlognull
+        timeout connect 5000
+        timeout client  50000
+        timeout server  50000
+ errorfile 400 /etc/haproxy/errors/400.http
+ errorfile 403 /etc/haproxy/errors/403.http
+ errorfile 408 /etc/haproxy/errors/408.http
+ errorfile 500 /etc/haproxy/errors/500.http
+ errorfile 502 /etc/haproxy/errors/502.http
+ errorfile 503 /etc/haproxy/errors/503.http
+ errorfile 504 /etc/haproxy/errors/504.http
+
+listen stats
+   # my server has 2 IP addresses, but you can use *:<port> to listen on all interfaces and on the specific port
+   bind 192.168.1.102:8086
+   mode http
+   stats enable
+   stats uri /
+
+frontend lfs_labclient_front
+   mode tcp
+   bind *:2222
+   log-format "%ci:%cp [%t] %ft %b/%s %Tw/%Tc/%Tt %B %ts %ac/%fc/%bc/%sc/%rc %sq/%bq dstName:%[var(sess.dstName)] dstIP:%[var(sess.dstIP)] "
+   default_backend lfs_labclient_back
+   timeout client 1h
+
+backend lfs_labclient_back
+   mode tcp
+   server lfs_labclient 192.168.122.38:22 check
+```
+
+after update connect using: `ssh -i private_ansible_cloud_init ansible@192.168.1.102 -p 2222`
+
+#### Verify and update the haproxy cfg
+
+* sudo haproxy -c -f haproxy.cfg
+* sudo cp haproxy.cfg /etc/haproxy/haproxy.cfg
+* sudo systemctl restart haproxy
+* systemctl status haproxy
 
 #### haproxy no certs
 

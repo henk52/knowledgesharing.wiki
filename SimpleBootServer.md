@@ -1,10 +1,8 @@
-#summary Spartan boot server.
-
-
+# summary Spartan boot server
 
 = Introduction =
 
-== Reference ==
+## Reference
 * http://fedoraproject.org/wiki/Anaconda/Kickstart
 * http://kickstart-tools.sourceforge.net/howkickstartworks.html
 * http://serverfault.com/questions/340679/centos-6-kickstart-ignoring-selinux-disabled
@@ -55,11 +53,11 @@
   *  fedorahosted.org/spin-kickstarts
 
 
-== Create your own repo ==
+## Create your own repo
 
   * yum-config-manager
 
-=== createrepo ===
+### createrepo
 See: http://www.techrepublic.com/blog/linux-and-open-source/create-your-own-yum-repository/609/
 
   * Installing it
@@ -75,7 +73,7 @@ See: http://www.techrepublic.com/blog/linux-and-open-source/create-your-own-yum-
     # createrepo .
 
 
-=== yumdownloader ===
+### yumdownloader
 
 * yumdownloader  --destdir DIR --resolve
 
@@ -88,18 +86,18 @@ Make sure the packages aren't there already.
 grep libyaml c601b1538f5b6e6f6d1e927cc1c6d51b8e00c70f51e5ec66e680fa581e2df069-filelists.xml  | grep "<package" | awk -F '"' '{ print $4 }'
 
 
-=== Provide a web interface to your repo ===
+### Provide a web interface to your repo
 
 
-== Kickstart scripts ==
+## Kickstart scripts
 
 * http://projects.theforeman.org/projects/foreman/wiki/Kickstart
 
-=== CentOS 6.5 ===
+### CentOS 6.5
 
+#### CentOS 6.5 - pxe.cfg
 
-==== CentOS 6.5 - pxe.cfg ====
-```
+```text
 prompt 1
 default netboot
 timeout 1
@@ -111,8 +109,9 @@ kernel centos_65_x86_64/vmlinuz
 append initrd=centos_65_x86_64/initrd.img ksdevice=eth0 ks=nfs:10.1.2.3:/var/ks/configs/ks_centos-65-x86_64_nfs.cfg ramdisk_size=9216 noapic acpi=off selinux=0
 ```
 
-==== CentOS 6.5 - KS ====
-```
+#### CentOS 6.5 - KS
+
+```text
 #platform=x86, AMD64, or Intel EM64T
 #version=DEVEL
 # Install OS instead of upgrade
@@ -162,17 +161,18 @@ part / --fstype="ext4" --grow --size=1
 %end
 ```
 
-== Rsync sync ==
+## Rsync sync
 
-=== Public rsync server ===
+### Public rsync server
 
 * https://forge.puppetlabs.com/puppetlabs/rsync
 
-# cd /etc/puppet/modules/
-# sudo tar -zxf /var/webstorage/puppet/puppetlabs-rsync-0.4.0.tar.gz
-# sudo ln -s puppetlabs-rsync-0.4.0 rsync
-# Puppet manifest:
-```
+* cd /etc/puppet/modules/
+* sudo tar -zxf /var/webstorage/puppet/puppetlabs-rsync-0.4.0.tar.gz
+* sudo ln -s puppetlabs-rsync-0.4.0 rsync
+* Puppet manifest:
+
+```text
 rsync::server::module{ 'extrarepo':
   path      => "$szKickStartExtraRepos",
   require   => File[ "$szKickStartExtraRepos" ],
@@ -181,37 +181,37 @@ rsync::server::module{ 'extrarepo':
 }
 ```
 
-
 On the client node:
+
 * rsync -avz rsync://10.1.2.3:/extrarepo/rhel_63_x86_64_puppetlabs  rhel_63_x86_64_puppetlabs
 
-= foreman =
+## foreman
 
 * https://theforeman.org/manuals/1.13/quickstart_guide.html
 
 1 dnf -y install https://yum.theforeman.org/releases/1.13/f24/x86_64/foreman-release.rpm
 1 dnf -y install foreman-installer
-1 
 
-= Rolling you own ISO, using pungi =
+## Rolling you own ISO, using pungi
 
-# pungi -c /vagrant/files/fedora19_boot_server_ks.cfg --nosource --destdir=/var/ks/pungi --force >& pungi.log
-#  grep fail pungi.log | awk '{ print $2 }'
-#* or: grep fail pungi.log | awk '{ printf("%s ", $2) }'
-# yumdownloader --resolve --destdir tmp tmux firstboot firstaidkit-plugin-passwd firstaidkit-plugin-key-recovery firstaidkit-plugin-mdadm-conf memtest86+ anaconda-dracut xorg-x11-drivers at-spi jfsutils python-volume_key volume_key system-storage-manager python-ethtool tigervnc-server-module mt-st hdparm libmlx4 madan-fonts xorg-x11-fonts-misc gdb-gdbserver python-epdb icfg yum-plugin-fastestmirror
-# sudo cp ~vagrant/tmp/`*`.rpm /var/ks/repo/fedora-19/x86_64
-#  yumdownloader --resolve --destdir /var/ks/repo/fedora-19/x86_64 dbus-libs
-# yumdownloader --resolve --destdir /var/ks/repo/fedora-19/x86_64 dbus
-# pushd /var/ks/repo/fedora-19/x86_64
-# sudo createrepo .
-# sudo chown -R vagrant:vagrant .
-# cd /var/ks/pungi
+* pungi -c /vagrant/files/fedora19_boot_server_ks.cfg --nosource --destdir=/var/ks/pungi --force >& pungi.log
+*  grep fail pungi.log | awk '{ print $2 }'
+  * or: grep fail pungi.log | awk '{ printf("%s ", $2) }'
+* yumdownloader --resolve --destdir tmp tmux firstboot firstaidkit-plugin-passwd firstaidkit-plugin-key-recovery firstaidkit-plugin-mdadm-conf memtest86+ anaconda-dracut xorg-x11-drivers at-spi jfsutils python-volume_key volume_key system-storage-manager python-ethtool tigervnc-server-module mt-st hdparm libmlx4 madan-fonts xorg-x11-fonts-misc gdb-gdbserver python-epdb icfg yum-plugin-fastestmirror
+* sudo cp ~vagrant/tmp/`*`.rpm /var/ks/repo/fedora-19/x86_64
+*  yumdownloader --resolve --destdir /var/ks/repo/fedora-19/x86_64 dbus-libs
+* yumdownloader --resolve --destdir /var/ks/repo/fedora-19/x86_64 dbus
+* pushd /var/ks/repo/fedora-19/x86_64
+* sudo createrepo .
+* sudo chown -R vagrant:vagrant .
+* cd /var/ks/pungi
 
-=== the KS file ===
+### the KS file
+
 * Create it using: /usr/sbin/system-config-kickstart
 * yum install system-config-kickstart
 
-```
+```text
 #platform=x86, AMD64, or Intel EM64T
 #version=DEVEL
 #  This is for setting up a boot server, replicating itself ;-)
@@ -287,19 +287,17 @@ net-tools
 %end
 ```
 
+#### Generating an encrypted password
 
-==== Generating an encrypted password ====
 * http://serverfault.com/questions/87874/how-should-someone-create-an-encrypted-password-for-etc-shadow
 * http://unix.stackexchange.com/questions/81240/manually-generate-password-for-etc-shadow
 
     $hFinishedValues{EncryptedPassword} = `echo "ChangeMe"|openssl passwd -1 -stdin`;
   chomp($hFinishedValues{EncryptedPassword});
 
+# Boot server concepts
 
-
-= Boot server concepts =
-
-== Linux servers ==
+## Linux servers
 
 /var/tftp/pxelinux.0
   * Part of the 
@@ -321,44 +319,39 @@ net-tools
   1 "pxelinux.cfg/0"
   1 "pxelinux.cfg/default"
 
+## ESXi
 
-== ESXi ==
-  * https://pubs.vmware.com/vsphere-51/index.jsp?topic=%2Fcom.vmware.vsphere.install.doc%2FGUID-5B132E25-0CFC-40D0-993D-40A83981E0E5.html
-  * http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2004582
-  * http://www.virtuallyghetto.com/2012/09/automating-esxi-51-kickstart-tips-tricks.html
-  * http://www.routereflector.com/2014/01/unattended-vmware-esxi-installation-via-pxe-boot-and-kickstart/
+* https://pubs.vmware.com/vsphere-51/index.jsp?topic=%2Fcom.vmware.vsphere.install.doc%2FGUID-5B132E25-0CFC-40D0-993D-40A83981E0E5.html
+* http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2004582
+* http://www.virtuallyghetto.com/2012/09/automating-esxi-51-kickstart-tips-tricks.html
+* http://www.routereflector.com/2014/01/unattended-vmware-esxi-installation-via-pxe-boot-and-kickstart/
 
+## Solaris
 
+### x86
 
-== Solaris ==
+### Sparc
 
-
-=== x86 ===
-
-=== Sparc ===
-
-
-= netinstalling ubuntu =
+# netinstalling ubuntu
 
 * https://help.ubuntu.com/14.04/installation-guide/amd64/ch04s05.html
 
+# Creating a boot server from the Fedora Mirror
 
-
-= Creating a boot server from the Fedora Mirror =
-
-== Get a local copy of the Fedora Mirror ==
+## Get a local copy of the Fedora Mirror
 
 * Fedora 20 takes up 56GB. 8 GB in the release and 48 GB in the update part.
 
 The script for doing the update.
-{{{
+
+```bash
 #!/bin/bash
 
 rsync -vaH --filter=". fedora_filters.txt"  --numeric-ids --delete rsync://dl.fedoraproject.org/fedora-enchilada /var/ks/repo
-}}}
+```
 
 fedora_filters.txt
-{{{
+```bash
 + linux/
 + linux/updates/
 + linux/updates/20/
@@ -381,26 +374,26 @@ fedora_filters.txt
 - linux/updates/20/*
 - linux/updates/*
 - linux/*
-}}}
+```
 
 ---
 
-= Other oprion: foreman =
+# Other oprion: foreman
 
 I've started looking into foreman
 
-== Foreman references ==
+## Foreman references
 
 * Foreman YouTube channel: https://www.youtube.com/channel/UCCo7AZ1oG6TbG0-dwjRqCmw
 * katello: (Foreman deep dive: Introduction to Katello) https://www.youtube.com/watch?v=ggn85eNeqSQ 
 = Troubleshooting =
 
-== Pungi ==
+## Pungi
 
-==== YumRPMCheckError: [u ERROR with transaction check vs depsolve: ,  dbus-libs(x86-64) = 1:1.6.8-5.fc19 is needed by dbus-1:1.6.8-5.fc19.x86_64 ] ====
+#### YumRPMCheckError: [u ERROR with transaction check vs depsolve: ,  dbus-libs(x86-64) = 1:1.6.8-5.fc19 is needed by dbus-1:1.6.8-5.fc19.x86_64 ]
 
 Hacking away:
-<pre>
+```text
 cd /var/ks/repo/fedora-19/x86_64/
 [root@vagrant-fedora-schrodinger x86_64]# ls | grep dbus
 dbus-1.6.12-2.fc19.x86_64.rpm
@@ -413,10 +406,9 @@ rm: remove regular file ‘dbus-libs-1.6.12-2.fc19.i686.rpm’? y
 rm: remove regular file ‘dbus-libs-1.6.12-2.fc19.x86_64.rpm’? y
 rm: remove regular file ‘dbus-glib-0.100-5.fc19.i686.rpm’? y
 createrepo .
-</pre>
+```
 
-
-<pre>
+```text
 Pungi:INFO: Adding repo ourtree
 Pungi:INFO: URL for repo ourtree is ['file:///var/ks/pungi/20131209/x86_64/os']
 hfsplus-tools-540.1.linux3-4.fc19.x86_64
@@ -473,47 +465,47 @@ Traceback (most recent call last):
   File "/usr/lib/python2.7/site-packages/yum/__init__.py", line 6457, in _doTestTransaction
     raise Errors.YumRPMCheckError,retmsgs
 yum.Errors.YumRPMCheckError: [u'ERROR with transaction check vs depsolve:', 'dbus-libs(x86-64) = 1:1.6.8-5.fc19 is needed by dbus-1:1.6.8-5.fc19.x86_64']
-</pre>
+```
 
-==== NoSuchPackage: grub2 ====
+#### NoSuchPackage: grub2
 
 Manually adding grub2 and lvm to the %packages section, fixed this.
 
 During installation on the target the installation process fails with a long list of issues
 Where this stands out:
 
-<pre>
+```text
 NoSuchPackage: grub2
-</pre>
+```
 
 I've only found this page with it: https://bugzilla.redhat.com/show_bug.cgi?id=871143
 
-==== Wont boot afterwards ====
+#### Wont boot afterwards
+
 Possibly be inspired by: http://www.redhat.com/archives/fedora-buildsys-list/2008-July/msg00062.html
 
-  # boot from cdrom
-  # choose troublshooting
-  # rescue the image
-  # cd /mnt/sysimage/var/log/anaconda
-  # grep WARN anaconda.log
-  # grep ERR anacondo.log
+* boot from cdrom
+* choose troublshooting
+* rescue the image
+* cd /mnt/sysimage/var/log/anaconda
+* grep WARN anaconda.log
+* grep ERR anacondo.log
 
-  * WARN anaconda: no kernel was installed -- bootloader config unchanged
-  * ERR anaconda: unknown selinux state: None
+* WARN anaconda: no kernel was installed -- bootloader config unchanged
+* ERR anaconda: unknown selinux state: None
 
 Sites to look at:
-  * http://nemeye.blogspot.com/2012/01/error-booting-centos-in-virtualbox.html
-  * http://www.wilderssecurity.com/showthread.php?t=339852
-  * http://rerouting.org/tip-trick/solved-booting-local-disk-fatal-int18-boot-failure-18.html
-  * http://www.dedoimedo.com/computers/fedora-fatal-18.html
-  * 
-  * 
-  * 
-== Network boot ==
 
-=== general network boot issues ===
+* http://nemeye.blogspot.com/2012/01/error-booting-centos-in-virtualbox.html
+* http://www.wilderssecurity.com/showthread.php?t=339852
+* http://rerouting.org/tip-trick/solved-booting-local-disk-fatal-int18-boot-failure-18.html
+* http://www.dedoimedo.com/computers/fedora-fatal-18.html
 
-==== the ks.cfg failed and states pressing ctrl-C will reboot the machine ====
+## Network boot
+
+### general network boot issues
+
+#### the ks.cfg failed and states pressing ctrl-C will reboot the machine
 
 alt-F2 will give you a command line prompt.
 
@@ -521,42 +513,45 @@ alt-F2 will give you a command line prompt.
 
 Each of the %pre/%post scripts in the ks.cfg is stored, along with a log file in /tmp.
 
-==== Asks admin to interactively select the NIC to use for install ====
+#### Asks admin to interactively select the NIC to use for install
 
 Perhaps adding: `ksdevice=bootif` to the pxelinux.cfg file will help.
 
+#### fedora 20 virtualbox unable to mount root fs on unknown-block
 
-==== fedora 20 virtualbox unable to mount root fs on unknown-block ====
 See below
 
-==== vfs cannot open root device (null) or unknown-block(2,0) ====
+#### vfs cannot open root device (null) or unknown-block(2,0)
+
 'initrd=' was missing in the pxelinux.cfg boot command file.
 
+### HTTP/URL boot issues
 
-=== HTTP/URL boot issues ===
+#### redhat 6.1 fails to retrieve ks.cfg via http
 
-==== redhat 6.1 fails to retrieve ks.cfg via http ====
 For some reason 6.1 doesn't like to get the ks.cfg via http, but nfs 
 works fine.
 
-== Post first boot ==
+## Post first boot
 
-==== Kernel panic - not syncing: No working init found. ====
+#### Kernel panic - not syncing: No working init found
+
 Add: kernel.x86_64
 To the package list in the kickstart file.
 
 This seems to have occurred due to the inclusion of an i386 repo.
 
-{{{
+```text
 Starting init: /bin/sh exists but couldn't execute it (error -8)
 Kernel panic - not syncing: No working init found. Try passing init= option to kernel. See Linux Documentation/init.txt for guidance.
-}}}
+```
 
-== troubleshooting Network installation ==
+## troubleshooting Network installation
 
-=== KVM guest install network install ===
+### KVM guest install network install
 
-==== Source changed - please verify ====
+#### Source changed - please verify
+
 The real issue, one of the packages can't be resolved.
 Start removing packages from the install list until it works.
 One of the anaconda tabs may explain why.
@@ -569,9 +564,9 @@ https://bugzilla.redhat.com/show_bug.cgi?id=1419945
 
 The path given in  --location was different from the path given in 'url' in the ks.cfg
 
-==== NoSuchGroup: core ====
+#### NoSuchGroup: core
 
 Hope: I had generated a new repodata dir, I copied the original back in and hope this helps.
 
-Running the command ends up with this anaconda error: 
+Running the command ends up with this anaconda error:
   NoSuchGroup: core

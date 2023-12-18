@@ -13,6 +13,7 @@
 * linearly scalable -
 * methods, HTTP - POST, GET, PUT,PATCH,DELETE
 * Plaform Engineer -
+* Reverse Proxy - . HAproxy, traefik, nginx.
 * RBAC - Role Based Access Control
 * SOC 2 - TODO some sort of compliance
 * SRE -
