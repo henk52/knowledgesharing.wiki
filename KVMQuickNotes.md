@@ -278,6 +278,47 @@ See: [KVM hypervisor: a beginners’ guide](https://ubuntu.com/blog/kvm-hyphervi
 * [](https://sysguides.com/create-and-manage-storage-pools-and-volumes-in-kvm/)
 
 * sudo usermod -a -G libvirt-qemu vmadm
+
+#### set-up host network for VM guests on Ubunut
+
+* ls /etc/netplan
+* cp /etc/netplan/00-installer-config.yaml ~/.
+* sudo vi /etc/netplan/00-installer-config.yaml
+  * See below
+  * the mac address is just a random one for the bridge, the eno1 keeps its mac address.
+  * I am not sure if 'renderer: networkd' is needed
+* sudo chmod 600 /etc/netplan/00-installer-config.yaml
+* sudo netplan apply
+
+```text
+network:
+  renderer: networkd
+  ethernets:
+    eno1:
+      dhcp4: false
+  bridges:
+    br0:
+      dhcp4: true
+      interfaces:
+        - eno1
+      macaddress: 52:54:00:12:34:56
+  version: 2
+```
+
+Original
+
+```text
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    eno1:
+      dhcp4: true
+  version: 2
+```
+
+#### set-up host network for VM guests on Debian
+
+[How to Install KVM and Configure Bridge Network in Debian12](https://www.youtube.com/watch?v=KFVe0-B2yLI)
   
 ## testing
 
@@ -932,4 +973,7 @@ root@kvm1:~# dmesg | tail
 
 #### Two KVM VMs both gets the same IP address
 
+A: run this command during the virt-customize: `truncate -s 0 /etc/machine-id`
+
+* [Deleting /etc/machine-id in ubuntu-minimal-cloudimg for proxmox template](https://unix.stackexchange.com/questions/704084/deleting-etc-machine-id-in-ubuntu-minimal-cloudimg-for-proxmox-template)
 * [KVM Default Network Gives Same IP to Different Machines](https://stackoverflow.com/questions/75532207/kvm-default-network-gives-same-ip-to-different-machines)

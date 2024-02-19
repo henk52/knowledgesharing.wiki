@@ -62,7 +62,7 @@ Release software fast with quality.
   * jira
   * wekan
 * Code repository
-  * Version controle with git
+  * Version controled with git
     * [How to Run Your Own Git Server](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-how-to-run-your-own-git-server)
     * [gogs](https://github.com/gogs/gogs)
     * [gitlab local](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-how-to-run-your-own-git-server)
@@ -130,7 +130,7 @@ Release software fast with quality.
 * [DevOps boot camp](https://www.techworld-with-nana.com/devops-bootcamp)
 
 * Code repository
-  * Version controle with git
+  * Version control with git
 * Build and package management
   * Languages
     * Rust
@@ -394,6 +394,44 @@ pipelines. p73
 
 ### 2017 - State of devops
 
+## Planning
+
+### Planning tools
+
+* [11 open-source kanban tool 2021](https://medevel.com/os-kanban-tools/)
+* kanboard-cli
+* python3-kanboard
+
+## Testing
+
+* junit
+* code coverage [cobertura](https://cobertura.github.io/cobertura/)
+  * [Cobertura sample XML output](https://leonard.io/blog/2011/06/cobertura-sample-xml-output/)
+* TODO is there a generic tool for running tests?
+* [Top Test Automation Frameworks in 2023](https://saucelabs.com/resources/blog/top-test-automation-frameworks-in-2023)
+
+### junit format
+
+```xml
+<?xml version="1.0" ?>
+<testsuites>
+    <testsuite errors="0" failures="0" name="first test suite" tests="1">
+        <testcase classname="some.class.name" name="Test1" time="123.456000">
+            <system-out>
+                standard out of the test run
+            </system-out>
+            <system-err>
+                standard error of the test run
+            </system-err>
+        </testcase>
+    </testsuite>
+</testsuites>
+```
+
+### Cucumber testing framework
+
+* [BDD Framework Cucumber](https://saucelabs.com/resources/blog/bdd-framework-cucumber)
+
 ## Telemetry
 
 * Mastering distributed tracing
@@ -406,9 +444,3 @@ pipelines. p73
   * [](https://medium.com/velotio-perspectives/a-comprehensive-tutorial-to-implementing-opentracing-with-jaeger-a01752e1a8ce)
 * [Kiali: (Jaeger and OpenTracing)](https://www.kiali.io/documentation/architecture/)
 * [OpenTracing: Vendor-neutral APIs and instrumentation for distributed tracing](https://opentracing.io/)
-
-## Planning tools
-
-* [11 open-source kanban tool 2021](https://medevel.com/os-kanban-tools/)
-* kanboard-cli
-* python3-kanboard

@@ -680,7 +680,8 @@ Fix the server ca set-up for haproxy
 
 #### kex_exchange_identification: Connection closed by remote host
 
-it turned out the target was shut down.
+* it turned out the target was shut down.
+* another time the frontend was selecting the wrong backend, and that wrong backend wasn't running.
 
 There qws no check on the backend server.
 

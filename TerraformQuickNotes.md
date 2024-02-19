@@ -367,8 +367,12 @@ mounts:
 
 #### Error: failed to dial libvirt: ssh: handshake failed: knownhosts: key mismatch
 
-Can you ssh to the server without challenge?
-Probably not, you need to be able to e.g. `ssh vmadm@192.168.1.102`
+See. [Connection to libvirt via SSH fails with provider version 0.6.9](https://github.com/dmacvicar/terraform-provider-libvirt/issues/864)
+
+* Can you ssh to the server without challenge?
+  * Probably not, you need to be able to e.g. `ssh vmadm@192.168.1.102`
+* Deleteing id_rsa and ~/.ssh/known_hosts fixed the issue
+  * not sure if deleting known_hosts would have been enough.
 
 ```text
 │ Error: failed to dial libvirt: ssh: handshake failed: knownhosts: key mismatch

@@ -218,6 +218,8 @@ For each VM
 
 ## Deploying k8s
 
+### Overview of deployment
+
 * First step: Generate static pod manifests for(Nan20, 2.5)
   * api server/container
   * sched server
@@ -237,6 +239,8 @@ For each VM
 
 * Follow the steps from: [kubeadm installation](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 
+### prep on AWS
+
 * In the dashboard open the ports(Nan20,2.6)
   * [required ports](https://kubernetes.io/docs/reference/networking/ports-and-protocols/)
   * Find the node network(of the VPC)
@@ -248,11 +252,14 @@ For each VM
     * choose the 'Security' tab
     * click the security groups link
     * click 'edit inbound rules'
-    * 6443 - external/media/3D_PRINTS/
+    * 6443 - external
     * 10250-10252 - internal
   * security group for workers
     * 10250 - internal
     * 30000-32767 - external
+
+### Installation
+
 * ssh into each server
   * sudo swapoff -a
   * if you need to be able to reboot the machine:
@@ -267,48 +274,57 @@ For each VM
     * sudo vi /etc/hosts
   * Change the hostname on each VM
     * sudo hostnamectl set-hostname XXX
+* prep the network conf, [follow ip forward setup](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
 * Install the container runtime, on each server
   * [container-runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
-    * sudo apt install containerd
+    * sudo apt install -y containerd
     * sudo mkdir -p /etc/containerd/
     * containerd config default | sudo tee /etc/containerd/config.toml
       * [config.toml](https://github.com/containerd/containerd/blob/main/docs/getting-started.md)
     * sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/config.toml
       * [update containerd](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#containerd)
-  * or:
-    * scp [install-containerd.sh](https://gitlab.com/nanuchi/k8s-administrator-course/-/blob/master/02.%20Install%20Cluster/install-containerd.sh) ubuntu@VM_IP:/tmp
-    * ssh ubuntu@VM_IP
-    * sudo bash /tmp/install-containerd.sh
+    * sudo systemctl restart containerd
 * set-up basic k8s tools on each node [install-kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
   * sudo apt-get update
   * sudo apt-get install -y apt-transport-https ca-certificates curl
-  * `sudo curl -fsSLo /etc/apt/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg`
-  * `echo "deb [signed-by=/etc/apt/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list`
+  * `curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg`
+  * `echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list`
   * sudo apt-get update
   * sudo apt-get install -y kubelet kubeadm kubectl
   * sudo apt-mark hold kubelet kubeadm kubectl
 * set-up master server
-  * sudo kubeadm init
-  * kubectl get node --kubeconfig /etc/kubernetes/admin.conf
+  * sudo kubeadm init --pod-network-cidr=[server-ip]/16
+    * e.g. `sudo kubeadm init --pod-network-cidr=10.42.0.0/16`
+  * sudo kubectl get node --kubeconfig /etc/kubernetes/admin.conf
+    * Status: 'NoReady' which will be fixed later
   * mkdir -p ~/.kube
   * sudo cp -i /etc/kubernetes/admin.conf ~/.kube/config
-  * sudo chown ubuntu:ubuntu ~/.kube/config
+  * sudo chown ansible:ansible ~/.kube/config
   * kubectl get node
   * kubectl get namespaces
   * Install CNI(Nan20, 2.18)
-    * Find [Weavenet](https://www.weave.works/docs/net/latest/kubernetes/kube-addon/) on [install addons](https://kubernetes.io/docs/concepts/cluster-administration/addons/)
-    * `wget https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml`
-      * You can change the cidr block in the yaml find 'launch.sh' and add '--ipalloc-range=x.x.x.x/bits'
-    * kubectl apply -f weave-daemonset-k8s.yaml
-    * Verify that the coredns is working: `kubectl get pod -n kube-system`
-    * : `kubectl describe pod coredns-787d4945fb-8scbm -n kube-system`
-      * This seems to be standard: `Warning  Unhealthy               3m40s                  kubelet            Readiness probe failed: Get "http://100.32.0.2:8181/ready": dial tcp 100.32.0.2:8181: connect: connection refused`
-    * Show IP addresses: `kubectl get pod -n kube-system -o wide`
-    * Show node IP address: `kubectl get node -o wide`
-* join worker nodes
+    * use [calico](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart)
+      * `kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/tigera-operator.yaml`
+      * `vi /home/ansible/calico-custom-resources.yaml`
+        * for content see the 'Calico config example' section
+        * in vi write:
+          * ':set paste' + enter
+          * 'i' + enter
+          * at the buttom it should write: '-- INSERT (paste) --'
+      * `kubectl create -f /home/ansible/calico-custom-resources.yaml`
+      * `watch kubectl get pods -n calico-system`
+        * it tages about 4 minutes
+* install and join worker nodes
   * on the master run: `kubeadm token create --print-join-command`
+    * if the kubeadm init token has run out.
+  * Install the worker
+    * run through the same steps as for the control plane, do not execute the kubeadm init command
+      * the steps must include the installation of the 'containerd'
+      * starting from the beginning
   * on worker1 run the kubadm join output from above, with sudo.
-  * Verify that kublet and weave is started on the new worker: `kubectl get pod -A -o wide`
+    * e.g `sudo kubeadm join 192.168.122.161:6443 --token XXXX--discovery-token-ca-cert-hash sha256:XXXXXX`
+  * on the control plane run `watch kubectl get nodes` until the worker is ready(about 2min)
+  * then on the control plane run: `kubectl get pod -A -o wide`
   * also join worker2
 * verify weave-net
   * kubectl get pod -A | grep weave-net
@@ -330,8 +346,12 @@ For each VM
 * run the diagnostic tool [Sonobuoy](https://github.com/vmware-tanzu/sonobuoy)
   * `git clone https://github.com/vmware-tanzu/sonobuoy.git`
   * cd sonobuoy
+  * git checkout tags/v0.57.1
   * sudo apt install make golang-go
   * make build
+    * if the build fails you might need to get the latest go version from: [GO All releases](https://go.dev/dl/)
+      * download the tgz, unpack it in home and append the path `export PATH=${PATH}:$HOME/go/bin`
+      * apt-cache search go and install a newer version.
   * ./sonobuoy version
   * ./sonobuoy run --mode quick --wait
     * This takes about 10 minutes.
@@ -343,6 +363,39 @@ For each VM
   * ./sonobuoy delete --wait
   * ./sonobuoy run --wait
 * Add loadbalancer and external access
+
+#### Calico config example
+
+Save it during the installation of the Controlplane
+
+```yaml
+# This section includes base Calico installation configuration.
+# For more information, see: https://projectcalico.docs.tigera.io/master/reference/installation/api#operator.tigera.io/v1.Installation
+apiVersion: operator.tigera.io/v1
+kind: Installation
+metadata:
+  name: default
+spec:
+  # Configures Calico networking.
+  calicoNetwork:
+    # Note: The ipPools section cannot be modified post-install.
+    ipPools:
+    - blockSize: 26
+      cidr: 10.42.0.0/16
+      encapsulation: VXLANCrossSubnet
+      natOutgoing: Enabled
+      nodeSelector: all()
+
+---
+
+# This section configures the Calico API server.
+# For more information, see: https://projectcalico.docs.tigera.io/master/reference/installation/api#operator.tigera.io/v1.APIServer
+apiVersion: operator.tigera.io/v1
+kind: APIServer
+metadata:
+  name: default
+spec: {}
+```
 
 ### kubeadm init output
 

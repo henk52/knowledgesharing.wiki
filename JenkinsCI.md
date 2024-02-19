@@ -175,7 +175,7 @@ Grafana data:
 * jenkins.job.queuing.duration.m1_rate
 * jenkins.plugins.withUpdate (alert when > 0)
 
-= Junit output =
+## Junit output
 
 ```xml
 <?xml version="1.0" ?>

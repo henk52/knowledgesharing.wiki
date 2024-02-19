@@ -266,6 +266,15 @@ if `/data/steam/csgo_app/srcds_linux` exists the command will not be executed.
       mode: '0755'
 ```
 
+#### copy file
+
+```yaml
+      - name: Ensure a job that runs at 2 and 5 exists. Creates an entry like "0 5,2 * * ls -alh > /dev/null"
+        ansible.builtin.cron:
+          name: "update game statistics"
+          job: "/usr/local/bin/extract_game_stats_from_elk.py"
+```
+
 #### File templating
 
 * [Template Designer Documentation](https://jinja.palletsprojects.com/en/3.1.x/templates/)
@@ -295,6 +304,19 @@ rcon_password "{{csgo_server_rcon_password}}"
 sv_password "{{csgo_client_access_password}}" //Only set this if you intend to have a private server!
 sv_cheats 0 //This should always be set, so you know it's not on
 sv_lan {{one_for_local_zero_for_global}} //This should always be set, so you know it's not on
+```
+
+#### create a file with static content
+
+* [ansible.builtin.copy module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/copy_module.html)
+* [How to Create a File in Ansible](https://phoenixnap.com/kb/ansible-create-file)
+
+```yaml
+      - name: Switch docker image to /imagerepo/docker_data
+        become: yes
+        ansible.builtin.copy:
+          content: '{ "data-root": "/imagerepo/docker_data" }'
+          dest: /etc/docker/daemon.json
 ```
 
 #### run sed on a file
@@ -358,21 +380,24 @@ sv_lan {{one_for_local_zero_for_global}} //This should always be set, so you kno
 [apt key module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/apt_key_module.html)
 
 ```yaml
-  - name: Add docker-ce keyring
-    become: yes
-    ansible.builtin.apt_key:
-      url: https://download.docker.com/linux/ubuntu/gpg
-      keyring: /usr/share/keyrings/docker-archive-keyring.gpg
-  - name: Add docker-ce repo
-    become: yes
-    ansible.builtin.apt_repository:
-      repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
-      state: present
-  - name: install docker-ce
-    become: yes
-    apt:
-      update_cache: true
-      package: ['docker-ce', 'docker-ce-cli', 'containerd.io']
+    - name: Install docker-ce as container runtime
+      # https://www.elastic.co/guide/en/beats/filebeat/current/setup-repositories.html
+      block:
+        - name: Add docker-ce keyring
+          become: yes
+          ansible.builtin.apt_key:
+            url: https://download.docker.com/linux/ubuntu/gpg
+            keyring: /usr/share/keyrings/docker-archive-keyring.gpg
+        - name: Add docker-ce repo
+          become: yes
+          ansible.builtin.apt_repository:
+            repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+            state: present
+        - name: install docker-ce
+          become: yes
+          apt:
+            update_cache: true
+            package: ['docker-ce', 'docker-ce-cli', 'containerd.io']
 ```
 
 From these instructions:
@@ -704,7 +729,7 @@ fatal: [localhost]: FAILED! => {
 * [](https://superuser.com/questions/1522927/ansible-copy-module-become-permission-denied)
 
 TODO is seems 'copy' is used for copying from the local to the remote machine.
-lcoal is the machine running the playbook, remote is where the commands are being executed.
+local is the machine running the playbook, remote is where the commands are being executed.
 so kind of like the 'COPY' command in Dockerfile?
 
 ```text
