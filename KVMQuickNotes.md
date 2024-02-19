@@ -279,7 +279,7 @@ See: [KVM hypervisor: a beginners’ guide](https://ubuntu.com/blog/kvm-hyphervi
 
 * sudo usermod -a -G libvirt-qemu vmadm
 
-#### set-up host network for VM guests on Ubunut
+#### set-up host network for VM guests on Ubuntu
 
 * ls /etc/netplan
 * cp /etc/netplan/00-installer-config.yaml ~/.
