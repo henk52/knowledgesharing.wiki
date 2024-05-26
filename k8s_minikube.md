@@ -42,6 +42,15 @@ See: [Minikube start](https://minikube.sigs.k8s.io/docs/start/)
 
 See: [how-to-update-minikube-latest-version](https://stackoverflow.com/questions/57821066/how-to-update-minikube-latest-version)
 
+* [How to — Upgrade minikube to latest version ?](https://medium.com/cloudnloud/how-to-upgrade-minikube-to-latest-version-251c76e65842)
+
+* minikube update-check
+* TODO get the latest version
+* minikube stop
+* minikube delete
+
+See: Set-up haproxy and minikube with passthrough in UnixGeneralTools.md
+
 ## Using minikube
 
 ### deploying a local container

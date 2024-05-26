@@ -29,6 +29,10 @@ x. terraform destroy !!! it seems it also tries to delete the resource group :-(
 * .terraform/ - gets create when any plugin is initialized
 * terraform.tfstate - represents all the states for terraform
   * keeps track of how terraform believes the state is.
+* .terraform.lock.hcl - keeps track of which module version was used.
+  * [to commit of not to commit](https://discuss.hashicorp.com/t/what-is-the-best-practise-with-terraform-lock-hcl-in-modules-commit-or-not/28648)
+  * commit if you want the deployment unaffected by modul updates
+  * do not commit it, if you want to know immediatly if a module update breakes the deployment.
 
 ## Installation
 
@@ -160,9 +164,214 @@ See also:
   * TYPE: e.g. 'aws_instance'
   * INTERNAL_NAME: name used by this terraform file to reference this resource
 
+### Output
+
+```json
+worker_node_ips = [
+  {
+    "arch" = "x86_64"
+    "autostart" = false
+    "boot_device" = tolist([])
+    "cloudinit" = "/hdd2/vmstoragepool/k8s_lfs_worker_commoninit_0.iso;45574da4-726b-4d6b-ae9a-94b1fdae66f9"
+    "cmdline" = tolist(null) /* of map of string */
+    "console" = tolist([
+      {
+        "source_host" = "127.0.0.1"
+        "source_path" = ""
+        "source_service" = "0"
+        "target_port" = "0"
+        "target_type" = "serial"
+        "type" = "pty"
+      },
+    ])
+    "coreos_ignition" = tostring(null)
+    "cpu" = tolist([
+      {
+        "mode" = "custom"
+      },
+    ])
+    "description" = ""
+    "disk" = tolist([
+      {
+        "block_device" = ""
+        "file" = ""
+        "scsi" = false
+        "url" = ""
+        "volume_id" = "/hdd2/vmstoragepool/k8s_lfs_worker_0.qcow2"
+        "wwn" = ""
+      },
+    ])
+    "emulator" = "/usr/bin/qemu-system-x86_64"
+    "filesystem" = tolist([])
+    "firmware" = tostring(null)
+    "fw_cfg_name" = "opt/com.coreos/config"
+    "graphics" = tolist([
+      {
+        "autoport" = true
+        "listen_address" = "127.0.0.1"
+        "listen_type" = "address"
+        "type" = "spice"
+        "websocket" = 0
+      },
+    ])
+    "id" = "7a41abbd-e9e2-46cc-84d4-b3617677e394"
+    "initrd" = ""
+    "kernel" = ""
+    "machine" = "ubuntu"
+    "memory" = 4096
+    "metadata" = tostring(null)
+    "name" = "k8s_lfs_worker_0_vm"
+    "network_interface" = tolist([
+      {
+        "addresses" = tolist([
+          "192.168.122.226",
+        ])
+        "bridge" = ""
+        "hostname" = ""
+        "mac" = "52:54:00:E6:E1:A9"
+        "macvtap" = ""
+        "network_id" = "e26992cd-dc45-4f9c-bb9b-75ba01de9ca7"
+        "network_name" = "default"
+        "passthrough" = ""
+        "vepa" = ""
+        "wait_for_lease" = true
+      },
+    ])
+    "nvram" = tolist([])
+    "qemu_agent" = false
+    "running" = true
+    "timeouts" = null /* object */
+    "tpm" = tolist([])
+    "type" = "kvm"
+    "vcpu" = 2
+    "video" = tolist([])
+    "xml" = tolist([])
+  },
+  {
+    "arch" = "x86_64"
+    "autostart" = false
+    "boot_device" = tolist([])
+    "cloudinit" = "/hdd2/vmstoragepool/k8s_lfs_worker_commoninit_1.iso;36f42771-4372-413c-8eb3-f6210106074d"
+    "cmdline" = tolist(null) /* of map of string */
+    "console" = tolist([
+      {
+        "source_host" = "127.0.0.1"
+        "source_path" = ""
+        "source_service" = "0"
+        "target_port" = "0"
+        "target_type" = "serial"
+        "type" = "pty"
+      },
+    ])
+    "coreos_ignition" = tostring(null)
+    "cpu" = tolist([
+      {
+        "mode" = "custom"
+      },
+    ])
+    "description" = ""
+    "disk" = tolist([
+      {
+        "block_device" = ""
+        "file" = ""
+        "scsi" = false
+        "url" = ""
+        "volume_id" = "/hdd2/vmstoragepool/k8s_lfs_worker_1.qcow2"
+        "wwn" = ""
+      },
+    ])
+    "emulator" = "/usr/bin/qemu-system-x86_64"
+    "filesystem" = tolist([])
+    "firmware" = tostring(null)
+    "fw_cfg_name" = "opt/com.coreos/config"
+    "graphics" = tolist([
+      {
+        "autoport" = true
+        "listen_address" = "127.0.0.1"
+        "listen_type" = "address"
+        "type" = "spice"
+        "websocket" = 0
+      },
+    ])
+    "id" = "edea633c-35e4-4115-8c33-edbd8c90537e"
+    "initrd" = ""
+    "kernel" = ""
+    "machine" = "ubuntu"
+    "memory" = 4096
+    "metadata" = tostring(null)
+    "name" = "k8s_lfs_worker_1_vm"
+    "network_interface" = tolist([
+      {
+        "addresses" = tolist([
+          "192.168.122.91",
+        ])
+        "bridge" = ""
+        "hostname" = ""
+        "mac" = "52:54:00:76:0A:5A"
+        "macvtap" = ""
+        "network_id" = "e26992cd-dc45-4f9c-bb9b-75ba01de9ca7"
+        "network_name" = "default"
+        "passthrough" = ""
+        "vepa" = ""
+        "wait_for_lease" = true
+      },
+    ])
+    "nvram" = tolist([])
+    "qemu_agent" = false
+    "running" = true
+    "timeouts" = null /* object */
+    "tpm" = tolist([])
+    "type" = "kvm"
+    "vcpu" = 2
+    "video" = tolist([])
+    "xml" = tolist([])
+  },
+]
+```
+
 ## Providers
 
 ### LibVirt
+
+### Azure
+
+```text
+# https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs
+
+
+# Create the service principal to use for the terraform operations
+#   https://learn.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli
+# First create a csgo resource group, via the web interface
+# For the rolle look at the 'Access control(IAM)' entry under the resource group web page.
+#  Contributor -  Grants full access to manage all resources, but does not allow you to assign roles in Azure RBAC, manage assignments in Azure Blueprints, or share image galleries.
+# subscriptionID=$(az account show --query id -o tsv)
+# mkdir ~/.variouos_credentials && chmod 700 ~/.variouos_credentials
+# az ad sp create-for-rbac --name terraform_op --role Contributor --scopes /subscriptions/$subscriptionID/resourceGroups/$resourceGroup > ~/.variouos_credentials/azure.$resourceGroup.terraform_op
+
+# add the following to your private apply script, do not check this in
+# export ARM_SUBSCRIPTION_ID="<azure_subscription_id>"
+# export ARM_TENANT_ID="<azure_subscription_tenant_id>"
+# export ARM_CLIENT_ID="<service_principal_appid>"
+# export ARM_CLIENT_SECRET="<service_principal_password>"
+```
+
+### Azure storage
+
+#### Azure storage acccount
+
+* [](https://learn.microsoft.com/en-us/azure/developer/terraform/store-state-in-azure-storage?tabs=azure-cli)
+* [](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account)
+
+* [](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account_network_rules)
+
+#### Azure file shares
+
+* [](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_share)
+* [Create an SMB Azure file share](https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-create-file-share?tabs=azure-portal)
+
+### ESXi provider
+
+* [](https://github.com/josenk/terraform-provider-esxi)
 
 ## Variables
 
@@ -186,6 +395,19 @@ var.csgo_client_access_password
 ```bash
 terraform apply -var csgo_client_access_password="WelcomeToMyServer"
 ```
+
+## file structure
+
+* main.tf - the configuration for the resources that you want to create.
+* network.tf - common network definitions.
+* outputs.tf - what you want output on after the apply.
+* providers.tf - definition of the provider. What terraform provider to use.
+* private_azure_variables.tf - private information, not to be included in the source control.
+  * e.g. tokens etc.
+* README.md
+* server-init-actions.yaml - cloud init file, one per server type.
+* server.tf - server definition, one per server type.
+* variables.tf - values that are likely to be changed.
 
 ## Cloudinit
 
@@ -315,17 +537,25 @@ ansible-playbook --extra-vars "ansible_var_namecsgo_client_access_password=${clo
 
 ### transferring files using cloud-init files
 
+copy a local file to the VM being deployed.
+
 * cloud-init part
 
 ```yaml
 # provide the CNI deployment file.
 #  https://cloudinit.readthedocs.io/en/latest/reference/modules.html#write-files
 write_files:
-  - path: /home/ansible/cni_deamonset.yaml
+  - path: /home/ansible/k8s_node_ansible_playbook.yaml
     content: !!binary |
-      ${cni_installation_file_base64}
+      ${ansible_playbook_file_base64}
     permissions: '0640'
 ```
+
+* ansible_playbook_file_base64 is defined in the .tf file.
+  * `worker.tf:    ansible_playbook_file_base64 = filebase64("../../ansible_playbook/k8s_node_ansible_playbook.yaml")`
+  * in the template_file section
+    * `data "template_file" "worker_user_data" {`
+
 
 * terraform part
 

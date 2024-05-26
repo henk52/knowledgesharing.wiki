@@ -428,6 +428,65 @@ See: [Disabling Swap for Kubernetes in an Ansible Playbook](https://germaniumhq.
           replace: '# \1'
 ```
 
+### services recipies
+
+#### Install containerd
+
+```yaml
+    - name: Install docker-ce as container runtime
+      # https://kubernetes.io/docs/setup/production-environment/container-runtimes/#containerd
+      block:      
+        - name: install pkgs to allow apt to use a repository over HTTPS
+          become: yes
+          apt:
+            update_cache: true
+            package: ['apt-transport-https', 'ca-certificates', 'curl', 'gnupg2']
+        - name: Add docker-ce keyring
+          become: yes
+          ansible.builtin.apt_key:
+            url: https://download.docker.com/linux/ubuntu/gpg
+            keyring: /usr/share/keyrings/docker-archive-keyring.gpg
+        - name: Add docker-ce repo
+          become: yes
+          ansible.builtin.apt_repository:
+            repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+            state: present
+        - name: install docker-ce
+          become: yes
+          apt:
+            update_cache: true
+            # TODO do I need anything other than 'containerd.io' ?
+            # package: ['docker-ce', 'docker-ce-cli', 'containerd.io', 'docker-buildx-plugin', 'docker-compose-plugin']
+            package: containerd.io
+#        - name: Adding ansible user to group docker
+#          become: yes
+#          user: 
+#            name: ansible
+#            groups: docker
+#            append: yes
+        - name: generate /etc/containerd/config.toml
+          become: yes
+          block:
+            - name: generate the default content for /etc/containerd/config.toml
+              ansible.builtin.command: containerd config default
+              register: containerd_config_toml
+            - name: write the content for /etc/containerd/config.toml
+              ansible.builtin.copy:
+                content: "{{containerd_config_toml.stdout}}"
+                dest: /etc/containerd/config.toml
+            - name: Enable SystemdCgroup in /etc/containerd/config.toml
+              # https://kubernetes.io/docs/setup/production-environment/container-runtimes/
+              ansible.builtin.lineinfile:
+                path: /etc/containerd/config.toml
+                regexp: 'SystemdCgroup = false'
+                line: '            SystemdCgroup = true'
+            - name: apply changes to containerd, by restarting containerd
+              # https://docs.ansible.com/ansible/latest/collections/ansible/builtin/service_module.html
+              ansible.builtin.service:
+                name: containerd
+                state: restarted
+```
+
 ## Troubleshooting
 
 ### troubleshooting ansible first runs

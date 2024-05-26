@@ -4,6 +4,8 @@
 
 Helm seems to be like a container deployment like what puppet/ansible is for application deployment/installation.
 
+tar up all the yaml files used to deploy the whole solution. Includeing deployments, services, ingress etc.
+
 ### Open issues
 
 * Where are the charts stored locally
@@ -20,7 +22,7 @@ Helm seems to be like a container deployment like what puppet/ansible is for app
 
 ### Vocabulary
 
-* Chart - TODO
+* Chart - an archived set of Kubernetes resource manifests that make up a distributed application[LFS258](https://trainingportal.linuxfoundation.org/learn/course/kubernetes-fundamentals-lfs258/helm/helm?page=3).
 * ConfigMap - TODO
 * CR - Custom Resource[Blo20,p115]
 * CRD - Custom Resource Definition[Blo20,p115]
@@ -51,6 +53,7 @@ Helm seems to be like a container deployment like what puppet/ansible is for app
 * helm template first-chart .
   * show how changes you have made?
 * helm install first-chart .
+  * helm install wordpress bitnami/wordpress --values=wordpress-values.yaml --namespace chapter3 --version 8.1.0
 * helm upgrade first-chart .
 * helm history first-chart
 * helm repo add
@@ -60,15 +63,17 @@ Helm seems to be like a container deployment like what puppet/ansible is for app
   * helm search repo wordpress --versions
 * helm rollback first-chart
   * helm rollback first-chart 2
-* helm search hub wordpress --max-col-width=0
+* helm search hub - search the helm hub for charts(Blo20, 56)
   * helm search hub wordpress --output yaml
+  * helm search hub wordpress  --max-col-width=0
+* helm search repo - search the local repo for charts(Blo20, 56)
 * helm show
   * helm show values bitnami/wordpress --version 13.2.1
   * helm show readme bitnami/wordpress --version 8.1.0
 
 #### Finding and installing a chart
 
-1. helm search hub wordpress --max-col-width=0 | grep bitnami
+1. helm search hub wordpress --list-repo-url | grep bitnami
 2. put the URL into your web browser: `https://artifacthub.io/packages/helm/bitnami/wordpress`
 3. Go to the TL;DR; for the installation step
 4. `helm repo add bitnami https://charts.bitnami.com/bitnami`
@@ -85,9 +90,10 @@ The primary purpose of a Helm chart is to create and manage the Kubernetes resou
 
 * .helmignore
 * Chart.lock
-* Chart.yaml
-* templates
-* values*.yaml
+* Chart.yaml - contains some metadata about the Chart, like its name, version, keywords, and so on[lfs258]
+* templates - contains the resource manifests that make up the application[lfs258]
+* values*.yaml - contains keys and values that are used to generate the release in your cluster[lfs258].
+  * These values are replaced in the resource manifests using the Go templating syntax[lfs258]
 
 |  File/Directory     | Required | Notes |
 |---------------------|----------|-------|
@@ -308,6 +314,8 @@ These files are templating files, which can contain references to variables '{{ 
 This file declares all of a chart's default values, which are referenced by Go templates and processed by Helm to dynamically generate Kubernetes resources(lrn).
 
 ### Installing Helm
+
+[Installing helm](https://helm.sh/docs/intro/install/)
 
 1. `curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -`
 2. sudo apt-get install apt-transport-https --yes

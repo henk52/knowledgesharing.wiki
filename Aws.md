@@ -9,11 +9,16 @@
 
 ### Vocabulary
 
+* availability zone(AZ) - 1 or more discrete data centers
+* IAM - Identity and Access Management, global server
 * Region
   * has multiple availability zones
-* availability zone(AZ) - 1 or more discrete data centers
 * VPC - Virtual Private Cloud
   * Will span all AZ in that region(Nan20, 2.2)
+
+* Region  (3.10)
+  * 3-6 availability zones
+    * 1+ discrete datacenters
 
 ### Pricing
 
@@ -61,3 +66,26 @@ So it doens't have access to credit card etc
   * This will switch your user
 
 ### Creating Instances
+
+### IAM
+
+* TODO is there a bulk way to create multiple users?
+
+#### IAM policy structure
+
+4.16
+
+* Version:
+* Id: optional policy id
+* Statement
+  * Sid: optional statement id
+  * Effect: Allow/Deny
+  * Principal: account/user/role this policy apply
+  * Action: List of acctions
+  * Resource: list of resources to which the actions apply.
+  * Condition: Optional for when the policy is in effect.
+
+## Security
+
+* Customer : responsible for the security IN the cloud.
+* AWS : responsible for the security OF the cloud.

@@ -1,4 +1,4 @@
-  # Introduction
+# Introduction
 
 ## Vocabulary
 
@@ -182,7 +182,7 @@ Special areas of consideration include:
 
 ## Methodologies
 
-See also: https://www.microsoft.com/en-us/securityengineering/sdl/practices
+See also: [](https://www.microsoft.com/en-us/securityengineering/sdl/practices)
 
 ### Create the Architecture diagrams
 
@@ -239,7 +239,7 @@ Diagrams:
     * What is not suppose to happen
 * Identify key usage scenarios
   * What are the important features of you application? What does it do?
-  * Identify the applications main functionality and usage 
+  * Identify the applications main functionality and usage
     * With a primary focus on the create, read, Update and Delete functionality
   * Also look at several scenarios happening simultanious
   * Identify which scenarios are out of scope
@@ -317,7 +317,7 @@ ENG301
 
 eng311
 
-https://owasp.org/www-project-cheat-sheets/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
+[](https://owasp.org/www-project-cheat-sheets/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html)
 
 Attack surface reduction is an attack risk reduction.
 
@@ -454,10 +454,11 @@ Example entry in matrix (there can be several such entries):
 * Severity Level: Important
 
 See:
-* http://www.codespread.com/new-sdlc-security-development-life-cycle.html#.UyN-wz9dUlQ
-* http://msdn.microsoft.com/en-us/magazine/ee336031.aspx
-* https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2A3xt
-* https://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sample
+
+* [](http://www.codespread.com/new-sdlc-security-development-life-cycle.html#.UyN-wz9dUlQ)
+* [](http://msdn.microsoft.com/en-us/magazine/ee336031.aspx)
+* [](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE2A3xt)
+* [](https://docs.microsoft.com/en-us/security/sdl/security-bug-bar-sample)
 
 #### recognize when to accept risk
 
@@ -533,7 +534,7 @@ create a list of questions about the security of each of the following three app
   * How
     * Encryption - making the data or transmission of data unreadable to unauthorized users.
     * Authentication - limiting access to resources on a ‘need to know’ basis, generally implemented as privilege
-      * Authentication involves knowing who your users are. They need to prove who they are: using 
+      * Authentication involves knowing who your users are. They need to prove who they are: using
         * something they know,
         * something they have,
         * or something they are.
@@ -622,7 +623,7 @@ confidentiality is achieved by limiting information access and disclosure to onl
 
 ## Establish security requirements
 
-* https://ico.org.uk/for-organisations/the-guide-to-nis/security-requirements/
+* [](https://ico.org.uk/for-organisations/the-guide-to-nis/security-requirements/)
 
 * TODO define? how to verify the req are being met
 
@@ -668,12 +669,13 @@ Ask the questions:
 
 ## Threat modelling
 
-* https://teammentor.net/angular/user/index#load:ea854894-8e16-46c8-9c61-737ef46d7e82
+* [](https://teammentor.net/angular/user/index#load:ea854894-8e16-46c8-9c61-737ef46d7e82)
 
 Implementing the MS SDL Threat modeling tool
 
 ENG-195
-https://www.microsoft.com/en-us/download/details.aspx?id=49168
+
+[](https://www.microsoft.com/en-us/download/details.aspx?id=49168)
 
 * Threat models - what threats can affect your software. Classify threats and prioritize vulnerabilities.
   * Attacker centric - anticipate what an attacker might do
@@ -736,12 +738,12 @@ Should containe:
   * Backlog - when priority has been assigned.
   * Open - being investigated.
   * Blocked - Waiting for external response.
-  * In review - 
+  * In review -
   * Closed - Addressed or dropped.
   * Ignored? - wont fix?
 * Risk - See DREAD calculations below.
-* Dread - https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html
-  * https://docs.microsoft.com/en-us/archive/blogs/david_leblanc/dreadful
+* Dread - [](https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
+  * [](https://docs.microsoft.com/en-us/archive/blogs/david_leblanc/dreadful)
   * Damage - how bad would an attack be?
     * This has to be judged in the context of your app. For a server app, any sort of crash is probably a bad thing, whereas if notepad crashes non-exploitably, that's an anklebiter attack, not really a vuln.
     * Impact?
@@ -829,12 +831,13 @@ Explore and Discovery addition.
 * Base severity: =I2+IF((J2+L2)>4,2,IF((J2+L2)>3,1,0))
 * ExDi: =IF(AND(R2=3,V2=3),4,IF(AND(R2=3,V2=2),3,IF(AND(R2=2,V2=3),3,IF(AND(R2=3,V2=1),2,IF(AND(R2=1,V2=3),2,IF(AND(R2=2,V2=2),1,0))))))
 
-https://owasp.org/www-project-top-ten/OWASP_Top_Ten_2017/Top_10-2017_Note_About_Risks.html
-Vector	Prevalence	Detectability	Impact	Probability	Rating
+[](https://owasp.org/www-project-top-ten/OWASP_Top_Ten_2017/Top_10-2017_Note_About_Risks.html)
+
+Vector Prevalence Detectability Impact Probability Rating
 
 ### Creating threat models
 
-1. For each entry in the 'Attack surface' document think through what part of the STRIDE model is relevant for the entity
+* 1 For each entry in the 'Attack surface' document think through what part of the STRIDE model is relevant for the entity
   * Common STRIDE part relevant to elements/entity-types
     * External entity: SR
       * Spoofing
@@ -850,16 +853,16 @@ Vector	Prevalence	Detectability	Impact	Probability	Rating
     * Dataflow: TID
       * Tampering
         * An attacker that modified a TCP stream by predicting the sequence numbers would be tampering with that data flows.
-        * https://docs.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride
+        * [](https://docs.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride)
       * Information disclosure
       * Denial of Service
   * Once threats have been identified using the STRIDE model, these threats should be further investigated in order to determine all the necessary conditions that would turn them into successful attacks.
-2. Create attack trees for relevant threat models.
-  * https://en.wikipedia.org/wiki/Attack_tree
+* 2 Create attack trees for relevant threat models.
+  * [](https://en.wikipedia.org/wiki/Attack_tree)
 
 ### draft
 
-* (Threat Modeling Cheat Sheet)[https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html]
+* [Threat Modeling Cheat Sheet](https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 
 1. Create design documents
 2. Define and Evaluate your Assets
@@ -963,8 +966,8 @@ Asses the systems ability to withstand known types of attacks:
   * Error Handling
   * Code Quality
   * Encapsulation
-  * + Environment
-  * http://www.datamation.com/secu/article.php/11076_3686291_6/Secure-Programming-the-Seven-Pernicious-Kingdoms.htm
+  * Environment
+  * [](http://www.datamation.com/secu/article.php/11076_3686291_6/Secure-Programming-the-Seven-Pernicious-Kingdoms.htm)
 * The 24 deadly sins of software security
   * Web application sins
     1 SQL injection
@@ -1004,15 +1007,15 @@ Asses the systems ability to withstand known types of attacks:
   * A7-Missing function level access control
   * A9-Cross-site request forgery(CSRF)
   * A10-Unvalidated redirects and forwards
-  * https://www.owasp.org/index.php/Top_10_2013-Top_10
-  * https://www.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet
+  * [](https://www.owasp.org/index.php/Top_10_2013-Top_10)
+  * [](https://www.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet)
 * Sans top 25
-  * https://www.sans.org/top25-software-errors/
+  * [](https://www.sans.org/top25-software-errors/)
 
 #### Underlying framework weakness analysis
 
-1. Identify the underlying sw components used.
-2. Then ask:
+* 1 Identify the underlying sw components used.
+* 2 Then ask:
   * Are there known vuls in the component version, being used?
   * Are there any security controls being provided by the framework that are insuffucuent for our system?
   * Is the component secured by default or must it  be configured?
@@ -1087,7 +1090,7 @@ Eng206
 
 Focus on the overall approach
 
-1. Scope the model
+* 1 Scope the model
   * use scenarios
   * also define what is out of scope
   * Use exsiting documentations
@@ -1181,15 +1184,14 @@ ENG301
   * Conduct Threat Model Reviews:
     * Conduct threat model reviews to ensure wide dissemination of the threats within the product team.
 
-  Overview of the process
-
-  1. vision - how the app can be used and abused.
+* Overview of the process
+  * 1. vision - how the app can be used and abused.
     * (this seems to be the objectives, requirements etc)
     * Defining Guarantees - will help identify a set of baseline requirements for your application that should be kept in mind throughout its development.
     * Developing Scenarios - will help identify the environments your application will be used in and the audience that will be using it.
       * Understanding these environments and audiences is crucial to understanding the threats the application might face.
     * Identifying Security Features and Properties - will help identify both use cases and abuse cases for various features of the application.
-  2. model - describes the applications functionality
+  * 2. model - describes the applications functionality
     * Entities
       * Processes (circle)
       * data flows (lines)
@@ -1215,7 +1217,7 @@ ENG301
         * Inter-process communications
         * COM interfaces
         * Calls to external APIs
-  3. threat identification - use the model to identify potential threats to the application and the assets it uses.
+  * 3. threat identification - use the model to identify potential threats to the application and the assets it uses.
     * For each entity/attack surface, think through what part of the STRIDE model is relevant for the entity
     * Common STRIDE part relevant to elements/entity-types
       * External entity: Spoofing, Repudiation
@@ -1224,8 +1226,8 @@ ENG301
       * Dataflow: Tampering, Information Disclosure, Denial of Service
     * Once threats have been identified using the STRIDE model, these threats should be further investigated in order to determine all the necessary conditions that would turn them into successful attacks.
     * Using threat trees has proven to be very successful at doing that. A high level threat is listed at the tree root, and then child nodes are added based upon what events or conditions would enable that threat.
-  4. mitigation - for each threat document existing mitigations ad identify gaps where controls or mitigations are weak or non-existing
-  5. validation - validate the accuracy of the model, threats and mitigations
+  * 4. mitigation - for each threat document existing mitigations ad identify gaps where controls or mitigations are weak or non-existing
+  * 5. validation - validate the accuracy of the model, threats and mitigations
 
 Who is involved when?
 
@@ -1271,19 +1273,20 @@ e.g.
 #### Mitigate
 
 There are four basic mitigation methods to address threats. Listed in order of preference, they are:
-1. Redesign the code or application to eliminate the threat (the threat no longer applies).
+
+* 1. Redesign the code or application to eliminate the threat (the threat no longer applies).
   * Redesigning is a good place to start the threat mitigation process as it is the only way to truly eliminate a threat.
   * Start by asking yourself whether particular functionalities are really necessary. If not, remove them. If so, design them with security as a guiding principle.
-2. Implement well-understood threat mitigation techniques.
+* 2. Implement well-understood threat mitigation techniques.
   * Choose a design known to mitigate most threats. For every problem you struggle with, chances are many thousands of other engineers have struggled with it too.
-  * talk to your security advisor; 
+  * talk to your security advisor;
   * Investigate what other applications have done in similar situations;
   * use the Microsoft SDL Threat Modeling Tool and consider the recommendations made by this tool.
-3. Invent new threat mitigation techniques.
-  *  This is an inherently risky and time-consuming alternative which can easily affect other properties of an application, such as performance or scalability.
+* 3. Invent new threat mitigation techniques.
+  * This is an inherently risky and time-consuming alternative which can easily affect other properties of an application, such as performance or scalability.
   * This alternative should primarily be used for new types of problems for which there are no pre-existing mitigation techniques or when the application design or specific requirements prohibit the use of standard mitigation techniques.
   * Proceed with caution and ensure the work gets checked by the security advisor assigned to your project.
-4. Do nothing and accept the risk.
+* 4. Do nothing and accept the risk.
   * consult the bug bar
 
 MS SDL default mitigations
@@ -1303,30 +1306,30 @@ MS SDL default mitigations
     * Hashes
 * Tampering-Integrity:
   * Windows Mandatory Integrity Controls
-  *  Access Control Lists (ACLs)
-  *  Digital signatures
-  *  Message Authentication Codes (MACs)
+  * Access Control Lists (ACLs)
+  * Digital signatures
+  * Message Authentication Codes (MACs)
 * Repudiation-Non repudiation:
-  *  Strong Authentication
-  *  Security logging and auditing
-  *  Digital Signatures
-  *  Secure time stamps
+  * Strong Authentication
+  * Security logging and auditing
+  * Digital Signatures
+  * Secure time stamps
   * Trusted third parties
 * Information Disclosure-Confidentiality:
   * Encryption
-  *  ACLs
+  * ACLs
 * Denial of Service-Availability:
-  *  ACLs
-  *  Filtering
-  *  Quotas
-  *  Authorization
-  *  High availability design
+  * ACLs
+  * Filtering
+  * Quotas
+  * Authorization
+  * High availability design
 * Elevation of Privilege-Authorization:
-  *  ACLs
-  *  Group or role membership
-  *  Privilege ownership
-  *  Permissions
-  *  Input validation
+  * ACLs
+  * Group or role membership
+  * Privilege ownership
+  * Permissions
+  * Input validation
 
 #### Validating the threat model
 
@@ -1340,15 +1343,15 @@ MS SDL default mitigations
   * Are there data sinks? Data is placed in a data store for a reason. Either the data is used by external actors or it's wasting disk space.
   * Are all elements on the diagram clearly labeled? Are any data flows labeled with generic terms such as “read”, “write”, or “query”? If so, give them a more descriptive name.
 * Validating the Threats:
-  *  Ensure that for each element on the threat diagram, there is a corresponding set of threats.
+  * Ensure that for each element on the threat diagram, there is a corresponding set of threats.
   * Does each process element have an associated threat? Does each data store element have at least one threat for each of T, R, I, and D?
   * Adding numbers to the threat diagram can be very helpful here, especially when there are numerous threats for a given element.
 * Validating the Mitigations:
-  *  For each mitigation, note whether it is a standard or custom-made mitigation.
+  * For each mitigation, note whether it is a standard or custom-made mitigation.
   * For all custom-made mitigations, document why a standard mitigation was not used. This will allow effort to be focused on whether the custom-made mitigation works as intended.
   * Each mitigation should be tracked with the project's issue/bug tracking system.
   * It is recommended to have developers investigate the design of each mitigation, then hand it off to test, and finally close the item when the design has been correctly implemented and tested.
-  * Tags can be used to track issues identified by threat modeling. 
+  * Tags can be used to track issues identified by threat modeling.
   * All trust boundaries should be evaluated for suitability for fuzz testing.
   * Testers should parse the threat models carefully looking for areas where other such tests make sense.
   * Testers should also focus on disconnects between specified behavior and actual behavior as this is often where security issues are found.
@@ -1357,7 +1360,7 @@ MS SDL default mitigations
   * Once all identified threats and mitigations have been properly tested, there should be no remaining paths of attack.
   * At this point, it is useful to re-check for any new threats that might not have been originally identified.
 * Validating Dependencies and Assumptions:
-  *  Throughout the threat modeling process, consider what assumptions are being made regarding external modules.
+  * Throughout the threat modeling process, consider what assumptions are being made regarding external modules.
     * A hypothetical assumption might be “HTTP.sys protects against cross-site scripting”. This assumption is actually false; HTTP.sys does not protect against cross-site scripting.
   * A good way to validate assumptions is to talk with the owners of each module pertaining to the assumption, for example the owner of HTTP.sys.
   * A good way to start the discussion is by asking for their threat models and to provide them with your assumptions.
@@ -1463,21 +1466,19 @@ Note: Remember the Protected Resources or Assets section is optional and may be 
 
 ## STRIDE
 
-https://docs.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride
-
-
+[](https://docs.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride)
 
 ## Emergency response
 
 ENG301
 
 * Consider the highest priority tasks
-  * consulting your Emergency Response or Crisis Management Plan; 
+  * consulting your Emergency Response or Crisis Management Plan;
   * contacting the “on-call” marketing and engineering security team;
   * and diagnosing and triaging the vulnerability.
 * Then consider the high priority tasks
   * creating and testing the fix;
-  * ensuring that the fix does not affect other features of the application; 
+  * ensuring that the fix does not affect other features of the application;
   * distributing and propagating the fix;
   * and monitoring that the fix is working.
 * Then the follow-on tasks would include
@@ -1562,7 +1563,7 @@ The four phases of risk management_
   * Ensure that the chosne solution is still the best one.
   * When you monitor risk, Choose an easy metric. Numeric values work best.
 
-#### Policies for risk tiers
+### Policies for risk tiers
 
 * High
   * Security champion
@@ -1583,7 +1584,7 @@ The four phases of risk management_
 * Low
   * Penetration test(automated scanning)
 
-#### Risk rank
+### Risk rank
 
 1. Gather inventory informaiton about each application
 2. Define data criticality
@@ -1592,7 +1593,7 @@ The four phases of risk management_
 
 ## Perform attack surface analysis/reduction
 
-See: https://owasp.org/www-project-cheat-sheets/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
+See: [](https://owasp.org/www-project-cheat-sheets/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html)
 
 Attack Surface Analysis is about mapping out what parts of a system need to be reviewed and tested for security vulnerabilities.
 
@@ -1615,8 +1616,9 @@ You overlay this model with the different types of users - roles, privilege leve
 
 it is important to focus especially on the two extremes: unauthenticated, anonymous users and highly privileged admin users (e.g. database administrators, system administrators).
 
-Group each type of attack point into buckets based on 
-* risk 
+Group each type of attack point into buckets based on
+
+* risk
   * external-facing
   * internal-facing
 * purpose
@@ -1665,14 +1667,14 @@ You also need to identify the valuable data (e.g. confidential, sensitive, regul
     * conf fw to only allow https (or HTTP)
     * Setting file permissions that prevent modification of web content files
   * methode
-    * Start with nothing; 
+    * Start with nothing;
     * Segment your application; eaysily role base thingy
     * Grant temporary priv and revoke upon completion
     * Have stakeholder buy in
 
-# Concept and technologies
+## Concept and technologies
 
-# Tools
+## Tools
 
 * Vulnerability scans
   * API
@@ -1695,19 +1697,19 @@ You also need to identify the valuable data (e.g. confidential, sensitive, regul
 
 Where does Fuzzing fit in?
 
-#### OWASP ZAP
+### OWASP ZAP
 
-See: https://www.zaproxy.org/getting-started/
+See: [](https://www.zaproxy.org/getting-started/)
 
-1. docker run -u zap -p 8080:8080 -p 8090:8090 -i owasp/zap2docker-stable zap-webswing.sh
+* docker run -u zap -p 8080:8080 -p 8090:8090 -i owasp/zap2docker-stable zap-webswing.sh
   * Start the container.
-2. Start the container/app you want to scan
-3. Browse to: http://localhost:8080/zap/
-4. Enter the URL of your app in the Quick Start tab.
+* Start the container/app you want to scan
+* Browse to: `http://localhost:8080/zap/`
+* Enter the URL of your app in the Quick Start tab.
 
-# Practical processes
+## Practical processes
 
-## Design practical processes
+### Design practical processes
 
 ### Creating secure application architecture
 
@@ -1721,11 +1723,10 @@ the class for the class to be used as intended.
 * Modularization - a programming paradigm that means implementing the code as a set of reusable modules
 rather than as a single monolithic structure.
   * e.g. use crytographic modules
-* Layering - makes it simpler to implement and make changes to enterprise applications. 
+* Layering - makes it simpler to implement and make changes to enterprise applications.
   * From a security perspective, layering provides clear boundaries for implementing validation and authorization checks.
   * Each layer can perform validation checks on data it receives from the other layers as a first line of defense in order to filter out exploitation attempts.
   * Each layer can also perform authorization checks to make sure that the functionality that is requested from another layer is allowed.
-
 
 * Defense in Depth - is the practice of layering defenses and provides added protection to your system. Using this
 information security principle, you construct as many barriers as possible between the attacker and your
@@ -1742,7 +1743,7 @@ business‐critical resources.
   * Usability requires additional development to provide a polished interface and satisfactory user experience while addressing security challenges and issues. If a security control is unnecessarily intrusive, then it is not an appropriate security control.
 * Avoid security by obscurity
   * Reverse engineering an application can expose some of its weaker areas, allowing an attacker to compromise the application more easily.
-  * Attackers can reconstruct source from a binary by using a number of different tools. 
+  * Attackers can reconstruct source from a binary by using a number of different tools.
   * Social engineering can yield useful information to an attacker that you don’t want them to have.
   * Obscurity should never be considered to contribute significantly as a line of defense, but it could bolster otherwise well‐designed security. It should be approached as part of an overall strategy, not a primary method to prevent attacks.
 * Don't reinvent the wheel
@@ -1765,7 +1766,7 @@ business‐critical resources.
   * This data provides forensic and compliance information.
   * you must be careful when logging sensitive information, including user data, memory dumps, and transaction information.
   * Auditing can be a difficult exercise, but it can help you track down bugs, identify attack patterns over time, and identify weaknesses in your application.
-  * failed attempts may help identify the attacker. 
+  * failed attempts may help identify the attacker.
     * If you don’t audit your logs, you remain oblivious to all your security compromises and will not be able to assess your current security issues.
 * Learn from your mistakes
   * to avoid repeating your mistakes, you can perform a root‐cause analysis (RCA) for every discovered security bug.
@@ -2019,7 +2020,7 @@ COD266
 
 ENG312
 
-1. identify the objectives to determine the scope and focus of the review
+* 1. identify the objectives to determine the scope and focus of the review
   * Find out what areas are relevant for the code under review:
     * See also: https://owasp.org/www-project-top-ten/
     * Injection - Untrusted data is sent to an interpreter as part of a command or query. DBs
@@ -2038,12 +2039,12 @@ ENG312
   * Consider the types of problems
   * Consider vulnerability types related
   * If you have a threat model then find the threats that are relevant to the code under review.
-2. a preliminary scan
+* 2. a preliminary scan
   * Finding the first vulnerabilities, using static analysis tools.
   * then reviewing hotspots closely to find additional vulnerabilities.
-3. Update 'Attack Surfaces' list, if relevant
-4. Update 'Threat models' list, if relevant
-5. Review for common security issues
+* 3. Update 'Attack Surfaces' list, if relevant
+* 4. Update 'Threat models' list, if relevant
+* 5. Review for common security issues
   * use the code review objectives developed in step one to drive the review and help you find vulnerabilities more effectively.
   * first focus on the hotspots discovered in the preliminary scan in step two.
   * Look at the threat model to see if there are any code vulnerabilities.
@@ -2052,13 +2053,13 @@ ENG312
     * Input sources can include public interfaces, users, APIs, user interfaces, and trusted and shared databases. Input sources can also include open sockets, files, and pipes.
   * Use control flow analysis to review code execution paths.
     * Step through the logic of the code
-6. Review for vulnerabilities that are unique to the application’s design
+* 6. Review for vulnerabilities that are unique to the application’s design
   * Consider what is unique about your application and what types of vulnerabilities may exist.
   * If you have a threat model, you can review for unique vulnerabilities based on the documented threats as well as mitigations in the design or implementation.
   * Look for custom security code, code that uses cryptography, and review your authentication and authorization models.
     * Unlike other areas of the product, a functional bug here is very likely to result in a security vulnerability.
   * If you’ve written code to solve a security problem, any mistake in that code is likely to cause security issues.
-7. Post-review activities include:
+* 7. Post-review activities include:
   * Prioritize vulnerabilities
   * Learn from mistakes
     * Update your best practices as needed
@@ -2080,6 +2081,7 @@ ENG312
 COD361
 
 You can mitigate XSS with two steps:
+
 * validating input
   * Bear in mind that there is no safe way to place untrusted data in some web application contexts, such as directly within script tags or Hypertext Markup Language (HTML) comments.
   * To validate input, use whitelist validation to only allow matching data.
@@ -2658,9 +2660,8 @@ identical messages encrypted with identical keys result in two completely differ
 For cryptography to be effective, you need a source of random numbers to use as input to cryptographic processes.
 The numbers in a sequence of random numbers are uniform and independent. That is, they are statistically uniformly distributed, and the value of one number in the sequence has no dependence on its predecessor and no influence on its successor.
 
-
 * Entropy - is a measure of the disorder (randomness) in a system.
-* RNG - Pseudo Random Number Generator.
+* RNG - Random Number Generator.
 * PRNG - Pseudo Random Number Generator.
 
 * Hash - hash functions take arbitrarily-sized input and produce a shorter, fixed-length output. There are many types of hash functions used throughout computing, but, whenever we talk about hash functions in this course, we are referring to cryptographically secure hash functions.
@@ -2668,7 +2669,318 @@ The numbers in a sequence of random numbers are uniform and independent. That is
 Encoders transform information from one representational format to another and are used by most
 * cryptographic systems to convert binary information into textual representations.
 
-### Certificates
+## Certificates
+
+* [Create a PEM-formatted SSL Certificate File](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
+* [Create CSR with a configfile using OpenSSL on Ubuntu](https://www.terataki.net/2021/02/11/create-csr-with-a-configfile-using-openssl-on-ubuntu/)
+* [Create self-signed x509 certificates with Subject Alternative Names](https://github.com/chef-boneyard/openssl/issues/37)
+* [How to generate a self-signed SSL certificate for an IP address](https://medium.com/@antelle/how-to-generate-a-self-signed-ssl-certificate-for-an-ip-address-f0dd8dddf754)
+* [Generate Certificates Manually](https://kubernetes.io/docs/tasks/administer-cluster/certificates/#openssl)
+* [How to Configure a CA SSL Certificate in HAProxy](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
+
+* [The objective of Let’s Encrypt and the ACME protocol is to make it possible to set up an HTTPS server and have it automatically obtain a browser-trusted certificate, without any human intervention](https://letsencrypt.org/how-it-works/)
+
+### Of certs and keys
+
+* TODO
+  * I'm guessing the server certificate must contain the address the client sees in the 'from' address
+    * so if the server responds through a proxy, then it would be the proxys address that should be embedded in the certificate.
+    * Where does the docker push/pull then lookup the CA? and how
+    * what about the kubectl is the CA looked up on the client or on the k8s server?
+    * I guess this is why the certificate can be generated on any machine
+
+* x509 -
+* CA - Certificate Authority, which is a trusted entity that issues SSL certificates.
+* ca.crt - contains
+  * name of the server and subdomains
+  * the servers public key
+  * signature of the CA
+* certificate - A digital certificate certifies the ownership of a public key by the named subject of the certificate.
+  * [Cert auth definition](https://en.wikipedia.org/wiki/Certificate_authority)
+  * The format of these certificates is specified by the [X.509](https://en.wikipedia.org/wiki/X.509) or EMV standard.
+  * [2.4 - pre-requisite: TLS certificates](https://techworld-with-nana.teachable.com/courses/1486146/lectures/42840511)
+  * used as proof that the public key really belong to the site.
+  * contains
+    * public key embeded
+    * name of website and subdomain
+    * signature of CA
+* Client certificate - used by the server to verify that the client is a valide client.
+  * Usually client certificates a created in the background
+* crt - certificate
+* CSR - Certificate Signing Request.
+* PKI - Public Key Infrastructure([PKI](https://en.wikipedia.org/wiki/Public_key_infrastructure))
+* SSL - Secure Socket Layer.
+* suffixes[what-is-a-pem-file-and-](https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file)
+  * .cert .cer .crt - A .pem (or rarely .der) formatted file with a different extension, one that is recognized by Windows Explorer as a certificate, which .pem is not.
+  * .crl - A certificate revocation list.
+    * Certificate Authorities produce these as a way to de-authorize certificates before expiration.
+    * You can sometimes download them from CA websites.
+  * .csr - This is a Certificate Signing Request.
+    * Some applications can generate these for submission to certificate-authorities.
+    * The actual format is PKCS10 which is defined in RFC 2986.
+    * It includes some/all of the key details of the requested certificate such as subject, organization, state, whatnot, as well as the public key of the certificate to get signed.
+      * These get signed by the CA and a certificate is returned.
+      * The returned certificate is the public certificate (which includes the public key but not the private key), which itself can be in a couple of formats.
+  * .key - This is a (usually) PEM formatted file containing just the private-key of a specific certificate and is merely a conventional name and not a standardized one.
+    * In Apache installs, this frequently resides in /etc/ssl/private.
+    * The rights on these files are very important, and some programs will refuse to load these certificates if they are set wrong.
+  * .pem -  Privacy Enhanced Mail; this is a container format that may include just the public certificate, or may include an entire certificate chain including public key, private key, and root certificates.
+    * Defined in RFC 1422 (part of a series from 1421 through 1424) this is a container format that may include just the public certificate (such as with Apache installs, and CA certificate files /etc/ssl/certs),
+      * or may include an entire certificate chain including public key, private key, and root certificates. Confusingly, it may also encode a CSR (e.g. as used here) as the PKCS10 format can be translated into PEM.
+    * The name is from Privacy Enhanced Mail (PEM), a failed method for secure email but the container format it used lives on, and is a base64 translation of the x509 ASN.1 keys.
+  * .pkcs12 .pfx .p12 - This is a password-protected container format that contains both public and private certificate pairs.
+    * Originally defined by RSA in the Public-Key Cryptography Standards (abbreviated PKCS), the "12" variant was originally enhanced by Microsoft, and later submitted as RFC 7292.
+    * Unlike .pem files, this container is fully encrypted.
+    * Openssl can turn this into a .pem file with both public and private keys: openssl pkcs12 -in file-to-convert.p12 -out converted-file.pem -nodes
+* TLS - Transport Layer Secruity.
+* TLS Certificates
+
+* openssl x509 -text -noout -in ~/.k8s_certs/minkube_isrock/ca.crt
+  * Dump certificate
+* openssl req -text -noout -verify -in ca.csr
+  * dump certificate Signing request
+
+[The Most Common OpenSSL Commands](https://www.sslshopper.com/article-most-common-openssl-commands.html)
+
+* [TLS Basics](https://www.internetsociety.org/deploy360/tls/basics/)
+* [Certificate authority](https://en.wikipedia.org/wiki/Certificate_authority)
+* [Key ceremony](https://en.wikipedia.org/wiki/Key_ceremony)
+* [Public key certificate](https://en.wikipedia.org/wiki/Public_key_certificate)
+* [Public key infrastructure](https://en.wikipedia.org/wiki/Public_key_infrastructure)
+* [X.509](https://en.wikipedia.org/wiki/X.509)
+
+#### Generate certs and keys
+
+* [Generate Certificates Manually](https://kubernetes.io/docs/tasks/administer-cluster/certificates/#openssl)
+* [openssl ca, key, csr and crt](https://mac-blog.org.ua/openssl-ca-key-csr-crt/)
+* [OpenSSL Certification Authority (CA) on Ubuntu Server](https://www.youtube.com/watch?v=oCl0gzLPPMI)
+
+* Create the root certificate, ???
+  * openssl genrsa -out ca.key 2048
+  * openssl req -x509 -new -key ca.key -out ca.crt -days 10000
+    * -x509 - Output a x509 structure instead of a cert request
+    * I think this is the root certificate
+* Create the server certificate
+  * openssl genrsa -out server_cert.key 2048
+    * Generate the private key
+  * openssl req -new -key server_cert.key -out cert.csr
+    * Generate the certificate signing request
+    * does this also generate a public key?
+  * openssl x509 -req -in cert.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out cert.crt -days 100
+    * This is the creation of the server certificate, this is being done by the CA
+
+#### Flow
+
+(Nan20, 2.4)
+
+* The process of getting a certificate
+  * create a key-pair
+  * generate Certificate Signing Request(CSR), with the public key inside
+  * Send the CSR to the Certificate Authority(CA)
+  * CA validates the information
+  * CA signs and issues a certificate to you
+
+* Client Connects to server
+* CA stuff?
+  * the server sends server certificate(signed with the root certificate)
+    * optionally the server certificate can also have IP addresses or server names in it
+* Symteric key stuff
+  * The server generates an asymetric key pair and sends the public part to the client
+  * The client generates a symetric key
+  * the client encrypts the symetric key, using the servers public key
+  * client sends the encrypted symetric key,
+  * The server will decrypt the symetric key package using the servers private key of the asymetric key pair
+* all communication between client and server will now be using the clients symetric key
+
+#### What are certificates used for
+
+[2.4 - Pre-requisute: TLS certificates](https://techworld-with-nana.teachable.com/courses/1486146/lectures/42840511)
+
+* client: initiating the request
+* server: responding
+
+#### Generate certificates
+
+* login to the haproxy host
+* mkdir ha_proxy_certs
+* cd ha_proxy_certs
+* vi haproxy_cert.cnf
+* openssl req -newkey rsa:2048 -keyout haproxy_cert.key -out haproxy_cert.csr -config  haproxy_cert.cnf -nodes
+  * Generate the key and the csr
+  * run on the host
+* openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/certs/ca.pem -CAkey ~/.minikube/certs/ca-key.pem -CAcreateserial -out haproxy_cert.crt -days 100
+  * This is the creation of the server certificate, this is being done by the CA
+  * The `-extensions v3_req -extfile haproxy_cert.cnf` are required on the CA to copy the 'subjectAltName' from the .csr to the .crt
+* cat haproxy_cert.crt haproxy_cert.key ~/.minikube/ca.crt > haproxy_cert.pem
+* chmod 600 haproxy_cert.pem
+* sudo cp haproxy_cert.pem /etc/ssl/certs/
+
+```text
+[req]
+default_bits  = 2048
+distinguished_name = req_distinguished_name
+x509_extensions = v3_req
+prompt = no
+
+[req_distinguished_name]
+countryName = VX
+stateOrProvinceName = N/A
+localityName = N/A
+organizationName = Self-signed certificate
+commonName = admin
+
+[v3_req]
+keyUsage = keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[alt_names]
+IP.1 = 192.168.1.144
+```
+
+#### Create a root certificate
+
+* [Generate root CA key and certificate](https://www.ibm.com/docs/en/runbook-automation?topic=certificate-generate-root-ca-key)
+
+The root certificate also seem to contain a public key.
+
+Steps:
+
+* mkdir ~/ca_dir
+* cd ~/ca_dir
+* `openssl genrsa -out rootCAKey.pem 2048`
+  * Generates a private key.
+  * genrsa -  generate an RSA private key
+  * -out - output filename
+  * 2048 - how many bits
+  * why does it only generate a private key?
+* `openssl genrsa -out rootCAKey.pem 2048`
+  * show the public key.
+* `openssl req -x509 -sha256 -new -nodes -key rootCAKey.pem -days 3650 -out rootCACert.pem`
+  * req - used for creating and processing certificate requests in PKCS#10 format.
+    * It can also create self-signed certificates.
+  * -x509 - tells OpenSSL to create a self-signed certificate instead of a certificate request.
+  * -sha256 - widely used algorithm.
+  * -new - creates a new certificate request.
+  * -nodes - prevents the encryption of the output key.
+    * Without this option, you would be prompted to enter a passphrase for securing the private key.
+  * -key rootCAKey.pem - specifies the file to read the private key from.
+  * -days 3650 - sets the length of time for which the certificate is valid.
+  * -out rootCACert.pem - specifies the output filename.
+* `openssl x509 -text -in rootCACert.pem`
+  * look for 'CA:TRUE' to make sure it is a Certificate Authority
+  * x509 - displaying and managing X.509 certificate
+  * -in rootCACert.pem - specifies the input file
+  * -text - tells OpenSSL to output the certificate in text form
+
+#### Create a certificate for a server on an IP address
+
+* [Generate RBA server key and certificate request](https://www.ibm.com/docs/en/runbook-automation?topic=certificate-generate-rba-server-key-request)
+
+These steps generate a certificate request for a server.
+The request then needs to be signed by a CA
+
+* mkdir -p ~/req_cert_dir
+* cd ~/req_cert_dir
+* `openssl genrsa -out registryServerKey.pem 2048`
+  * genrsa -  generate an RSA private key
+  * -out - output filename
+  * 2048 - how many bits
+* `openssl req -new -extensions v3_req -config registryServerCertReq.config -key registryServerKey.pem  -out registryServerCertReq.csr -sha256`
+  * req: This is a subcommand of OpenSSL used for creating and processing certificate requests in PKCS#10 format.
+  * -new: This option creates a new certificate request.
+  * The `-extensions v3_req -extfile haproxy_cert.cnf` are required on the CA to copy the 'subjectAltName' from the .csr to the .crt
+  * -key registryServerKey.pem: This option specifies the file to read the private key from.
+  * -sha256: This option sets the hash algorithm used to sign the certificate request.
+  * -out registryServerCer.csr: The -out option specifies the output filename.
+  * -config registryServerCertReq.config: This option specifies the configuration file to use.
+    * This file can contain additional options and values to be used when creating the CSR.
+* `openssl req -in registryServerCertReq.csr -noout -text`
+
+registryServerCertReq.config
+
+```text
+[req]
+default_bits  = 2048
+distinguished_name = req_distinguished_name
+x509_extensions = v3_req
+prompt = no
+
+[req_distinguished_name]
+countryName = VX
+stateOrProvinceName = N/A
+localityName = N/A
+organizationName = Self-signed certificate
+commonName = admin
+
+[v3_req]
+keyUsage = keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[alt_names]
+IP.1 = 192.168.10.96
+```
+
+* distinguished_name = req_distinguished_name - This specifies the section containing the distinguished name fields to be used in the certificate.
+* x509_extensions = v3_req - This specifies the section containing X.509 v3 extensions to be used in the certificate.
+* prompt = no - This disables interactive prompting for the distinguished name fields
+
+failure:
+
+```text
+openssl req -new -extensions v3_req -config registryServerCertReq.config -key registryServerKey.pem  -out registryServerCertReq.csr -sha256
+Error: No objects specified in config file
+Error making certificate request
+```
+
+Problem: `distinguished_nae = req_distinguished_name`
+
+distinguished_nae should be distinguished_name
+
+#### Sign server certificate with CA
+
+* [Generate the RBA server certificate](https://www.ibm.com/docs/en/runbook-automation?topic=certificate-generate-rba-server)
+
+* mkdir -p ~/sign_cert_dir
+* cd ~/sign_cert_dir
+* vi v3.ext
+* `openssl x509 -req -sha256 -in ~/req_cert_dir/registryServerCertReq.csr -CA ~/ca_dir/rootCACert.pem -CAkey ~/ca_dir/rootCAKey.pem -CAcreateserial -out registryServerCert.pem -days 365 -extensions v3_req -extfile v3.ext`
+* `openssl x509 -in registryServerCert.pem -text`
+
+output:
+
+```text
+Certificate request self-signature ok
+subject=C = VX, ST = N/A, L = N/A, O = Self-signed certificate, CN = admin
+```
+
+v3.ext
+
+```text
+[v3_req]
+keyUsage = keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[alt_names]
+IP.1 = 192.168.1.196
+```
+
+#### create a server certificate and sign it with the CA
+
+* mkdir -p ~/req_cert_dir
+* cd ~/req_cert_dir
+* vi haproxy_cert.cnf
+* openssl req -newkey rsa:2048 -keyout registryServerKey.key -out registryServerCert.csr -config  registryServerCertReq.config -nodes
+  * Generate the key and the csr
+  * run on the host
+* openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/certs/ca.pem -CAkey ~/.minikube/certs/ca-key.pem -CAcreateserial -out haproxy_cert.crt -days 100
+  * This is the creation of the server certificate, this is being done by the CA
+  * The `-extensions v3_req -extfile haproxy_cert.cnf` are required on the CA to copy the 'subjectAltName' from the .csr to the .crt
+
+
+### DES203 on certificates
 
 From DES203
 
@@ -2680,8 +2992,8 @@ A public key fingerprint is a short sequence of characters used to authenticate 
 
 The fingerprint is distributed by out-of-band methods; that is, it is distributed by a method separate and distinct from the key distribution method.
 
-Asymmetric key-based cryptographic solutions are often used to provide e-mail
-security. The sender of an e-mail uploads their public key to one of several widely recognized public key servers.
+Asymmetric key-based cryptographic solutions are often used to provide e-mail security.
+The sender of an e-mail uploads their public key to one of several widely recognized public key servers.
 They will then include a fingerprint of their public key in the e-mail’s signature, so anyone wanting to verify their public key has its fingerprint readily available.
 
 If the recipient does not trust that fingerprint, they can use other means to verify it, such as a phone call or instant messaging (IM). These other means are considered out-of-band verification methods – they are separate from the distribution method of the key and are independent of the key itself.
@@ -2698,36 +3010,40 @@ The distribution method is usually context-specific. For example, the main certi
 
 Process for generating a certificate:
 
-1. Generate private/public key pair
-2. Begin CSR process
-  1. Provide public key
-  2. Details such as og, country etc.
-  3. For companys: always use a e-mail address, that is monitored and will not be removed. This is where you will receive experation date information.
+* Generate private/public key pair
+* Begin CSR process
+  * Provide public key
+  * Details such as og, country etc.
+  * For companys: always use a e-mail address, that is monitored and will not be removed. This is where you will receive experation date information.
 
 Types of certificates:
 
-* Single server: tied to a single fully qualified domain name, such as www.example.com.
+* Single server: tied to a single fully qualified domain name, such as `www.example.com`
   * NOT SSL.
 * Unified Communication(UC)/Subject Alternative Name(SAN)
-  * tied to multiple fully qualified domain names within a single domain name, such as www.example.com, www2.example.com, and secure.example.com. A registrar typically limits the number of names attached to a single certificate to between 20 and 30.
+  * tied to multiple fully qualified domain names within a single domain name, such as `www.example.com`, www2.example.com, and secure.example.com. A registrar typically limits the number of names attached to a single certificate to between 20 and 30.
 * Wildcard:
   * tied to a base fully qualified domain name. For example, *.example.com would match all names that end in example.com.
 * EV : some sort of extention to single server
-  * a variation on single server, Unified Communications, and wildcard
-certificates, where “extended validation” indicates that the registrar has done extensive verification of the identity of the certificate owner and warrants that the certificate guarantees that you are accessing a resource (such as a website) under the control of that owner.
+  * a variation on single server, Unified Communications, and wildcard certificates,
+    * where "extended validation" indicates that the registrar has done extensive verification of the identity of the certificate owner and warrants that the certificate guarantees that you are accessing a resource (such as a website) under the control of that owner.
 * Personal
-  * asserts the owner’s identity. There are many types and uses for personal certificates. The two most common ones are for e-mail signing and encrypting, and for smart cards such as employee badges, national identity cards, and credit cards.
+  * asserts the owner’s identity.
+  * There are many types and uses for personal certificates.
+  * The two most common ones are for e-mail signing and encrypting, and for smart cards such as employee badges, national identity cards, and credit cards.
 * Software-Signing
   * used to digitally sign software. These are usually issued by operating system vendors, such as Apple and Microsoft.
 * Hardware Identity:
-  * installed on electronic devices by the manufacturer. They usually contain make, model, and serial number information. They may also contain other manufacturer-specific information, such as place and date of manufacture, and device-specific information, such as the device’s media access control (MAC) address.
+  * installed on electronic devices by the manufacturer.
+  * They usually contain make, model, and serial number information.
+  * They may also contain other manufacturer-specific information, such as place and date of manufacture, and device-specific information, such as the device’s media access control (MAC) address.
   * As these certificates are signed by the manufacturer, they are effective against counterfeiting.
 * Certificate signing:
   * allows the holder to issue and sign certificates within a given scope.
   * For example, if the scope on the signing certificate is example.com, example.net, example.org, and example.info, then the signing certificate can be used to create and sign certificates for any of these domains.
 * Root:
   * a special signing certificate that allows its holder to sign certificates for any scope.
-  * Although anyone can create a root certificate, for the certificate to be considered valid, it must be installed on all systems that need to recognize it. 
+  * Although anyone can create a root certificate, for the certificate to be considered valid, it must be installed on all systems that need to recognize it.
   * Root certificates are installed by operating system and browser vendors, who rigorously validate and tightly control which root certificates they accept and install.
 * Self-Signed
   * is signed by its creator; that is, it does not have a recognized root certificate as its signer.
@@ -2768,14 +3084,11 @@ certificates, where “extended validation” indicates that the registrar has d
 
 DES205
 
-
 |               | Key     | Authenticity | Integrity | Non-Repudiation |
 | ------------- | ------- | ------------ | --------- | --------------- |
 | Hash          | No key  |              |      x    |                 |
 | Message Authentication Code | Symmetric  |       x       |      x    |                 |
 | Digital signature  | Asymetric  |      x        |      x    |     x            |
-
-# Process
 
 ## Software Development Process
 
@@ -2904,7 +3217,8 @@ You overlay this model with the different types of users - roles, privilege leve
 
 it is important to focus especially on the two extremes: unauthenticated, anonymous users and highly privileged admin users (e.g. database administrators, system administrators).
 
-Group each type of attack point into buckets based on 
+Group each type of attack point into buckets based on
+
 * risk 
   * external-facing
   * internal-facing
@@ -2944,7 +3258,7 @@ You also need to identify the valuable data (e.g. confidential, sensitive, regul
 
 #### Creating threat models
 
-* (Threat Modeling Cheat Sheet)[https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html]
+* [Threat Modeling Cheat Sheet](https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 
 1. Create design documents
 2. Define and Evaluate your Assets
@@ -2970,6 +3284,7 @@ DREAD, is about evaluating each existing vulnerability using a mathematical form
   * Risk Value = (Damage + Affected users) x (Reproducibility + Exploitability + Discoverability).
 
 #### Rank Risks
+
 Using risk matrix rank risks from most severe to least severe based on Means, Motive & Opportunity. Below is a sample risk matrix table, depending on your risk approach you can define different risk ranking matrix:
 
 Risk Value: 01 to 12 → Risk Level: Notice
@@ -3444,6 +3759,7 @@ OWASP: Open web application security project.
 * Actually using the running system
 
 #### Step in threat modeling
+
 1. Learn as much as possible about the target of analysis
 2. Discuss security issues surrounding the software.
 3. Determine the likelihood of compromise.
@@ -3476,7 +3792,7 @@ Asses the systems ability to withstand known types of attacks:
   * Error Handling
   * Code Quality
   * Encapsulation
-  * + Environment
+  * Environment
   * http://www.datamation.com/secu/article.php/11076_3686291_6/Secure-Programming-the-Seven-Pernicious-Kingdoms.htm
 * The 24 deadly sins of software security
   * Web application sins
@@ -3593,6 +3909,7 @@ Asses the systems ability to withstand known types of attacks:
   * Running system
 
 ### Fundamentals of threat modeling
+
 Eng206
 0800
 
@@ -3600,7 +3917,7 @@ Eng206
 
 Focus on the overall approach
 
-1. Scope the model
+* 1. Scope the model
   * use scenarios
   * also define what is out of scope
   * Use exsiting documentations
@@ -3652,6 +3969,7 @@ Test should happen against vulnerabilities
 * Protect intangible assets
 
 e.g.
+
 * Prevent attacks from obtain data
 * Meet service-level agreements
 * Protect the company's credibility
@@ -3707,7 +4025,6 @@ e.g.
     * Auditing and blocking
 
 #### Decompose your application
-
 
 * Trust boundaries
   * indicate where trust level change
@@ -3861,7 +4178,7 @@ e.g.
   * Validate all input
   * do not use 'eval()'
 * CWE-89 - SQL injection.
-* - Weak permissions
+* Weak permissions
 * Canonicalization - convert the path to 'true' path
 * Privilege Escalation
   * Inappropriately stored credentials
@@ -4081,10 +4398,6 @@ Example of improving the security of database servers
 
 ## Response
 
-# Course notes
-
-
-
 ## Microsoft SDL Optimization Model
 
 * LOB - Line of Bunsiness
@@ -4107,13 +4420,9 @@ Maturity
 * Advanced
 * Dynamic
 
-
 * Identify
 * Self-assess
 * Implement
-
-
-
 
 LOB (8.34-)
 
@@ -4133,6 +4442,7 @@ LOB (8.34-)
   * PCI
 
 App Risk level
+
 * High
   * Design review
   * Pen test
@@ -4148,7 +4458,6 @@ App Risk level
 * Low
   * Threat model
   * Deployment review
-
 
 Bug Bar
 
@@ -4170,16 +4479,14 @@ Bug Bar
   * Not directly exploitable, but my aid in other attacks
   * Risk rating = minimal risk
 
-
-
 Post
+
 * regular host-level verification of patch mgmt
 * Compliance
 * Network scanning
 * host scanning
 * Responding to hot-fix
 * service pack releases and more
-
 
 * Training
   * Core security training
@@ -4209,7 +4516,7 @@ Post
 ## Implementing the MS SDL Threat modeling tool
 
 ENG-195
-https://www.microsoft.com/en-us/download/details.aspx?id=49168
+[](https://www.microsoft.com/en-us/download/details.aspx?id=49168)
 
 ## SDL model
 
@@ -4256,6 +4563,7 @@ LOB (8.34-)
   * PCI
 
 App Risk level
+
 * High
   * Design review
   * Pen test
@@ -4271,7 +4579,6 @@ App Risk level
 * Low
   * Threat model
   * Deployment review
-
 
 Bug Bar
 
@@ -4294,6 +4601,7 @@ Bug Bar
   * Risk rating = minimal risk
 
 Post
+
 * regular host-level verification of patch mgmt
 * Compliance
 * Network scanning
@@ -4327,6 +4635,7 @@ Post
   * Execute incident response plan
 
 ## How to create application security design requirements
+
 eng211
 
 * ASM - application security maturity (ASM)
@@ -4572,6 +4881,7 @@ course
 https://csrc.nist.gov
 
 Produce design specifications that:
+
 * Support organization’s security architecture
 * Describe security functionality
 * Use security controls
@@ -4588,12 +4898,14 @@ Security-relevant components are any hardware, software, or firmware vulnerable 
 TLS - Top Level Specification
 
 The purpose of formal correspondence is to:
+
 * Produce a formal top-level specification
 * Demonstrate consistency with the formal policy model
 * Describe security-relevant components
 * Explain why security-relevant components not addressed
 
 The purpose of Informal correspondence is to:
+
 * Implement exceptions, error messages, and effects
 * Demonstrate the informal top-level specification is consistent with the formal policy model
 * Describe security relevant components in top-level specification
@@ -4601,6 +4913,7 @@ The purpose of Informal correspondence is to:
 
 SA-17(5) Conceptually Simple Design as the relevant NIST 800-53 control
 Conceptually Simple Design
+
 * Conceptual design created by company
 * Design using simple protection mechanisms
 * Internal structure with regard for these mechanisms
@@ -4616,6 +4929,7 @@ system, and network resources and hardware. SA-17(6) Structure for Testing is a 
 * UAT testing: the company should use Black Duck
 
 How to structure testing...
+
 * Structure testing based on security-relevant components
 * Facilitate testing using Agile testing methodology
 
@@ -4656,6 +4970,7 @@ These threats include:
 Let’s take a look now at the web-based threats and vulnerabilities most relevant to AWS Application
 Developers.
 The threats include:
+
 * Sensitive Data Exposure
 * Broken Authentication
 * Insufficient Identity and Access Management
@@ -4667,6 +4982,7 @@ The threats include:
 * Shared Technology Issues
 
 Top threats to user privacy include:
+
 * Leaking sensitive information stored in the web browser
 * Allowing others to intercept unencrypted web traffic
 * Exposing sensitive data, such as passwords, through minor security breaches
@@ -4684,6 +5000,7 @@ Strong encryption is a fundamental and vital part of protecting sensitive data.
 In terms of storing data, there are two key considerations:
 
 ### Key Management: Best Practices
+
 When using symmetric encryption, follow best practices for protecting the encryption keys:
 
 * Do not hard-code encryption keys in your application
@@ -4781,6 +5098,7 @@ To mitigate these threats:
 * Implement strong authentication
 
 ### Insecure Application Programming Interfaces (APIs)
+
 Application programming interfaces (APIs) from cloud service providers may have security
 vulnerabilities including:
 
@@ -4798,6 +5116,7 @@ This calls for a “defense-in-depth” approach to security that relies on both
 
 Provider (CSP) playing active roles with clearly defined responsibilities.
 In many service models, the CSP is assigned primary responsibility for the outer layers of security, which often include the following:
+
 * Data Center Security (Protecting physical locations of cloud servers)
 * Network Security (Perimeter firewalls, intrusion detection systems, and TLS)
 * Infrastructure Security (RAID, dedicated routers, and backup)
@@ -4865,16 +5184,11 @@ or encryption key escrow servers.
 * Review of users access rights
 * ID removal procedure
 
-----------------------------------------------------------------------------------------------------------------------
-
-CONTINUE
-
-----------------------------------------------------------------------------------------------------------------------
-
-# Module 
+## Module
 
 Can't bolt on,
 Touch point: where security can add
+
 1 Code review
 2 Architecture risk analysis - Identifies and prioritizes security-related deisgn flaws inside of the software architecture.
 3 Penetration testing (Only proves the presence of problems, not their absence)
@@ -5323,7 +5637,7 @@ DES224
 
 * Key derivation functions increase the size and entropy of a password before hashing to accomplish:
   * These algorithms perform cryptographic functions over many hundreds of thousands of iterations, applying a salt or master key in each iteration.
-      * Note that key derivation functions do not compensate for weak passwords.
+    * Note that key derivation functions do not compensate for weak passwords.
   * Hinder brute-force attacks by increasing the cost in both CPU cycles and memory overhead
   * Increase the bit length and entropy of short passwords
   * Reduce exposure to cryptanalytic and timing attacks by working from keys of standard length and high entropy
@@ -5435,7 +5749,7 @@ A server and client will negotiate a cipher suite that both ends can support and
 * [](https://forum.linuxfoundation.org/categories/lfs260-class-forum)
 * [](https://nvd.nist.gov/vuln/search)
 
-* `wget https://training.linuxfoundation.org/cm/LFS260/LFS260_V2023-06-22_SOLUTIONS.tar.xz --user=XXX --password=XXX``
+* `wget https://training.linuxfoundation.org/cm/LFS260/LFS260_V2023-06-22_SOLUTIONS.tar.xz --user=XXX --password=XXX`
 * tar -xvf LFS260_V2023-06-22_SOLUTIONS.tar.xz
 
 * gVisor is a Go-written sandbox often used along with rule-based execution tools such as SELinux or seccomp.
