@@ -1,9 +1,17 @@
+# Gitlab
 
+## Introduction
 
-https://docs.gitlab.com/omnibus/docker/
+### Purpose
+
+## Installing gitlab
+
+### Installing a docker gitlab
+
+[gitlab docker](https://docs.gitlab.com/omnibus/docker/)
 
 1. sudo mkdir -p /srv/gitlab
-2. sudo chown USER:USER /srv/gitlab
+2. sudo chown ${USERNAME}:${USERNAME} /srv/gitlab
 3. export GITLAB_HOME=/srv/gitlab
 4. sudo docker run --detach \
   --hostname gitlab.example.com \
@@ -14,3 +22,5 @@ https://docs.gitlab.com/omnibus/docker/
   --volume $GITLAB_HOME/logs:/var/log/gitlab \
   --volume $GITLAB_HOME/data:/var/opt/gitlab \
   gitlab/gitlab-ce:latest
+
+root password at: /etc/gitlab/initial_root_password

@@ -16,6 +16,9 @@
 * [15 Tools Java Developers Should Use After a Major Release](https://blog.overops.com/15-tools-to-use-when-deploying-code-to-production/)
 * [What is DevOps? REALLY understand it | DevOps vs SRE](https://www.youtube.com/watch?v=0yWAtQ6wYNM&list=PLy7NrYWoggjwV7qC4kmgbgtFBsqkrsefG)
 
+* [On implementing DevOps, too many tools, DevSecOps, and more with Nana Janashia](https://shiftmag.dev/nana-janashia-devops-trends-2739/)
+* [Continuous Integration using Jenkins, Nexus, Sonarqube and Slack](https://medium.com/@samuelnnanna71/continuous-integration-using-jenkins-nexus-sonarqube-and-slack-f1d43379dda9)
+
 ## Vocabulary
 
 * Automation: allows you to make successful processes repeatable(pub17b,4).
@@ -24,6 +27,7 @@
 * Continuous Integration(CI): the practice of integrating and testing new code against the existing code base with every change, and it’s a necessary part of the continuous delivery process(pup17b,6)
 * Continuous Deployment: automatically deploying code that has successfully passed through the testing stage(pup17b,6)
   * Continuous deployment is the ultimate version of continuous delivery, in which every change that makes it through automated tests is automatically deployed to production(pub17b,10)
+* GitOps - x as code + push or pull the changes[What is GitOps, How GitOps works and Why it's so useful](https://www.youtube.com/watch?v=f5EpcWp0THw).
 * IDP - Internal Development Platform. ()
 * Platform Engineering - [What is Platform Engineering and how it fits into DevOps and Cloud world](https://www.youtube.com/watch?v=ghzsBm8vOms). Takes care of setting up the DevOps servers and provides templates etc.
 * pull-based architecture: prevents you from inadvertently passing code that fails automated tests to the next stage of
@@ -89,6 +93,13 @@ Release software fast with quality.
   * Virtualization
   * Containers
     * Docker
+* Telemetry
+  * logs
+    * fluent-bit
+  * metrics
+    * prometheus
+  * trace
+    * open telemetry
 * Build automation CI/CD
   * Build tools and package manager
     * run test
@@ -125,7 +136,21 @@ Release software fast with quality.
   * Powershell
   * python / Ruby / GOlang
 
-#### Learning path
+#### security steps
+
+* SCA SAST
+* DAST
+* Security in IaC - Infrastructure as Code?
+
+### The pillars of DevOps
+
+* configuration management lets you make sure the development, testing and production environments are closely matched, so any errors that new code could cause in production are discovered — and corrected — long before deployment(pub17b,7).
+* Continuous Integration: Deployment becomes much less stressful when changes are small and tested at every step. And if you need to, it’s easier to roll back changes to your code, changes to the environment, or more importantly, both together(pub17b,8).
+
+* Notes
+  * If there are errors, each deployment should be a small enough change that it’s easy to roll back to the last known good state(pub17b,11).
+
+## Learning path
 
 * [DevOps boot camp](https://www.techworld-with-nana.com/devops-bootcamp)
 
@@ -168,12 +193,19 @@ Release software fast with quality.
   * configuration management
     * ansible
   * Helm
+  * flux/aegro?
+* Telemetry
+  * logs
+    * fluent-bit
+  * metrics
+    * prometheus
+  * Trace
+    * jaeger
 * Monitoring
   * monitor software
   * monitor infrastructure
   * prometheus
   * (nagios)
-  * jaeger
 * Networking and security
   * Know this to the extent of being able to prepare the servers to run the application
     * but not to completely take over managing these servers.
@@ -188,19 +220,14 @@ Release software fast with quality.
   * Powershell
   * python / Ruby / GOlang
 
-#### security steps
+### learning Telemetry
 
-* SCA SAST
-* DAST
-* Security in IaC - Infrastructure as Code?
+#### telemetry - fluentbit - logs
 
-### The pillars of DevOps
-
-* configuration management lets you make sure the development, testing and production environments are closely matched, so any errors that new code could cause in production are discovered — and corrected — long before deployment(pub17b,7).
-* Continuous Integration: Deployment becomes much less stressful when changes are small and tested at every step. And if you need to, it’s easier to roll back changes to your code, changes to the environment, or more importantly, both together(pub17b,8).
-
-* Notes
-  * If there are errors, each deployment should be a small enough change that it’s easy to roll back to the last known good state(pub17b,11).
+* TODO
+  * how does filters work?
+  * how to turn json keys into entries in elastic-search
+  * [Validating your Data and Structure](https://docs.fluentbit.io/manual/local-testing/validating-your-data-and-structure) - I think introduction.
 
 ## Introducing DevOps into a new team
 
@@ -444,3 +471,478 @@ pipelines. p73
   * [](https://medium.com/velotio-perspectives/a-comprehensive-tutorial-to-implementing-opentracing-with-jaeger-a01752e1a8ce)
 * [Kiali: (Jaeger and OpenTracing)](https://www.kiali.io/documentation/architecture/)
 * [OpenTracing: Vendor-neutral APIs and instrumentation for distributed tracing](https://opentracing.io/)
+
+## GitOps
+
+* [What is GitOps, How GitOps works and Why it's so useful](https://www.youtube.com/watch?v=f5EpcWp0THw)
+* [Explaining GitOps: How does it work?](https://www.youtube.com/watch?v=dIaX5IhRqkI)
+
+* GitOps is X as Code + push or pull the changes.
+  * where 'X as code' can be
+  * Infrastructure as code
+  * Network as code
+  * Policy as code
+  * Configuration as code
+  * Security as code
+
+| Push | Pull |
+| ---- | ---- |
+
+* Push
+  * Pros
+    * Easy to setup/understand
+    * Works with most tools/infra setups
+  * Cons
+    * Not as secure as Pull based model
+      * ports have to be opened
+      * CI tool has to be given access to the production environment
+        * (TODO how is this different to the Pull model getting access???)
+* Pull
+  * Pros
+    * Fast/effecient
+      * (TODO how is this faster than push? Push starts emediatly where pull runs on an interval)
+    * Tighter integration
+      * (TODO how?)
+    * More secure than the Push model
+      * (TODO How?)
+      * Dont need to open the firewall
+        * (TODO what about the network path to do the pull)
+      * Password is not needed externally
+        (TODO can you 'k exec' the argo cd container?)
+  * Cons
+    * Limited to k8s
+
+### ArgoCD
+
+* Continuis delivery tool.
+* Compares the actual state with the (desired) git state and applies the git state [ArgoCD Tutorial for Beginners | GitOps CD for Kubernetes](https://youtu.be/MeU5_k9ssrs?si=fQ0oWCKL_Cj14H2m&t=678)
+  * Argo CD can also send an alert instead of makeing the change.
+* Uses existing k8s functionality
+  * using etcd to store data
+  * using k8s controllers for monitoring and comparing actual and desired state.
+* Defines an 'Application' CRD that bind a git repo to a k8s server and namespace
+  * The cluster can both be the cluster ArgoCD runs in or an external cluster.
+  * You can define multiple applications
+  * You can group multiple applications in another CRD called AppProject
+* I a multicluster comprising Dev, Stagem Prod, you could have an Argo CD running in each cluster.
+* I a multicluster where each cluster runs in a different datacenter you might have a single ArgoCD orchestrating in all the clusters.
+* How do we test the configuration update
+  * 1) git branches for each environment [ArgoCD Tutorial for Beginners | GitOps CD for Kubernetes](https://youtu.be/MeU5_k9ssrs?si=So9B3aZ8KqYiJeQ8&t=1318)
+    * probably not the best option(TODO why not?)
+  * 2) Using overlays with kustomize
+
+#### Installing Argo CD
+
+* [Getting started](https://argo-cd.readthedocs.io/en/stable/getting_started/#1-install-argo-cd)
+
+#### Deploying applications to argo CD
+
+* Make sure thar you have pushed your changes to your git repo.
+* Then the First time do `kubectl apply -f application.yaml`
+* after this it is enough to push new changes to the git repo.
+
+#### Argo CD application manual update
+
+* click refresh
+  * compare the latest code in the git repo with the live state
+* click sync
+  * Move to target state, by actually applying the changes to the k8s cluster
+
+### Troubleshooting Argo CD
+
+### Images version change is not picked up
+
+and the service was not shown in the Argo CD webui.
+
+it turns out I had copied and pasted the deployment into both the deployment.yaml file and the service.yaml file.
+
+It also showed a yellow waning about the app resource but I didn't understand what it meant.
+
+## Internal Developer Platform(IDP)
+
+* [How To Create A Complete Internal Developer Platform (IDP)?](https://www.youtube.com/watch?v=Rg98GoEHBd4)
+* [](https://www.qovery.com/blog/10-best-internal-developer-platforms-to-consider-in-2023/)
+* [IDP and key components](https://www.xenonstack.com/insights/internal-developer-platform)
+
+```mermaid
+  graph TD;
+      User---GUI;
+      User---GIT;
+      GUI---A[Interface\nControl plane];
+      GIT---A;
+      Secrets---A;
+      Schemas---A;
+      Pipelines---A;
+      Pipelines---Images;
+      A---elsewhere;
+      A---AWS;
+      A---Azure;
+      A---Google;
+      A---DB1[DB];
+      A---DB2[DB];
+      GUI---GIT;
+```
+
+* Hide what the users do not care about
+* Show what the users care about
+
+* TODO kubectl explain CRD_NAME --recursive
+* do not interact with the k8s CP directly but put it in git and then push it from there[](https://youtu.be/Rg98GoEHBd4?si=6X9TakU36hHmCmXJ&t=640)
+* then synchronize from git to the k8s cluster with gitops
+
+* Control plane
+  * Crossplane
+* User-friendly interface
+  * Backstage
+* Synchronization from Git with GitOps
+  * ArgoCD
+  * Flux
+* Schema management
+  * [https://schemahero.io](https://schemahero.io)
+* Secrets management
+  * ?hyperscaler?
+  * [External Secrets Operator](https://external-secrets.io)
+* Signing artifacts
+  * [Signing and verifying artifacts](https://notaryproject.dev/)
+* Graphical User Interface(GUI)
+  * [port](https://www.getport.io)
+  * catalog of services
+  * [10 Best Internal Developer Portals to Consider in 2023](https://medium.com/@rphilogene/10-best-internal-developer-portals-to-consider-in-2023-c780fbf8ab12)
+  * [What is an Internal Developer Platform (IDP)?](https://internaldeveloperplatform.org/what-is-an-internal-developer-platform/)
+  * [Top 10 Internal Developer Platforms in 2024](https://www.qovery.com/blog/10-best-internal-developer-platforms-to-consider-in-2023/)
+* CI/CD pipelines
+  * github.com/features/actions
+  * Tekton
+  * Jenkins
+  * CircleCI
+  * AzureDevOps?
+* Infrastructure orchestration
+  * [DevOps MUST Build Internal Developer Platform (IDP)](https://youtu.be/j5i00z3QXyU?si=4H1uCERpxF7421iV&t=1352)
+  * Crossplane
+    * helps create the CRDs?
+  * ACK
+  * IaC with kubernetes operators
+* Application orchestration
+  * OAM/KubeVela
+  * Crossplane
+* RBAC
+  * Git for the desired state
+  * so manage people access to git.
+  * and read only to see the state of the deployment
+
+### Control plane
+
+* Crossplane
+
+### sync from git with gitops
+
+* ArgoCD
+* or flux
+
+## IDP tools
+
+### Argo CD
+
+[Let's do GitOps in Kubernetes! ArgoCD Tutorial](https://www.youtube.com/watch?v=Yb3_4PZX0B0)
+
+### Crossplane
+
+* [Getting Started with Crossplane: A Glimpse Into the Future | Tutorial (Part 1)](https://www.youtube.com/watch?v=bBpE0rfE-JM)
+* [Crossplane - The Cloud Native Control Plane](https://leanpub.com/crossplane)
+* [](https://docs.crossplane.io/latest/concepts/)
+* [crossplane git](https://github.com/crossplane/crossplane)
+
+#### Install the crossplane cli
+
+* [Crossplane Introduction: Animated Guide, Comparison with Terraform & AWS S3 Demo](https://www.youtube.com/watch?v=tbMCWp7rsk8)
+
+* `curl -sL https://raw.githubusercontent.com/crossplane/crossplane/master/install.sh | sh`
+* sudo mv crossplane /usr/local/bin
+* crossplane --help
+
+#### Install crossplane in your k8s cluster
+
+* [Install Crossplane](https://docs.crossplane.io/latest/software/install/)
+* [](https://www.youtube.com/playlist?list=PLyicRj904Z99i8U5JaNW5X3AyBvfQz-16)
+* [](https://gist.github.com/vfarcic/732bf76feb51489add89567433019460)
+* [](https://www.youtube.com/watch?v=n8KjVmuHm7A)
+
+* `helm repo add crossplane-stable https://charts.crossplane.io/stable`
+* helm repo update
+* helm install crossplane --namespace crossplane-system --create-namespace crossplane-stable/crossplane
+* kubectl get pods -n crossplane-system
+* kubectl api-resources | grep crossplane
+
+#### Give crossplane access to AWS
+
+* create a user in AWS and create credentials for that user
+* get the key and secret
+* save the key and secret in an aws-credentials.txt file
+* kubectl create secret generic aws-secret -n crossplane-system --from-file=creds=$HOME/tmp/aws-credentials.txt
+* kubectl describe secret aws-secret
+* create the provider.yaml file
+* kubectl apply -f provider.yaml
+* vi s3bucket.yaml
+* kubectl apply -f s3bucket.yaml
+* watch kubectl get bucket
+* kubectl describe bucket
+* look around
+* kubectl delete -f s3bucket.yaml
+
+aws-credentials.txt
+
+```text
+[default]
+aws_access_key_id = xxx
+aws_secret_access_key = xxxx
+```
+
+provider.yaml
+(There ProviderConfig is dependent on   Provider, so you might need to split the two into seperate files and call Provide creation first.)
+
+```yaml
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: provider-aws-s3
+spec:
+  package: xpkg.upbound.io/upbound/provider-aws-s3:v0.42.0
+---
+apiVersion: aws.upbound.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: default
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      namespace: crossplane-system
+      name: aws-secret
+      key: creds
+```
+
+### Backstage
+
+* [A First Look at Backstage.io](https://www.youtube.com/watch?v=5kp-5gqy3lU&list=PL-7fHWfrqQvE050O3pV89PE1YMQBamo1j)
+* [Backstage guid articles](https://github.com/kosli-dev/backstage-guide)
+* [](https://www.youtube.com/watch?v=NmWPPS5FYc0&list=PL-7fHWfrqQvE050O3pV89PE1YMQBamo1j&index=2)
+* [](https://www.youtube.com/watch?v=XQ6GlcpNJ4c)
+* [](https://john-tucker.medium.com/backstage-by-example-part-2-b41cc12a5ad5)
+* [](https://www.youtube.com/watch?v=VCMoLchQRL8)
+* [](https://www.youtube.com/watch?v=XdYXsRf_9SI&list=PL-7fHWfrqQvE050O3pV89PE1YMQBamo1j&index=3)
+* [How To Build A UI For An Internal Developer Platform (IDP) With Port?](https://www.youtube.com/watch?v=ro-h7tsp0qI&t=14s)
+* [](https://www.youtube.com/watch?v=XQ6GlcpNJ4c)
+* [Port & ArgoCD: Building a Unified Developer Experience - Part 3/3](https://www.youtube.com/watch?v=XQ6GlcpNJ4c)
+* [Building developer portals with Backstage](https://www.youtube.com/watch?v=_IJadjZg2Gw)
+* [Developer Portals: Building Backstage templates and plugins](https://www.youtube.com/watch?v=JsII4MXdCBw)
+
+* run the javascript docker image
+* `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash`
+* export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+* [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+* `curl -o- -L https://yarnpkg.com/install.sh | bash -s -- --version 1.22.22`
+  * to install the version that fits with Node.js version 18
+* export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+* nvm install 18
+* nvm use 18
+* npx @backstage/create-app@latest
+  * y
+  * my-backstage-app
+* cd my-backstage-app
+* vi app-config.yaml
+  * change `baseUrl: http://localhost:3000`
+  * to `baseUrl: http://0.0.0.0:3000`
+* Follow the authentication process: [](https://backstage.io/docs/getting-started/config/authentication/)
+* yarn upgrade
+* plugin-catalog-backend-module-github-org
+  * also try what is on [](https://github.com/backstage/backstage/issues/24559)
+  * [](https://github.com/backstage/backstage/issues/23748)
+  * [](https://backstage.io/docs/backend-system/building-backends/migrating/#the-auth-plugin)
+* Update app-config.yaml
+* Update packages/app/src/App.tsx
+* Update packages/backend/src/index.ts
+* yarn add --cwd packages/backend @backstage/integration
+  * has some gyp errors.
+* yarn add --cwd packages/backend @backstage/plugin-catalog-backend-module-github
+* yarn add --cwd packages/backend @backstage/plugin-catalog-backend-module-github-org
+* yarn install
+* yarn dev
+
+* Follow the github thing
+
+* Update app-config.yaml
+* Update packages/app/src/App.tsx
+* Update packages/backend/src/index.ts
+* Update examples/org.yaml to change "guest" to my GH username.
+
+TODO what tool can I use for log agregation?
+
+### gitlab as auth for backstage
+
+* start the gitlab server
+* click the 'Admin Area' button at the bottom of the left bar
+* Click 'Applications'
+* Click 'Add new application'
+* follow description in [GitLab Authentication Provider](https://backstage.io/docs/auth/gitlab/provider)
+
+#### Failed to sign-in, unable to resolve user identity
+
+```text
+Failed to sign-in, unable to resolve user identity
+```
+
+#### Login failed, user profile does not contain an email
+
+* Fix: [Setting up a local Backstage instance](https://zoecodes.com/backstage-setup-04-2024/)
+* [Sign-In without Users in the Catalog](https://backstage.io/docs/auth/identity-resolver/)
+
+```text
+Login failed, user profile does not contain an email
+```
+
+#### Origin `http://172.17.0.2:3000` is not allowed
+
+[Auth fails with "Login failed; caused by NotAllowedError: Origin '...' is not allowed"](https://backstage.io/docs/auth/troubleshooting/#auth-fails-with-login-failed-caused-by-notallowederror-origin--is-not-allowed)
+
+change the `app.baseUrl` in app-config.yaml to the IP address the browser is using to access the website
+(TODO how is this handled when it is running through e.g. nginx???)
+
+```yaml
+app:
+  title: Scaffolded Backstage App
+  baseUrl: http://172.17.0.2:3000
+```
+
+```text
+Sign in using GitHub xxx
+
+Origin 'http://172.17.0.2:3000' is not allowed
+```
+
+```log
+[1] 2024-06-01T21:35:30.713Z rootHttpRouter info ::ffff:172.17.0.1 - - [01/Jun/2024:21:35:30 +0000] "GET /api/auth/github/start?scope=read%3Auser&origin=http%3A%2F%2F172.17.0.2%3A3000&flow=popup&env=development HTTP/1.1" 302 0 "http://172.17.0.2:3000/" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:126.0) Gecko/20100101 Firefox/126.0" type=incomingRequest
+[1] 2024-06-01T21:35:31.075Z rootHttpRouter info ::ffff:172.17.0.1 - - [01/Jun/2024:21:35:31 +0000] "GET /api/auth/github/handler/frame?code=6854f0903f3fda0b52ab&state=6e6f6e63653d7a434e35716a326b724f4261646d25324253475a6437717725334425334426656e763d646576656c6f706d656e74266f726967696e3d687474702533412532462532463137322e31372e302e322533413330303026666c6f773d706f7075702673636f70653d7265616425334175736572 HTTP/1.1" 200 - "-" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:126.0) Gecko/20100101 Firefox/126.0" type=incomingRequest
+[1] 2024-06-01T21:35:31.100Z rootHttpRouter info ::ffff:172.17.0.1 - - [01/Jun/2024:21:35:31 +0000] "GET /favicon.ico HTTP/1.1" - - "-" "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:126.0) Gecko/20100101 Firefox/126.0" type=incomingRequest
+```
+
+#### Error: Cannot find module '@backstage/plugin-catalog-backend-module-github-org'
+
+[](https://github.com/backstage/backstage/issues/12335)
+
+* yarn why @backstage/plugin-catalog-backend-module-github-org
+  * response: error We couldn't find a match!
+* yarn add --cwd packages/backend @backstage/integration
+  * has some gyp errors.
+* yarn add --cwd packages/backend @backstage/plugin-catalog-backend-module-github
+* yarn add --cwd packages/backend @backstage/plugin-catalog-backend-module-github-org
+
+```text
+[0] <i> [webpack-dev-server] 404s will fallback to '/index.html'
+[1] node:internal/modules/cjs/loader:1140
+[1]   const err = new Error(message);
+[1]               ^
+[1] 
+[1] Error: Cannot find module '@backstage/plugin-catalog-backend-module-github-org'
+[1] Require stack:
+[1] - /home/devenv/my-backstage-app/packages/backend/src/index.ts
+[1]     at Module._resolveFilename (node:internal/modules/cjs/loader:1140:15)
+[1]     at Module._load (node:internal/modules/cjs/loader:981:27)
+[1]     at Module.require (node:internal/modules/cjs/loader:1231:19)
+[1]     at require (node:internal/modules/helpers:177:18)
+[1]     at <anonymous> (/home/devenv/my-backstage-app/packages/backend/src/index.ts:25:13)
+[1]     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+[1]   code: 'MODULE_NOT_FOUND',
+[1]   requireStack: [ '/home/devenv/my-backstage-app/packages/backend/src/index.ts' ]
+[1] }
+[1] 
+[1] Node.js v18.20.3
+```
+
+#### Unknown auth provider github
+
+[](https://github.com/backstage/backstage/issues/23748)
+
+```json
+{
+  "error": {
+    "name": "NotFoundError",
+    "message": "Unknown auth provider github",
+    "stack": "NotFoundError: Unknown auth provider github\n
+        at <anonymous> (/home/devenv/my-backstage-app/node_modules/@backstage/plugin-auth-backend/src/service/router.ts:164:11)\n
+        at handleReturn (/home/devenv/my-backstage-app/node_modules/express-promise-router/lib/express-promise-router.js:24:23)\n
+        at /home/devenv/my-backstage-app/node_modules/express-promise-router/lib/express-promise-router.js:64:7\n
+        at Layer.handle [as handle_request] (/home/devenv/my-backstage-app/node_modules/express/lib/router/layer.js:95:5)\n
+        at trim_prefix (/home/devenv/my-backstage-app/node_modules/express/lib/router/index.js:328:13)\n
+        at /home/devenv/my-backstage-app/node_modules/express/lib/router/index.js:286:9\n
+        at param (/home/devenv/my-backstage-app/node_modules/express/lib/router/index.js:365:14)\n
+        at param (/home/devenv/my-backstage-app/node_modules/express/lib/router/index.js:376:14)\n
+        at Function.process_params (/home/devenv/my-backstage-app/node_modules/express/lib/router/index.js:421:3)\n
+        at next (/home/devenv/my-backstage-app/node_modules/express/lib/router/index.js:280:10)"
+  },
+  "request": {
+    "method": "GET",
+    "url": "/api/auth/github/start?scope=read%3Auser&origin=http%3A%2F%2F172.17.0.2%3A3000&flow=popup&env=development"
+  },
+  "response": {
+    "statusCode": 404
+  }
+}
+```
+
+#### alpine seems to not work
+
+* apk add py3-setuptools
+* apk add build-base
+* apk add musl-dev
+* dev86
+* apk add linux-headers
+* apk add --force-refresh coreutils
+
+## Scratchpad
+
+### Splitting Source code and App configuration into two separate repos
+
+* [ArgoCD Tutorial for Beginners | GitOps CD for Kubernetes](https://youtu.be/MeU5_k9ssrs?si=ttjMOkY3ACA7rpWW&t=441)
+  * So you don't have to run all the app test pipeline for just the config update.
+    * (TODO but you would still have to test the app with the updated config)
+
+* TODO How is the config tested before Argo CD pulls it into prod???
+
+### Debugging clusters
+
+* [Prompt: Help Me Debug a Cluster! - Anusha Ragunathan & Lili Wan, Intuit Inc](https://www.youtube.com/watch?v=oz7OPl9EMhg)
+
+* cluster golden signals (7.14), derived from "7 golden signals" ?
+  * Four pilars of
+    * errors
+    * saturation
+    * latency
+    * traffic
+  * Cluster golden signals is a collection of algorithms, quality metrics and dashboards that provides a single pane of glass to view the health and availability of a k8s cluster, while also providing a single "golden signal" to get alerted on. 7.42
+  * identify the core critical components of a k8s cluster and bucket them by functionality
+    * control plane
+    * authenticaction
+    * autoscaling
+    * network
+    * critical cluster addons
+    * bootstrap addon metrics
+    * AWS metrics(cloud metrics)
+  * for each component: Generate a prometheus golden Signal.8.26
+    * Health is generated using an algorithm that relies on:
+      * error SLAs
+      * statistical formulas for anomaly detection
+    * Health can have one of 3 values: Healthy, Degraded or Critical
+  * Generate overall health and availability of the cluster using the component golden signals and aggregation algorithm 8.47
+    * A cluster can only be healthy if all components are healthy
+    * if just one component is degraded then the whole cluster is degraded
+    * if just one component is critical then the whole cluster is critical
+  * Build dashboards to surface the metrics
+  * setup alerting based on the health of the cluster
+  * (A closer look at errors and how to describe them as a prometheus rule) 10.36
+
+Reduce MTTR
+
+Key: Identify root cause.
+
+* AI for platform debugging
+  * k8sgpt

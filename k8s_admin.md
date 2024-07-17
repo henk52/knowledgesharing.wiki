@@ -586,6 +586,9 @@ master   NotReady   control-plane   21m   v1.26.3
 
 ### Updating k8s
 
+* [Give access to the new minor version of k8s](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
+* [Upgrade description](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)
+
 * When or how often should you upgrade(Nan20, 16.2)
   * Fix in later version, which affect your cluster
   * Keep your cluster up-to date.
@@ -647,7 +650,7 @@ See the section below: 'snapshot backup with authentication'
 * login to the control plane node, e.g. cp0
 * sudo apt update
 * sudo apt upgrade
-* it seems that the version is locked to minor version of the version that is installed, so the apt repo list has to be updated see: [Installing kubeadm, kubelet and kubectl ](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
+* it seems that the version is locked to minor version of the version that is installed, so the apt repo list has to be updated see: [Installing kubeadm, kubelet and kubectl](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
   * `echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list`
 * sudo apt update
 * `apt-cache madison kubeadm`
@@ -1038,8 +1041,6 @@ Nan20, 5.4
 * [ServiceAccount permissions](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#service-account-permissions)
 * [Managing Service Accounts](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/)
 * [Kubernetes Service Accounts: A Practical Guide](https://overcast.blog/kubernetes-service-accounts-a-practical-guide-f99c1ed65483)
-* []()
-* []()
 
 * kubectl create serviceaccount --help
 * `kubectl create serviceaccount jenkins --dry-run=client -o yaml > jenkins-sa.yaml`
@@ -1234,6 +1235,8 @@ rules:
   * kubelet monitors: /etc/kubernetes/manifests/
   * cannot be controlled by the controller manager
 
+* [Break Your System Constructively](https://chaos-mesh.org/)
+
 ### install stuff
 
 #### ssh to all nodes at once
@@ -1313,10 +1316,15 @@ EOF
   * 2 hours
   * 66% to pass [What score is needed to pass the exam?](https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks)
   * Troubleshooting (30%)
+    * Evaluate cluster and node logging
+    * Troubleshoot cluster component failure
+    * Troubleshoot networking
   * Cluster Architecture, Installation & Configuration (25%)
   * Services & Networking (20%)
   * Workloads & Scheduling (15%)
   * Storage (10%)
+* [Curriculum](https://github.com/cncf/curriculum)
+* [CKA exam practice](https://killer.sh/cka)
 
 (Nan20, 20.2)
 
@@ -1369,6 +1377,7 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
 
 * Exam resources
   * [CKA-practice-exercises](https://github.com/alijahnas/CKA-practice-exercises)
+  * [CKA cert simulator](https://killer.sh/cka)
   * [Certified Kubernetes Administrator (CKA)](https://www.cncf.io/certification/cka/)
   * [Unlock the Secrets to Acing the CKA Exam on Your First Attempt in 2023](https://www.youtube.com/watch?v=lR1-XfWeDcc)
   * [Curriculum](https://github.com/cncf/curriculum)
@@ -1389,7 +1398,7 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
 
 * Addition topics?
   * elk/efk
-  * promethious
+  * prometheous
   * security
   * multi control-plane
   * external connection so the cluster is accessible from the outside world
@@ -1434,7 +1443,7 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
 * Operator SDKs are there to make it easier
   * scfolding
   * code generation
-  * e.g. 
+  * e.g.
     * operator-sdk init --domain oit.com --repo github.com/example/iot-operator
     * operator-sdk create api --group mygroup --version v1alpha1 --kind Sensor --resource --controller
       * --resource : generate the source code for the custom api
@@ -1476,7 +1485,7 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
   * Creates the PV components from these storage backends(Nan20, 8.2)
 
 * Why so many abstraction
-  * users don't care about where the data exists, as long as it has anough space and is healthy(Nan20, 8.2)
+  * users don't care about where the data exists, as long as it has enough space and is healthy(Nan20, 8.2)
   * The user simply use PVC(Nan20, 8.2)
 
 TODO what happens to a PV/SC when a node/pod crashes or is deleted?
@@ -1807,6 +1816,7 @@ CNI concerns itself only with network connectivity of containers and removing al
 * Ingress also requires an ingress controller(Nan20, 4.4)
 * Usually the Cloud provider have the LoadBalancer that you need(Nan20, 4.4)
 * [ingress-nginx Installation Guide](https://github.com/kubernetes/ingress-nginx/blob/main/docs/deploy/index.md)
+* [F5 NGINX Ingress Controller](https://www.f5.com/products/nginx/nginx-ingress-controller)
 
 * kubectl describe ingress my-app-ingress
 
@@ -1983,7 +1993,6 @@ This works fine
 
 * `curl --cacert /etc/docker/certs.d/192.168.1.102:5000/ca.crt https://192.168.1.102:5000/v2/alpine/manifests/purple`
 
-
 ```text
 k describe pod alpine-purple
   Normal   Scheduled  13s   default-scheduler  Successfully assigned default/alpine-purple to worker0
@@ -2079,6 +2088,7 @@ Failed to get the status of endpoint 192.168.122.106:2379 (context deadline exce
 
 TODO find out how to find the etcd endoints
 this failed because I was using the 6443 port I need to use the 2379 port for etcd
+
 ```text
 ETCDCTL_API=3 etcdctl -w table \
 > --endpoints 192.168.122.106:6443,192.168.122.147:6443,192.168.122.190:6443 \
@@ -2186,7 +2196,7 @@ Maybe this? [troubleshooting-cni-plugin-related-errors](https://kubernetes.io/do
 * sudo crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock ps -a | grep kube | grep -v pause
   * sudo crictl ps |grep apiserver
     * [lfs260, ch5]
-  * sudo cat /var/log/containers/kube-apiserver-cp-<YOUR-CONTAINER-NAME>
+  * `sudo cat /var/log/containers/kube-apiserver-cp-<YOUR-CONTAINER-NAME>`
   * tail -f /var/log/audit.log
 
 [container-runtime-network-not-ready-cni-config-uninitialized](https://stackoverflow.com/questions/49112336/container-runtime-network-not-ready-cni-config-uninitialized)

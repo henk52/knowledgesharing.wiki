@@ -556,7 +556,6 @@ write_files:
   * in the template_file section
     * `data "template_file" "worker_user_data" {`
 
-
 * terraform part
 
 ```tf
