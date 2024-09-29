@@ -12,6 +12,8 @@
 * idempotent -
 * linearly scalable -
 * methods, HTTP - POST, GET, PUT,PATCH,DELETE
+* MTTD - Mean Time To Detect (incidents)
+* MTTR - Meant Time To Restore (service)
 * Plaform Engineer -
 * Reverse Proxy - . HAproxy, traefik, nginx.
 * RBAC - Role Based Access Control

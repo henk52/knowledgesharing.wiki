@@ -93,7 +93,7 @@
 
 * docker create --name lighttpd --network my-net --publish 80:8080 lighttpd:0.1.0
 
-#### Build docker image
+#### Build a docker image
 
 * docker build --tag lighttpd:0.1.0 .
 
@@ -125,6 +125,59 @@ COPY lighttpd.conf /etc/lighttpd
 # -D : don't go to background
 CMD /usr/sbin/lighttpd -D -f /etc/lighttpd/lighttpd.conf
 ```
+
+#### Build a rust compiler docker image
+
+```text
+# Dockerfile for building rust applications
+FROM alpine:3.20
+
+RUN apk add rust cargo
+
+WORKDIR /app
+
+CMD [ "/bin/sh" ]
+```
+
+#### Build a docker image from rust source code
+
+`docker build --tag hello:0.1.0 .`
+
+Dockerfile
+
+```text
+FROM rust_build:0.1.1 AS build
+
+WORKDIR /app
+
+COPY . .
+
+RUN cargo build --release
+
+# https://docs.docker.com/build/building/multi-stage/
+
+FROM alpine:3.20
+
+RUN apk update && \
+    apk add libgcc
+
+COPY --from=build /app/target/release/hello /bin/hello
+
+# Create a new user and group
+RUN addgroup -g 1000 myappgroup && \
+    adduser -u 1000 -G myappgroup -s /bin/sh -D myappuser
+
+# Switch to the non-root user
+USER myappuser
+
+CMD [ "/bin/hello" ]
+```
+
+#### troubleshoot docker build image
+
+[How to debug Docker build failures](https://admcpr.com/how-to-debug-docker-build-failures/)
+
+* DOCKER_BUILDKIT=0 docker build .
 
 #### Dockerfile
 
@@ -277,13 +330,6 @@ See: [](https://docs.docker.com/install/linux/docker-ce/centos/)
 * sudo apt install docker.io
   * This seems to be outdated(in 22.04 is 20.xx when the docker-ce is 24)
 
-#### Installing docker-compose on ubuntu
-
-See: [](https://docs.docker.com/compose/install/)
-
-1. `sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
-2. sudo chmod +x /usr/local/bin/docker-compose
-
 #### Installing docker on Fedora 23
 
 * [](https://www.liquidweb.com/kb/how-to-install-docker-on-fedora-23/)
@@ -348,6 +394,18 @@ WatchList
 
 ### using a local docker registry
 
+* [Registry](https://docs.docker.com/registry/)
+
+#### Localhost registry
+
+* [How to Use Your Own Registry](https://www.docker.com/blog/how-to-use-your-own-registry-2/)
+* [dockerhub registry](https://hub.docker.com/_/registry)
+* [Distribution Registry](https://distribution.github.io/distribution/)
+* [Creating a local Docker registry](https://kubeops.net/blog/creating-a-local-docker-registry)
+
+The localhsot registry does not require a certificate.
+But you can only access it via 127.0.0.1, not on the LAN address(that requires a certificate).
+
 * sudo docker run -d -p 5000:5000 --restart=always --name registry registry:2
   * or: sudo docker run -d -p 5000:5000 --restart=always --name registry -v `pwd`/data:/var/lib/registry registry:2
 * sudo docker ps -a
@@ -355,6 +413,34 @@ WatchList
 * sudo docker tag hello-world localhost:5000/hello-world
 * sudo docker push localhost:5000/hello-world
 * sudo docker pull localhost:5000/hello-world
+
+#### Running a LAN registry
+
+* TODO
+  * how to create the root cert
+    * [](https://www.ibm.com/docs/en/runbook-automation?topic=certificate-generate-root-ca-key)
+    * create private root certificate
+  * how to create the cert w priv key and ip address
+  * how to provide the cert to the registry server
+  * how to provide the ca.crt to the docker client (something about putting it in the /etc/docker something)
+    * [](https://docs.docker.com/engine/security/certificates/)
+    * [](https://www.techrepublic.com/article/how-to-deploy-self-hosted-docker-registry-self-signed-certificates/)
+    * sudo mkdir -p /etc/docker/certs.d/
+    * sudo mkdir -p /etc/docker/certs.d/192.168.1.196
+      * it seems to just use the ip addres not the '192.168.1.196:443'
+    * sudo cp rootCACert.pem /etc/docker/certs.d/192.168.1.196/ca.crt
+  * TODO do it for k8s as well.
+    * [How to run a Public Docker Registry in Kubernetes](https://www.nearform.com/insights/how-to-run-a-public-docker-registry-in-kubernetes/)
+
+* [](https://distribution.github.io/distribution/about/insecure/)
+* [Run an externally-accessible registry](https://distribution.github.io/distribution/about/deploying/)
+* [How to Configure a CA SSL Certificate in HAProxy](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
+
+* [Pull an Image from a Private Registry](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/)
+* [Deploying “Private DockerHub repositories” on a Kubernetes cluster](https://talktopoorni.medium.com/deploying-public-and-private-dockerhub-repositories-on-a-kubernetes-cluster-d8fdb841b82)
+
+* [Connection refused on pushing a docker image](https://stackoverflow.com/questions/52698748/connection-refused-on-pushing-a-docker-image)
+* [pull image from private repo](https://stackoverflow.com/questions/42267164/kubectl-not-able-to-pull-the-image-from-private-repository)
 
 ### Image manipulation
 
@@ -440,6 +526,17 @@ get the interrupt reason:
 
 ## docker-compose
 
+* `docker compose up`
+
+### docker-compose installation
+
+#### Installing docker-compose on ubuntu
+
+See: [](https://docs.docker.com/compose/install/)
+
+1. `sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
+2. sudo chmod +x /usr/local/bin/docker-compose
+
 ### docker-compose networking
 
 #### private and public nic in docker-compose
@@ -516,7 +613,7 @@ from code to cloud and back.
 * cd linux-exploit-suggester-2
 * ./linux-exploit-suggester-2.pl
 
-#### Miigating kernel vulnerabilities
+#### Mitigating kernel vulnerabilities
 
 (LFS260)
 
@@ -559,6 +656,13 @@ from code to cloud and back.
 * Secure computing mode (seccomp)
   * a mechanism which restricts access to system calls by processes.
   * The idea is to reduce the attack surface of the kernel by preventing applications from entering system calls they do not need.
+
+## Image generation
+
+* [All your arch are belong to us!](https://calyptia.com/blog/all-your-arch-are-belong-to-us#security)
+* [Multi-arch build and images, the simple way](https://www.docker.com/blog/multi-arch-build-and-images-the-simple-way/)
+* [Distroless Containers: Hype or True Value?](https://hackernoon.com/distroless-containers-hype-or-true-value-2rfl3wat)
+* ["Distroless" Container Images](https://github.com/GoogleContainerTools/distroless#why-should-i-use-distroless-images)
 
 ## Troubleshooting
 

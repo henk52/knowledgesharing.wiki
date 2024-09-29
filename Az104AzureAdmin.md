@@ -101,3 +101,68 @@ You can add additional disks to store application data;
 It's common to create one or more data disks, particularly since the OS disk tends to be quite small. Also, separating out the data to different VHDs allows you to manage the security, reliability, and performance of the disk independently.
 
 The data for each VHD is held in Azure Storage as page blobs, which allows Azure to allocate space only for the storage you use. It's also how your storage cost is measured; you pay for the storage you are consuming.
+
+## Storage
+
+* [learn](https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/2-accounts)
+* [Determine storage account types](https://learn.microsoft.com/en-us/training/modules/configure-storage-accounts/4-determine-storage-account-kinds)
+
+* A storage account provides a unique namespace for your Azure Storage data that's accessible from anywhere in the world over HTTP or HTTPS.
+  * every storage account in Azure must have a unique-in-Azure account name.
+    * Storage account names must be between 3 and 24 characters in length and may contain numbers and lowercase letters only.
+
+* blob storage - A massively scalable object store for text and binary data.
+  * data lake storage
+    * `https://<storage-account-name>.dfs.core.windows.net`
+  * `https://<storage-account-name>.blob.core.windows.net`
+  * Access: http(s) restfull
+  * can manage thousands of simultaneous uploads, massive amounts of video data, constantly growing log files, and can be reached from anywhere with an internet connection.
+  * One advantage of blob storage over disk storage is that it doesn't require developers to think about or manage disks. Data is uploaded as blobs, and Azure takes care of the physical storage needs.
+  * ideal for
+    * Serving images or documents directly to a browser.
+    * Streaming video and audio.
+    * [for more see Azure blobs](https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/4-describe-azure-storage-services)
+* Queue Storage - A messaging store for reliable messaging between application components.
+  * `https://<storage-account-name>.queue.core.windows.net`
+  * Access: http(s)
+  * max 64kb per message.
+* Table Storage - NoSQL table option for structured, non-relational data.
+  * `https://<storage-account-name>.table.core.windows.net`
+* Azure Files - Managed file shares for cloud or on-premises deployments.
+  * `https://<storage-account-name>.file.core.windows.net`
+  * access: SMB or NFS
+* Azure Disks - Block-level storage volumes for Azure VMs.
+
+* Replication
+  * LRS - Local redundant storage. replicates your data three times within a single data center in the primary region.
+
+* Accessing the storages
+  * AzCopy
+  * Azure Storage Explorer
+  * Azure File Sync
+
+### NFS storage
+
+I seem to require a premium support an a blob type
+
+### SMB storage
+
+* [](https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-use-files-portal?tabs=azure-portal)
+
+#### Mount SMB share in Ubuntu server
+
+See: https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-use-files-linux?tabs=Ubuntu%2Csmb311
+
+You can find the mount command by
+
+* browsing portal.azure.com  storageaccount -> File shares
+* click the fileshare
+* click 'connect'
+* click 'Linux' tab
+* click the 'Show Script' button
+
+```text
+sudo mount -t cifs //hcknfstest.file.core.windows.net/firstsmb /data -o username=$STORAGE_ACCOUNT_NAME,password=$STORAGE_ACCOUNT_KE,serverino,nosharesock,actimeo=30,mfsymlinks
+mount error(13): Permission denied
+Refer to the mount.cifs(8) manual page (e.g. man mount.cifs) and kernel log messages (dmesg)
+```

@@ -1,67 +1,76 @@
-:TOC:
+# Monitoring tools
 
-= Introduction =
+## Introduction
 
-== References ==
-* http://mashable.com/2015/11/17/network-server-tools/#cpfnafZ1zgqR
-** Performance Co-Pilot
-** Nagios: 
-** iCinga:
-** OpenNMS
-** (op5)
-* http://serverfault.com/questions/44/what-tool-do-you-use-to-monitor-your-servers
-** Zabbix
-** (spiceworks)
-** (Zenoss core)
-** AlertFox?
-** Munin: http://munin-monitoring.org/
-** (Hyperic)?
-* https://blog.profitbricks.com/top-47-cloud-server-monitoring-sysadmin-tools/
-** Ganglia Monitoring System
-** MRTG Multi Router Traffic Grapher
-** Capsa Free
-** NetXMS
-** nmon Linux
-** ntopng
-** Xymon
-** Total Network Monitor
-** Collectd
-** Argus
-** iftop - network
-** fiddler - network
+### References
+
+* [](http://mashable.com/2015/11/17/network-server-tools/#cpfnafZ1zgqR)
+  * Performance Co-Pilot
+  * Nagios:
+  * iCinga:
+  * OpenNMS
+  * (op5)
+* [](http://serverfault.com/questions/44/what-tool-do-you-use-to-monitor-your-servers)
+  * Zabbix
+  * (spiceworks)
+  * (Zenoss core)
+  * AlertFox?
+  * [Munin](http://munin-monitoring.org/)
+  * (Hyperic)?
+* [](https://blog.profitbricks.com/top-47-cloud-server-monitoring-sysadmin-tools/)
+  * Ganglia Monitoring System
+  * MRTG Multi Router Traffic Grapher
+  * Capsa Free
+  * NetXMS
+  * nmon Linux
+  * ntopng
+  * Xymon
+  * Total Network Monitor
+  * Collectd
+  * Argus
+  * iftop - network
+  * fiddler - network
 * others
-** xymon
-** smokeping
+  * xymon
+  * smokeping
 
-= Sensu =
-* https://sensuapp.org/
-* https://sensuapp.org/docs/latest/installation/
+## Sensu
 
-== Sensu client install ==
+* [](https://sensuapp.org/)
+* [](https://sensuapp.org/docs/latest/installation/)
+
+### Sensu client install
+
 The client will register with the server and run the checks related to the subscriptions in /etc/sensu/conf.d/client.json
 
-See: https://sensuapp.org/docs/1.0/platforms/sensu-on-rhel-centos.html#sensu-core
+See: [](https://sensuapp.org/docs/1.0/platforms/sensu-on-rhel-centos.html#sensu-core)
 
-Doing sudo for checks for sensu client: https://github.com/sensu/sensu-docs/issues/386
+Doing sudo for checks for sensu client: [](https://github.com/sensu/sensu-docs/issues/386)
 
-== Sensu adding checks ==
-See: https://sensuapp.org/docs/1.0/guides/getting-started/intro-to-checks.html
+### Sensu adding checks
 
-You need to restart the server: 
+See: [](https://sensuapp.org/docs/1.0/guides/getting-started/intro-to-checks.html)
+
+You need to restart the server:
+
+```text
 #  systemctl restart sensu-server
 #  systemctl status sensu-server
 # tail /var/log/sensu/sensu-server.log
-
-== Sensu server installation ==
- cat install_sensu.pp
 ```
+
+### Sensu server installation
+
+ cat install_sensu.pp
+
+```text
 # See: https://sensuapp.org/docs/latest/install-redis-on-rhel-centos
-package { 'redis': ensure => present }
+package { 'redis': ensure> present }
 
 service { 'redis':
-  ensure  => running,
-  enable  => true,
-  require => Package['redis'],
+  ensure > running,
+  enable > true,
+  require> Package['redis'],
 }
 
 # Verify with: redis-cli ping
@@ -73,29 +82,29 @@ service { 'redis':
 #  at: https://sensuapp.org/download
 
 
-package { 'sensu': ensure => present }
+package { 'sensu': ensure> present }
 
 file { '/etc/sensu/conf.d/redis.json':
-  ensure => present,
-  content => '{
+  ensure> present,
+  content> '{
   "redis": {
     "host": "127.0.0.1",
     "port": 6379,
     "auto_reconnect": true
   }
 }',
-  require => Package['sensu'],
-  notify  => Service['redis'],
+  require> Package['sensu'],
+  notify > Service['redis'],
 }
 
 # Installing RabbitMQ as the default transport for sensu.
 #  https://sensuapp.org/docs/0.29/installation/install-rabbitmq-on-rhel-centos.html
-#package {'erlang': ensure => present }
-package {'rabbitmq-server': ensure => present }
+#package {'erlang': ensure> present }
+package {'rabbitmq-server': ensure> present }
 service { 'rabbitmq-server':
-  ensure  => running,
-  enable  => true,
-  require => Package['rabbitmq-server'],
+  ensure > running,
+  enable > true,
+  require> Package['rabbitmq-server'],
 }
 
 # TODO V Find a way to automate the execution of these commands.
@@ -108,8 +117,8 @@ service { 'rabbitmq-server':
 #   /var/lib/rabbitmq/mnesia/rabbit@zcmonitor/rabbit_vhost.DCL
 
 file {'/etc/sensu/conf.d/rabbitmq.json':
-   ensure => present,
-   content => '{
+   ensure> present,
+   content> '{
   "rabbitmq": {
     "host": "127.0.0.1",
     "port": 5672,
@@ -118,65 +127,65 @@ file {'/etc/sensu/conf.d/rabbitmq.json':
     "password": "secret"
   }
 }',
-  require => Package['sensu'],
+  require> Package['sensu'],
 }
 
 # Using redis as the sensu transport.
 file { '/etc/sensu/conf.d/transport.json':
-  ensure => present,
-  content => '{
+  ensure> present,
+  content> '{
   "transport": {
     "name": "rabbitmq",
     "reconnect_on_error": true
   }
 }',
-  require => Package['sensu'],
-  notify  => Service['sensu-server'],
+  require> Package['sensu'],
+  notify > Service['sensu-server'],
 }
 # TODO V Which services should be notified about this change?
 
 
 file { '/usr/lib/systemd/system/sensu-server.service':
-  ensure  => present,
-  source  => '/usr/share/sensu/systemd/sensu-server.service',
-  require => Package['sensu'],
+  ensure > present,
+  source > '/usr/share/sensu/systemd/sensu-server.service',
+  require> Package['sensu'],
 }
 service { 'sensu-server':
-  ensure  => running,
-  enable  => true,
-  require => File['/usr/lib/systemd/system/sensu-server.service'],
+  ensure > running,
+  enable > true,
+  require> File['/usr/lib/systemd/system/sensu-server.service'],
 }
 
 # https://sensuapp.org/docs/0.29/platforms/sensu-on-rhel-centos.html#sensu-core
 
 # /etc/sensu/conf.d/api.json
 file { '/etc/sensu/conf.d/api.json':
-  ensure => present,
-  content => '{
+  ensure> present,
+  content> '{
   "api": {
     "host": "localhost",
     "bind": "0.0.0.0",
     "port": 4567
   }
 }',
-  require => Package['sensu'],
-  notify  => Service['sensu-api'],
+  require> Package['sensu'],
+  notify > Service['sensu-api'],
 }
 
 file { '/usr/lib/systemd/system/sensu-api.service':
-  ensure  => present,
-  source  => '/usr/share/sensu/systemd/sensu-api.service',
-  require => Package['sensu'],
+  ensure > present,
+  source > '/usr/share/sensu/systemd/sensu-api.service',
+  require> Package['sensu'],
 }
 service { 'sensu-api':
-  ensure  => running,
-  enable  => true,
-  require => File['/usr/lib/systemd/system/sensu-api.service'],
+  ensure > running,
+  enable > true,
+  require> File['/usr/lib/systemd/system/sensu-api.service'],
 }
 
 file { '/etc/sensu/conf.d/client.json':
-  ensure => present,
-  content => '{
+  ensure> present,
+  content> '{
   "client": {
     "name": "monitor-host",
     "address": "127.0.0.1",
@@ -191,26 +200,26 @@ file { '/etc/sensu/conf.d/client.json':
     }
   }
 }',
-  require => Package['sensu'],
-  notify  => Service['sensu-client'],
+  require> Package['sensu'],
+  notify > Service['sensu-client'],
 }
 
 file { '/usr/lib/systemd/system/sensu-client.service':
-  ensure  => present,
-  source  => '/usr/share/sensu/systemd/sensu-client.service',
-  require => [
+  ensure > present,
+  source > '/usr/share/sensu/systemd/sensu-client.service',
+  require> [
               Package['sensu'],
               File['/etc/sensu/conf.d/client.json'],
              ],
 }
 service { 'sensu-client':
-  ensure  => running,
-  enable  => true,
-  require => File['/usr/lib/systemd/system/sensu-client.service'],
+  ensure > running,
+  enable > true,
+  require> File['/usr/lib/systemd/system/sensu-client.service'],
 }
 
-package {'curl': ensure => present }
-package {'jq': ensure => present }
+package {'curl': ensure> present }
+package {'jq': ensure> present }
 
 # curl -s http://127.0.0.1:4567/clients | jq .
 
@@ -227,15 +236,15 @@ package {'jq': ensure => present }
 
 # Source: https://github.com/Yelp/puppet-uchiwa/blob/master/manifests/service.pp
 service { 'uchiwa':
-      ensure     => running,
-      enable     => true,
-      hasstatus  => true,
-      hasrestart => true,
+      ensure    > running,
+      enable    > true,
+      hasstatus > true,
+      hasrestart> true,
 }
 
 file { '/etc/sensu/uchiwa.json':
-    ensure  => file,
-    content => '{
+    ensure > file,
+    content> '{
   "sensu": [
     {
       "name": "sensu",
@@ -250,9 +259,9 @@ file { '/etc/sensu/uchiwa.json':
   }
 }
 ',
-    owner   => uchiwa,
-    group   => uchiwa,
-    mode    => '0440',
+    owner  > uchiwa,
+    group  > uchiwa,
+    mode   > '0440',
 }
 
 
@@ -262,6 +271,6 @@ file { '/etc/sensu/uchiwa.json':
 
 ## Sensu docker installation
 
-* https://www.simple.com/engineering/scaling-sensu-by-doing-less
-* https://github.com/sensu/sensu-go/blob/master/Dockerfile
-* https://github.com/sensu/sensu-go
+* [](https://www.simple.com/engineering/scaling-sensu-by-doing-less)
+* [](https://github.com/sensu/sensu-go/blob/master/Dockerfile)
+* [](https://github.com/sensu/sensu-go)

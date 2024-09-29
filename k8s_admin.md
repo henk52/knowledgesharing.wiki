@@ -10,6 +10,7 @@ Describe the administration aspects of Kubernetes.
 
 * [Kubernetes documentation](https://kubernetes.io/docs/home/)
 * [Kubernetes source code](https://github.com/kubernetes/kubernetes)
+* [Release note](https://github.com/kubernetes/sig-release/blob/master/releases/release-1.29/release-notes/release-notes-draft.md)
 * [Yaml references?](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/daemon-set-v1/)
 * Nan20: k8s admin course.
 * Lig21: [Kubernetes Multi Master Setup with LoadBalancer on Ubuntu](https://www.youtube.com/watch?v=Zxozz8P_l5M)
@@ -17,24 +18,78 @@ Describe the administration aspects of Kubernetes.
 * [KVM k8s the hard way](https://github.com/Pick1a1username/kubernetes-the-hard-way-on-kvm)
 * [k8s the hard way](https://github.com/kelseyhightower/kubernetes-the-hard-way)
 
+#### Exam references
+
+* [Certified Kubernetes Administrator (CKA) - V1.27](https://github.com/leandrocostam/cka-preparation-guide)
+* [CKA Simulator](https://killer.sh/cka)
+
 ### Vocabulary
 
+* ClusterRole
 * CNI - Container Networking Interface
 * Container run-time - containerd,
-* CRD - Custom Resource Definitions[Kubernetes Operator simply explained in 10 mins](https://youtu.be/ha3LjlD6g7g?t=418)
+* CRD - Custom Resource Definitions[Kubernetes Operator simply explained in 10 mins](https://youtu.be/ha3LjlD6g7g?t=418), [Unlocking the power of Kubernetes: Create your own resources with CRDs](https://www.youtube.com/watch?v=B4EF52zY6EM)
   * Extend the k8s API
 * CRI - Container Runtime Interface.
   * An interface that allows k8s to talk to the container run-time, like docker or (Nan20,2.7)
 * dockershim - a layer that talks to docker runtime and presents as a CRI to kubelet(no longer available as of 1.23)
 * [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) -  the mechanism that Kubernetes uses to let your Service scale to handle large numbers of backends, and allows the cluster to update its list of healthy backends efficiently.
+* HA - high availability
+* [High availability](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/) - multiple CP nodes.
+  * With stacked control plane nodes, where etcd nodes are colocated with control plane nodes
+  * With external etcd nodes, where etcd runs on separate nodes from the control plane
 * Ingress -  lets you map (http/https?) traffic to different backends based on rules you define via the Kubernetes API.
 * [Ingress Controllers](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/) - In order for an Ingress to work in your cluster, there must be an ingress controller running.
 * pki - public key infrastructure
 * RBAC - Role Based Access Control
 * Service - Expose an application running in your cluster behind a single outward-facing endpoint, even when the workload is split across multiple backends.
+* Role -
+* service mesh - (Envoy, Istio, and linkerd)
+  * [Envoy](https://www.envoyproxy.io/) - a modular and extensible proxy favored due to its modular constructio.
+  * [Istio](https://istio.io/) - a powerful tool set which leverages Envoy proxies via a multi-component control plane
+  * [linkerd](https://linkerd.io/) - purposely built to be easy to deploy, fast, and ultralight.
 * storage class - a designation that a can apply to a persistent volume to indicate to the user the type/speed/quality of the storage [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/). k8s does not have an opinion on what classes mean.
 
 ### Overview
+
+#### k8s components
+
+* etcd - database with all the cluster information
+  * must be backed up
+  * handle with care during upgrade
+* kube-apiserver - is central to the operation of the Kubernetes cluster. All calls, both internal and external traffic, are handled via this agent
+* kube-scheduler - uses an algorithm to determine which node will host a Pod of containers.
+* kube-controller-manager - is a core control loop daemon which interacts with the kube-apiserver to determine the state of the cluster
+  * If the state does not match, the manager will contact the necessary controller to match the desired state.
+* cloud-controller-manager (ccm) - [optional] interacts with agents outside of the cloud.
+* CoreDNS - handles dns requests
+* kubelet - interacts with the underlying container engine also installed on all the nodes, and makes sure that the containers that need to run are actually running.
+  * Uses PodSpec
+  * Mounts volumes to Pod
+  * Downloads secrets
+  * Passes request to local container engine
+  * Reports status of Pods and node to cluster.
+* kube-proxy - is in charge of managing the network connectivity to the containers.
+  * It does so through the use of iptables entries.
+  * It also has the userspace mode, in which it monitors Services and Endpoints using a random port to proxy traffic via ipvs.
+* Supervisord - [optional] is a lightweight process monitor used in traditional Linux environments to monitor and notify about other processes.
+* Fluentd - [optional] data collector for unified logging layer.
+* service - connects resources together and will reconnect, should something die and a replacement is spawned.
+  * A service is an operator which listens to the endpoint operator to provide a persistent IP for Pods.
+  * Connect Pods together
+  * Expose Pods to Internet
+  * Decouple settings
+  * Define Pod access policy.
+* Pods
+  * There is only one IP address per Pod, for almost every network plugin.
+  * If there is more than one container in a pod, they must share the IP.
+  * To communicate with each other, they can either use IPC, the loopback interface, or a shared filesystem.
+* sidecar - name for a container dedicated to performing a helper task, like handling logs and responding to requests
+
+#### k8s tools
+
+* calicoctl
+* etcdctl
 
 #### PODs
 
@@ -215,6 +270,27 @@ For each VM
 * on the console for the VM; login as ubuntu
 * run `ip a`
 * from the host terminal run: ssh-copy-id ubuntu@VM_IP
+
+### Kubernetes updates
+
+#### Kubernetes update 1.31
+
+* [Kubernetes v1.31: What's New with Elli? | KodeKloud](https://www.youtube.com/watch?v=-Zdh4D9HB80)
+* [Kubernetes v1.31: Elli](https://kubernetes.io/blog/2024/08/13/kubernetes-v1-31-release/)
+* [Kubernetes 1.31 – What’s new?](https://sysdig.com/blog/whats-new-kubernetes-1-31/)
+* [Kubernetes 1.31 Release Information](https://www.kubernetes.dev/resources/release/)
+
+* Stable
+  * CCM is now outside the core source tree
+  * AppArmor support
+  * Kube proxy improved ingress connectivity reliability
+  * Random pod selection on ReplicaSet downscaling
+  * Node memory swap support
+* Beta
+  * Custom profile in 'kubectl debug'
+  * Job success/completion policy
+  * Traffic distribution to services
+* Alpha
 
 ## Deploying k8s
 
@@ -531,6 +607,9 @@ master   NotReady   control-plane   21m   v1.26.3
 
 ### Updating k8s
 
+* [Give access to the new minor version of k8s](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
+* [Upgrade description](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)
+
 * When or how often should you upgrade(Nan20, 16.2)
   * Fix in later version, which affect your cluster
   * Keep your cluster up-to date.
@@ -540,6 +619,10 @@ master   NotReady   control-plane   21m   v1.26.3
 
 Process
 
+* backup the etc [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/)
+* upgrade the VM OS
+  * sudo apt update
+  * sudo apt upgrade
 * First upgrade all the Control plane node(s)(Nan20, 16.2)
   * Upgrade the kubeadm tool
   * run kubeadm upgrade
@@ -556,6 +639,8 @@ Process
   * drain the node
   * upgrade kubelet
   * change worker node back to schedulable
+* Upgrade containerd(TODO what is the generic name)
+* Upgrade the CNI?
 
 * What are we upgrading
   * standard components
@@ -575,22 +660,30 @@ Process
   * only marks the node as unschedulable
   * existing pods will stay on the node
 
+#### Backup etcd
+
+See the section below: 'snapshot backup with authentication'
+
 #### Upgrade the control-plane nodes
 
 [upgrading kubeadm clusters](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)
 
-* login to the control plane node
-* sudo -i
-* apt update
-* `apt upgrade`
+* login to the control plane node, e.g. cp0
+* sudo apt update
+* sudo apt upgrade
+* it seems that the version is locked to minor version of the version that is installed, so the apt repo list has to be updated see: [Installing kubeadm, kubelet and kubectl](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
+  * `echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list`
+* sudo apt update
 * `apt-cache madison kubeadm`
 * `kubeadm version`
-* `apt-mark unhold kubeadm`
-* `apt-get update && apt-get install -y kubeadm=1.27.1-00`
+* `sudo apt-mark unhold kubeadm`
+* `sudo apt update`
+* sudo apt install -y kubeadm=1.30.1-1.1`
   * Why aren't we taking .1 instead of .0?
     * Oh it seems to pick that automatically
-* `apt-mark hold kubeadm`
+* `sudo apt-mark hold kubeadm`
 * `kubeadm version`
+* sudo kubeadm upgrade plan
 * `kubeadm upgrade apply v1.27.1`
   * for some reason she is forcing the .0 instead of .1
   * and that failed.
@@ -651,6 +744,30 @@ W0418 11:58:11.465273  176103 images.go:80] could not find officially supported 
 [upgrade/staticpods] This might take a minute or longer depending on the component/version gap (timeout 5m0s)
 [apiclient] Found 1 Pods for label selector component=kube-apiserver
 [upgrade/apply] FATAL: couldn't upgrade control plane. kubeadm has tried to recover everything into the earlier state. Errors faced: timed out waiting for the condition
+To see the stack trace of this error execute with --v=5 or higher
+```
+
+#### [ERROR CreateJob]: Job "upgrade-health-check-qttjg" in the namespace "kube-system" did not complete in 15s: no condition of type Complete
+
+* k get pod -n kube-system | grep health |  awk '{print $1}' | xargs -tn1 kubectl -n kube-system logs -f
+* k get pod -n kube-system | grep health |  awk '{print $1}' | xargs -tn1 kubectl -n kube-system describe pod
+
+Problem might:
+
+* either the IOP was stuffed
+  * I think this is the one.
+  * When I only ran the 3 CP and 2 workers it worked.
+* or the ram/cpu was overloaded
+
+```text
+sudo kubeadm upgrade plan
+[preflight] Running pre-flight checks.
+[upgrade/config] Reading configuration from the cluster...
+[upgrade/config] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
+[upgrade] Running cluster health checks
+[upgrade/health] FATAL: [preflight] Some fatal errors occurred:
+        [ERROR CreateJob]: Job "upgrade-health-check-qttjg" in the namespace "kube-system" did not complete in 15s: no condition of type Complete
+[preflight] If you know what you are doing, you can make a check non-fatal with `--ignore-preflight-errors=...`
 To see the stack trace of this error execute with --v=5 or higher
 ```
 
@@ -722,7 +839,7 @@ cannot delete Pods declare no controller (use --force to override): default/debu
 
 ### Install ectdctl
 
-* sudo apt  install etcd-client
+* sudo apt install etcd-client
   * (Nan20, 14.2)
 
 ### Backup
@@ -786,8 +903,8 @@ cannot delete Pods declare no controller (use --force to override): default/debu
 * ServiceAccount
   * Applications - there is a k8s component that represents an application user
   * Internal (to cluster)
-    * You can link a ServiceAccount ClusterRole with ClusterRolbinding
-    * Monitorint apps, which collect metrics from other apps within the cluster
+    * You can link a ServiceAccount to a ClusterRole with ClusterRolbinding
+    * Monitoring apps, which collect metrics from other apps within the cluster
     * Microservices needing access only within their namespaces
   * External apps
     * You can link a ServiceAccount to a Role with RoleBinding.
@@ -828,6 +945,9 @@ Don't know which of these to use:
 * kubectl get serviceaccounts -A
 
 #### Creating a clusterrole
+
+* clusterrole - clusterwide
+* role - namespace specific See: [Role and ClusterRole](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#role-and-clusterrole)
 
 * `kubectl create clusterrole dev-cr --verb=get,list,create,update,delete --resource=deployments.apps,pods --dry-run=client -o yaml > dev-cr.yaml`
   * (Nan20, 5.9)
@@ -937,6 +1057,12 @@ Nan20, 5.4
 
 #### Add service account for e.g. Jenkins
 
+* [Service accounts](https://kubernetes.io/docs/concepts/security/service-accounts/)
+* [Configure Service Accounts for Pods](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/)
+* [ServiceAccount permissions](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#service-account-permissions)
+* [Managing Service Accounts](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/)
+* [Kubernetes Service Accounts: A Practical Guide](https://overcast.blog/kubernetes-service-accounts-a-practical-guide-f99c1ed65483)
+
 * kubectl create serviceaccount --help
 * `kubectl create serviceaccount jenkins --dry-run=client -o yaml > jenkins-sa.yaml`
   * (Nan20, 5.10)
@@ -1000,6 +1126,67 @@ the --server must state: 'https' (the 's' was missing).
 kubectl --server=http://192.168.122.205:6443 --certificate-authority /etc/kubernetes/pki/ca.crt --token token get pods 
 Error from server (BadRequest): Unable to list "/v1, Resource=pods": the server rejected our request for an unknown reason (get pods)
 ```
+
+#### example of creation and usage of serviceaccount
+
+From: [Kubernetes Service Accounts: A Practical Guide](https://overcast.blog/kubernetes-service-accounts-a-practical-guide-f99c1ed65483)
+
+```yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: example-serviceaccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: default
+  name: pod-reader
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "watch", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-pods
+  namespace: default
+subjects:
+- kind: ServiceAccount
+  name: example-serviceaccount
+  namespace: default
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: example-pod
+spec:
+  containers:
+  - name: example-container
+    image: nginx
+  serviceAccountName: example-serviceaccount
+```
+
+installing kubectl in an ubuntu container
+
+```bash
+apt update
+apt install -y apt-transport-https ca-certificates curl pgp
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg 
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /' | tee /etc/apt/sources.list.d/kubernetes.list
+chmod 644 /etc/apt/sources.list.d/kubernetes.list   
+apt update
+apt install -y kubectl
+```
+
+after this you can simply run: `kubectl get pods`
+and it works
 
 #### Creating user access via LDAP
 
@@ -1069,110 +1256,17 @@ rules:
   * kubelet monitors: /etc/kubernetes/manifests/
   * cannot be controlled by the controller manager
 
+* [Break Your System Constructively](https://chaos-mesh.org/)
+
 ### install stuff
 
 #### ssh to all nodes at once
 
 * clusterssh --options '-i ~/.ssh/AWS_KEY_PAIR.pem' ubuntu@IP_ADDR_1 ubuntu@IP_ADDR_2 ubuntu@IP_ADDR_3
 
-### Of certs and keys
+### Certs and stuff
 
-* x509 -
-* CA in ca.crt - Certificate Authority, which is a trusted entity that issues SSL certificates.
-* ca.crt - contains
-  * name of the server and subdomains
-  * the servers public key
-  * signature of the CA
-* certificate - A digital certificate certifies the ownership of a public key by the named subject of the certificate.
-  * [Cert auth definition](https://en.wikipedia.org/wiki/Certificate_authority)
-  * The format of these certificates is specified by the [X.509](https://en.wikipedia.org/wiki/X.509) or EMV standard.
-* Client certificate - used by the server to verify that the client is a valide client.
-  * Usually client certificates a created in the background
-* crt - certificate
-* CSR - Certificate Signing Request.
-* PKI - Public Key Infrastructure([PKI](https://en.wikipedia.org/wiki/Public_key_infrastructure))
-* SSL - Secure Socket Layer.
-* suffixes[what-is-a-pem-file-and-](https://serverfault.com/questions/9708/what-is-a-pem-file-and-how-does-it-differ-from-other-openssl-generated-key-file)
-  * .cert .cer .crt - A .pem (or rarely .der) formatted file with a different extension, one that is recognized by Windows Explorer as a certificate, which .pem is not.
-  * .crl - A certificate revocation list.
-    * Certificate Authorities produce these as a way to de-authorize certificates before expiration.
-    * You can sometimes download them from CA websites.
-  * .csr - This is a Certificate Signing Request.
-    * Some applications can generate these for submission to certificate-authorities.
-    * The actual format is PKCS10 which is defined in RFC 2986.
-    * It includes some/all of the key details of the requested certificate such as subject, organization, state, whatnot, as well as the public key of the certificate to get signed.
-      * These get signed by the CA and a certificate is returned.
-      * The returned certificate is the public certificate (which includes the public key but not the private key), which itself can be in a couple of formats.
-  * .key - This is a (usually) PEM formatted file containing just the private-key of a specific certificate and is merely a conventional name and not a standardized one.
-    * In Apache installs, this frequently resides in /etc/ssl/private.
-    * The rights on these files are very important, and some programs will refuse to load these certificates if they are set wrong.
-  * .pem -  Privacy Enhanced Mail; this is a container format that may include just the public certificate, or may include an entire certificate chain including public key, private key, and root certificates.
-    * Defined in RFC 1422 (part of a series from 1421 through 1424) this is a container format that may include just the public certificate (such as with Apache installs, and CA certificate files /etc/ssl/certs),
-      * or may include an entire certificate chain including public key, private key, and root certificates. Confusingly, it may also encode a CSR (e.g. as used here) as the PKCS10 format can be translated into PEM.
-    * The name is from Privacy Enhanced Mail (PEM), a failed method for secure email but the container format it used lives on, and is a base64 translation of the x509 ASN.1 keys.
-  * .pkcs12 .pfx .p12 - This is a password-protected container format that contains both public and private certificate pairs.
-    * Originally defined by RSA in the Public-Key Cryptography Standards (abbreviated PKCS), the "12" variant was originally enhanced by Microsoft, and later submitted as RFC 7292.
-    * Unlike .pem files, this container is fully encrypted.
-    * Openssl can turn this into a .pem file with both public and private keys: openssl pkcs12 -in file-to-convert.p12 -out converted-file.pem -nodes
-* TLS - Transport Layer Secruity.
-* TLS Certificates
-
-* openssl x509 -text -noout -in ~/.k8s_certs/minkube_isrock/ca.crt
-  * Dump certificate
-* openssl req -text -noout -verify -in ca.csr
-  * dump certificate Signing request
-
-[The Most Common OpenSSL Commands](https://www.sslshopper.com/article-most-common-openssl-commands.html)
-
-* [TLS Basics](https://www.internetsociety.org/deploy360/tls/basics/)
-* [Certificate authority](https://en.wikipedia.org/wiki/Certificate_authority)
-* [Key ceremony](https://en.wikipedia.org/wiki/Key_ceremony)
-* [Public key certificate](https://en.wikipedia.org/wiki/Public_key_certificate)
-* [Public key infrastructure](https://en.wikipedia.org/wiki/Public_key_infrastructure)
-* [X.509](https://en.wikipedia.org/wiki/X.509)
-
-#### Generate certs and keys
-
-* [Generate Certificates Manually](https://kubernetes.io/docs/tasks/administer-cluster/certificates/#openssl)
-* [openssl ca, key, csr and crt](https://mac-blog.org.ua/openssl-ca-key-csr-crt/)
-* [OpenSSL Certification Authority (CA) on Ubuntu Server](https://www.youtube.com/watch?v=oCl0gzLPPMI)
-
-* Create the root certificate, ???
-  * openssl genrsa -out ca.key 2048
-  * openssl req -x509 -new -key ca.key -out ca.crt -days 10000
-    * -x509 - Output a x509 structure instead of a cert request
-    * I think this is the root certificate
-* Create the server certificate
-  * openssl genrsa -out server_cert.key 2048
-    * Generate the private key
-  * openssl req -new -key server_cert.key -out cert.csr
-    * Generate the certificate signing request
-    * does this also generate a public key?
-  * openssl x509 -req -in cert.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out cert.crt -days 100
-    * This is the creation of the server certificate, this is being done by the CA
-
-#### Flow
-
-(Nan20, 2.4)
-
-* The process of getting a certificate
-  * create a key-pair
-  * generate Certificate Signing Request(CSR), with the public key inside
-  * Send the CSR to the Certificate Authority(CA)
-  * CA validates the information
-  * CA signs and issues a certificate to you
-
-* Client Connects to server
-* CA stuff?
-  * the server sends server certificate(signed with the root certificate)
-    * optionally the server certificate can also have IP addresses or server names in it
-* Symteric key stuff
-  * The server generates an asymetric key pair and sends the public part to the client
-  * The client generates a symetric key
-  * the client encrypts the symetric key, using the servers public key
-  * client sends the encrypted symetric key,
-  * The server will decrypt the symetric key package using the servers private key of the asymetric key pair
-* all communication between client and server will now be using the clients symetric key
+See of in SecurityQuickNotes.md
 
 ### REST API
 
@@ -1239,6 +1333,20 @@ EOF
 
 ### Exams tips
 
+* [Certified Kubernetes Administrator (CKA) - V1.27](https://github.com/leandrocostam/cka-preparation-guide)
+  * 2 hours
+  * 66% to pass [What score is needed to pass the exam?](https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks)
+  * Troubleshooting (30%)
+    * Evaluate cluster and node logging
+    * Troubleshoot cluster component failure
+    * Troubleshoot networking
+  * Cluster Architecture, Installation & Configuration (25%)
+  * Services & Networking (20%)
+  * Workloads & Scheduling (15%)
+  * Storage (10%)
+* [Curriculum](https://github.com/cncf/curriculum)
+* [CKA exam practice](https://killer.sh/cka)
+
 (Nan20, 20.2)
 
 During the exam use imperative kubectl commands, instead of creating yaml file(Nan20, 20.2).
@@ -1290,6 +1398,7 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
 
 * Exam resources
   * [CKA-practice-exercises](https://github.com/alijahnas/CKA-practice-exercises)
+  * [CKA cert simulator](https://killer.sh/cka)
   * [Certified Kubernetes Administrator (CKA)](https://www.cncf.io/certification/cka/)
   * [Unlock the Secrets to Acing the CKA Exam on Your First Attempt in 2023](https://www.youtube.com/watch?v=lR1-XfWeDcc)
   * [Curriculum](https://github.com/cncf/curriculum)
@@ -1310,10 +1419,56 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
 
 * Addition topics?
   * elk/efk
-  * promethious
+  * prometheous
   * security
   * multi control-plane
   * external connection so the cluster is accessible from the outside world
+
+### Scheduler
+
+* Scheduling Plugins - The following plugins, enabled by default, implement one or more of these extension points.(LFS258, 12) [Scheduler Configuration](https://kubernetes.io/docs/reference/scheduling/config/#profiles)
+  * ImageLocality - Favors nodes that already have the container images that the Pod runs. Extension points: score.
+  * TaintToleration - Implements taints and tolerations. Implements extension points: filter, preScore, score.
+  * NodeName - Checks if a Pod spec node name matches the current node. Extension points: filter.
+  * NodePorts - Checks if a node has free ports for the requested Pod ports. Extension points: preFilter, filter.
+  * NodeAffinity - Implements node selectors and node affinity. Extension points: filter, score.
+  * PodTopologySpread - Implements Pod topology spread. Extension points: preFilter, filter, preScore, score.
+  * NodeUnschedulable - Filters out nodes that have .spec.unschedulable set to true. Extension points: filter.
+  * NodeResourcesFit - Checks if the node has all the resources that the Pod is requesting.
+  * NodeResourcesBalancedAllocation - Favors nodes that would obtain a more balanced resource usage if the Pod is scheduled there. Extension points: score.
+
+* [](https://kubernetes.io/docs/reference/scheduling/config/#scheduling-plugins)
+  * queueSort
+  * preFilter
+  * filter
+  * postFilter
+  * preScore
+  * score
+  * reserve
+  * permit
+  * preBind
+  * bind
+  * postBind
+  * multiPoint
+
+### Custom Resource Definition(CRD)
+
+* [Unlocking the power of Kubernetes: Create your own resources with CRDs](https://www.youtube.com/watch?v=B4EF52zY6EM)
+
+* [Operator pattern](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)
+* [Operator framework](https://operatorframework.io/)
+
+* Requires a custom controller to handle the custom resources.
+* Operator = CRD + Custom controller + application knowledge
+* writing CRDs and custom controllers by hand is tedios
+* Operator SDKs are there to make it easier
+  * scfolding
+  * code generation
+  * e.g.
+    * operator-sdk init --domain oit.com --repo github.com/example/iot-operator
+    * operator-sdk create api --group mygroup --version v1alpha1 --kind Sensor --resource --controller
+      * --resource : generate the source code for the custom api
+      * --controller : generates the controller code.
 
 ## Volumes
 
@@ -1351,7 +1506,7 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
   * Creates the PV components from these storage backends(Nan20, 8.2)
 
 * Why so many abstraction
-  * users don't care about where the data exists, as long as it has anough space and is healthy(Nan20, 8.2)
+  * users don't care about where the data exists, as long as it has enough space and is healthy(Nan20, 8.2)
   * The user simply use PVC(Nan20, 8.2)
 
 TODO what happens to a PV/SC when a node/pod crashes or is deleted?
@@ -1674,7 +1829,347 @@ CNI concerns itself only with network connectivity of containers and removing al
 * kubectl create -f custom-resources.yaml
 * watch kubectl get pods -n calico-system
 
+### Ingress
+
+* [Getting Started with Kubernetes Ingress-Nginx on Minikube](https://awkwardferny.medium.com/getting-started-with-kubernetes-ingress-nginx-on-minikube-d75e58f52b6c)
+* [Set up Ingress on Minikube with the NGINX Ingress Controller](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/)
+* [Ingress Rewrite](https://kubernetes.github.io/ingress-nginx/examples/rewrite/)
+* Ingress also requires an ingress controller(Nan20, 4.4)
+* Usually the Cloud provider have the LoadBalancer that you need(Nan20, 4.4)
+* [ingress-nginx Installation Guide](https://github.com/kubernetes/ingress-nginx/blob/main/docs/deploy/index.md)
+* [F5 NGINX Ingress Controller](https://www.f5.com/products/nginx/nginx-ingress-controller)
+
+* kubectl describe ingress my-app-ingress
+
+#### Ingress example
+
+```yaml
+# https://kubernetes.io/docs/concepts/services-networking/ingress/
+# https://kubernetes.github.io/ingress-nginx/examples/rewrite/
+apiVersion: networking.k8s.io/v1
+# Ingress type.
+kind: Ingress
+metadata:
+  # Arbitrary name given to this ingress
+  name: rest-ingress
+  # Namespace in which, this rule is active
+  namespace: default
+  annotations:
+    # the '$2' refers to the second '()' in the 'path:' entry, below
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  # This is the default classname for nginx, unless you have multiple controllers
+  ingressClassName: nginx
+  rules:
+  # The http is the protocol used to access the server(Nan20, 4.4)
+  - http:
+      paths:
+      # the path the external client will use
+      - path: /rest(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            # name of the service this message will be forwarded to
+            name: rest-service
+            port:
+              # Port number for the service
+              number: 8000
+```
+
+### Ingress controller
+
+It seems that the ingress controller is a pod.
+
+You can have multiple Ingress controllers, but you have to give each controller a unique controller-class and ingress-class, please see: [Multiple Ingress controllers](https://kubernetes.github.io/ingress-nginx/user-guide/multiple-ingress/)
+
+```mermaid
+erDiagram
+  OutsideWorld }o--|| IngressController : http_s
+  IngressController ||--|| Service_1 : path
+  IngressController ||--|| Service_2 : path
+  IngressController ||--|| Service_n : path
+  Service_1 ||--|{ pod_alpha_1 : path
+  Service_1 ||--|{ pod_alpha_2 : path
+  Service_2 ||--|{ pod_bravo_1 : path
+  Service_n ||--|{ pod_omega_1 : path
+  Service_n ||--|{ pod_omega_2 : path
+  Service_n ||--|{ pod_omega_n : path
+```
+
+#### installing the ingress-nginx
+
+[](https://github.com/kubernetes/ingress-nginx/blob/main/docs/deploy/index.md)
+
+#### Ingress controller logs
+
+* kubectl get pods --no-headers=true -o custom-columns=NAME:.metadata.name -A | grep ingress-nginx-controller | xargs kubectl logs -n ingress-nginx
+  * please note the '-n ingress-nginx' might be '-n kube-system' on your system.
+
+#### Ingress controller configuration
+
+* kubectl get pods --no-headers=true -o custom-columns=NAME:.metadata.name -A | grep ingress-nginx-controller | xargs -I{} kubectl exec -it -n ingress-nginx {} cat /etc/nginx/nginx.conf
+
+## Additional tools and services
+
+### Installing a docker repository in k8s
+
+#### create certificate for the registry server
+
+* ssh to the cp
+* mkdir docker_repo
+* cd docker_repo
+* create the registry certificate
+  * `openssl req -newkey rsa:2048 -keyout docker_registry.key -out docker_registry_request.csr -config  docker_registry.cnf -nodes`
+  * `openssl req -noout -text -in docker_registry_request.csr`
+* sign the registry certificate
+  * `sudo openssl x509 -req -extensions v3_req -extfile sign_docker_registry.cnf -in docker_registry_request.csr -CA /etc/kubernetes/pki/ca.crt -CAkey /etc/kubernetes/pki/ca.key -CAcreateserial -out docker_registry.crt -days 1000`
+  * `openssl x509 -text -in docker_registry.crt`
+
+docker_registry.cnf:
+
+```text
+[req]
+default_bits  = 2048
+distinguished_name = req_distinguished_name
+x509_extensions = v3_req
+prompt = no
+
+[req_distinguished_name]
+countryName = ZZ
+stateOrProvinceName = N/A
+localityName = N/A
+organizationName = Docker registry Self-signed certificate
+commonName = request
+
+[v3_req]
+keyUsage = keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+
+[alt_names]
+IP.1 = 192.168.1.102
+```
+
+#### deploy docker repo to k8s
+
+* [Private Docker Registry on Kubernetes: Steps to Set Up](https://www.knowledgehut.com/blog/devops/private-docker-registry#creating-persistent-volumes-and-claims-for-repository-storage-%C2%A0)
+
+* kubectl create secret tls certs-secret --cert=/registry/certs/tls.crt --key=/registry/certs/tls.key
+
+#### configure haproxy
+
+```text
+rontend lfs_repo_front
+   mode tcp
+   bind *:5000
+   log-format "%ci:%cp [%t] %ft %b/%s %Tw/%Tc/%Tt %B %ts %ac/%fc/%bc/%sc/%rc %sq/%bq dstName:%[var(sess.dstName)] dstIP:%[var(sess.dstIP)] "
+   default_backend lfs_repo_back
+   timeout client 1h
+
+backend lfs_repo_back
+   mode tcp
+   server lfs_cp 192.168.122.79:32005 check
+```
+
+#### verify with curl
+
+cp the /etc/kubernetes/pki/ca.crt from the control plane to k8s_ca.crt
+`curl --cacert k8s_ca.crt https://192.168.1.102:5000/v2/_catalog`
+
+#### set-up client for pushing to the repo
+
+* sudo mkdir -p /etc/docker/certs.d/HOST_ADDRESS:5000/
+* cp the /etc/kubernetes/pki/ca.crt from the control plane to /etc/docker/certs.d/HOST_ADDRESS:5000/ca.crt
+* docker tag alpine:3.19 192.168.1.102:5000/alpine:purple
+* docker push 192.168.1.102:5000/alpine:purple
+
+fix:
+
+sudo mv /etc/docker/certs.d/192.168.1.102 /etc/docker/certs.d/192.168.1.102:5000
+
+```text
+The push refers to repository [192.168.1.102:5000/alpine]
+Get "https://192.168.1.102:5000/v2/": tls: failed to verify certificate: x509: certificate signed by unknown authority
+```
+
+#### set-up the ca.crt
+
+How to fix it [Adding a trusted certificate for containerd on Kubernetes using a DaemonSet](https://hypernephelist.com/2021/03/23/kubernetes-containerd-certificate.html)
+
+* cert stuff
+  * sudo -i
+  * cp /etc/kubernetes/pki/ca.crt /usr/local/share/ca-certificates/ca.crt
+  * update-ca-certificates
+  * systemctl restart containerd
+
+* openssl s_client -showcerts -connect 192.168.1.102:5000
+
+#### deploy in the cluster
+
+* sudo mkdir -p /etc/docker/certs.d/192.168.1.102:5000
+* sudo cp /etc/kubernetes/pki/ca.crt /etc/docker/certs.d/192.168.1.102:5000/ca.crt
+* kubectl run alpine-purple --image=192.168.1.102:5000/alpine:purple --restart=Never -- sleep infinity
+
+This works fine
+
+* `curl --cacert /etc/docker/certs.d/192.168.1.102:5000/ca.crt https://192.168.1.102:5000/v2/alpine/manifests/purple`
+
+```text
+k describe pod alpine-purple
+  Normal   Scheduled  13s   default-scheduler  Successfully assigned default/alpine-purple to worker0
+  Normal   Pulling    12s   kubelet            Pulling image "192.168.1.102:5000/alpine:purple"
+  Warning  Failed     12s   kubelet            Failed to pull image "192.168.1.102:5000/alpine:purple": failed to pull and unpack image "192.168.1.102:5000/alpine:purple": failed to resolve reference "192.168.1.102:5000/alpine:purple": failed to do request: Head "https://192.168.1.102:5000/v2/alpine/manifests/purple": tls: failed to verify certificate: x509: certificate signed by unknown authority
+  Warning  Failed     12s   kubelet            Error: ErrImagePull
+  Normal   BackOff    11s   kubelet            Back-off pulling image "192.168.1.102:5000/alpine:purple"
+  Warning  Failed     11s   kubelet            Error: ImagePullBackOff
+
+```
+
+## High Availability(HA)
+
+* [](https://github.com/kubernetes/kubeadm/blob/main/docs/ha-considerations.md#options-for-software-load-balancing)
+* [](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/)
+
+only cp0 needs to run the kubeadm init, the other CPs run the cp join command.
+all other nodes, both workers adn CPs, runs the standard node installation(kubelet etc)
+The calico is automatically installed on all nodes that join, both for CP and worker.
+The certificates are automatically distributed.
+
+* on deployment machine
+  * terraform apply -var project_tag="ha" -var load_balancer_dns="homelab2"
+    * tf apply -parallelism=1
+* on cp0
+  * sudo vi /etc/hosts
+    * 192.168.1.103 homelab2
+  * ansible-playbook  --extra-vars "kubernetes_version=v1.29" --extra-vars "cni_selection=calico" --extra-vars "node_type=control_plane"  --extra-vars "load_balancer_dns=homelab2" --extra-vars "load_balancer_port=6443" test_playbook.yaml
+  * cat kubeadm_init.log
+* on cp1+
+  * byobu
+  * sudo vi /etc/hosts
+    * 192.168.1.103 homelab2
+  * sudo kubeadm join homelab3:6443 --token j0asld.lpmtvrkll3pkor93 --discovery-token-ca-cert-hash sha256:4eff9fe177ecfb03613b7992f8f3ba5baa53c2d7989fd6930f12894e6b48a493 --control-plane --certificate-key 85fce70a5201a7213f253da53f5fb9d181e0205c1cc6868990d334891e234209
+* on worker*
+  * byobu
+  * sudo vi /etc/hosts
+    * 192.168.1.103 homelab2
+  * sudo kubeadm join homelab3:6443 --token j0asld.lpmtvrkll3pkor93 --discovery-token-ca-cert-hash sha256:4eff9fe177ecfb03613b7992f8f3ba5baa53c2d7989fd6930f12894e6b48a493
+* on "host"
+  * libvirt - using haproxy
+
+how to identify the leader:
+
+* kubectl get endpoints
+  * if the etcd is colocated with CP then you can just replace the port number with 2379 and you are good to go
+* kubectl -n kube-system get pods | grep etcd
+* kubectl -n kube-system exec -it etcd-cp0 -- /bin/sh
+
+```bash
+ETCDCTL_API=3 etcdctl -w table \
+--endpoints 10.128.0.66:2379,10.128.0.24:2379,10.128.0.30:2379 \
+--cacert /etc/kubernetes/pki/etcd/ca.crt \
+--cert /etc/kubernetes/pki/etcd/server.crt \
+--key /etc/kubernetes/pki/etcd/server.key \
+endpoint status
+```
+
+```text
+ETCDCTL_API=3 etcdctl -w table \                                                      
+> --endpoints 192.168.122.106:2379,192.168.122.147:2379,192.168.122.190:2379 \
+> --cacert /etc/kubernetes/pki/etcd/ca.crt \
+> --cert /etc/kubernetes/pki/etcd/server.crt \
+> --key /etc/kubernetes/pki/etcd/server.key \
+> endpoint status
++----------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|       ENDPOINT       |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++----------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| 192.168.122.106:2379 | 181a42ad80aefbc6 |  3.5.12 |  6.4 MB |      true |      false |         3 |      42980 |              42979 |        |
+| 192.168.122.147:2379 | bf11777c4e5cd90f |  3.5.12 |  6.4 MB |     false |      false |         3 |      42980 |              42980 |        |
+| 192.168.122.190:2379 | 2bfaa228186c7398 |  3.5.12 |  6.5 MB |     false |      false |         3 |      42980 |              42980 |        |
++----------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+```
+
+after having run shutdown on  the leader:
+
+```text
+ETCDCTL_API=3 etcdctl -w table \
+> --endpoints 192.168.122.106:2379,192.168.122.147:2379,192.168.122.190:2379 \
+> --cacert /etc/kubernetes/pki/etcd/ca.crt \
+> --cert /etc/kubernetes/pki/etcd/server.crt \
+> --key /etc/kubernetes/pki/etcd/server.key \
+> endpoint status
+{"level":"warn","ts":"2024-04-24T21:03:19.681426Z","logger":"etcd-client","caller":"v3@v3.5.12/retry_interceptor.go:62","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc00030ee00/192.168.122.106:2379","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = context deadline exceeded"}
+Failed to get the status of endpoint 192.168.122.106:2379 (context deadline exceeded)
++----------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|       ENDPOINT       |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++----------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| 192.168.122.147:2379 | bf11777c4e5cd90f |  3.5.12 |  6.4 MB |     false |      false |         4 |      45253 |              45253 |        |
+| 192.168.122.190:2379 | 2bfaa228186c7398 |  3.5.12 |  6.5 MB |      true |      false |         4 |      45254 |              45254 |        |
++----------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+```
+
+TODO find out how to find the etcd endoints
+this failed because I was using the 6443 port I need to use the 2379 port for etcd
+
+```text
+ETCDCTL_API=3 etcdctl -w table \
+> --endpoints 192.168.122.106:6443,192.168.122.147:6443,192.168.122.190:6443 \
+> --cacert /etc/kubernetes/pki/etcd/ca.crt \
+> --cert /etc/kubernetes/pki/etcd/server.crt \
+> --key /etc/kubernetes/pki/etcd/server.key \
+> endpoint status
+{"level":"warn","ts":"2024-04-24T20:34:41.872586Z","logger":"etcd-client","caller":"v3@v3.5.12/retry_interceptor.go:62","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc00028d180/192.168.122.106:6443","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = latest balancer error: last connection error: connection error: desc = \"transport: authentication handshake failed: tls: failed to verify certificate: x509: certificate signed by unknown authority\""}
+Failed to get the status of endpoint 192.168.122.106:6443 (context deadline exceeded)
+{"level":"warn","ts":"2024-04-24T20:34:46.873696Z","logger":"etcd-client","caller":"v3@v3.5.12/retry_interceptor.go:62","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc00028d180/192.168.122.106:6443","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = latest balancer error: last connection error: connection error: desc = \"transport: authentication handshake failed: tls: failed to verify certificate: x509: certificate signed by unknown authority\""}
+Failed to get the status of endpoint 192.168.122.147:6443 (context deadline exceeded)
+{"level":"warn","ts":"2024-04-24T20:34:51.874725Z","logger":"etcd-client","caller":"v3@v3.5.12/retry_interceptor.go:62","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc00028d180/192.168.122.106:6443","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = latest balancer error: last connection error: connection error: desc = \"transport: authentication handshake failed: tls: failed to verify certificate: x509: certificate signed by unknown authority\""}
+Failed to get the status of endpoint 192.168.122.190:6443 (context deadline exceeded)
++----------+----+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| ENDPOINT | ID | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++----------+----+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
++----------+----+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+```
+
+### Load balancer
+
+#### using haproxy as a load balancer
+
+```text
+# homelab2
+# from: https://www.youtube.com/watch?v=c1SCdv2hYDc
+frontend homelab2-k8s-cp-frontend
+   bind homelab2:6443
+   mode tcp
+   option tcplog
+   default_backend homelab2-k8s-cp-backend
+
+backend homelab2-k8s-cp-backend
+   mode tcp
+   option tcp-check
+   balance roundrobin
+   server hak8scp1 192.168.122.190:6443 check fall 3 rise 2
+   server hak8scp2 192.168.122.106:6443 check fall 3 rise 2
+   server hak8scp3 192.168.122.147:6443 check fall 3 rise 2
+```
+
 ## Troubleshooting
+
+### Troubleshoot access issues
+
+#### Please enter Username
+
+the context references the wrong 'user'
+
+```yaml
+- context:
+    cluster: homelab2_k8s
+    namespace: default
+    user: kubernetes-admin
+```
+
+```text
+$ kubectl cluster-info
+Please enter Username:
+```
 
 ### Troubleshooting kubelet and kubectl issues
 
@@ -1720,6 +2215,10 @@ Maybe this? [troubleshooting-cni-plugin-related-errors](https://kubernetes.io/do
 
 * sudo ls -l /var/run/containerd/containerd.sock
 * sudo crictl --runtime-endpoint unix:///var/run/containerd/containerd.sock ps -a | grep kube | grep -v pause
+  * sudo crictl ps |grep apiserver
+    * [lfs260, ch5]
+  * `sudo cat /var/log/containers/kube-apiserver-cp-<YOUR-CONTAINER-NAME>`
+  * tail -f /var/log/audit.log
 
 [container-runtime-network-not-ready-cni-config-uninitialized](https://stackoverflow.com/questions/49112336/container-runtime-network-not-ready-cni-config-uninitialized)
 
@@ -1830,6 +2329,10 @@ Events:        <none>
 
 #### bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount. `<type>` helper program
 
+* It could be the nfs client sw missing on the nodes (cp and all workers)
+  * `sudo apt-get install nfs-common`
+* Or it can be a missing mount options
+
 ```yaml
   mountOptions:
     - hard
@@ -1843,3 +2346,47 @@ Mounting arguments: -t nfs -o hard,nfsvers=4.1 192.168.1.108:/hdd1/nfs_share/nfs
 Output: mount: /var/lib/kubelet/pods/b475fc5c-0d1e-483b-97df-de65feab09c9/volumes/kubernetes.io~nfs/nfs-pv-02: bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program.
 cadm@cluster1:~/statfulset_k8s$
 ```
+
+```text
+  Warning  FailedMount  36s (x60 over 106m)  kubelet  MountVolume.SetUp failed for volume "pvvol-1" : mount failed: exit status 32
+Mounting command: mount
+Mounting arguments: -t nfs -o hard,nfsvers=4.1 192.168.1.102:/hdd1/nfs_data /var/lib/kubelet/pods/303b4ead-4dc7-45df-ac09-511da72b096d/volumes/kubernetes.io~nfs/pvvol-1
+Output: mount: /var/lib/kubelet/pods/303b4ead-4dc7-45df-ac09-511da72b096d/volumes/kubernetes.io~nfs/pvvol-1: bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program.
+```
+
+This is how the persisten volume YAML looks
+
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-one
+spec:
+  accessModes:
+  - ReadWriteMany
+  resources:
+    requests:
+      storage: 200Mi
+ansible@labclient:~/tmp$ ls
+PVol.yaml  favorite  nfs-pod.yaml  nfs-pod.yaml.org  primary  pvc.yaml  simpleshell.yaml
+ansible@labclient:~/tmp$ cat PVol.yaml 
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pvvol-1
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    path: /hdd1/nfs_data
+    server: 192.168.1.102
+    readOnly: false
+  mountOptions:
+  - hard
+  - nfsvers=4.1
+```
+
+* [](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)

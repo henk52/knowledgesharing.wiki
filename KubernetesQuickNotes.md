@@ -307,6 +307,7 @@ couldn't get current server API group list: Get "https://192.168.1.144:6443/api?
 
 #### Deploying from private registry
 
+* [Private Docker Registry on Kubernetes: Steps to Set Up](https://www.knowledgehut.com/blog/devops/private-docker-registry#using-secrets-to-mount-the-certificates-%C2%A0)
 * [pull image from private repo](https://stackoverflow.com/questions/42267164/kubectl-not-able-to-pull-the-image-from-private-repository)
 
 ## Overview
@@ -396,6 +397,7 @@ See also: [what is k8s](https://kubernetes.io/docs/concepts/overview/what-is-kub
 * alias k=kubectl(Nan20, 3.11)
 * use kubctl commands to generate a yaml file
   * kubectl  create service clusterip test-new-cidr --tcp=80:80 --dry-run=client -o yaml > my-svc.yaml
+* kubectl create service --help
 
 ### managing k8s resources; kubectl vs yaml
 
@@ -562,6 +564,10 @@ Kubernetes includes an expose command that can create a service based on a resou
 * Service types [Publishing Services](https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types)
   * ClusterIP - internal service
     * Most services will define a ClusterIP, and Kubernetes will handle all the dynamics of linking up the resources as(Hec18,p73)
+    * when the `clusterIP` is set to "None" then it is a [Headless Services](https://edgedelta.com/company/blog/kubernetes-services-types)
+
+* [Service type](https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types)
+* [Exploring Kubernetes Service Types](https://edgedelta.com/company/blog/kubernetes-services-types)
 
 Simple service declaration(Hec18,p73)
 
@@ -744,78 +750,6 @@ spec:
   selector:
     app: flask
 ```
-
-### Ingress
-
-* [Getting Started with Kubernetes Ingress-Nginx on Minikube](https://awkwardferny.medium.com/getting-started-with-kubernetes-ingress-nginx-on-minikube-d75e58f52b6c)
-* [Set up Ingress on Minikube with the NGINX Ingress Controller](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/)
-* [Ingress Rewrite](https://kubernetes.github.io/ingress-nginx/examples/rewrite/)
-* Ingress also requires an ingress controller(Nan20, 4.4)
-* Usually the Cloud provider have the LoadBalancer that you need(Nan20, 4.4)
-
-* kubectl describe ingress my-app-ingress
-
-#### Ingress example
-
-```yaml
-# https://kubernetes.io/docs/concepts/services-networking/ingress/
-# https://kubernetes.github.io/ingress-nginx/examples/rewrite/
-apiVersion: networking.k8s.io/v1
-# Ingress type.
-kind: Ingress
-metadata:
-  # Arbitrary name given to this ingress
-  name: rest-ingress
-  # Namespace in which, this rule is active
-  namespace: default
-  annotations:
-    # the '$2' refers to the second '()' in the 'path:' entry, below
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
-spec:
-  # This is the default classname for nginx, unless you have multiple controllers
-  ingressClassName: nginx
-  rules:
-  # The http is the protocol used to access the server(Nan20, 4.4)
-  - http:
-      paths:
-      # the path the external client will use
-      - path: /rest(/|$)(.*)
-        pathType: Prefix
-        backend:
-          service:
-            # name of the service this message will be forwarded to
-            name: rest-service
-            port:
-              # Port number for the service
-              number: 8000
-```
-
-### Ingress controller
-
-You can have multiple Ingress controllers, but you have to give each controller a unique controller-class and ingress-class, please see: [Multiple Ingress controllers](https://kubernetes.github.io/ingress-nginx/user-guide/multiple-ingress/)
-
-```mermaid
-erDiagram
-  OutsideWorld }o--|| IngressController : http_s
-  IngressController ||--|| Service_1 : path
-  IngressController ||--|| Service_2 : path
-  IngressController ||--|| Service_n : path
-  Service_1 ||--|{ pod_alpha_1 : path
-  Service_1 ||--|{ pod_alpha_2 : path
-  Service_2 ||--|{ pod_bravo_1 : path
-  Service_n ||--|{ pod_omega_1 : path
-  Service_n ||--|{ pod_omega_2 : path
-  Service_n ||--|{ pod_omega_n : path
-```
-
-#### Ingress controller logs
-
-* kubectl get pods --no-headers=true -o custom-columns=NAME:.metadata.name -A | grep ingress-nginx-controller | xargs kubectl logs -n ingress-nginx
-  * please note the '-n ingress-nginx' might be '-n kube-system' on your system.
-
-#### Ingress controller configuration
-
-* kubectl get pods --no-headers=true -o custom-columns=NAME:.metadata.name -A | grep ingress-nginx-controller | xargs -I{} kubectl exec -it -n ingress-nginx {} cat /etc/nginx/nginx.conf
 
 ## Other stuff
 
@@ -1266,6 +1200,12 @@ you can also use readiness probes to temporarily remove pods that are overbooked
   * kubectl rollout restart deployment/my-db
     * This will restart all the pods, and they will have the latest information.
     * kubectl rollout status deployment/my-db
+
+#### Save existing configmap to a yaml file
+
+* kubectl get configmap my-configmap -n my-namespace -o yaml > my-configmap.yaml
+  * kubectl get configmap fluent-bit -n default -o yaml > my-fluent-bit-configmap.yaml
+
 
 #### ConfigMap as Environment variables
 

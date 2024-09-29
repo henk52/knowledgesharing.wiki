@@ -640,7 +640,7 @@ extendedKeyUsage = serverAuth
 subjectAltName = @alt_names
 
 [alt_names]
-IP.1 = 192.168.1.144
+IP.1 = 192.168.14.42
 ```
 
 Fix the server ca set-up for haproxy

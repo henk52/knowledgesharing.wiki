@@ -58,7 +58,11 @@ See: [](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
 
 ### az commands
 
+* [](https://learn.microsoft.com/en-us/cli/azure/choose-the-right-azure-command-line-tool)
+
 * az account subscription list
+* az group list
+* az vm list
 
 ## VM
 
