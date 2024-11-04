@@ -108,26 +108,7 @@ See: [](https://towardsdatascience.com/what-is-data-observability-40b337971e3e)
 * Schema: Changes in the organization of your data, in other words, schema, often indicates broken data. Monitoring who makes changes to these tables and when is foundational to understanding the health of your data ecosystem.
 * Lineage: When data breaks, the first question is always “where?” Data lineage provides the answer by telling you which upstream sources and downstream ingestors were impacted, as well as which teams are generating the data and who is accessing it. Good lineage also collects information about the data (also referred to as metadata) that speaks to governance, business, and technical guidelines associated with specific data tables, serving as a single source of truth for all consumers.
 
-## Open telemetry
-
-* [Traces](https://opentelemetry.io/docs/concepts/signals/traces/)
-
-* Context - (seems to be trace_id and span-id)
-* Span - start and end of a "function" call (I think)
-* [Span Context](https://opentelemetry.io/docs/concepts/signals/traces/#span-context) - the part of a span that is serialized and propagated alongside Distributed Context and Baggage.
-  * trace-id, span-id, trace flags, trace state.
-* span-id -
-* trace-id - identify the call (I think)
-* [Tracer Provider](https://opentelemetry.io/docs/concepts/signals/traces/#tracer-provider) -
-* parent-id - parent span id.
-* Trace Exporters - send traces to a consumer, e.g. OpenTelemetry Collector
-* Context Propagation - With Context Propagation, Spans can be correlated with each other and assembled into a trace, regardless of where Spans are generated.
-* [Trace Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/general/trace/)
-* [Span Events](https://opentelemetry.io/docs/concepts/signals/traces/#span-events) - seems to be a singular event, compared to a span that has a start and a finish.
-  * If the timestamp in which the operation completes is meaningful or relevant, attach the data to a span event.
-  * If the timestamp isn’t meaningful, attach the data as span attributes.
-* [Span Status](https://opentelemetry.io/docs/concepts/signals/traces/#span-links) - an additional operation is queued to be executed, but its execution is asynchronous
-* [Span Kind](https://opentelemetry.io/docs/concepts/signals/traces/#span-kind) -
+## Scratchpad
 
 ## Fluent bit
 
@@ -317,7 +298,7 @@ I had to use  the IP address on the docker container net and the actual port 920
 
 #### illegal_argument_exception
 
-Remove or Replace _type Parameter: Since type is no longer supported, you should either remove it entirely or replace it with an appropriate parameter depending on your Elasticsearch version. In Elasticsearch 7.x and later, documents are stored in a single_doc type by default, so you can simply remove the Type parameter altogether
+Remove or Replace _type Parameter: Since _type is no longer supported, you should either remove it entirely or replace it with an appropriate parameter depending on your Elasticsearch version. In Elasticsearch 7.x and later, documents are stored in a single _doc type by default, so you can simply remove the Type parameter altogether
 
 ```yaml
     [OUTPUT]

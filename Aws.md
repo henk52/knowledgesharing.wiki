@@ -9,10 +9,8 @@
 * [AWS Whitepapers & Guides](https://aws.amazon.com/whitepapers/)
 * [AWS Quick Starts](https://aws.amazon.com/quickstart)
 * [AWS Solutions Library](https://aws.amazon.com/solutions/)
-* Soa24: [Ultimate AWS Certified SysOps Administrator Associate 2024](https://www.udemy.com/course/ultimate-aws-certified-sysops-administrator-associate)
 * Nan20: K8s training.
 * [Pricing](https://aws.amazon.com/ec2/pricing/on-demand/)
-* [Amazon Linux github](https://github.com/amazonlinux/amazon-linux-2023/issues/515)
 
 ### Vocabulary
 
@@ -1439,50 +1437,6 @@ The developer is only responsible for the application code.
 
 * Show the health of all AWS' services in all regions.
 
-## EC2 Instances
-
-### Placement groups
-
-* Cluster: a low-latency group in a single AZ
-* Spread: spread instances accross underlying hw (max 7 instances per group per AZ) - critical applications
-* Partition: spreads instances accross many different partitions within an AZ.
-  * 'partitions' runs on different physical racks
-  * seven partitions per AZ
-  * Can span accross AZs in the region
-  * Scales to 10ss of EC2 instances per group
-
-#### Cluster - placement groups
-
-* Pros
-  * great network
-    * 10Gps bandwidth between instances with enhanced networking enabled
-* Cons
-  * If the AZ fails, all instances fails.
-* Use case
-  * Big data job that needs to complete fast
-  * Apps needing extremly low latency and high network throughtput
-
-#### Spread - placement groups
-
-Seems to spread accross a region
-
-* Pros
-  * Can span accross AZ
-  * EC2 instances are on different physcal HW
-* Cons
-  * Limited to seven instances in each AZ, per placement group
-* Use case
-  * Apps need to maximize HA
-  * Critical apps where each instance must be isolated from failure from each other
-
-#### Partition - placement groups
-
-* Use case
-  * HDFS
-  * HBase
-  * Cassandra
-  * Kafka
-
 ## VPC and networking
 
 * IP addresses in AWS
@@ -1566,27 +1520,6 @@ Seems to spread accross a region
 
 * For having transitive peering between thousands of VPC' and onprem
 * hub-and-spoke connection
-
-### EC2 Enhanced Networking (SR-IOV)
-
-* Higher bandwidth
-* Higher packets per second (PPS)
-* lower latency
-* Option1: Elastic Network Adapter(ENA) up to 100 Gbps
-* Option2: Intel 82599 VF up to 10 Gbps - legacy
-* Works for newer generation EC2 instances
-
-* Elastic Fabric Adapter(EFA)
-  * Improved ENA for HPC, only works for Linux
-  * Great for inter-node communications, tightly coupled workloads
-  * Leverages 'Message Passing Interface'(MPI) standard
-  * Bypasses the underlying Linux OS to provide low-latency, reliable transport
-
-* Verify
-  * modinfo ena
-    * should show module info
-  * ethtool -i ens5
-    should state `driver: ena`
 
 ## Security and Compliance
 

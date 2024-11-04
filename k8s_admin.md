@@ -271,27 +271,6 @@ For each VM
 * run `ip a`
 * from the host terminal run: ssh-copy-id ubuntu@VM_IP
 
-### Kubernetes updates
-
-#### Kubernetes update 1.31
-
-* [Kubernetes v1.31: What's New with Elli? | KodeKloud](https://www.youtube.com/watch?v=-Zdh4D9HB80)
-* [Kubernetes v1.31: Elli](https://kubernetes.io/blog/2024/08/13/kubernetes-v1-31-release/)
-* [Kubernetes 1.31 – What’s new?](https://sysdig.com/blog/whats-new-kubernetes-1-31/)
-* [Kubernetes 1.31 Release Information](https://www.kubernetes.dev/resources/release/)
-
-* Stable
-  * CCM is now outside the core source tree
-  * AppArmor support
-  * Kube proxy improved ingress connectivity reliability
-  * Random pod selection on ReplicaSet downscaling
-  * Node memory swap support
-* Beta
-  * Custom profile in 'kubectl debug'
-  * Job success/completion policy
-  * Traffic distribution to services
-* Alpha
-
 ## Deploying k8s
 
 ### Overview of deployment
@@ -903,8 +882,8 @@ cannot delete Pods declare no controller (use --force to override): default/debu
 * ServiceAccount
   * Applications - there is a k8s component that represents an application user
   * Internal (to cluster)
-    * You can link a ServiceAccount to a ClusterRole with ClusterRolbinding
-    * Monitoring apps, which collect metrics from other apps within the cluster
+    * You can link a ServiceAccount ClusterRole with ClusterRolbinding
+    * Monitorint apps, which collect metrics from other apps within the cluster
     * Microservices needing access only within their namespaces
   * External apps
     * You can link a ServiceAccount to a Role with RoleBinding.

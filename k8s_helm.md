@@ -33,16 +33,6 @@ tar up all the yaml files used to deploy the whole solution. Includeing deployme
   * e.g. /home/ubuntu/.kube/config
   * so whatever kubectl is poiting to is what helm is using as well(Nan20, 4.6).
 
-### Installing Helm
-
-[Installing helm](https://helm.sh/docs/intro/install/)
-
-1. `curl https://baltocdn.com/helm/signing.asc | gpg --dearmor | sudo tee /usr/share/keyrings/helm.gpg > /dev/null`
-2. `sudo apt-get install apt-transport-https --yes`
-3. `echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list`
-4. sudo apt-get update
-5. sudo apt-get install helm
-
 ### Quick list of helm commands
 
 * helm create first-chart
@@ -88,8 +78,8 @@ tar up all the yaml files used to deploy the whole solution. Includeing deployme
 3. Go to the TL;DR; for the installation step
 4. `helm repo add bitnami https://charts.bitnami.com/bitnami`
 5. helm install my-release bitnami/wordpress
-6. minikube service list
-7. or `minikube service my-release-wordpress` which will open the browser to the service
+6. mk service list
+7. or `mk service my-release-wordpress` which will open the browser to the service
 8. helm delete my-release
 
 ## Helm Chart
@@ -323,6 +313,16 @@ These files are templating files, which can contain references to variables '{{ 
 
 This file declares all of a chart's default values, which are referenced by Go templates and processed by Helm to dynamically generate Kubernetes resources(lrn).
 
+### Installing Helm
+
+[Installing helm](https://helm.sh/docs/intro/install/)
+
+1. `curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -`
+2. sudo apt-get install apt-transport-https --yes
+3. `echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list`
+4. sudo apt-get update
+5. sudo apt-get install helm
+
 ### Using an existing chart
 
 * `helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx(Nan20, 4.6)`
@@ -330,9 +330,7 @@ This file declares all of a chart's default values, which are referenced by Go t
 * helm install ingress-nginx ingress-nginx/ingress-nginx
   * helm install <release_name> <chart_name>
 
-## Creating your own chart
-
-* helm create gitlab_server
+### Creating your own chart
 
 1. mkdir helm-course
 2. cd helm-course

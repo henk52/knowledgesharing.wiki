@@ -798,6 +798,17 @@ services:
 
 ### Troubleshooting kibana
 
+#### No cached mapping for this field
+
+* Select the "Index Patterns" NOT the 'Index management'
+* Select refresh fields
+
+```text
+No cached mapping for this field.
+Refresh field list from the Management > Index Patterns
+page
+```
+
 #### 503 gateway issue
 
 turns out kibana wasn't running on the machine
@@ -1062,9 +1073,9 @@ ArgumentError: wrong number of arguments (given 2, expected 0..1)
 [2024-02-23T13:04:18,079][INFO ][logstash.javapipeline    ][main] Pipeline terminated {"pipeline.id"=>"main"}
 [2024-02-23T13:04:18,080][FATAL][org.logstash.Logstash    ] Logstash stopped processing because of an error: (SystemExit) exit
 org.jruby.exceptions.SystemExit: (SystemExit) exit
-	at org.jruby.RubyKernel.exit(org/jruby/RubyKernel.java:795) ~[jruby.jar:?]
-	at org.jruby.RubyKernel.exit(org/jruby/RubyKernel.java:758) ~[jruby.jar:?]
-	at usr.share.logstash.lib.bootstrap.environment.<main>(/usr/share/logstash/lib/bootstrap/environment.rb:90) ~[?:?]
+  at org.jruby.RubyKernel.exit(org/jruby/RubyKernel.java:795) ~[jruby.jar:?]
+  at org.jruby.RubyKernel.exit(org/jruby/RubyKernel.java:758) ~[jruby.jar:?]
+  at usr.share.logstash.lib.bootstrap.environment.<main>(/usr/share/logstash/lib/bootstrap/environment.rb:90) ~[?:?]
 ```
 
 #### Error: Address already in use
