@@ -12,11 +12,17 @@ This is an attempt to set-up a K8s cluster in Azure, using the information in [c
 
 See terraform plugin at: [Azure VM](https://www.terraform.io/docs/providers/azurerm/r/virtual_machine.html)
 
+### Vocabulary
+
+* Desired state - what is in the tf files
+* Current state - what is in the real world.
+
 ### Overview
 
 1. terraform init
-2. terraform plan
-3. terraform apply
+2. terraform validate
+3. terraform plan
+4. terraform apply
 
 x. terraform destroy !!! it seems it also tries to delete the resource group :-(
 
@@ -33,6 +39,128 @@ x. terraform destroy !!! it seems it also tries to delete the resource group :-(
   * [to commit of not to commit](https://discuss.hashicorp.com/t/what-is-the-best-practise-with-terraform-lock-hcl-in-modules-commit-or-not/28648)
   * commit if you want the deployment unaffected by modul updates
   * do not commit it, if you want to know immediatly if a module update breakes the deployment.
+
+## Language syntax
+
+```t
+<BLOCK_TYPE> "<BLOCK_LABEL>" "<BLOCK_LABEL>"
+
+```
+
+* BLOCK_TYPE
+  * data - (referencing) - get information from the cloud provider.
+  * input - (variable) -
+  * local - (variable) -
+  * modules - (referencing) -
+  * output - (variable) -
+  * provider - (fundamental) -
+  * resource - (fundamental) -
+  * terraform - 
+  * variable -
+* IDENTIDIER
+  * Arguments
+  * Attributes - values exposer by a particular resource.
+  * meta-arguments - change the behavior of the resource
+    * count
+    * depenends_on
+    * for_each
+    * lifecycle
+    * provider
+
+### terraform block
+
+* Required terraform version
+  * `required_version = "~> 1.3.9"`
+* list required providers
+  * `required_providers {`
+* terraform backend
+  * `backend "s3" {`
+* experimental language features?
+* Passing MetaData to providers?
+
+* Only constants can be used.
+  * my not refer to named objects
+    * e.g. resources, input variables
+  * may not use any of the terraform language built-in functions.
+* aka
+  * terraform settings block
+  * terraform configuration block
+
+#### terraform block - provider list
+
+```
+  required_providers {
+    # aka local name.
+    # it seems this 'aws' could be anything, as long as there is only one provider using that name.
+    # please use preferred names as used on hashicorp site.
+    aws = {
+      source = "hashicorp/aws"
+      version = "~> 3.0"
+    }
+  }
+```
+
+* `source` consists of three parts delimited by '/'
+  * [HOSTNAME/]<NAMESPACE>/<TYPE>
+    * Hostname: defaults to https://registry.terraform.io
+    * namespace: 
+    * type: 
+
+#### Provider badges
+
+* Official - owned and maintained by hashicorp
+* Verified - Owned and maintained by third-party. Hashicorp has verified the authenticity of the owner.
+* Community - individual maintainers or groups of maintainers
+* Archived - no longer maintianed.
+
+#### sub modules
+
+* Only use submodules that have the checkmark.
+
+### Provider block
+
+* Interact with the target, e.g. aws cloud
+* provides all the resource_ types
+* [terraform registry](https://registry.terraform.io)
+
+* TODO can you configure multiple regions? does it then apply to every region in one call?
+
+### Resource block
+
+* Create resource
+  * Create resources that exists in the configuration but are not associated with a real infrastructure object in the state.
+* Destroy resource
+  * Destroy resources that exists in the state but no longer exist in the configuration.
+* Update in-place resources
+  * Update in-place resources whose arguments have changed
+* Destroy and re-create
+  * Destroy and re-create resources whose arguments have changed but which cannot be updated in-place due to remote API limitations.
+
+* `resource "aws_s3_bucket" "name" {`
+  * resource - block type
+  * aws_s3_bucket - resource type
+  * name - resource local name
+    * available in the same module
+    * but not outside the module.
+* things inside the block is generalled called 
+  * arguments
+  * argument value
+
+* meta-arguments - can be used to change the behavior of resources
+  * e.g. `provider = aws.aws-west-1`
+* resource arguments
+  * e.g. `cidr_block = "10.2.0.0/16"`
+  * argument values can make use of expressions or other tf dynamic language features.
+
+### Version selection
+
+
+* `required_version = "~> 0.14.8"`
+  * allows: 0.14.9, 0.14.10 etc
+  * denys: 0.15 and above
+* `required_version = "~> 0.14"`
+  * allows: 0.14.x, 0.15.x etc
+  * denys: 1.x.x and above
 
 ## Installation
 

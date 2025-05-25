@@ -9,8 +9,10 @@
 * [AWS Whitepapers & Guides](https://aws.amazon.com/whitepapers/)
 * [AWS Quick Starts](https://aws.amazon.com/quickstart)
 * [AWS Solutions Library](https://aws.amazon.com/solutions/)
+* Soa24: [Ultimate AWS Certified SysOps Administrator Associate 2024](https://www.udemy.com/course/ultimate-aws-certified-sysops-administrator-associate)
 * Nan20: K8s training.
 * [Pricing](https://aws.amazon.com/ec2/pricing/on-demand/)
+* [Amazon Linux github](https://github.com/amazonlinux/amazon-linux-2023/issues/515)
 
 ### Vocabulary
 
@@ -375,19 +377,33 @@ So it doens't have access to credit card etc
 
 * TODO is there a bulk way to create multiple users?
 
+* Global asset
+* Users
+* Groups
+* Role - An IAM entity that defines a set of permissions for making requests to AWS services, and will be userd by an AWS service.
+* IAM policies - JSON document that define a set of permissions for making requests to AWS services, and can be used by IAM users, User Groups and IAM Roles.
+* TODO Source can be?
+* You can grant permissions to groups and users
+* You can customize the sing-in URL
+* Account ID
+* TODO Account alias
+* IAM security advisor.
+* IAM credentials report.
+
 #### IAM policy structure
 
-4.16
+(SAA-C03, 4.14)
 
-* Version:
+* Version: policy kanguage version. At this time always: "2012-10-17"
 * Id: optional policy id
 * Statement
   * Sid: optional statement id
   * Effect: Allow/Deny
-  * Principal: account/user/role this policy apply
-  * Action: List of acctions
+  * Principal: account/user/role this policy applys to.
+  * Action: List of acctions this policy applies to.
   * Resource: list of resources to which the actions apply.
   * Condition: Optional for when the policy is in effect.
+  * Resource: list of resources to which the actions applies to.
 
 ## FinOps
 
@@ -1251,7 +1267,7 @@ CLF-C02 Section 8
 
 ### CloudFormation
 
-* A decalractive way of outlining the AWS infrastruture
+* A declaractive way of outlining the AWS infrastruture
 * E.g.
   * Withing a CloudFormation template you speicify
     * Security grou
@@ -1437,6 +1453,50 @@ The developer is only responsible for the application code.
 
 * Show the health of all AWS' services in all regions.
 
+## EC2 Instances
+
+### Placement groups
+
+* Cluster: a low-latency group in a single AZ
+* Spread: spread instances accross underlying hw (max 7 instances per group per AZ) - critical applications
+* Partition: spreads instances accross many different partitions within an AZ.
+  * 'partitions' runs on different physical racks
+  * seven partitions per AZ
+  * Can span accross AZs in the region
+  * Scales to 10ss of EC2 instances per group
+
+#### Cluster - placement groups
+
+* Pros
+  * great network
+    * 10Gps bandwidth between instances with enhanced networking enabled
+* Cons
+  * If the AZ fails, all instances fails.
+* Use case
+  * Big data job that needs to complete fast
+  * Apps needing extremly low latency and high network throughtput
+
+#### Spread - placement groups
+
+Seems to spread accross a region
+
+* Pros
+  * Can span accross AZ
+  * EC2 instances are on different physcal HW
+* Cons
+  * Limited to seven instances in each AZ, per placement group
+* Use case
+  * Apps need to maximize HA
+  * Critical apps where each instance must be isolated from failure from each other
+
+#### Partition - placement groups
+
+* Use case
+  * HDFS
+  * HBase
+  * Cassandra
+  * Kafka
+
 ## VPC and networking
 
 * IP addresses in AWS
@@ -1464,6 +1524,7 @@ The developer is only responsible for the application code.
   * only include IP addresses
   * stateless
 * Security Groups
+  * Attached to an EC2 instance(can be attached to multiple EC2 instances)
   * a FW that controls traffic to and from an EC2 instance
   * TODO so doe this protect one EC2 instance from another?
   * Can have only ALLOW rules
@@ -1471,6 +1532,12 @@ The developer is only responsible for the application code.
   * is stateful
   * evaluate ALL rules before deciding
   * only applies to an instance if attached at start or later on
+  * Locked down to a region/VPC combination(SSA-C03, 5.35)
+  * Exists outside the EC2 instance, so the traffic blocked by the SG will never touch the instance(SSA-C03, 5.35).
+  * Good practice; maintain on separate SG for SSH access(SSA-C03, 5.35)
+  * Troubleshooting: 
+    * If your application is not accessibe(time out), the it is a security group issue(SSA-C03, 5.35).
+    * If your application gives a "connection refused" error, then it is an application error or the application is not launched(SSA-C03, 5.35).
 
 * VPC Flow logs
   * Capture information about traffic goiing into your interfaces:
@@ -1520,6 +1587,27 @@ The developer is only responsible for the application code.
 
 * For having transitive peering between thousands of VPC' and onprem
 * hub-and-spoke connection
+
+### EC2 Enhanced Networking (SR-IOV)
+
+* Higher bandwidth
+* Higher packets per second (PPS)
+* lower latency
+* Option1: Elastic Network Adapter(ENA) up to 100 Gbps
+* Option2: Intel 82599 VF up to 10 Gbps - legacy
+* Works for newer generation EC2 instances
+
+* Elastic Fabric Adapter(EFA)
+  * Improved ENA for HPC, only works for Linux
+  * Great for inter-node communications, tightly coupled workloads
+  * Leverages 'Message Passing Interface'(MPI) standard
+  * Bypasses the underlying Linux OS to provide low-latency, reliable transport
+
+* Verify
+  * modinfo ena
+    * should show module info
+  * ethtool -i ens5
+    should state `driver: ena`
 
 ## Security and Compliance
 

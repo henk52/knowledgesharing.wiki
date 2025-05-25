@@ -231,8 +231,8 @@ Release software fast with quality.
 
 ## Introducing DevOps into a new team
 
-* 1. The first real step is to follow your build process and write it all down(pub17b,12).
-* 2. Identify what to automate first:
+* 1 - The first real step is to follow your build process and write it all down(pub17b,12).
+* 2 - Identify what to automate first:
   * Which steps take the most time?
   * Which steps are the most error-prone and/or require the most human intervention?
 
@@ -429,6 +429,17 @@ pipelines. p73
 * kanboard-cli
 * python3-kanboard
 
+## Building
+
+* Automated build environment
+  * gitlab
+  * github
+  * jenkins
+* Build/Deploy to real environment
+  * okteto
+  * tilt
+  * skaffold
+
 ## Testing
 
 * junit
@@ -527,9 +538,16 @@ pipelines. p73
 * I a multicluster comprising Dev, Stagem Prod, you could have an Argo CD running in each cluster.
 * I a multicluster where each cluster runs in a different datacenter you might have a single ArgoCD orchestrating in all the clusters.
 * How do we test the configuration update
-  * 1) git branches for each environment [ArgoCD Tutorial for Beginners | GitOps CD for Kubernetes](https://youtu.be/MeU5_k9ssrs?si=So9B3aZ8KqYiJeQ8&t=1318)
+  * 1 - git branches for each environment [ArgoCD Tutorial for Beginners | GitOps CD for Kubernetes](https://youtu.be/MeU5_k9ssrs?si=So9B3aZ8KqYiJeQ8&t=1318)
     * probably not the best option(TODO why not?)
-  * 2) Using overlays with kustomize
+  * 2 - Using overlays with kustomize
+
+* Principles of GitOps
+  * Declarative configurations
+  * Store desired state in git
+  * Apply approved changes automatically
+  * Check and correct wit a software agent.
+
 
 #### Installing Argo CD
 
@@ -557,6 +575,110 @@ and the service was not shown in the Argo CD webui.
 it turns out I had copied and pasted the deployment into both the deployment.yaml file and the service.yaml file.
 
 It also showed a yellow waning about the app resource but I didn't understand what it meant.
+
+### FluxCD
+
+* Fleet - the repo for the gitops
+
+* [Flux installation](https://fluxcd.io/flux/installation)
+
+* curl -s https://fluxcd.io/install.sh | sudo bash
+
+
+git clone git@gitlab.com:henko2/fluxtest.git
+ 2021  mkdir -p clusters/my-cluster/flux-system
+ 2022  mv clusters/my-cluster clusters/flux-configuration
+ 2023  cd clusters/flux-configuration/flux-system/
+ 2024  touch gotk-component.yaml gotk-sync.yaml kustomization.yaml
+
+* You might need to export KUBE_CONFIG/$HOME/.kube/XXXX
+* export GITLAB_TOKEN=$(head -1 $HOME/.gitlab/fluxcd_api)
+* k get nodes
+* flux bootstrap gitlab --owner=REPO_OWNER --repository=fluxtest --branch=main --path=flux-configuration/flux-system --token-auth --personal
+* k get gitrepo -n flux-system
+  * This shows where the source for fluxcd is stored.
+  * You can use a different repo for the source to get deployed
+* get secret flux-system -n flux-system -o jsonpath='{.data.password}' | base64 -d
+  * Show the access token to gitlab
+* k get clusterrolebindings | grep flux
+  * cluster-reconciler-flux-system                                  ClusterRole/cluster-admin                                                          37m
+  * crd-controller-flux-system                                      ClusterRole/crd-controller-flux-system                                             37m
+
+```text
+► connecting to https://gitlab.com
+✔ repository "https://gitlab.com/REPO_OWNER/fluxtest" created
+► cloning branch "main" from Git repository "https://gitlab.com/REPO_OWNER/fluxtest.git"
+✔ cloned repository
+► generating component manifests
+✔ generated component manifests
+✔ committed component manifests to "main" ("xxx")
+► pushing component manifests to "https://gitlab.com/REPO_OWNER/fluxtest.git"
+► installing components in "flux-system" namespace
+✔ installed components
+✔ reconciled components
+► determining if source secret "flux-system/flux-system" exists
+► generating source secret
+► applying source secret "flux-system/flux-system"
+✔ reconciled source secret
+► generating sync manifests
+✔ generated sync manifests
+✔ committed sync manifests to "main" ("xxx")
+► pushing sync manifests to "https://gitlab.com/REPO_OWNER/fluxtest.git"
+► applying sync manifests
+✔ reconciled sync configuration
+◎ waiting for GitRepository "flux-system/flux-system" to be reconciled
+✔ GitRepository reconciled successfully
+◎ waiting for Kustomization "flux-system/flux-system" to be reconciled
+✔ Kustomization reconciled successfully
+► confirming components are healthy
+✔ helm-controller: deployment ready
+✔ kustomize-controller: deployment ready
+✔ notification-controller: deployment ready
+✔ source-controller: deployment ready
+✔ all components are healthy
+```
+
+* Definition of a new git repo that fluxcd needs to monitor
+  * This file is stored in the fluxcd repo under: the flux-configuration directory
+
+```yaml
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 30s
+  ref:
+    branch: master
+  url: https://github.com/REPO_OWNER/SW_REPO_NAME
+```
+
+* interval - how often to check for file changes.
+
+```yaml
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 5m0s
+  path: ./kustomize
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: podinfo
+  targetNamespace: default
+```
+
+* interval - how often to match the environment with the definition files.
+* prune: true - delete pods that are no longer references in the deployment files.
+* sourceRef - where to get the deployment files.
+
+flux get kustomization --watch
+
+
 
 ## Internal Developer Platform(IDP)
 
