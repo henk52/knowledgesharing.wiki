@@ -1,12 +1,12 @@
-:toc:
+# Foreman
 
-# Insights
+## Insights
 
 * https://access.redhat.com/products/red-hat-insights
 * https://www.youtube.com/watch?v=XwD2eEreCoQ - Reduce operational risk with analytics from Red Hat Access Insights - 2015 Red Hat Summit
 * https://www.youtube.com/watch?v=t1tlntxyJyc - Proactively manage your infrastructure with Red Hat® Insights
 
-# Satellite
+## Satellite
 
 * https://www.youtube.com/watch?v=jTt_yZaaYN0
 * https://www.youtube.com/watch?v=SwMSSNuL8Fo - Foreman/Katello/Satellite Server
@@ -19,7 +19,7 @@
 * https://www.redhat.com/en/services/training/all-courses-exams
 * https://www.redhat.com/en/services/training/learning-subscription
 
-## Tools in Satellite
+### Tools in Satellite
 
 * foreman: https://theforeman.org/
 * katello: https://github.com/Katello/katello
@@ -27,36 +27,36 @@
 * puppet
 * candlepin: http://www.candlepinproject.org/
 
-## foreman
+### foreman
 * https://www.youtube.com/watch?v=2dwyzPpFJYQ
 
-### Foreman deploying windows
+#### Foreman deploying windows
 * https://github.com/kireevco/wimaging
 
-## Katello
+### Katello
 
 * https://www.youtube.com/watch?v=ggn85eNeqSQ
 
-# Opensource path
+## Opensource path
 
-# foreman log files
+## foreman log files
 
 * /var/log/foreman/production.log
 
 
-# installing open foreman
+## installing open foreman
 * https://theforeman.org/manuals/1.16/index.html#2.Quickstart
 * https://www.linuxtechi.com/install-and-configure-foreman-on-centos-7-x/
 * https://www.linuxtechi.com/bare-metal-provisioning-through-foreman-server/
 * http://www.thefarsideoffailure.com/blog/foreman_on_centos
 
-## Prep an LXC
+### Prep an LXC
 . sudo lxc-create -t centos -n base_centos7 -- --release 7
 . sudo lxc-copy --name base_centos7 --newname foreman
 . sudo lxc-start -n foreman 
 . sudo lxc-attach -n foreman
 
-## Prepare a VM
+### Prepare a VM
 . create VM
 . Install from CentOS minimal
 . login
@@ -71,7 +71,7 @@
 . hostnamectl --static set-hostname foreman.mylab
 . vi /etc/hosts  (add foreman.mylab)
 
-## Install foreman
+### Install foreman
 . Ensure the repos are propperly set: centOS.repo  epel.repo  foreman_puppet.repo  foreman.repo
 . Edit /etc/bashrc
   * PATH=${PATH}:/opt/puppetlabs/puppet/bin
@@ -103,7 +103,7 @@ firewall-cmd --reload
   
 * Port 53: DNS
 
-### Plugins
+#### Plugins
 
 http://projects.theforeman.org/projects/foreman/wiki/List_of_Plugins
 
@@ -144,7 +144,7 @@ Retrying:
 * sudo lxc-stop -n foreman
 * sudo lxc-destroy -n foreman
 
-### OpenSCAP
+#### OpenSCAP
 * https://theforeman.org/plugins/foreman_openscap/0.8/index.html
   * 
 . foreman-installer --enable-foreman-plugin-openscap --enable-foreman-proxy-plugin-openscap
@@ -172,18 +172,18 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
    2: WARNING: This content points out to the remote resources. Use `--fetch-remote-resources' option to download them.
    3: WARNING: Skipping https://www.redhat.com/security/data/oval/com.redhat.rhsa-RHEL7.xml.bz2 file which is referenced from XCCDF content
    4: DEBUG: running: /usr/bin/bzip2 /tmp/d20180111-12393-1nmncgw/results.xml
-   5: Uploading results to https://foreman.ea.mot-solutions.com:8443/compliance/arf/2
+   5: Uploading results to the foreman server
    6: Exit status: 0
 ```
 
-## cookbook todo for foreman
+### cookbook todo for foreman
 
 * pxe boot
 * register existing machine
 * openscap usage
 * doing openscap on isolated network
 
-## Foreman cookbook set-up
+### Foreman cookbook set-up
 
 
 #### Make an OS ready for deployment
@@ -268,7 +268,7 @@ DEBUG: running: oscap xccdf eval --results-arf /tmp/d20180111-12393-1nmncgw/resu
 
 
 
-### Troubleshooting registering existing hosts
+#### Troubleshooting registering existing hosts
 #### Exiting; no certificate found and waitforcert is disabled
 
 * https://linuxconfig.org/puppet-agent-exiting-no-certificate-found-and-waitforcert-is-disabled-solution
@@ -280,12 +280,12 @@ Warning: Error 500 on SERVER: {"message":"Server Error: Failed to find ghostride
 ```
 
 
-## Installing a client machine under foreman
+### Installing a client machine under foreman
 
 * https://theforeman.org/manuals/1.16/index.html#4.4Provisioning
 
 
-### Installing Fedora via local media
+#### Installing Fedora via local media
 
 . cp Fedora-Workstation-Live-x86_64-27-1.6.iso to / of foreman
 . mkdir -p /var/ks/images
@@ -328,7 +328,7 @@ Issues:
 
 * http://projects.theforeman.org/projects/foreman/wiki/Solaris_Unattended_installation
 
-# SpaceWalk
+## SpaceWalk
 * https://fedorahosted.org/spacewalk
 * https://fedorahosted.org/spacewalk/wiki/HowToInstall
 * http://spacewalk.redhat.com/documentation.html
@@ -377,7 +377,7 @@ enable-tftp=Y
 ```
 
 
-### Puppet related
+#### Puppet related
 
 #### Import Puppet class
 
@@ -395,11 +395,11 @@ See: https://www.theforeman.org/manuals/1.19/index.html#4.2.5ParameterizedClasse
 . Click the 'Smart Class Parameter' tab
 . Click the Parameter you want to affect
 . Make sure to check-mark the 'Override' box. Otherwise Foreman will not pass anything to Puppet via the ENC.
-# Troubleshooting
+## Troubleshooting
 
-## Foreman
+### Foreman
 
-### PXE boot
+#### PXE boot
 
 #### No PXELinux templates were found for this host, make sure you define at least one in your
 
@@ -419,7 +419,7 @@ DO NOT delete the file, you will be sorry....
 
 #### Create DHCP Settings for XXX task failed with the following error: ERF12-6899 [ProxyAPI::ProxyException]: Unable to set DHCP entry ([RestClient::Conflict]: 409 Conflict) for proxy https://foreman.mynet:8443/dhcp
 
-## Troubleshooting registration of existing machines
+### Troubleshooting registration of existing machines
 
 #### Exiting; no certificate found and waitforcert is disabled
 

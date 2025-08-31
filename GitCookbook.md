@@ -213,6 +213,22 @@ Was it my ISP that was the problem???
 
 ### commit
 
+#### Commit message
+
+* subject(first line):
+  * Max 50 characters
+  * no '.' at the end
+  * Formulate is for cherry-picking
+    * e.g. Add firewood
+    * Fix ax
+* empty line
+* Body
+  * What is now different than before
+  * What is the reason for the change?
+  * Is there anything to watch out for/anything particularly remarkable?
+
+TODO how to do that in VS Code?
+
 output:
 
 ```text
@@ -303,33 +319,107 @@ Parameters:
 4. git checkout FEATURE
 5. git rebase master
 
-## Structure
+## Git master class
+
+* Understanding and mastering git
+
+### Areas of git
+
+* working directory
+* staging area(index)
+  * prep for putting files into git repo or take out of repo.
+* Git repository.
 
 ### .git directory
 
-* config
+* config - configuration of the repository.
 * description
 * HEAD
+* objects - all files in the repository.
 
 #### .git/objectes directory
 
-git has its own files system, stored in the 'object' directory.
+* git has its own files system, stored in the 'objects' directory.
+* All files are in the 'objects' directory(S4E3).
+* as such what is in here in not dependent on what you have in the source directory (the parent directory of .git)
 
 Object types:
 
-* blop - Here git store all files of any types, both text and binary files.
-* tree - Store informations about directories
 * commit - store different version of the project
-* annotated tag - persistent text poitnres to specific commits
+  * "wrapper" for the tree object(s5e2).
+  * Consists of(s5e2)
+    * Author name and e-mail
+    * Commit description
+    * Parent(optional) - parent commit
+    * reference -  to a tree object hash(the root tree)
+  * has a hash like other git objects
+  * git cat-file -p cdfdb0b
+    * tree 3b95df0ac6365c72e9b0ff6c449645c87e6e1159
+    * author someone <someone@example.com> 1753422509 +0200
+      * 1753422509 - epoc
+      * +0200 - timezone
+    * committer someone <someone@example.com> 1753422509 +0200
+    * EMPTY
+    * Our very first commit in the project
+* tree - Store informations about directories
+  * If there are no other tree objects pointing to a tree object, then it is the root directory(s4e24)
+  * example of a lines in the tree object(s4e19)
+    * `100644 blob 4400aae52a27341314f423095846b1f215a7cf08 first_file.txt`
+    * `040000 tree 1fed4f4230846b1f2728786968ac96969f69689e src`
+    * There is a tab between hash and filename
+    * permissions, type, hash, name
+      * Permission(s4e20)
+        * 040000 - Directory
+        * 100644 - Regular non-executable file
+        * 100644 - Regular non-executable group-writable file
+        * 100644 - Regular executable file
+        * 120000 - Symbolic link
+        * 160000 - Gitlink
+* blop - Here git store all files of any types, both text and binary files.
+  * git blops do not contain information about filenames (s4e15)
+    * the filename is stored in the trees(s4e17)
+  * the blob contains the size and type information.
+  * git generates SHA1 hash based on input+size+type(s4e16)
+  * The blop contains for field: Object type, object length, \0, content of original(file)(s4e17)
+  * echo "blob 11\0Hello Git" | shasum
+    * this will show the same hash as git hash-object.
+  * the objects are stored as compressed files.
+* annotated tag - persistent text pointers to specific commits
+
+#### the four tracking statuses of files in git
+
+(s5:e8)
+
+* untracked -
+* modified -
+* staged -
+* unmodified
 
 #### Git low-level commands
 
-* git hash-object - create new object in git structure
+* for hash it seems to be enough to provide the first four characters.
 * git cat-file - read git objects
-* git mktree -
+  * -p hash - content of the object
+  * -s hash - size
+  * -t hash - type
+* git checkout-index (s4e27)
+  * -a - checks out all files in the index except for those with the skip-worktree bit set
+* git hash-object - create new object in git structure (Understand and master Git and Github, s4:e14)
+  * -p hash - content of the object
+  * -s hash - size
+  * -t hash - type
+    * blop
+    * tree
+    * commit
+    * annotated tag
+  * -w - write the hash object into the .git/objects
+* git ls-files - Show information about files in the index and the working tree
+  * -s - list files in the staging area(s4e24)
+* git mktree -(s4e21)
+* git read-tree hash - will read the entire tree under that object and put into the stagin area(s4e25)
 
 * echo "Hello, Git" | git hash-object --stdin -w
-  * directory b7 and file .git/objects/b7/aec520dec0a7516c18eb4c68b64ae1eb9b5a5e
+  * write a file in the objectcs directory;  sub-directory b7 and file .git/objects/b7/aec520dec0a7516c18eb4c68b64ae1eb9b5a5e
 
 * key in git equals the hash value
 * the hash of the file is used as the
@@ -340,3 +430,33 @@ Object types:
 * git uses sha1 which is 160bit/40 hex decimal/80 bytes
 * max files in git: 2^160
 * two different files can produce the same hash; the probability is 1/320
+
+#### Example of low level use
+
+* echo "Hello, Git" | git hash-object --stdin -w
+* echo "Second file in Git repository" > ../new-file.txt
+* git hash-object
+* Create tree object
+  * find .git/objects/ -type f
+  * vi ../temp-tree.txt
+    * 100644 blob b7aec520dec0a7516c18eb4c68b64ae1eb9b5a5e    file1.txt
+    * 100644 blob 4400aae52a27341314f423095846b1f215a7cf08    file2.txt
+  * cat ../temp-tree.txt | git mktree
+    * return the hash of new object
+* read the tree into the staging area
+  * git read-tree 3b95
+  * git ls-files
+    * file1.txt
+    * file2.txt
+  * git ls-files -s
+    * 100644 b7aec520dec0a7516c18eb4c68b64ae1eb9b5a5e 0 file1.txt
+    * 100644 4400aae52a27341314f423095846b1f215a7cf08 0 file2.txt
+      * the '0' means there are no changes between the staged file and the object area.
+* move tree from staging area to working directory
+  * git checkout-index -a
+  * ls
+    * file1.txt  file2.txt
+
+### Main areas
+
+TODO fille out.

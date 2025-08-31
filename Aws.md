@@ -285,6 +285,7 @@
 
 * DevSecOps Engineer
   * CLF-C02 - Cloud Practitioner
+  * (CDA - Certified Developer Associate)
   * SOA-C02 - SysOp administrator
   * [Maching Learning Engineer]
   * DOP-C02 - DevOps Engineer
@@ -357,8 +358,8 @@
 
 So it doens't have access to credit card etc
 
-* 1. go to IAM
-* 2. click 'Add users'
+* go to IAM
+* click 'Add users'
   * check 'Provide user access to the AWS Management console'
     * check 'I want to create an IAM user
 * Click next
@@ -465,6 +466,23 @@ So it doens't have access to credit card etc
 
 * Allows an admin to create a self-service portal to launch a set of authorized products
   * TODO can this be used as an IDP?
+
+## Logging
+
+* Athena search logs in S3
+  * costs per MB/GB scanned
+  * use clumnar data for cost-savings(less scan)
+  * Apache Parquet or ORC
+    * Use Glue to convert your data to Parquet or ORC
+  * Compress data to make retrievals smaller.
+  * Partition datasets in S3 for easy quiering on virtual columns, where columns are `'/<PARTITION_COL_NAME>=<VALUE>', '/<PARTITION_COL_NAME>=<VALUE>'` etc,
+  * Use files > 128MB to minimize overhead.
+  * Federated query
+    * Allow sql queries accross data stored in any type or DB, CloudWatch logs, DynamoDB etc.
+    * use Data Source Connectors to on lambda run federeated queries
+* CloudTrail
+* CloudWatch
+* ELK thingy
 
 ## Security
 
@@ -1499,6 +1517,14 @@ Seems to spread accross a region
 
 ## VPC and networking
 
+* VPC - Virtual Private Cloud
+  * Subnet
+    * Public subnet - has a route to the public net.
+    * Private subnet - does not have a route to the public net.
+      * TODO does or can it have public network access via NAT?
+      * not part of a default VPC
+  * VPC can go accross AZs
+
 * IP addresses in AWS
   * IPv4
     * Public IPv4
@@ -1509,12 +1535,6 @@ Seems to spread accross a region
       * Fixed for an EC2 instance even when stopped and started again.
   * IPv6
     * There are no private IPv6 addresses
-
-* VPC - Virtual Private Cloud
-  * Subnet
-    * Public subnet
-    * Private subnet - not part of a default VPC
-  * VPC can go accross AZs
 
 [cidr.xyz - https://cidr.xyz/](https://cidr.xyz/)
 
@@ -1535,7 +1555,7 @@ Seems to spread accross a region
   * Locked down to a region/VPC combination(SSA-C03, 5.35)
   * Exists outside the EC2 instance, so the traffic blocked by the SG will never touch the instance(SSA-C03, 5.35).
   * Good practice; maintain on separate SG for SSH access(SSA-C03, 5.35)
-  * Troubleshooting: 
+  * Troubleshooting:
     * If your application is not accessibe(time out), the it is a security group issue(SSA-C03, 5.35).
     * If your application gives a "connection refused" error, then it is an application error or the application is not launched(SSA-C03, 5.35).
 
@@ -1839,7 +1859,7 @@ Seems to spread accross a region
 
 ### Well architected framework - six pillars
 
-* 1. Operational Excellence
+* 1 Operational Excellence
   * Include the ability to
     * run and monitor systems
     * deliver business value
@@ -1868,7 +1888,7 @@ Seems to spread accross a region
       * Soure repo?
       * AWS CodeDeploy
       * AWS CodePipeline
-* 2. Security
+* 2 Security
   * Includes the ability to
     * protect information, systems and assets
     * while deliveing business value
@@ -1923,7 +1943,7 @@ Seems to spread accross a region
     * IAM
     * AWS CloudFormation
     * Amazon CloudWatch Events
-* 3. Reliability
+* 3 Reliability
   * Ability of a system to
     * recover from infrastructure or service disruption
     * dynamically acquire computing resources to meet demands
@@ -1957,7 +1977,7 @@ Seems to spread accross a region
       * AWS CloudFormation
       * S3
       * Amazon Route 53
-* 4. Performance efficiency
+* 4 Performance efficiency
   * Includes the ability to
     * use computing resources efficiently
     * to meet system requirements
@@ -1988,7 +2008,7 @@ Seems to spread accross a region
       * Amazon CloudWatch
       * AWS Lambda
     * Tradoffs
-* 5. Cost optimization
+* 5 Cost optimization
   * include the ability to deliver business value at the lowest price point.
   * Design principles
     * Adopt a consumption mode
@@ -2016,7 +2036,7 @@ Seems to spread accross a region
       * AWS trusted advisor
       * AWS cost and usage report
       * AWS News blog
-* 6. Sustainability
+* 6 Sustainability
   * focuses on minimizing the environmental impact of running cloud workloads.
   * Design principles
     * Understand your impact
@@ -2068,6 +2088,28 @@ Seems to spread accross a region
 #### AWS Cloud Adoption Framework (CAF)
 
 * [](https://aws.amazon.com/cloud-adoption-framework/)
+
+## Setting up AWS from the start
+
+### Control tower
+
+* References
+  * [What Is AWS Control Tower?](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html)
+  * [AWS Control Tower Demo : Landingzone, SCP, Guardrail, SSO, Account Factory - Part 24](https://www.youtube.com/watch?v=ew16ZDoAals)
+  * [](https://developer.hashicorp.com/terraform/tutorials/aws/aws-control-tower-aft)
+  * [Terminology](https://docs.aws.amazon.com/controltower/latest/userguide/terminology.html)
+  
+* Account factory -
+* AWS landing zone -
+* OU - Organization Unit?
+* RCP - resource control policies
+* SCP - Service Control Policies
+* Stack - a resource deployed using a cloudformation template. A collection of AWS resources (like EC2 instances, S3 buckets, IAM roles, etc.) that you manage as a single unit using a CloudFormation template.
+* Stackset - a way to deploy a single CloudFormation template across multiple AWS accounts and/or regions — all at once.
+
+* AWS Control Tower uses trusted access to detect drift for preventive controls, and to track account and OU changes that cause drift.[Enabling trusted access with AWS Control Tower](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-CTower.html#integrate-enable-ta-CTower)
+
+* aws organizations enable-aws-service-access --service-principal controltower.amazonaws.com
 
 ## Troubleshooting
 
