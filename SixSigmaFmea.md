@@ -1,35 +1,39 @@
 # Failure Mode and Effects Analysis (FMEA)
 
-FMEA is a tool used to 
-   * identify
-   * estimate
-   * prioritize
-   * and reduce 
+FMEA is a tool used to
+
+* identify
+* estimate
+* prioritize
+* and reduce
+
 the risk of failure in CTQs through the development of actions (process changes and innovations) and contingency plans based on Xs. It is an alternative to the analysis discussed in DMADV
 
-You can use FMEA to 
-   * redesign an existing unit
-   * design a new unit
-   * make existing units more robust to environmental conditions; that is, less risky with respect to failure modes. 
+You can use FMEA to
 
-   1 identify the critical parameters and their potential failure modes for each X identified through 
-      * the type of analysis shown in Table 4.14, 
-      * a cause and effects matrix
-      * diagram through brainstorming 
-      * other tools; that is, ways in which the process step (X) might fail 
-   1 identify the potential effect of each failure (consequences of that failure) and rate its severity (Columns 3 and 4 of Table 4.16). The definition of the severity scale is shown in Table 4.17. 
-   1 identify causes of the effects and rate their likelihood of occurrence (Columns 5 and 6 of Table 4.16). The definition of the likelihood of occurrence scale is shown in Table 4.18. 
-   1 identify the current controls for detecting each failure mode and rate the organization's ability to detect each failure mode (Columns 7 and 8 of Table 4.16). The definition of the detection scale is shown in Table 4.19.
-   1 calculate the RPN (Risk Priority Number) for each failure mode by multiplying the values in Columns 4, 6, and 8 (Column 9 of Table 4.16).
-   1 Identify the action(s), contingency plans, persons responsible, and target completion dates for reducing or eliminating the RPN for each failure mode (Columns 10 and 11 of Table 4.16). 
-      $ Actions: are the process changes needed to reduce the severity and likelihood of occurrence, and increase the likelihood of detection, of a potential failure mode. 
-      $ Contingency plans: are the alternative actions immediately available to a process owner when a failure mode occurs in spite of process improvement actions. A contingency plan might include a contact name and phone number in case of a failure mode.    
-   1 identify the date the action was taken to reduce or eliminate each failure mode (Column 12 of Table 4.16).
-   1 rank the severity (Column 13 of Table 4.16), occurrence (Column 14 of Table 4.16), and detection (Column 15 of Table 4.16) of each failure mode after the recommended action (Column 10 of Table 4.16) has been put into motion.
-   1 multiply the values in Columns 13, 14, and 15 of Table 4.16 to re-calculate the RPN (Risk Priority Number) for each failure mode after the recommended action (Column 12 of Table 4.16) has been put into motion.
+* redesign an existing unit
+* design a new unit
+* make existing units more robust to environmental conditions; that is, less risky with respect to failure modes.
+
+1 identify the critical parameters and their potential failure modes for each X identified through
+  * the type of analysis shown in Table 4.14, 
+  * a cause and effects matrix
+  * diagram through brainstorming 
+  * other tools; that is, ways in which the process step (X) might fail 
+1 identify the potential effect of each failure (consequences of that failure) and rate its severity (Columns 3 and 4 of Table 4.16). The definition of the severity scale is shown in Table 4.17.
+1 identify causes of the effects and rate their likelihood of occurrence (Columns 5 and 6 of Table 4.16). The definition of the likelihood of occurrence scale is shown in Table 4.18. 
+1 identify the current controls for detecting each failure mode and rate the organization's ability to detect each failure mode (Columns 7 and 8 of Table 4.16). The definition of the detection scale is shown in Table 4.19.
+1 calculate the RPN (Risk Priority Number) for each failure mode by multiplying the values in Columns 4, 6, and 8 (Column 9 of Table 4.16).
+1 Identify the action(s), contingency plans, persons responsible, and target completion dates for reducing or eliminating the RPN for each failure mode (Columns 10 and 11 of Table 4.16). 
+   $ Actions: are the process changes needed to reduce the severity and likelihood of occurrence, and increase the likelihood of detection, of a potential failure mode. 
+   $ Contingency plans: are the alternative actions immediately available to a process owner when a failure mode occurs in spite of process improvement actions. A contingency plan might include a contact name and phone number in case of a failure mode.    
+1 identify the date the action was taken to reduce or eliminate each failure mode (Column 12 of Table 4.16).
+1 rank the severity (Column 13 of Table 4.16), occurrence (Column 14 of Table 4.16), and detection (Column 15 of Table 4.16) of each failure mode after the recommended action (Column 10 of Table 4.16) has been put into motion.
+1 multiply the values in Columns 13, 14, and 15 of Table 4.16 to re-calculate the RPN (Risk Priority Number) for each failure mode after the recommended action (Column 12 of Table 4.16) has been put into motion.
 
 Table 4.17. Definition of "Severity" Scale = Likely Impact of Failure
 Impact	Rating	Criteria: A failure could...
+
 Bad	10	Injure a customer or employee.
  	9	Be illegal.
  	8	Render the unit unfit for use.
