@@ -235,6 +235,17 @@ shutdown_timeout = 0
 
 * .gitlab-cy.yml
 
+### gitlab compliance
+
+* [ompliance pipelines in favor of security policies](https://about.gitlab.com/blog/why-gitlab-is-deprecating-compliance-pipelines-in-favor-of-security-policies/)
+* [Compliance frameworks](https://docs.gitlab.com/user/compliance/compliance_frameworks/)
+  * 'compliance center' is under the 'secure' entry for the Group.
+* []()
+* []()
+
+* How do we enroll a project in the compliance framework? Do we mannually add it to the framwork via the compliance center?
+* 
+
 ## logging
 
 * [](https://about.gitlab.com/blog/2018/04/13/monitoring-your-gitlab-environment-with-the-elk-stack/)
@@ -242,3 +253,5 @@ shutdown_timeout = 0
 * [](https://docs.gitlab.com/ee/administration/monitoring/prometheus/)
 * [](https://docs.gitlab.com/ee/ci/yaml/script.html)
 * [](https://docs.gitlab.com/ee/administration/job_logs.html)
+
+

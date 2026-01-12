@@ -14,6 +14,19 @@
 * [Pricing](https://aws.amazon.com/ec2/pricing/on-demand/)
 * [Amazon Linux github](https://github.com/amazonlinux/amazon-linux-2023/issues/515)
 
+* Local Zones
+  * [AWS Local Zones features](https://aws.amazon.com/about-aws/global-infrastructure/localzones/features/)
+  * [Available Local Zones](https://docs.aws.amazon.com/local-zones/latest/ug/available-local-zones.html)
+  * [Getting started with AWS Local Zones](https://docs.aws.amazon.com/local-zones/latest/ug/getting-started.html)
+  * [Regions and Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
+  * [Configure instance permissions required for Systems Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-instance-permissions.html?utm_source=chatgpt.com)
+
+
+introduction to aws
+
+[](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html)
+
+
 ### Vocabulary
 
 * AMI - Amazon Machine Image

@@ -31,6 +31,8 @@ Describe Ubuntu administrator quick notes.
 
 Install local deb file: sudo apt install path_to_deb_file
 
+* ssh-keygen -t ed25519 -f ~/.ssh/some_key -C "key comment"
+
 ### Update
 
 1. sudo apt update

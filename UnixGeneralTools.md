@@ -702,3 +702,371 @@ Connection closed by 192.168.1.104 port 2201
 ```text
 su --login --command \"SCRIPT_TO_RUN SCRIPT_PARM_1\" USER_NAME
 ```
+
+## Project planning
+
+### TaskJuggler
+
+- [task juggler](https://taskjuggler.org/)
+
+#### Installing TaskJuggler
+
+- [rubygems.org/gems/taskjuggler](https://rubygems.org/gems/taskjuggler)
+
+- sudo apt install ruby
+- gem install taskjuggler --user-install
+- update the shell resource file with: `export PATH="$HOME/.local/share/gem/ruby/3.0.0/bin:$PATH"`
+- start a new shell
+- tj3 --version
+
+#### TaskJuggler example
+
+test_project.tjp content: 
+
+```text
+project test_project "Test Project" 2026-01-01-00:00 +14d {
+  timezone "UTC"
+}
+
+# Resources (TOP LEVEL)
+resource alice "Alice"
+resource bob   "Bob"
+
+# Tasks (TOP LEVEL)
+task project_work "Project Work" {
+
+  task planning "Planning" {
+    effort 2d
+    allocate alice
+  }
+
+  task implementation "Implementation" {
+    effort 5d
+    allocate bob
+    depends project_work.planning
+  }
+
+  task review "Review" {
+    effort 1d
+    allocate alice
+    depends project_work.implementation
+  }
+}
+
+textreport frame "" {
+  textreport index "Overview" {
+    formats html
+    center '<[report id="overview"]>'
+  }
+}
+
+taskreport overview "" {
+  columns bsi { title 'WBS' },
+          name, start, end, effort, cost,
+          revenue, chart
+}
+```
+- tj3 test_project.tjp
+- xdg-open Overview.html
+
+generateweb.sh:
+
+```bash
+echo "" > testing-bookings.tji
+echo "now 2015-10-29" > testing-header.tji
+tj3 -o web testing.tjp 
+#tj3 -o web --freeze testing.tjp --freezedate 2015-12-31
+#  with timesheet.
+#tj3 -o web --freeze cdandrhel7.tjp --freezedate 2016-01-10
+```
+
+
+## Examples
+
+```text
+# This is a set of example resources.
+resource testa "Test Alpha" {
+  # Load factor of 1.3
+  efficiency 0.77
+  leaves annual 2026-02-16 - 2026-02-20
+}
+```
+
+### Task and allocation
+
+```tjp
+task news "News 2026" {
+  start ${projectstart}
+
+  task infrastructure_ready "infrastructure_ready" {
+    priority 600
+
+    task rnd24 "rnd24-Update the sandbox environment" {
+      effort 3d
+      allocate testa
+      # assign either or both as it fits the plan.
+      #allocate testa {mandatory} , testb {mandatory}
+      # Assign either but that person is the only person working on the task for the entire time.
+      #allocate testa {alternative testb persistent}
+    }
+    task rnd35 "rnd35-Install operational environment" {
+      effort 0.5d
+      allocate testa
+      depends news.infrastructure_ready.rnd24
+    }
+  }
+}
+```
+
+### Macros
+
+```text
+macro ALLOCATE_WEEKLY_INTERRUPTION [
+  # Arguments: week_number, start_date, end_date, resource_name
+  task week_${1} "Interruptions Week ${1}" {
+    start ${2}
+    end ${3}
+    allocate ${4}
+    priority 1000
+  }
+]
+
+# Use the macro
+task interruptions "Weekly Interruption Rotation" {
+  # Call the macro for each week
+  ${ALLOCATE_WEEKLY_INTERRUPTION "3" "2026-01-12" "2026-01-18" "testa"}
+  ${ALLOCATE_WEEKLY_INTERRUPTION "4" "2026-01-19" "2026-01-25" "testb"}
+  ${ALLOCATE_WEEKLY_INTERRUPTION "5" "2026-01-26" "2026-02-01" "testa"}
+  ${ALLOCATE_WEEKLY_INTERRUPTION "6" "2026-02-02" "2026-02-08" "testb"}
+  ${ALLOCATE_WEEKLY_INTERRUPTION "7" "2026-02-09" "2026-02-15" "testa"}
+}
+```
+
+### Report
+
+
+```text
+navigator navbar {
+  hidereport 0
+}
+
+macro TaskTip [
+  tooltip istask() -8<-
+    '''Start: ''' <-query attribute='start'->
+    '''End: ''' <-query attribute='end'->
+    ----
+    '''Resources:'''
+
+    <-query attribute='resources'->
+    ----
+    '''Precursors: '''
+
+    <-query attribute='precursors'->
+    ----
+    '''Followers: '''
+
+    <-query attribute='followers'->
+    ->8-
+]
+
+textreport frame "" {
+  header -8<-
+    == test 2026 ==
+    <[navigator id="navbar"]>
+  ->8-
+  footer "----"
+  textreport index "Overview" {
+    formats html
+    center '<[report id="overview"]>'
+  }
+
+  textreport "Status" {
+    formats html
+    center -8<-
+      <[report id="status.dashboard"]>
+      ----
+      <[report id="status.completed"]>
+      ----
+      <[report id="status.ongoing"]>
+      ----
+      <[report id="status.future"]>
+    ->8-
+  }
+
+  textreport wps "Projects" {
+    textreport interruptions "Interruptions" {
+      formats html
+      center '<[report id="interruptions"]>'
+    }
+
+    textreport test "test2026" {
+      formats html
+      center '<[report id="test"]>'
+    }
+
+    textreport maintenance "Maintenance" {
+      formats html
+      center '<[report id="maintenance"]>'
+    }
+
+  }
+
+  textreport "Deliveries" {
+    formats html
+    center '<[report id="deliveries"]>'
+  }
+
+  textreport "ContactList" {
+    formats html
+    title "Contact List"
+    center '<[report id="contactList"]>'
+  }
+  textreport "ResourceGraph" {
+    formats html
+    title "Resource Graph"
+    center '<[report id="resourceGraph"]>'
+  }
+}
+
+
+# A traditional Gantt chart with a project overview.
+taskreport overview "" {
+  header -8<-
+    === Project Overview ===
+
+    The there are four projects, that have been split into multiple epics.
+
+    # <-reportlink id='frame.wps.test'->
+
+    === Original Project Plan ===
+  ->8-
+  columns bsi { title 'WBS' },
+          name, start, end, effort, cost,
+          revenue, chart { ${TaskTip} }
+  # For this report we like to have the abbreviated weekday in front
+  # of the date. %a is the tag for this.
+  timeformat "%a %Y-%m-%d"
+  loadunit days
+  hideresource 0
+  balance cost rev
+  caption 'All effort values are in man days.'
+
+  footer -8<-
+    === Staffing ===
+
+    See [[ResourceGraph]] for detailed resource allocations.
+
+    === Current Status ===
+
+    test 2026 plan not on target yet.
+  ->8-
+}
+
+# Macro to set the background color of a cell according to the alert
+# level of the task.
+macro AlertColor [
+  cellcolor plan.alert = 0 "#00D000" # green
+  cellcolor plan.alert = 1 "#D0D000" # yellow
+  cellcolor plan.alert = 2 "#D00000" # red
+]
+
+taskreport status "" {
+  columns bsi { width 50 title 'WBS' }, name { width 150 },
+          start { width 100 }, end { width 100 },
+          effort { width 100 },
+          alert { tooltip plan.journal
+                          != '' "<-query attribute='journal'->" width 150 },
+          status { width 150 }
+
+  taskreport dashboard "" {
+    headline "Project Dashboard (<-query attribute='now'->)"
+    columns name { title "Task" ${AlertColor} width 200},
+            resources { width 200 ${AlertColor}
+                        listtype bullets
+                        listitem "<-query attribute='name'->"
+                        start ${projectstart} end ${projectend} },
+            alerttrend { title "Trend" ${AlertColor} width 50 },
+            journal { width 350 ${AlertColor} }
+    journalmode status_up
+    journalattributes headline, author, date, summary, details
+    hidetask ~hasalert(0)
+    sorttasks alert.down, plan.end.up
+    period %{${now} - 1w} +1w
+  }
+  taskreport completed "" {
+    headline "Already completed tasks"
+    hidetask ~(plan.end <= ${now})
+  }
+  taskreport ongoing "" {
+    headline "Ongoing tasks"
+    hidetask ~((plan.start <= ${now}) & (plan.end > ${now}))
+  }
+  taskreport future "" {
+    headline "Future tasks"
+    hidetask ~(plan.start > ${now})
+  }
+}
+
+# A list of tasks showing the resources assigned to each task.
+taskreport interruptions "" {
+  headline "Interruptions Q1 2026 - Resource allocation report"
+  columns bsi { title 'WBS' }, name, start, end, effort { title "Work" },
+          duration, chart { ${TaskTip} scale day width 500 }
+  timeformat "%Y-%m-%d"
+  hideresource ~(isleaf() & isleaf_())
+  sortresources name.up
+  taskroot interruptions
+}
+
+taskreport test "" {
+  headline "test 2026 - Resource allocation report"
+  columns bsi { title 'WBS' }, name, start, end, effort { title "Work" },
+          duration, chart { ${TaskTip} scale day width 500 }
+  timeformat "%Y-%m-%d"
+  hideresource ~(isleaf() & isleaf_())
+  sortresources name.up
+  taskroot test
+}
+taskreport maintenance "" {
+  headline "Maintenance Q1 2026 - Resource allocation report"
+  columns bsi { title 'WBS' }, name, start, end, effort { title "Work" },
+          duration, chart { ${TaskTip} scale day width 500 }
+  timeformat "%Y-%m-%d"
+  hideresource ~(isleaf() & isleaf_())
+  sortresources name.up
+  taskroot maintenance
+}
+
+# A list of all tasks with the percentage completed for each task
+taskreport deliveries "" {
+  headline "Project Deliverables"
+  columns bsi { title 'WBS' }, name, start, end, note { width 150 }, complete,
+          chart { ${TaskTip} }
+  taskroot test.infrastructure_ready
+  hideresource 1
+}
+# A list of all employees with their contact details.
+resourcereport contactList "" {
+  headline "Contact list and duty plan"
+  columns name,
+          email { celltext 1 "[mailto:<-email-> <-email->]" },
+          managers { title "Manager" },
+          chart { scale day }
+  hideresource ~isleaf()
+  sortresources name.up
+  hidetask 1
+}
+
+# A graph showing resource allocation. It identifies whether each
+# resource is under- or over-allocated for.
+resourcereport resourceGraph "" {
+  headline "Resource Allocation Graph"
+  columns no, name, effort, rate, weekly { ${TaskTip} }
+  loadunit shortauto
+  # We only like to show leaf tasks for leaf resources.
+  hidetask ~(isleaf() & isleaf_())
+  sorttasks plan.start.up
+}
+
+include "test-bookings.tji"
+```
