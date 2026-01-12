@@ -17,6 +17,6 @@
 - lighttpd -f /etc/lighttpd/lighttpd.conf
 - curl -i http://localhost:80/healthz
 
-```text
+- There are also logs in /var/log/www/lighttpd
 
-```
+Also See the aws console load balancer -> Resource map
