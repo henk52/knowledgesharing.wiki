@@ -78,6 +78,10 @@
 ## elasticseach
 
 * [](https://www.digitalocean.com/community/tutorials/how-to-gather-infrastructure-metrics-with-topbeat-and-elk-on-ubuntu-14-04)
+* [Self-managed cluster](https://www.elastic.co/docs/deploy-manage/deploy/self-managed)
+* [](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-elasticsearch-docker-compose)
+* [Automated ELK Stack Deployment](https://medium.com/@felixmomodebe/automated-elk-stack-deployment-b864777d2ade)
+* [Deploy a full ELK stack](https://aws.plainenglish.io/one-minute-elk-stack-on-kubernetes-full-logging-setup-with-a-single-script-ba92aecb4379)
 
 ### Installing Elasticsearch
 
@@ -787,6 +791,13 @@ services:
 ```
 
 *************************************************************************
+
+## OpenTelemetry with APM
+
+* [CI/CD observability architectures](https://www.elastic.co/docs/solutions/observability/cicd)
+* [otel-cli](https://github.com/equinix-labs/otel-cli)
+* [Get started with Elastic Observability](https://www.elastic.co/docs/solutions/observability/get-started)
+* [Application performance monitoring (APM)](https://www.elastic.co/docs/solutions/observability/apm)
 
 ## Trouble shooting
 

@@ -235,6 +235,135 @@ See: [](https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-
 * Set PID to RR top? priority
   * Set sudo chrt --rr --pid 99 29522
 
+## Installation
+
+### USB installation
+
+* [How to optimize installation process during offline autoinstall Ubuntu 22.04?](https://askubuntu.com/questions/1490821/how-to-optimize-installation-process-during-offline-autoinstall-ubuntu-22-04)
+* [ubuntu-autoinstall-generator](https://github.com/covertsh/ubuntu-autoinstall-generator)
+* [autoinstall-desktop](https://github.com/canonical/autoinstall-desktop)
+* [](https://askubuntu.com/questions/1490821/how-to-optimize-installation-process-during-offline-autoinstall-ubuntu-22-04)
+* [](https://github.com/michaeltandy/ubuntu-desktop-22.04-autoinstall/blob/main/make-autoinstall-image.sh)
+* [](https://github.com/canonical/autoinstall-desktop/tree/main)
+
+#### USB installation with swap partition
+
+* Copy the ISO image to local dir
+
+```bash
+mkdir ~/ubuntu-custom
+cd ~/ubuntu-custom
+sudo mkdir mnt iso
+sudo mount -o loop ~/Downloads/ubuntu-22.04-desktop-amd64.iso mnt
+rsync -a mnt/ iso/
+sudo umount mnt
+```
+
+* Create the autoinstall config file
+
+```bash
+mkdir -p ~/ubuntu-custom/iso/autoinstall
+nano ~/ubuntu-custom/iso/autoinstall/user-data
+```
+
+* user-data yaml file
+
+```yaml
+#cloud-config
+autoinstall:
+  version: 1
+
+  interactive-sections:
+    - identity
+    - storage.crypto
+    - storage.config.crypto
+
+  identity:
+    hostname: ubuntu-host
+    username: user
+    password: "$6$rounds=4096$PLACEHOLDER$PLACEHOLDER..."  # placeholder only; user will override interactively
+
+  locale: en_US
+  keyboard:
+    layout: us
+  timezone: Etc/UTC
+
+  storage:
+    layout:
+      name: direct
+    config:
+      - id: disk0
+        type: disk
+        match:
+          size: largest
+        ptable: gpt
+        wipe: superblock-recursive
+        preserve: false
+        grub_device: true
+        partitions:
+          - id: efi
+            size: 512M
+            flag: boot
+            type: fat32
+            mount: /boot/efi
+          - id: luks-part
+            size: -1
+            flag: ''
+            type: crypto_LUKS
+            wipe: superblock
+            preserve: false
+            crypto:
+              dm_name: cryptroot
+              # no password specified → prompt user for it interactively
+              volume:
+                type: lvm_volgroup
+                name: vg0
+                volumes:
+                  - id: lv-root
+                    name: root
+                    type: lvm_lv
+                    size: -1
+                    filesystem: ext4
+                    mount: /
+                  - id: lv-swap
+                    name: swap
+                    type: lvm_lv
+                    size: 18G
+                    filesystem: swap
+                    mount: none
+
+  late-commands:
+    # late-commands section (runs in target system chroot, after install but before reboot.
+    
+    # Mount the installed system (already done by installer)
+    # Find swap partition UUID and update GRUB for hibernation
+    - curtin in-target --target=/target bash -c '
+        # Identify swap logical volume (inside LUKS)
+        SWAP_PATH="/dev/mapper/vg0-swap"
+        if [ -b "$SWAP_PATH" ]; then
+          sed -i "s|GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT=\"quiet splash resume=$SWAP_PATH\"|" /etc/default/grub
+          echo "RESUME=$SWAP_PATH" > /etc/initramfs-tools/conf.d/resume
+          update-grub
+          update-initramfs -u -k all
+        fi
+      '
+```
+
+* rebuild the ISO
+
+```bash
+cd ~/ubuntu-custom/iso
+sudo mkisofs -D -r -V "UBUNTU-AUTO" -cache-inodes -J -l \
+-b isolinux/isolinux.bin -c isolinux/boot.cat -no-emul-boot \
+-boot-load-size 4 -boot-info-table -o ../ubuntu-22.04-auto.iso .
+```
+
+* Write to USB
+
+```bash
+sudo dd if=~/ubuntu-custom/ubuntu-22.04-auto.iso of=/dev/sdX bs=4M status=progress && sync
+```
+
 ## Troubleshooting
 
 ### Trobuleshoot package handling

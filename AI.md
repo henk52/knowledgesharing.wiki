@@ -16,6 +16,7 @@
 ### Vocabulary
 
 * ABI - Always Be Iterating
+* Agent - programs where LLM outputs control the workflow. [](https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/learn/lecture/49770897#overview)
 * Agentic workflow - happens within the same session? where the llm switches between roles?
   * deterministic outcomes
   * well defined taks
