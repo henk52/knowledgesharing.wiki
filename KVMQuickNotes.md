@@ -716,6 +716,11 @@ write_files:
       H4sICC1L8lQAA2dsb2JhbC55YW1sAI3MTQqAIBQE4L2neBdQ9JkbLyNiVhK+oqTz978TajEwDMPHOWcUS5ioS71lABulQPlsAEd15HO0EMugrinNzrftYkFJgQK1Fmia+xxL9utoAY0Rb+QjHn5RFRSrqPqPYgXVVRS/ULYDOj115wwBAAA=
 ```
 
+#### cloud-init files on target
+
+- /var/log/cloud-init.log
+- /var/lib/cloud/instance/scripts/part-001
+
 ## Testing
 
 ### storage testing

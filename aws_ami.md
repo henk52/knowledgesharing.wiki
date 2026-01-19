@@ -63,7 +63,7 @@ AMI - Amazon Machine Image.
 - [Help with EC2 Image Import – "InvalidParameter: The service role provided does not exist or does not have sufficient permissions" error](https://repost.aws/questions/QUHRLRzBBRQaedogxzmm_tzQ/help-with-ec-2-image-import-invalid-parameter-the-service-role-provided-does-not-exist-or-does-not-have-sufficient-permissions-error)
 
 ```text
-import_vmdk_to_aws.sh macau-2026-2.vmdk
+import_vmdk_to_aws.sh my-image-2026-2.vmdk
 
 
 An error occurred (InvalidParameter) when calling the ImportImage operation: The service role vmimport provided does not exist or does not have sufficient permissions.
