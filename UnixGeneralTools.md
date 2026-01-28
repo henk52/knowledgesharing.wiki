@@ -8,7 +8,7 @@ Common for both Debian and RedHat
 
 ### References
 
-* [CPU flame graphs](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)
+- [CPU flame graphs](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)
 
 ## Network tools
 
@@ -27,23 +27,27 @@ See: [](https://www.tecmint.com/run-commands-on-multiple-linux-servers/)
 
 #### ssh with forced password
 
-* ssh -o PreferredAuthentications=password   USER@SERVER
+- ssh -o PreferredAuthentications=password USER@SERVER
 
 ### tcpdump
 
-See: [](https://danielmiessler.com/study/tcpdump/)
+- [tcpdump Tutorial with Examples](https://danielmiessler.com/study/tcpdump/)
+- [Capture and Record Specific Protocols / Port Traffic](http://www.cyberciti.biz/faq/tcpdump-capture-record-protocols-port/)
+- [](https://danielmiessler.com/study/tcpdump/#source-destination)
 
-* tcpdump port 3478
-* tcpdump host 10.10.10.10
-* show vlan tags: -e
-* Do not convert IP to names: -n
-* Do not convert port numbers to names: -nn
+- tcpdump -i eth0 dst 192.168.1.18
+- tcpdump -i eth0 -w n8n.trc not port 22
+- tcpdump port 3478
+- tcpdump host 10.10.10.10
+- show vlan tags: -e
+- Do not convert IP to names: -n
+- Do not convert port numbers to names: -nn
 
 #### tshark - cli wireshark?
 
-* dumpcap -D -M
-* tshark -ni 1 -f "icmp"
-  * Please replace '1' with the ID, from dumpcap, of your interface.
+- dumpcap -D -M
+- tshark -ni 1 -f "icmp"
+  - Please replace '1' with the ID, from dumpcap, of your interface.
 
 #### tcpdump inside a container
 
@@ -70,9 +74,9 @@ See: [](https://unix.stackexchange.com/questions/79684/fix-terminal-after-displa
 
 ## volume tools
 
-* [How To Format A 3TB + Drive On Ubuntu](https://kenfavors.com/code/how-to-format-a-3tb-drive-on-ubuntu/)
+- [How To Format A 3TB + Drive On Ubuntu](https://kenfavors.com/code/how-to-format-a-3tb-drive-on-ubuntu/)
 
-* lsblk - list blok storage.
+- lsblk - list blok storage.
 
 ### fdisk - cli interactive disk partition
 
@@ -96,10 +100,10 @@ ${DISK_DEV}1 : size=${DATA_SIZE}MiB, type=83" | sfdisk ${DISK_DEV}
 
 ### parted
 
-* sudo apt install parted
-* sudo parted --align optimal /dev/sda mkpart primary ext4 0% 100%
-* sudo mkfs -t ext4 /dev/sda1
-* sudo parted /dev/sda
+- sudo apt install parted
+- sudo parted --align optimal /dev/sda mkpart primary ext4 0% 100%
+- sudo mkfs -t ext4 /dev/sda1
+- sudo parted /dev/sda
 
 ### mkfs - create file system
 
@@ -111,44 +115,44 @@ sudo mkfs -t ext4 /dev/vdb1
 
 #### systemd references
 
-* Systemd
-  * [](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
-  * [](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units)
-* Systemctl
-  * [](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
-  * [](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units)
-  * [](https://access.redhat.com/documentation/en/red-hat-enterprise-linux/?version=7/) system administration book.
-  * [](https://fedoramagazine.org/systemd-unit-dependencies-and-order/)
-* Preset
-  * [](https://freedesktop.org/wiki/Software/systemd/Preset/)
+- Systemd
+  - [](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
+  - [](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units)
+- Systemctl
+  - [](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
+  - [](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units)
+  - [](https://access.redhat.com/documentation/en/red-hat-enterprise-linux/?version=7/) system administration book.
+  - [](https://fedoramagazine.org/systemd-unit-dependencies-and-order/)
+- Preset
+  - [](https://freedesktop.org/wiki/Software/systemd/Preset/)
 
 ### Systemd overview
 
-* Directories
-  * /lib/systemd/system - where systemd files are stored
-  * /etc/systemd/system - where systemd files are copied after systemd enable
+- Directories
+  - /lib/systemd/system - where systemd files are stored
+  - /etc/systemd/system - where systemd files are copied after systemd enable
 
 ### Systemd commands
 
-* systemctl daemon-reload
-  * Always run the systemctl daemon-reload command after creating new unit files or modifying existing unit files
-* systemctl list-dependencies --after gdm.service
-  * what services are ordered to start before the specified service
-* systemctl list-dependencies --before gdm.service
-  * what services are ordered to start after the specified service
-* systemctl enable name.service
-  * reads the [Install] section of the selected service unit and creates appropriate symbolic links to the /usr/lib/systemd/system/name.service file in the /etc/systemd /system/ directory and its subdirectories. (Does not re-create an existing link).
-* systemctl reenable name.service
-* systemctl disable name.service
-* systemctl mask name.service
-  * to prevent it from being started manually or by another service.
-* systemctl unmask name.service
-* systemctl list-units --type target
-* systemctl get-default
-* systemctl list-units --type target [--all]
-* systemctl show name.service [-p]
-* systemd -delta
-* systemdctl restart - Service restart requests are implemented as stop operations followed by start operations. This means that ExecStop= and ExecStopPost= are executed during a service restart operation.
+- systemctl daemon-reload
+  - Always run the systemctl daemon-reload command after creating new unit files or modifying existing unit files
+- systemctl list-dependencies --after gdm.service
+  - what services are ordered to start before the specified service
+- systemctl list-dependencies --before gdm.service
+  - what services are ordered to start after the specified service
+- systemctl enable name.service
+  - reads the [Install] section of the selected service unit and creates appropriate symbolic links to the /usr/lib/systemd/system/name.service file in the /etc/systemd /system/ directory and its subdirectories. (Does not re-create an existing link).
+- systemctl reenable name.service
+- systemctl disable name.service
+- systemctl mask name.service
+  - to prevent it from being started manually or by another service.
+- systemctl unmask name.service
+- systemctl list-units --type target
+- systemctl get-default
+- systemctl list-units --type target [--all]
+- systemctl show name.service [-p]
+- systemd -delta
+- systemdctl restart - Service restart requests are implemented as stop operations followed by start operations. This means that ExecStop= and ExecStopPost= are executed during a service restart operation.
 
 ### Systemd Target units
 
@@ -158,17 +162,17 @@ Content of the unit.service file
 
 #### [Unit]
 
-* After: Start this unit(defined by this file) to start after the units give in the after list.
-  * If a unit in the 'After=' list isn't started, then this unit wont be started either.
-  * You separate the list with space
-* Before: Start this unit, before the given list of units.
-* Requires: If the required unit fails, then this unit fails too. If this unit is also set as 'After' the Requires unit, then this unit isn't started until after the 'After' unit is successfully started.
-  * If the given unit doesn't fails, then this unit fails.
-  * If one of the other units gets deactivated or its activation fails, this unit will be deactivated.
-  * If the given unit is restarted, then this unit is restarted as well(I think)
-  * Note that requirement dependencies do not influence the order in which services are started or stopped. This has to be configured independently with the After= or Before= options.
-* Wants: If this unit is started, it will start (or try to start) the units listed in Wants, but this unit wont fail if a wants unit fails.
-  * If the given unit doesn't start successfully, this unit is still started.
+- After: Start this unit(defined by this file) to start after the units give in the after list.
+  - If a unit in the 'After=' list isn't started, then this unit wont be started either.
+  - You separate the list with space
+- Before: Start this unit, before the given list of units.
+- Requires: If the required unit fails, then this unit fails too. If this unit is also set as 'After' the Requires unit, then this unit isn't started until after the 'After' unit is successfully started.
+  - If the given unit doesn't fails, then this unit fails.
+  - If one of the other units gets deactivated or its activation fails, this unit will be deactivated.
+  - If the given unit is restarted, then this unit is restarted as well(I think)
+  - Note that requirement dependencies do not influence the order in which services are started or stopped. This has to be configured independently with the After= or Before= options.
+- Wants: If this unit is started, it will start (or try to start) the units listed in Wants, but this unit wont fail if a wants unit fails.
+  - If the given unit doesn't start successfully, this unit is still started.
 
 #### [Install] - This section is optional and is used to define the behavior or a unit if it is enabled or disabled
 
@@ -178,18 +182,18 @@ See: [](https://www.digitalocean.com/community/tutorials/understanding-systemd-u
 
 See: [](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
 
-* Type= -
-  * simple - The main process of the service is specified in the start line. and keeps running in the foreground
-  * forking - This service type is used when the service forks a child process, exiting the parent process almost immediately.
-  * oneshot - used for one-off tasks.
-* User=
+- Type= -
+  - simple - The main process of the service is specified in the start line. and keeps running in the foreground
+  - forking - This service type is used when the service forks a child process, exiting the parent process almost immediately.
+  - oneshot - used for one-off tasks.
+- User=
 
 #### xorp example
 
-* /usr/bin/systemctl preset xorp.service
-* /usr/bin/systemctl enable xorp.service
-* /usr/bin/systemctl start xorp
-  * See also: [](http://0pointer.de/public/systemd-man/systemd.unit.html)
+- /usr/bin/systemctl preset xorp.service
+- /usr/bin/systemctl enable xorp.service
+- /usr/bin/systemctl start xorp
+  - See also: [](http://0pointer.de/public/systemd-man/systemd.unit.html)
 
 ```ini
 [Unit]
@@ -236,33 +240,33 @@ WantedBy=multi-user.target
 
 ### Shared memory
 
-* [](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/proc.html)
-* [](https://github.com/torvalds/linux)
-* ./Documentation/sysctl/kernel.txt
-* ./include/uapi/linux/shm.h
+- [](http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/proc.html)
+- [](https://github.com/torvalds/linux)
+- ./Documentation/sysctl/kernel.txt
+- ./include/uapi/linux/shm.h
 
-* shmmax Parameter: the maximum size in bytes of a single shared memory segment that a Linux process can allocate in its virtual address space.
-  * Default: (ULONG_MAX - (1UL &lt;&lt; 24))
-    * include/uapi/linux/shm.h
-  * It also seems to be the max total amount of shared memory a process can attach to.
-    * So if SHMMAX is 3G and 3 process has allocated 2GB each, then a process can only attach to one of the pages at a time. (from RHEL3?)
-  * Access to it:
-    * cat /proc/sys/kernel/shmmax
-    * sysctl -w kernel.shmmax=2147483648
-    * echo "kernel.shmmax=2147483648" &gt;&gt; /etc/sysctl.conf
-* shmall: The total amount of shared memory pages that can be used system wide.
-  * Please note this is in pages, not in bytes.
+- shmmax Parameter: the maximum size in bytes of a single shared memory segment that a Linux process can allocate in its virtual address space.
+  - Default: (ULONG_MAX - (1UL &lt;&lt; 24))
+    - include/uapi/linux/shm.h
+  - It also seems to be the max total amount of shared memory a process can attach to.
+    - So if SHMMAX is 3G and 3 process has allocated 2GB each, then a process can only attach to one of the pages at a time. (from RHEL3?)
+  - Access to it:
+    - cat /proc/sys/kernel/shmmax
+    - sysctl -w kernel.shmmax=2147483648
+    - echo "kernel.shmmax=2147483648" &gt;&gt; /etc/sysctl.conf
+- shmall: The total amount of shared memory pages that can be used system wide.
+  - Please note this is in pages, not in bytes.
 
-* getconf PAGE_SIZE
-* ipcs -m
-* pmap -p PID
-* /proc/PID/map
-  * containing the currently mapped memory regions and their access permissions.
-  * The format is:
-    * address perms offset dev inode pathname
-  * From: Documentation/filesystems/proc.txt in the linux source tree.
-  * I looks like the "inode" for shm is actually the shmid (not the key)
-    * it seems that all the /SYSV are shared memory.
+- getconf PAGE_SIZE
+- ipcs -m
+- pmap -p PID
+- /proc/PID/map
+  - containing the currently mapped memory regions and their access permissions.
+  - The format is:
+    - address perms offset dev inode pathname
+  - From: Documentation/filesystems/proc.txt in the linux source tree.
+  - I looks like the "inode" for shm is actually the shmid (not the key)
+    - it seems that all the /SYSV are shared memory.
 
 ## Logging
 
@@ -270,12 +274,12 @@ WantedBy=multi-user.target
 
 #### prevent syslog et al. to fill up the /var partition
 
-* Add 'maxsize 1G' to '/var/log/syslog' section of /etc/logrotate.d/rsyslog
-* sudo mv /etc/cron.daily/logrotate /etc/cron.hourly/
-  * Move the logrotate to be done hourly, to ensure file sizes get checked once per hour.
+- Add 'maxsize 1G' to '/var/log/syslog' section of /etc/logrotate.d/rsyslog
+- sudo mv /etc/cron.daily/logrotate /etc/cron.hourly/
+  - Move the logrotate to be done hourly, to ensure file sizes get checked once per hour.
 
-* rotate 12: keep twelve old log files.
-* monthly: rotate once a month.
+- rotate 12: keep twelve old log files.
+- monthly: rotate once a month.
 
 Update using augtool:
 
@@ -290,14 +294,14 @@ sudo augtool set /files/etc/logrotate.d/rsyslog/rule[1]/maxsize "1G"
 
 See:
 
-* [](https://stackoverflow.com/questions/35638219/ubuntu-large-syslog-and-kern-log-files)
-* [](https://stackoverflow.com/questions/20162176/centos-linux-setting-logrotate-to-maximum-file-size-for-all-logs)
-* [](https://www.digitalocean.com/community/tutorials/how-to-manage-logfiles-with-logrotate-on-ubuntu-16-04)
+- [](https://stackoverflow.com/questions/35638219/ubuntu-large-syslog-and-kern-log-files)
+- [](https://stackoverflow.com/questions/20162176/centos-linux-setting-logrotate-to-maximum-file-size-for-all-logs)
+- [](https://www.digitalocean.com/community/tutorials/how-to-manage-logfiles-with-logrotate-on-ubuntu-16-04)
 
 ## Augeas
 
-* [](https://augeas.net/tour.html)
-* [](https://unix.stackexchange.com/questions/79673/augeas-in-shell-script)
+- [](https://augeas.net/tour.html)
+- [](https://unix.stackexchange.com/questions/79673/augeas-in-shell-script)
 
 Installation: sudo apt install augeas-tools
 
@@ -305,7 +309,7 @@ Installation: sudo apt install augeas-tools
 
 Examples:
 
-* [](https://digitalageexperts.com/tldr-augeas-editing-config-files-made-easy/)
+- [](https://digitalageexperts.com/tldr-augeas-editing-config-files-made-easy/)
 
 ### Using augtool as an interpreter
 
@@ -322,10 +326,10 @@ save
 
 ## haproxy
 
-* [HAProxy Documentation](https://docs.haproxy.org/)
-* [HAProxy Starter Guide](https://docs.haproxy.org/2.4/intro.html)
-* [HAProxy Configuration Manual](https://docs.haproxy.org/2.4/configuration.html)
-* [HAProxy Management Guide](https://docs.haproxy.org/2.4/management.html)
+- [HAProxy Documentation](https://docs.haproxy.org/)
+- [HAProxy Starter Guide](https://docs.haproxy.org/2.4/intro.html)
+- [HAProxy Configuration Manual](https://docs.haproxy.org/2.4/configuration.html)
+- [HAProxy Management Guide](https://docs.haproxy.org/2.4/management.html)
 
 ### HAProxy overview
 
@@ -333,65 +337,65 @@ the machine HAProxy runs on must never ever swap, and its CPU must not be artifi
 
 ### Installing HA-Proxy for KVM
 
-* [Adding HAProxy as load balancer to the Kubernetes cluster](https://www.domstamand.com/adding-haproxy-as-load-balancer-to-the-kubernetes-cluster/)
-* [Using SSL Certificates with HAProxy](https://serversforhackers.com/c/using-ssl-certificates-with-haproxy)
-* [How to Configure a CA SSL Certificate in HAProxy](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
+- [Adding HAProxy as load balancer to the Kubernetes cluster](https://www.domstamand.com/adding-haproxy-as-load-balancer-to-the-kubernetes-cluster/)
+- [Using SSL Certificates with HAProxy](https://serversforhackers.com/c/using-ssl-certificates-with-haproxy)
+- [How to Configure a CA SSL Certificate in HAProxy](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
 
-* [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
-* [Custom load balancers](https://ubuntu.com/kubernetes/docs/custom-loadbalancer)
-* [Kubernetes Multi Master Setup with LoadBalancer on Ubuntu](https://www.learnitguide.net/2021/10/kubernetes-multi-master-setup-with.html)
-* [Getting started with Kubernetes Part 3 - Load Balancers](https://www.scaleway.com/en/docs/tutorials/get-started-kubernetes-loadbalancer/)
+- [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
+- [Custom load balancers](https://ubuntu.com/kubernetes/docs/custom-loadbalancer)
+- [Kubernetes Multi Master Setup with LoadBalancer on Ubuntu](https://www.learnitguide.net/2021/10/kubernetes-multi-master-setup-with.html)
+- [Getting started with Kubernetes Part 3 - Load Balancers](https://www.scaleway.com/en/docs/tutorials/get-started-kubernetes-loadbalancer/)
 
-* Say20, 349
+- Say20, 349
 
 #### HAProxy config file
 
 Default: /etc/haproxy/haproxy.cfg
 
-* frontend
-  * mode tcp - passthrough, no certificate validation is done for the incomming traffic, it is simply passed through to the backend
-    * [Kube 1.3 - Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=388)
+- frontend
+  - mode tcp - passthrough, no certificate validation is done for the incomming traffic, it is simply passed through to the backend
+    - [Kube 1.3 - Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=388)
 
-* Links to clean out
-  * [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
-  * [HAProxy : SSL/TLS Setting](https://www.server-world.info/en/note?os=Ubuntu_20.04&p=haproxy&f=2)
-  * [Install and Configure HAProxy on RHEL 8 / CentOS 8 Linux](https://linuxconfig.org/install-and-configure-haproxy-on-redhat-8)
-  * [HAProxy-configs](https://github.com/HariSekhon/HAProxy-configs)
-  * [Kubernetes-configs](https://github.com/HariSekhon/Kubernetes-configs)
-  * [HAProxy 101](https://csemanit2015.medium.com/haproxy-101-b10abce5102d)
-  * [Create a PEM-formatted SSL Certificate File](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
-  * [Using SSL Certificates with HAProxy](https://serversforhackers.com/c/using-ssl-certificates-with-haproxy)
-  * [Troubleshooting SSL](https://docs.gitlab.com/omnibus/settings/ssl/ssl_troubleshooting.html)
-  * [kubeadm init options](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
-  * [minikube start options](https://minikube.sigs.k8s.io/docs/commands/start/#options)
-  * [Access Minikube Using Kubectl From Remote Machine](https://dzone.com/articles/access-minikube-using-kubectl-from-remote-machine)
-  * [Installing a Kubernetes cluster on VMware vSphere and what I’ve learned](https://www.domstamand.com/installing-a-kubernetes-cluster-on-vmware-vsphere-and-what-ive-learned/)
-  * [HAProxy Documentation](http://docs.haproxy.org/)
-  * [HAProxy Starter Guide](http://docs.haproxy.org/2.4/intro.html)
-  * [HAProxy Configuration Manual](http://docs.haproxy.org/2.4/configuration.html)
-  * [Adding HAProxy as load balancer to the Kubernetes cluster](https://www.domstamand.com/adding-haproxy-as-load-balancer-to-the-kubernetes-cluster/)
+- Links to clean out
+  - [Load Balancing with HAProxy](https://serversforhackers.com/c/load-balancing-with-haproxy)
+  - [HAProxy : SSL/TLS Setting](https://www.server-world.info/en/note?os=Ubuntu_20.04&p=haproxy&f=2)
+  - [Install and Configure HAProxy on RHEL 8 / CentOS 8 Linux](https://linuxconfig.org/install-and-configure-haproxy-on-redhat-8)
+  - [HAProxy-configs](https://github.com/HariSekhon/HAProxy-configs)
+  - [Kubernetes-configs](https://github.com/HariSekhon/Kubernetes-configs)
+  - [HAProxy 101](https://csemanit2015.medium.com/haproxy-101-b10abce5102d)
+  - [Create a PEM-formatted SSL Certificate File](https://www.tecmint.com/configure-ssl-certificate-haproxy/)
+  - [Using SSL Certificates with HAProxy](https://serversforhackers.com/c/using-ssl-certificates-with-haproxy)
+  - [Troubleshooting SSL](https://docs.gitlab.com/omnibus/settings/ssl/ssl_troubleshooting.html)
+  - [kubeadm init options](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
+  - [minikube start options](https://minikube.sigs.k8s.io/docs/commands/start/#options)
+  - [Access Minikube Using Kubectl From Remote Machine](https://dzone.com/articles/access-minikube-using-kubectl-from-remote-machine)
+  - [Installing a Kubernetes cluster on VMware vSphere and what I’ve learned](https://www.domstamand.com/installing-a-kubernetes-cluster-on-vmware-vsphere-and-what-ive-learned/)
+  - [HAProxy Documentation](http://docs.haproxy.org/)
+  - [HAProxy Starter Guide](http://docs.haproxy.org/2.4/intro.html)
+  - [HAProxy Configuration Manual](http://docs.haproxy.org/2.4/configuration.html)
+  - [Adding HAProxy as load balancer to the Kubernetes cluster](https://www.domstamand.com/adding-haproxy-as-load-balancer-to-the-kubernetes-cluster/)
 
-  * [All The Troubles You Get Into When Setting up a Production-ready Kubernetes Cluster](https://s.itho.me/day/2017/k8s/1020-1100%20All%20The%20Troubles%20You%20Get%20Into%20When%20Setting%20Up%20a%20Production-ready%20Kubernetes%20Cluster.pdf)
-  * [Route SSH Connections with HAProxy](https://www.haproxy.com/blog/route-ssh-connections-with-haproxy)
-  * [Setting up SSH port forwarding](https://confluence.atlassian.com/bitbucketserver/setting-up-ssh-port-forwarding-776640364.html)
+  - [All The Troubles You Get Into When Setting up a Production-ready Kubernetes Cluster](https://s.itho.me/day/2017/k8s/1020-1100%20All%20The%20Troubles%20You%20Get%20Into%20When%20Setting%20Up%20a%20Production-ready%20Kubernetes%20Cluster.pdf)
+  - [Route SSH Connections with HAProxy](https://www.haproxy.com/blog/route-ssh-connections-with-haproxy)
+  - [Setting up SSH port forwarding](https://confluence.atlassian.com/bitbucketserver/setting-up-ssh-port-forwarding-776640364.html)
 
 #### installing haproxy
 
-* sudo apt install haproxy haproxyctl hatop
+- sudo apt install haproxy haproxyctl hatop
 
 #### Set-up haproxy and k8s with passthrough
 
-* For the kubeadm the parameter needs to be added: `--apiserver-advertise-address=<HAPROXY_FRONT_END_ADDRESS>
-  * [Kube 1.3 - Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=680)
-  * The IP address the API Server will advertise it's listening on. If not set the default network interface will be used. [k8s doc](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
-  * 172.16.16.100
+- For the kubeadm the parameter needs to be added: `--apiserver-advertise-address=<HAPROXY_FRONT_END_ADDRESS>
+  - [Kube 1.3 - Set up multi master Kubernetes cluster using Kubeadm](https://youtu.be/c1SCdv2hYDc?t=680)
+  - The IP address the API Server will advertise it's listening on. If not set the default network interface will be used. [k8s doc](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/#options)
+  - 172.16.16.100
 
 #### Set-up haproxy and minikube with passthrough
 
-* minikube parameter [Minikube parameter](https://minikube.sigs.k8s.io/docs/commands/start/#options)
-  * --apiserver-ips ipSlice
-    * A set of apiserver IP Addresses which are used in the generated certificate for kubernetes.  This can be used if you want to make the apiserver available from outside the machine (default [])
-  * `minikube start --apiserver-ips=192.168.1.144`
+- minikube parameter [Minikube parameter](https://minikube.sigs.k8s.io/docs/commands/start/#options)
+  - --apiserver-ips ipSlice
+    - A set of apiserver IP Addresses which are used in the generated certificate for kubernetes. This can be used if you want to make the apiserver available from outside the machine (default [])
+  - `minikube start --apiserver-ips=192.168.1.144`
 
 #### /etc/haproxy/haproxy.cfg
 
@@ -462,7 +466,7 @@ backend k8s_backend
    #server minikube_1 192.168.49.2:8443 check check-ssl verify none
    # server minikube_1 192.168.49.2:8443 check
    #server k8s_master_2 192.168.1.16:6443 check check-ssl verify none
-   
+
 frontend airsonic_frontend
   description "AirSonic http pass through"
   mode http
@@ -574,51 +578,51 @@ after update connect using: `ssh -i private_ansible_cloud_init ansible@192.168.1
 
 #### Verify and update the haproxy cfg
 
-* sudo haproxy -c -f haproxy.cfg
-* sudo cp haproxy.cfg /etc/haproxy/haproxy.cfg
-* sudo systemctl restart haproxy
-* systemctl status haproxy
+- sudo haproxy -c -f haproxy.cfg
+- sudo cp haproxy.cfg /etc/haproxy/haproxy.cfg
+- sudo systemctl restart haproxy
+- systemctl status haproxy
 
 #### haproxy no certs
 
 This does not work
 
-* sudo apt update
-* sudo apt upgrade
-* sudo apt install haproxy
-* cp /etc/haproxy/haproxy.cfg k8s_haproxy.cfg
-* find the host ip address with: `ip a`
-  * please note if your ip isn't hardcoded or locked on the dhcp server, then this IP address might change.
-* find the kubernetes control plane IP address(s)
-  * for minikube run: `minikube ip`
-    * e.g. 192.168.49.2
-* sudo haproxy -c -f k8s_haproxy.cfg
-* sudo cp k8s_haproxy.cfg /etc/haproxy/haproxy.cfg
-* sudo systemctl restart haproxy
-* systemctl status haproxy
-  * if there are problems run: `journalctl -u haproxy`
+- sudo apt update
+- sudo apt upgrade
+- sudo apt install haproxy
+- cp /etc/haproxy/haproxy.cfg k8s_haproxy.cfg
+- find the host ip address with: `ip a`
+  - please note if your ip isn't hardcoded or locked on the dhcp server, then this IP address might change.
+- find the kubernetes control plane IP address(s)
+  - for minikube run: `minikube ip`
+    - e.g. 192.168.49.2
+- sudo haproxy -c -f k8s_haproxy.cfg
+- sudo cp k8s_haproxy.cfg /etc/haproxy/haproxy.cfg
+- sudo systemctl restart haproxy
+- systemctl status haproxy
+  - if there are problems run: `journalctl -u haproxy`
 
 #### haproxy with SSL termination
 
-* [HAProxy SSL Termination](https://www.haproxy.com/blog/haproxy-ssl-termination/)
-* [Create CSR with a configfile using OpenSSL on Ubuntu](https://www.terataki.net/2021/02/11/create-csr-with-a-configfile-using-openssl-on-ubuntu/)
-* [Create self-signed x509 certificates with Subject Alternative Names](https://github.com/chef-boneyard/openssl/issues/37)
-* [How to generate a self-signed SSL certificate for an IP address](https://medium.com/@antelle/how-to-generate-a-self-signed-ssl-certificate-for-an-ip-address-f0dd8dddf754)
-* [Generate Certificates Manually](https://kubernetes.io/docs/tasks/administer-cluster/certificates/#openssl)
+- [HAProxy SSL Termination](https://www.haproxy.com/blog/haproxy-ssl-termination/)
+- [Create CSR with a configfile using OpenSSL on Ubuntu](https://www.terataki.net/2021/02/11/create-csr-with-a-configfile-using-openssl-on-ubuntu/)
+- [Create self-signed x509 certificates with Subject Alternative Names](https://github.com/chef-boneyard/openssl/issues/37)
+- [How to generate a self-signed SSL certificate for an IP address](https://medium.com/@antelle/how-to-generate-a-self-signed-ssl-certificate-for-an-ip-address-f0dd8dddf754)
+- [Generate Certificates Manually](https://kubernetes.io/docs/tasks/administer-cluster/certificates/#openssl)
 
-* login to the haproxy host
-* mkdir ha_proxy_certs
-* cd ha_proxy_certs
-* vi haproxy_cert.cnf
-* openssl req -newkey rsa:2048 -keyout haproxy_cert.key -out haproxy_cert.csr -config  haproxy_cert.cnf -nodes
-  * Generate the key and the csr
-  * run on the host
-* openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/certs/ca.pem -CAkey ~/.minikube/certs/ca-key.pem -CAcreateserial -out haproxy_cert.crt -days 100
-  * This is the creation of the server certificate, this is being done by the CA
-  * The `-extensions v3_req -extfile haproxy_cert.cnf` are required on the CA to copy the 'subjectAltName' from the .csr to the .crt
-* cat haproxy_cert.crt haproxy_cert.key ~/.minikube/ca.crt > haproxy_cert.pem
-* chmod 600 haproxy_cert.pem
-* sudo cp haproxy_cert.pem /etc/ssl/certs/
+- login to the haproxy host
+- mkdir ha_proxy_certs
+- cd ha_proxy_certs
+- vi haproxy_cert.cnf
+- openssl req -newkey rsa:2048 -keyout haproxy_cert.key -out haproxy_cert.csr -config haproxy_cert.cnf -nodes
+  - Generate the key and the csr
+  - run on the host
+- openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/certs/ca.pem -CAkey ~/.minikube/certs/ca-key.pem -CAcreateserial -out haproxy_cert.crt -days 100
+  - This is the creation of the server certificate, this is being done by the CA
+  - The `-extensions v3_req -extfile haproxy_cert.cnf` are required on the CA to copy the 'subjectAltName' from the .csr to the .crt
+- cat haproxy_cert.crt haproxy_cert.key ~/.minikube/ca.crt > haproxy_cert.pem
+- chmod 600 haproxy_cert.pem
+- sudo cp haproxy_cert.pem /etc/ssl/certs/
 
 ```text
 [req]
@@ -645,47 +649,47 @@ IP.1 = 192.168.14.42
 
 Fix the server ca set-up for haproxy
 
-* sudo cp .minikube/certs/ca.pem /etc/ssl/certs/minikube_ca.pem
+- sudo cp .minikube/certs/ca.pem /etc/ssl/certs/minikube_ca.pem
 
-* openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/ca.crt -CAkey ~/.minikube/ca.key -CAcreateserial -out haproxy_cert.crt -days 100
+- openssl x509 -req -extensions v3_req -extfile haproxy_cert.cnf -in haproxy_cert.csr -CA ~/.minikube/ca.crt -CAkey ~/.minikube/ca.key -CAcreateserial -out haproxy_cert.crt -days 100
 
 #### haproxy Cert troubleshooting
 
-* `couldn't get current server API group list: Get "https://192.168.122.205:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority`
-  * When using the ca.crt from minikube, against the KVM k8s setup
-* the server has asked for the client to provide credentials
-  * when using the ca.crt from the k8s kvm, but the client.crt from minikube
-* `couldn't get current server API group list: Get "https://192.168.44.144:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate is valid for 192.168.49.2, 10.96.0.1, 127.0.0.1, 10.0.0.1, not 192.168.1.144`
-  * when trying to access the remote minikube, via haproxy on the remote machine
-  * I think this is when validating the minikub apiserver certificate: /var/lib/minikube/certs/apiserver.crt
-    * X509v3 Subject Alternative Name:
-      * DNS:minikubeCA, DNS:control-plane.minikube.internal, DNS:kubernetes.default.svc.cluster.local, DNS:kubernetes.default.svc, DNS:kubernetes.default, DNS:kubernetes, DNS:localhost, IP Address:192.168.49.2, IP Address:10.96.0.1, IP Address:127.0.0.1, IP Address:10.0.0.1
-* E0424 10:19:44.309655 3161730 memcache.go:265] couldn't get current server API group list: the server has asked for the client to provide credentials
-  * I think this is because it is a new minikube has new client certs and keys.
-* `error during connect: Get "https://192.168.1.144:2376/v1.24/containers/json": x509: cannot validate certificate for 192.168.1.144 because it doesn't contain any IP SANs`
-  * maybe because the subjectAltName should be IP and not DNS
-  * after updates the .csr contain the extention `openssl req -text -noout -in haproxy_cert.csr`
-    * [Provide subjectAltName to openssl directly on the command line](https://security.stackexchange.com/questions/74345/provide-subjectaltname-to-openssl-directly-on-the-command-line)
-  * The copy_extensions directive is only understood by the openssl ca command. There is no way to copy extensions from a CSR to the certificate with the openssl x509 command.
-    * Instead, you should specify the exact extensions you want as part of the openssl x509 command, using the same directives you used for openssl req.
-    * [Subject Alternative Name is not copied to signed certificate](https://stackoverflow.com/questions/33989190/subject-alternative-name-is-not-copied-to-signed-certificate)
-* `error during connect: Get "https://192.168.1.144:2376/v1.24/containers/json": x509: certificate signed by unknown authority`
-  * had to use the ca-key.pem and ca.pem for crt signing
-* Error response from daemon: Client sent an HTTP request to an HTTPS server.
-  * possibly it is because haproxy is sending non TLS?
-    * [HAProxy to terminate SSL also send SSL to backend server](https://serverfault.com/questions/738045/haproxy-to-terminate-ssl-also-send-ssl-to-backend-server)
-* Server dockerd_backend/minikube_1 is DOWN, reason: Socket error, check duration: 29ms. 0 active and 0 backup servers left. 0 sessions active, 0 re>
-  * when setting server to ssl verify none
-  * see /var/log/haproxy.log
+- `couldn't get current server API group list: Get "https://192.168.122.205:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority`
+  - When using the ca.crt from minikube, against the KVM k8s setup
+- the server has asked for the client to provide credentials
+  - when using the ca.crt from the k8s kvm, but the client.crt from minikube
+- `couldn't get current server API group list: Get "https://192.168.44.144:6443/api?timeout=32s": tls: failed to verify certificate: x509: certificate is valid for 192.168.49.2, 10.96.0.1, 127.0.0.1, 10.0.0.1, not 192.168.1.144`
+  - when trying to access the remote minikube, via haproxy on the remote machine
+  - I think this is when validating the minikub apiserver certificate: /var/lib/minikube/certs/apiserver.crt
+    - X509v3 Subject Alternative Name:
+      - DNS:minikubeCA, DNS:control-plane.minikube.internal, DNS:kubernetes.default.svc.cluster.local, DNS:kubernetes.default.svc, DNS:kubernetes.default, DNS:kubernetes, DNS:localhost, IP Address:192.168.49.2, IP Address:10.96.0.1, IP Address:127.0.0.1, IP Address:10.0.0.1
+- E0424 10:19:44.309655 3161730 memcache.go:265] couldn't get current server API group list: the server has asked for the client to provide credentials
+  - I think this is because it is a new minikube has new client certs and keys.
+- `error during connect: Get "https://192.168.1.144:2376/v1.24/containers/json": x509: cannot validate certificate for 192.168.1.144 because it doesn't contain any IP SANs`
+  - maybe because the subjectAltName should be IP and not DNS
+  - after updates the .csr contain the extention `openssl req -text -noout -in haproxy_cert.csr`
+    - [Provide subjectAltName to openssl directly on the command line](https://security.stackexchange.com/questions/74345/provide-subjectaltname-to-openssl-directly-on-the-command-line)
+  - The copy_extensions directive is only understood by the openssl ca command. There is no way to copy extensions from a CSR to the certificate with the openssl x509 command.
+    - Instead, you should specify the exact extensions you want as part of the openssl x509 command, using the same directives you used for openssl req.
+    - [Subject Alternative Name is not copied to signed certificate](https://stackoverflow.com/questions/33989190/subject-alternative-name-is-not-copied-to-signed-certificate)
+- `error during connect: Get "https://192.168.1.144:2376/v1.24/containers/json": x509: certificate signed by unknown authority`
+  - had to use the ca-key.pem and ca.pem for crt signing
+- Error response from daemon: Client sent an HTTP request to an HTTPS server.
+  - possibly it is because haproxy is sending non TLS?
+    - [HAProxy to terminate SSL also send SSL to backend server](https://serverfault.com/questions/738045/haproxy-to-terminate-ssl-also-send-ssl-to-backend-server)
+- Server dockerd_backend/minikube_1 is DOWN, reason: Socket error, check duration: 29ms. 0 active and 0 backup servers left. 0 sessions active, 0 re>
+  - when setting server to ssl verify none
+  - see /var/log/haproxy.log
 
 #### kex_exchange_identification: Connection closed by remote host
 
-* it turned out the target was shut down.
-* another time the frontend was selecting the wrong backend, and that wrong backend wasn't running.
+- it turned out the target was shut down.
+- another time the frontend was selecting the wrong backend, and that wrong backend wasn't running.
 
 There qws no check on the backend server.
 
-* sudo journalctl -u haproxy
+- sudo journalctl -u haproxy
 
 ```text
 sh -i private_ansible_cloud_init -p 2201 ansible@192.168.1.104
@@ -721,7 +725,7 @@ su --login --command \"SCRIPT_TO_RUN SCRIPT_PARM_1\" USER_NAME
 
 #### TaskJuggler example
 
-test_project.tjp content: 
+test_project.tjp content:
 
 ```text
 project test_project "Test Project" 2026-01-01-00:00 +14d {
@@ -766,6 +770,7 @@ taskreport overview "" {
           revenue, chart
 }
 ```
+
 - tj3 test_project.tjp
 - xdg-open Overview.html
 
@@ -774,12 +779,11 @@ generateweb.sh:
 ```bash
 echo "" > testing-bookings.tji
 echo "now 2015-10-29" > testing-header.tji
-tj3 -o web testing.tjp 
+tj3 -o web testing.tjp
 #tj3 -o web --freeze testing.tjp --freezedate 2015-12-31
 #  with timesheet.
 #tj3 -o web --freeze cdandrhel7.tjp --freezedate 2016-01-10
 ```
-
 
 ## Examples
 
@@ -843,7 +847,6 @@ task interruptions "Weekly Interruption Rotation" {
 ```
 
 ### Report
-
 
 ```text
 navigator navbar {

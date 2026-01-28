@@ -36,10 +36,7 @@ n8n - building automated command flows.
 - The language used in the nodes seems to be javascript.
 - It is easy to tie in LLM operations.
 - Opportunities
-  - There is a module for AWS SES, maybe that could be used to help our IM and support people, setting up SES for our customers.
-  - Relevant modules
   - AWS: Cert mgr, DynamoDB, ELK, IAM, Lambda, S3, SES, SNS, SQS
-  - BambooHR
   - command shell
   - Elasticsearch
   - GitLab (not full API, but the rest can be done via the generic node: HTTP Request)
@@ -47,16 +44,9 @@ n8n - building automated command flows.
   - Grafana: limited? (TODO investigate what it can do)
   - Jira
   - Kibana
-  - Miro
-  - MongoDB
   - Npm
   - Postgres
-  - PostHog
-  - Redis
   - RSS Read
-  - SendGrid
-  - Sentry.io
-  - ServiceNow
   - SSH
   - UptimeRobot
 
@@ -90,6 +80,9 @@ n8n - building automated command flows.
 ### TODO
 
 - webhooks
+  - Investigate if webhook messages are authorized before processesing?
+    - run tcpdump
+    - try to create and send a fake message on behalf of slack
 - commands in slack `/n8n`
   - send it to a single flow that will then call a sub-flow depending on the command given, e.g. `/n8n help`
 - get notifications each time an alert comes in on a slack channel
@@ -255,6 +248,59 @@ message.im - for direct messages (if needed)
 
 Click Save Changes
 
+#### Verify slack webhook
+
+[Slack webhook - verify signature](https://n8n.io/workflows/2009-slack-webhook-verify-signature/)
+
+- TODO if there are multiple jsons should I verify the header of each?
+- TODO how do I get the known secret, from the slack app thingy, from a secure storage so it is not part of the code?
+
+
+
+```javascript
+function encodeFormData(data) {
+  const encodedData = Object.keys(data)
+    .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
+    .join('&')
+    .replaceAll("%20", "+") // Slack does not encode "+" signs
+    .replaceAll("*", "%2A") // Slack encodes "*" signs
+    .replaceAll("~", "%7E"); // Slack encodes "~" signs
+    
+  return encodedData;
+}
+
+function buildSignatureBaseString(requestJson) {
+  const version = "v0"; // Slack Webhook version (Always v0 for the moment)
+  
+  const timestamp = requestJson.headers["x-slack-request-timestamp"];
+  
+  const body = requestJson.body;
+  const encodedBody = encodeFormData(body);
+  
+  const signatureBaseString = `${version}:${timestamp}:${encodedBody}`;
+
+  return signatureBaseString;
+}
+
+# TODO this only gets the first message, what about the rest of the messages?
+const requestJson = $input.first().json;
+
+const signatureBaseString = buildSignatureBaseString(requestJson);
+
+const requestSignature = requestJson.headers["x-slack-signature"];
+
+console.log({
+    signatureBaseString,
+    requestSignature
+  });
+return {
+  json: {
+    signatureBaseString,
+    requestSignature
+  },
+  pairedItem: 0
+}
+```
 
 ## Projects
 

@@ -6,53 +6,53 @@
 
 ### References
 
-* [Tutorial: Create and run your first GitLab CI/CD pipeline](https://docs.gitlab.com/ee/ci/quick_start/)
+- [Tutorial: Create and run your first GitLab CI/CD pipeline](https://docs.gitlab.com/ee/ci/quick_start/)
 
 ## Installing gitlab
 
 ### Deploy the GitLab Helm chart
 
-* [Deploy the GitLab Helm chart](https://docs.gitlab.com/charts/installation/deployment/)
-* [GitLab Helm chart deployment options](https://docs.gitlab.com/charts/installation/command-line-options/)
-* [Setup gitlab on minikube using helm3](https://gist.github.com/nirbhabbarat/8fe32ccaaacc782272c9f49a753e97b4)
-* [GitLab on minikube](https://cnwachukwu.gitlab.io/iblogatgitlab/simple-way-to-install-gitlab-locally/)
-* name resolve helpers
-  * [PSA : Earlier I mentioned nip.io for DNS. Do not use it, the owner of the company passed away](https://www.reddit.com/r/selfhosted/comments/1j3q9kp/psa_earlier_i_mentioned_nipio_for_dns_do_not_use/)
-  * [nip.io & sslip.io](https://sslip.io/)
-  * [traefik.me runs a custom DNS server on the public Internet.](https://traefik.me/)
-    * When your computer looks up a traefik.me domain, the traefik.me DNS server extracts the IP address from the domain and sends it back in the response.
-* [Let's Encrypt - Encryption for Everybody](https://letsencrypt.org/)
+- [Deploy the GitLab Helm chart](https://docs.gitlab.com/charts/installation/deployment/)
+- [GitLab Helm chart deployment options](https://docs.gitlab.com/charts/installation/command-line-options/)
+- [Setup gitlab on minikube using helm3](https://gist.github.com/nirbhabbarat/8fe32ccaaacc782272c9f49a753e97b4)
+- [GitLab on minikube](https://cnwachukwu.gitlab.io/iblogatgitlab/simple-way-to-install-gitlab-locally/)
+- name resolve helpers
+  - [PSA : Earlier I mentioned nip.io for DNS. Do not use it, the owner of the company passed away](https://www.reddit.com/r/selfhosted/comments/1j3q9kp/psa_earlier_i_mentioned_nipio_for_dns_do_not_use/)
+  - [nip.io & sslip.io](https://sslip.io/)
+  - [traefik.me runs a custom DNS server on the public Internet.](https://traefik.me/)
+    - When your computer looks up a traefik.me domain, the traefik.me DNS server extracts the IP address from the domain and sends it back in the response.
+- [Let's Encrypt - Encryption for Everybody](https://letsencrypt.org/)
 
 #### Minimal helm installation
 
-* `helm upgrade --install gitlab gitlab/gitlab -f https://gitlab.com/charts/gitlab/raw/master/examples/values-minikube-minimum.yaml   --timeout 600s   --set global.hosts.domain=$(minikube ip).traefik.me   --set global.hosts.externalIP=$(minikube ip)`
-* `kubectl get secret gitlab-wildcard-tls-ca -ojsonpath='{.data.cfssl_ca}' | base64 --decode > gitlab.192.168.49.2.traefik.me.ca.pem`
-* wait 8-10 min for everything to get installed
-  * kubectl get pods
-* `curl https://gitlab.192.168.49.2.traefik.me/`
-  * successfull response: `curl: (60) SSL certificate problem: unable to get local issuer certificate`
-* kubectl get secret gitlab-gitlab-initial-root-password -ojsonpath='{.data.password}' | base64 --decode ; echo
-  * Generates the root password
-    * 0xQClXt0dQebybcpMMLtVYcN9Ajn9PhGhdUneRcLeteNF31CqeVyMnoU0rXiW51y
+- `helm upgrade --install gitlab gitlab/gitlab -f https://gitlab.com/charts/gitlab/raw/master/examples/values-minikube-minimum.yaml   --timeout 600s   --set global.hosts.domain=$(minikube ip).traefik.me   --set global.hosts.externalIP=$(minikube ip)`
+- `kubectl get secret gitlab-wildcard-tls-ca -ojsonpath='{.data.cfssl_ca}' | base64 --decode > gitlab.192.168.49.2.traefik.me.ca.pem`
+- wait 8-10 min for everything to get installed
+  - kubectl get pods
+- `curl https://gitlab.192.168.49.2.traefik.me/`
+  - successfull response: `curl: (60) SSL certificate problem: unable to get local issuer certificate`
+- kubectl get secret gitlab-gitlab-initial-root-password -ojsonpath='{.data.password}' | base64 --decode ; echo
+  - Generates the root password
+    - 0xQClXt0dQebybcpMMLtVYcN9Ajn9PhGhdUneRcLeteNF31CqeVyMnoU0rXiW51y
 
 #### Add gitlab runner
 
-* [GitLab Runners inMiniKube](https://medium.com/devops-configuration-experiences/gitlab-runners-inminikube-72e3d8a21b61)
-* [Registering runners](https://docs.gitlab.com/runner/register/)
-* [Install GitLab Runner](https://docs.gitlab.com/runner/install/)
-* TODO Read: [Get started with GitLab Runner](https://docs.gitlab.com/user/get_started/get_started_runner/)
+- [GitLab Runners inMiniKube](https://medium.com/devops-configuration-experiences/gitlab-runners-inminikube-72e3d8a21b61)
+- [Registering runners](https://docs.gitlab.com/runner/register/)
+- [Install GitLab Runner](https://docs.gitlab.com/runner/install/)
+- TODO Read: [Get started with GitLab Runner](https://docs.gitlab.com/user/get_started/get_started_runner/)
 
-* Create the runner token on the gitlab server
-  * login as root
-  * click the 'Admin' button at the bottom of the right pane
-  * click 'CI/CD' in the right pane
-  * Click 'Runners'
-  * Click 'Create instance runner' in the top right
-    * tags: k8s
-    * Enable Run untagges jobs
-    * Runner description: My first runner
-    * Maximum job timeout: ?
-  * Click 'Create runner' button
+- Create the runner token on the gitlab server
+  - login as root
+  - click the 'Admin' button at the bottom of the right pane
+  - click 'CI/CD' in the right pane
+  - Click 'Runners'
+  - Click 'Create instance runner' in the top right
+    - tags: k8s
+    - Enable Run untagges jobs
+    - Runner description: My first runner
+    - Maximum job timeout: ?
+  - Click 'Create runner' button
 
 --token glrt-KhhyY1iYqBp2GvR13w7qbW86MQp0OjEKdToxCw.01.121dpwqf0
 
@@ -61,10 +61,10 @@ helm repo add gitlab https://charts.gitlab.io
 helm repo update
 ```
 
-* create a secret with the gitlab root cert
-  * kubectl create secret generic gitlab-ca --from-file=gitlab.192.168.49.2.traefik.me.crt=${HOME}/gitlab.192.168.49.2.traefik.me.ca.pem  --namespace=gitlabrunner
-    * [Create a Kubernetes secret](https://docs.gitlab.com/runner/install/kubernetes_helm_chart_configuration/#create-a-kubernetes-secret)
-  * kubectl create secret generic gitlab-ca --from-file=ca.crt=${HOME}/gitlab.192.168.49.2.traefik.me.ca.pem  --namespace=gitlabrunner
+- create a secret with the gitlab root cert
+  - kubectl create secret generic gitlab-ca --from-file=gitlab.192.168.49.2.traefik.me.crt=${HOME}/gitlab.192.168.49.2.traefik.me.ca.pem --namespace=gitlabrunner
+    - [Create a Kubernetes secret](https://docs.gitlab.com/runner/install/kubernetes_helm_chart_configuration/#create-a-kubernetes-secret)
+  - kubectl create secret generic gitlab-ca --from-file=ca.crt=${HOME}/gitlab.192.168.49.2.traefik.me.ca.pem --namespace=gitlabrunner
 
 values.yaml - [offical values.yaml file](https://gitlab.com/gitlab-org/charts/gitlab-runner/blob/main/values.yaml)
 
@@ -73,14 +73,14 @@ gitlabUrl: https://gitlab.192.168.49.2.traefik.me
 certsSecretName: gitlab-ca
 runnerRegistrationToken: "glrt-KhhyY1iYqBp2GvR13w7qbW86MQp0OjEKdToxCw.01.121dpwqf0"
 rbac:
-    create: true
+  create: true
 runners:
-    privileged: true
+  privileged: true
 ```
 
-* TODO see if I can run this without privileged: true
+- TODO see if I can run this without privileged: true
 
-* `helm install --namespace gitlabrunner --create-namespace -f values.yaml gitlab-runner gitlab/gitlab-runner`
+- `helm install --namespace gitlabrunner --create-namespace -f values.yaml gitlab-runner gitlab/gitlab-runner`
 
 ```text
 $ helm install --namespace gitlabrunner --create-namespace -f  ~/tmp/gitlab_runner_values.yaml gitlab-runner gitlab/gitlab-runner
@@ -102,11 +102,11 @@ Runner namespace "gitlabrunner" was found in runners.config template.
 #############################################################################################
 ```
 
-* helm --namespace gitlabrunner get all gitlab-runner
+- helm --namespace gitlabrunner get all gitlab-runner
 
 #### Troubleshooting gitlab-runner
 
-* kubectl get secret gitlab-ca -n gitlabrunner -o jsonpath="{.data.ca\.crt}" | base64 -d | openssl x509 -text -noout
+- kubectl get secret gitlab-ca -n gitlabrunner -o jsonpath="{.data.ca\.crt}" | base64 -d | openssl x509 -text -noout
 
 [](https://docs.gitlab.com/runner/install/kubernetes_helm_chart_configuration/#access-gitlab-with-a-custom-certificate)
 
@@ -119,11 +119,11 @@ docker run --rm -it -v ~/.kube/config:/root/.kube/config quay.io/derailed/k9s
 
 #### Maximum installation
 
-* minikube start
-* minikube addons enable ingress
-* kubectl config current-context
-* kubectl get nodes
-* create a Let’s Encrypt account?
+- minikube start
+- minikube addons enable ingress
+- kubectl config current-context
+- kubectl get nodes
+- create a Let’s Encrypt account?
 
 ```bash
 helm repo add gitlab https://charts.gitlab.io/
@@ -135,11 +135,11 @@ helm upgrade --install gitlab gitlab/gitlab \
   --set certmanager-issuer.email=me@example.com
 ```
 
-* global.hosts.domain - Domain name that will be used for all publicly exposed services.
-  * TODO what does that mean?
-* global.hosts.externalIP - global.hosts.externalIP
-  * TODO what does that mean?
-* certmanager-issuer.email - Email for Let’s Encrypt account
+- global.hosts.domain - Domain name that will be used for all publicly exposed services.
+  - TODO what does that mean?
+- global.hosts.externalIP - global.hosts.externalIP
+  - TODO what does that mean?
+- certmanager-issuer.email - Email for Let’s Encrypt account
 
 ### Installing a docker gitlab
 
@@ -149,46 +149,46 @@ helm upgrade --install gitlab gitlab/gitlab \
 2. sudo chown ${USERNAME}:${USERNAME} /srv/gitlab
 3. export GITLAB_HOME=/srv/gitlab
 4. sudo docker run --detach \
-  --hostname gitlab.example.com \
-  --publish 443:443 --publish 80:80 --publish 22:22 \
-  --name gitlab \
-  --restart always \
-  --volume $GITLAB_HOME/config:/etc/gitlab \
-  --volume $GITLAB_HOME/logs:/var/log/gitlab \
-  --volume $GITLAB_HOME/data:/var/opt/gitlab \
-  gitlab/gitlab-ce:latest
+   --hostname gitlab.example.com \
+   --publish 443:443 --publish 80:80 --publish 22:22 \
+   --name gitlab \
+   --restart always \
+   --volume $GITLAB_HOME/config:/etc/gitlab \
+   --volume $GITLAB_HOME/logs:/var/log/gitlab \
+   --volume $GITLAB_HOME/data:/var/opt/gitlab \
+   gitlab/gitlab-ce:latest
 
 root password at: /etc/gitlab/initial_root_password
 
 ### Install GitLab Runner
 
-* [Install GitLab Runner](https://docs.gitlab.com/runner/install/)
+- [Install GitLab Runner](https://docs.gitlab.com/runner/install/)
 
 #### create the docker image
 
 #### Register the runner on the gitlab server
 
-* login to gitlab as an admin
-* click 'Admin Area' in the bottom of the left pane.
-* click 'Runners' under 'CI/CD'
-* fill out the information, click 'create'
-  * when you click create for some reason it tries to reach example.gitlab.com ????
-  * in the browser bar change the 'gitlab.example.com' part to the address of your gitlab server
+- login to gitlab as an admin
+- click 'Admin Area' in the bottom of the left pane.
+- click 'Runners' under 'CI/CD'
+- fill out the information, click 'create'
+  - when you click create for some reason it tries to reach example.gitlab.com ????
+  - in the browser bar change the 'gitlab.example.com' part to the address of your gitlab server
 
-* on the client
-  * ssh-keygen -t rsa -b 2048
-  * `gitlab-runner register --url http://172.17.0.2 --token glrt-QhEwbZeBJhMiifAK2ae-`
-  * [choose an executor](https://docs.gitlab.com/runner/executors/)
-    * try ssh
-      * address: 172.17.0.3
-      * port: 22
-      * ssh user: gitlab-runner
-      * password: SuperSecret
-        * why on earth doesn't it use ssh-id?
-      * Path to ssh id: /home/gitlab-runner/.ssh/id_rsa.pub
-        * is this on the runner or the server?
-  * ssh-keyscan -H 172.17.0.2 >/home/gitlab-runner/.ssh/known_hosts
-  * gitlab-runner run
+- on the client
+  - ssh-keygen -t rsa -b 2048
+  - `gitlab-runner register --url http://172.17.0.2 --token glrt-QhEwbZeBJhMiifAK2ae-`
+  - [choose an executor](https://docs.gitlab.com/runner/executors/)
+    - try ssh
+      - address: 172.17.0.3
+      - port: 22
+      - ssh user: gitlab-runner
+      - password: SuperSecret
+        - why on earth doesn't it use ssh-id?
+      - Path to ssh id: /home/gitlab-runner/.ssh/id_rsa.pub
+        - is this on the runner or the server?
+  - ssh-keyscan -H 172.17.0.2 >/home/gitlab-runner/.ssh/known_hosts
+  - gitlab-runner run
 
 /home/gitlab-runner/.gitlab-runner/config.toml
 
@@ -224,34 +224,83 @@ shutdown_timeout = 0
 
 #### registration token, deprecated in 15.6
 
-* `sudo gitlab-runner register --url http://gitlab.example.com/ --registration-token J5orBtNsggdjYohmcvx3`
+- `sudo gitlab-runner register --url http://gitlab.example.com/ --registration-token J5orBtNsggdjYohmcvx3`
 
 [](https://docs.gitlab.com/17.0/ee/architecture/blueprints/runner_tokens/index.html#using-the-authentication-token-in-place-of-the-registration-token)
 
 ## Introduciton to gitlab
 
-* [GitLab CI CD Tutorial for Beginners [Crash Course]](https://www.youtube.com/watch?v=qP8kir2GUgo)
-  * [gitlab-cicd-crash-course](https://gitlab.com/nanuchi/gitlab-cicd-crash-course.git)
+- [GitLab CI CD Tutorial for Beginners [Crash Course]](https://www.youtube.com/watch?v=qP8kir2GUgo)
+  - [gitlab-cicd-crash-course](https://gitlab.com/nanuchi/gitlab-cicd-crash-course.git)
 
-* .gitlab-cy.yml
+- .gitlab-cy.yml
 
 ### gitlab compliance
 
-* [ompliance pipelines in favor of security policies](https://about.gitlab.com/blog/why-gitlab-is-deprecating-compliance-pipelines-in-favor-of-security-policies/)
-* [Compliance frameworks](https://docs.gitlab.com/user/compliance/compliance_frameworks/)
-  * 'compliance center' is under the 'secure' entry for the Group.
-* []()
-* []()
+- [ompliance pipelines in favor of security policies](https://about.gitlab.com/blog/why-gitlab-is-deprecating-compliance-pipelines-in-favor-of-security-policies/)
+- [Compliance frameworks](https://docs.gitlab.com/user/compliance/compliance_frameworks/)
+  - 'compliance center' is under the 'secure' entry for the Group.
+- []()
+- []()
 
-* How do we enroll a project in the compliance framework? Do we mannually add it to the framwork via the compliance center?
-* 
+- How do we enroll a project in the compliance framework? Do we mannually add it to the framwork via the compliance center?
+-
 
 ## logging
 
-* [](https://about.gitlab.com/blog/2018/04/13/monitoring-your-gitlab-environment-with-the-elk-stack/)
-* [](https://about.gitlab.com/solutions/value-stream-management/)
-* [](https://docs.gitlab.com/ee/administration/monitoring/prometheus/)
-* [](https://docs.gitlab.com/ee/ci/yaml/script.html)
-* [](https://docs.gitlab.com/ee/administration/job_logs.html)
+- [](https://about.gitlab.com/blog/2018/04/13/monitoring-your-gitlab-environment-with-the-elk-stack/)
+- [](https://about.gitlab.com/solutions/value-stream-management/)
+- [](https://docs.gitlab.com/ee/administration/monitoring/prometheus/)
+- [](https://docs.gitlab.com/ee/ci/yaml/script.html)
+- [](https://docs.gitlab.com/ee/administration/job_logs.html)
+
+## Other solutions
+
+### Using Package registry
+
+- find it under the repo in the left pane: Deploye -> Package registry
+
+```bash
+#!/usr/bin/bash
+
+# ./base_image/upload_package.sh eza 0.23.4 eza ~/tmp/eza
+
+# Expected return value: {"message":"201 Created"}%
+
+TOKEN_FILE="${HOME}/.tokens/gitlab_macau_setup_api"
+
+PROJECT_ID="TODO_COMPANY_ID"
+REPO_NAME="TODO_REPO_NAME"
+
+PACKAGE_NAME=$1
+PACKAGE_VERSION="$2"
+PACKAGE_FILENAME="$3"
+UPLOAD_FILENAME="$4"
+
+if [[ -z "$4" ]]; then
+  echo "!!! parameters missing, please use:"
+  echo "    $0 PACKAGE_NAME PACKAGE_VERSION PACKAGE_FILENAME UPLOAD_FILENAME"
+  exit 1
+fi
+
+if [[ -z "${GITLAB_TOKEN}" ]]; then
+  echo "III GITLAB_TOKEN read from ENV"
+  if [[ -f "${TOKEN_FILE}" ]];then
+    GITLAB_TOKEN=$(head -1 "${TOKEN_FILE}")
+    echo "III GITLAB_TOKEN read from ${TOKEN_FILE}"
+  else
+    echo "!!! GITLAB_TOKEN env var not set and file does not exist: ${TOKEN_FILE}"
+    exit 1
+  fi
+fi
 
 
+curl --header "PRIVATE-TOKEN: $GITLAB_TOKEN" --upload-file "${UPLOAD_FILENAME}" "https://gitlab.com/api/v4/projects/${PROJECT_ID}%2F${REPO_NAME}/packages/generic/${PACKAGE_NAME}/${PACKAGE_VERSION}/${PACKAGE_FILENAME}"
+```
+
+#### Create a token for the package registry
+
+- Token name: macau_setup_api
+- Token description: Used for package registry access.
+- Expiration date: ?
+- Select a role: Developer
