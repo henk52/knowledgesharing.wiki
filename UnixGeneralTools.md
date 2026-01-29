@@ -697,6 +697,27 @@ kex_exchange_identification: Connection closed by remote host
 Connection closed by 192.168.1.104 port 2201
 ```
 
+
+## Time service
+
+- ntpd for bare-metal
+- chrony for VMs and laptops
+
+### Chrony
+
+- The kubespray [ntp_tinker_panic](https://github.com/kubernetes-sigs/kubespray/blob/master/docs/advanced/ntp.md) setting refers to the [maxchange](https://chrony-project.org/faq.html) in the chronyd configuration. If set it will stop the chronyd if the time is skewed for too long.
+  - ntp_tinker_panic seems to be disabled by default.
+  - If enabled it only stops the chronyd application not the kernel.
+
+Verify ntp is workding: `chronyc tracking`
+
+- [](https://chrony-project.org/faq.html)
+- [](https://github.com/kubernetes-sigs/kubespray/blob/master/docs/advanced/ntp.md)
+- [](https://chrony-project.org/comparison.html)
+- [](https://chrony-project.org/doc/4.8/chrony.conf.html)
+- [](https://jfearn.fedorapeople.org/fdocs/en-US/Fedora_Draft_Documentation/0.1/html/System_Administrators_Guide/sect-Checking_if_chrony_is_synchronized.html)
+
+
 ## Lightning rounds
 
 ### running commands
@@ -785,7 +806,7 @@ tj3 -o web testing.tjp
 #tj3 -o web --freeze cdandrhel7.tjp --freezedate 2016-01-10
 ```
 
-## Examples
+### Examples
 
 ```text
 # This is a set of example resources.
@@ -796,7 +817,7 @@ resource testa "Test Alpha" {
 }
 ```
 
-### Task and allocation
+#### Task and allocation
 
 ```tjp
 task news "News 2026" {
@@ -822,7 +843,7 @@ task news "News 2026" {
 }
 ```
 
-### Macros
+#### Macros
 
 ```text
 macro ALLOCATE_WEEKLY_INTERRUPTION [
@@ -846,7 +867,7 @@ task interruptions "Weekly Interruption Rotation" {
 }
 ```
 
-### Report
+#### Report
 
 ```text
 navigator navbar {
