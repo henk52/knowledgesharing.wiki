@@ -1,104 +1,105 @@
 # AI
 
-* [](https://github.com/gpt-engineer-org/gpt-engineer/tree/main)
-* [](https://github.com/OpenBMB/ChatDev)
-* [LM studio](https://lmstudio.ai/)
-* [Ollama](https://ollama.com/)
-* [Hugging face](https://huggingface.co/)
+- [](https://github.com/gpt-engineer-org/gpt-engineer/tree/main)
+- [](https://github.com/OpenBMB/ChatDev)
+- [LM studio](https://lmstudio.ai/)
+- [Ollama](https://ollama.com/)
+- [Hugging face](https://huggingface.co/)
 
-* [](https://mistral.ai/news/announcing-mistral-7b/)
+- [](https://mistral.ai/news/announcing-mistral-7b/)
 
-* [Training Your Own AI Model Is Not As Hard As You (Probably) Think](https://www.youtube.com/watch?v=fCUkvL0mbxI)
-* [Building a Research Multi Agent System](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/agents/research-multi-agents/intro_research_multi_agents_gemini_2_0.ipynb)
+- [Training Your Own AI Model Is Not As Hard As You (Probably) Think](https://www.youtube.com/watch?v=fCUkvL0mbxI)
+- [Building a Research Multi Agent System](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/agents/research-multi-agents/intro_research_multi_agents_gemini_2_0.ipynb)
 
 ## Introduction
 
 ### Vocabulary
 
-* ABI - Always Be Iterating
-* Agent - programs where LLM outputs control the workflow. [](https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/learn/lecture/49770897#overview)
-* Agentic workflow - happens within the same session? where the llm switches between roles?
-  * deterministic outcomes
-  * well defined taks
-* Agentic frameworks
-  * Not framworkd
-    * No framework - no abstractions, you connect to LLMs directly.
-    * MCP - Model Context Protocol.
-      * Not a framework, it is a protocol.
-      * Three components
-        * Host - is an LLM app like Claude or our Agent architecture.
-        * MCP Client - lives inside the host and connects 1:1 to the MCP server.
-        * MCP server - provides tools, context and prompts.
-  * Midlayer
-    * OpeAI Agents SDK -
-    * CrewAI - For multi agent systems, handled through configurations.
-  * Top layer
-    * Langraph - 
-    * AutoGen - 
-* AGI eval
-* AI Agent - is like an expert designed to help with taks and answer questions.
-  * Autonomous problem solving
-  * Complex task automation
-  * Unpredicable environments.
-* BBH
-* Chain of thought prompting - ask the AI to explain its reasoning as a step by step process.
-  * through out the prompting sequens tag on the prompt: explain your though process.
-* Code
-* Coder agent - seems to be an agent that uses code(python) to come up with the answer.
-* Comprehension
-* Fine-tuning - a process of retraining a base, foundational model on new data.
-* GGUF - a file format or storing models for inference with GGML.
-* Knowledge
-* LLM - Large Language Model
-* Math
-* MCP - Model Context Protocol. For connecting an AI agent to any API you configure the MCP to.
-* Meta prompting - use AI to help you come up with a prompt.
-* ML - Machine Learning
-* MMLU
-* Modality
-  * Pretrained -
-  * Finetuned -
-* MT-Bench -
-* Multimodal prompting
-  * Audio
-  * Code
-  * Pictures
-  * Video
-* Parameters - the number of learnable and adjustable parameters that the model contains.
-  * Parameters are the internal variables that the model adjusts during the training process to learn patterns and relationships in the data.
-  * In the context of neural networks, which are the architecture underlying LLMs, parameters include weights and biases.
-* Prompt chaining - guides generative ai tool through a series of interconnected prompts, adding new layers of complexity along the way.
-* [QLearning](https://youtu.be/2H3MS-bi2FE?si=oiwOCfg-byWjlU5_&t=463) - temporal difference learning
-  * Q* - the optimal Q, when you are able to sample from all possible outcomes for ever over time
-* Quantized -  refers to the process of reducing the precision of numerical representations. It involves representing numerical values with fewer bits, typically by converting them to a lower bit-width format, such as using 8-bit integers instead of 32-bit floating-point numbers.
-  * to make models more efficient in terms of memory usage and computation.
-* RAG - Retriaval Augmented Generation[What is Agentic RAG?](https://www.youtube.com/watch?v=0z9_MhcYvcY).
-* Reasoning
-* Tree-of-thought prompting - forcing the llm to concidere the subject from different perspectives via agents.
-  * e.g
-    * for developing novel plots with new characters
-    * creating outline for drafting sections in lengthy documents
+- ABI - Always Be Iterating
+- Agent - programs where LLM outputs control the workflow. [](https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/learn/lecture/49770897#overview)
+- Agentic workflow - happens within the same session? where the llm switches between roles?
+  - deterministic outcomes
+  - well defined taks
+- Agentic frameworks
+  - Not framworkd
+    - No framework - no abstractions, you connect to LLMs directly.
+    - MCP - Model Context Protocol.
+      - Not a framework, it is a protocol.
+      - Three components
+        - Host - is an LLM app like Claude or our Agent architecture.
+        - MCP Client - lives inside the host and connects 1:1 to the MCP server.
+        - MCP server - provides tools, context and prompts.
+  - Midlayer
+    - OpeAI Agents SDK -
+    - CrewAI - For multi agent systems, handled through configurations.
+  - Top layer
+    - Langraph -
+    - AutoGen -
+- AGI eval
+- AI Agent - is like an expert designed to help with taks and answer questions.
+  - Autonomous problem solving
+  - Complex task automation
+  - Unpredicable environments.
+- BBH
+- Chain of thought prompting - ask the AI to explain its reasoning as a step by step process.
+  - through out the prompting sequens tag on the prompt: explain your though process.
+- Code
+- Coder agent - seems to be an agent that uses code(python) to come up with the answer.
+- Comprehension
+- Fine-tuning - a process of retraining a base, foundational model on new data.
+- GGUF - a file format or storing models for inference with GGML.
+- Knowledge
+- LLM - Large Language Model
+- Math
+- MCP - Model Context Protocol. For connecting an AI agent to any API you configure the MCP to.
+- Meta prompting - use AI to help you come up with a prompt.
+- ML - Machine Learning
+- MMLU
+- Modality
+  - Pretrained -
+  - Finetuned -
+- MT-Bench -
+- Multimodal prompting
+  - Audio
+  - Code
+  - Pictures
+  - Video
+- Parameters - the number of learnable and adjustable parameters that the model contains.
+  - Parameters are the internal variables that the model adjusts during the training process to learn patterns and relationships in the data.
+  - In the context of neural networks, which are the architecture underlying LLMs, parameters include weights and biases.
+- Prompt chaining - guides generative ai tool through a series of interconnected prompts, adding new layers of complexity along the way.
+- [QLearning](https://youtu.be/2H3MS-bi2FE?si=oiwOCfg-byWjlU5_&t=463) - temporal difference learning
+  - Q\* - the optimal Q, when you are able to sample from all possible outcomes for ever over time
+- PRD - Product Requirements Document
+- Quantized - refers to the process of reducing the precision of numerical representations. It involves representing numerical values with fewer bits, typically by converting them to a lower bit-width format, such as using 8-bit integers instead of 32-bit floating-point numbers.
+  - to make models more efficient in terms of memory usage and computation.
+- RAG - Retriaval Augmented Generation[What is Agentic RAG?](https://www.youtube.com/watch?v=0z9_MhcYvcY).
+- Reasoning
+- Tree-of-thought prompting - forcing the llm to concidere the subject from different perspectives via agents.
+  - e.g
+    - for developing novel plots with new characters
+    - creating outline for drafting sections in lengthy documents
 
 ### Models
 
-* Mistral 7B
-* Bloom
+- Mistral 7B
+- Bloom
 
 #### Comparison points
 
-* MMLU
-* Knowledge
-* Reasoning
-* Comprehension
-* AGI eval
-* Math
-* BBH
-* Code
+- MMLU
+- Knowledge
+- Reasoning
+- Comprehension
+- AGI eval
+- Math
+- BBH
+- Code
 
 ### Challenges with AI
 
-* Hallucination - invent things that doesn't exist or lie.
-* Biases -
+- Hallucination - invent things that doesn't exist or lie.
+- Biases -
 
 ### Workflow overview
 
@@ -115,8 +116,8 @@ graph LR;
   llm3-->out((out));
 ```
 
-* angular box - LLM
-* round corner box - gate - code
+- angular box - LLM
+- round corner box - gate - code
 
 #### Routing
 
@@ -133,8 +134,8 @@ graph LR;
   llm3-->out((out));
 ```
 
-* router - triage and route to the most fit llm.
-  * e.g. medical diagnostics.
+- router - triage and route to the most fit llm.
+  - e.g. medical diagnostics.
 
 #### Parallelization
 
@@ -152,9 +153,9 @@ graph LR;
   aggregator-->out((out));
 ```
 
-* coordinator - .
-* aggregator - e.g. llm1-3 generates different parts of a report and the aggregator puts them all together.
-  * or all LLMs can do the same tasks and aggregator then creates the "mean"
+- coordinator - .
+- aggregator - e.g. llm1-3 generates different parts of a report and the aggregator puts them all together.
+  - or all LLMs can do the same tasks and aggregator then creates the "mean"
 
 #### Orchestrator-worker
 
@@ -172,9 +173,9 @@ graph LR;
   aggregator-->out((out));
 ```
 
-* Orchestrator - .
-* Synthesizer - e.g. llm1-3 generates different parts of a report and the aggregator puts them all together.
-  * or all LLMs can do the same tasks and aggregator then creates the "mean"
+- Orchestrator - .
+- Synthesizer - e.g. llm1-3 generates different parts of a report and the aggregator puts them all together.
+  - or all LLMs can do the same tasks and aggregator then creates the "mean"
 
 #### Evaluator-optimizer
 
@@ -192,9 +193,9 @@ e.g. code generator/security evaluator.
 
 #### By contrast, agents
 
-* Open-ended
-* feedback loops
-* No fixed path
+- Open-ended
+- feedback loops
+- No fixed path
 
 ```mermaid
 graph LR;
@@ -210,143 +211,143 @@ graph LR;
 
 [Agentic AI Engineering: Complete 4-Hour Workshop feat. MCP, CrewAI and OpenAI Agents SDK](https://www.youtube.com/watch?v=LSk5KaEGVk4)
 
-* AI Agents are programs where LLM outpus control the workflow.
-  * In practice, describes an AI solution that involves any or all of these:
-    * Multiple LLM calls
-    * LLMs with ability to use tools
-    * An environment where LLMs interact
-    * A planner to coordinate activities
-    * Autonomy
+- AI Agents are programs where LLM outpus control the workflow.
+  - In practice, describes an AI solution that involves any or all of these:
+    - Multiple LLM calls
+    - LLMs with ability to use tools
+    - An environment where LLMs interact
+    - A planner to coordinate activities
+    - Autonomy
 
-* Workflows - systems where LLMs and tools are orchestrated through predefined code paths.
-* Agents - Systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.
-* Tools - give LLMs autonomy
-  * give an LLM the power to carry out actions like query a database or message other LLMs
-* Risks of agent systems
-  * Unpredictable path
-  * Unpredictable output
-  * Unpredictable costs
-  * Addressing risks
-    * Monitor
-    * Guardrails ensure your agents behave safely, consistenly, and within you intended boundaries.
+- Workflows - systems where LLMs and tools are orchestrated through predefined code paths.
+- Agents - Systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.
+- Tools - give LLMs autonomy
+  - give an LLM the power to carry out actions like query a database or message other LLMs
+- Risks of agent systems
+  - Unpredictable path
+  - Unpredictable output
+  - Unpredictable costs
+  - Addressing risks
+    - Monitor
+    - Guardrails ensure your agents behave safely, consistenly, and within you intended boundaries.
 
 ### Prompting
 
 #### Google prompt engineering
 
-* [Google's 9 Hour AI Prompt Engineering Course In 20 Minutes](https://www.youtube.com/watch?v=p09yRj47kNM)
+- [Google's 9 Hour AI Prompt Engineering Course In 20 Minutes](https://www.youtube.com/watch?v=p09yRj47kNM)
 
-* Persona -
-  * e.g. act as an anime expert
-* Task - what you want the AI to do.
-  * e.g. suggest an anime gift for my friend's birthday
-* output?
-  * e.g organize that data as a table
-* Context
-  * e.g. turning 29 years old and their top anime characters are xxx
-* Referenes - provide examples to the AI
-  * e.g. past presents the person has enjoyed.
-* Constraints -
-* Evaluate - you evaluate the output, to decide if you like it or not.
-* Iterate - refine the prompt
-  * Iteration methods
-    * revisit the prompting framework.
-    * separate your prompts into shorter sentences.
-      * task1, task2, task3 etc.
-      * e.g: Summarize the key data points and information in this report. Then create visual graphs from the data and shorten the key information into bullets.
-        * summarize the key data points and information in this report.
-        * create visual graphs with the data you summarized
-        * Shorten the key information you summarized into bullets.
-    * ask it to tell it like a story ???
-    * Introduce constraints
-      * e.g. for Generate a playlist for a road trip
-        * only use brazilian music style
-        * only use chilled and adventures tempo
-        * only songs about heart break
+- Persona -
+  - e.g. act as an anime expert
+- Task - what you want the AI to do.
+  - e.g. suggest an anime gift for my friend's birthday
+- output?
+  - e.g organize that data as a table
+- Context
+  - e.g. turning 29 years old and their top anime characters are xxx
+- Referenes - provide examples to the AI
+  - e.g. past presents the person has enjoyed.
+- Constraints -
+- Evaluate - you evaluate the output, to decide if you like it or not.
+- Iterate - refine the prompt
+  - Iteration methods
+    - revisit the prompting framework.
+    - separate your prompts into shorter sentences.
+      - task1, task2, task3 etc.
+      - e.g: Summarize the key data points and information in this report. Then create visual graphs from the data and shorten the key information into bullets.
+        - summarize the key data points and information in this report.
+        - create visual graphs with the data you summarized
+        - Shorten the key information you summarized into bullets.
+    - ask it to tell it like a story ???
+    - Introduce constraints
+      - e.g. for Generate a playlist for a road trip
+        - only use brazilian music style
+        - only use chilled and adventures tempo
+        - only songs about heart break
 
 Example
 
-* I'm a gym manager and we have a new gym schedule. Write an email informing our staff of the nes schedule. Highlight the fact that the M/W/F Cardio Blast class changed from 7:00am to 6:00am. Make the email professional and friendly, and short so that the readers can skim it quickly
-  * Persona: I'm a gym manager
-  * Context: we have a new gym schedule.
-  * Task: Write an email informing our staff of the nes schedule. Highlight the fact that the M/W/F Cardio Blast class changed from 7:00am to 6:00am.
-  * Output: Make the email professional and friendly, and short so that the readers can skim it quickly
-* Attached is a google sheet of store data. How can I create a new column in sheets that calculates the average sales per customer for each store.
-  * context: Attached is a google sheet of store data.
-  * task: How can I create a new column in sheets that calculates the average sales per customer for each store.
+- I'm a gym manager and we have a new gym schedule. Write an email informing our staff of the nes schedule. Highlight the fact that the M/W/F Cardio Blast class changed from 7:00am to 6:00am. Make the email professional and friendly, and short so that the readers can skim it quickly
+  - Persona: I'm a gym manager
+  - Context: we have a new gym schedule.
+  - Task: Write an email informing our staff of the nes schedule. Highlight the fact that the M/W/F Cardio Blast class changed from 7:00am to 6:00am.
+  - Output: Make the email professional and friendly, and short so that the readers can skim it quickly
+- Attached is a google sheet of store data. How can I create a new column in sheets that calculates the average sales per customer for each store.
+  - context: Attached is a google sheet of store data.
+  - task: How can I create a new column in sheets that calculates the average sales per customer for each store.
 
-* prompt chaining
-  * Generate three options for a one-sentece summary of this novel manuscript. The summary should be similar in voice and tone to the manuscript but more catchy and engaging.
-    * Taks: Generate three options for a one-sentece summary of this novel manuscript.
-    * Output: The summary should be similar in voice and tone to the manuscript but more catchy and engaging.
-  * Create a tagline that is a combination of the previous three options, with a special focus on the exciting plot twist and mystery of the book. Find the catchiest and most impactful combination. The tagline should be concise and leave the reader hooked and wanting to read more.
-    * Task: Create a tagline that is a combination of the previous three options
-    * Context: with a special focus on the exciting plot twist and mystery of the book
-    * Output: Find the catchiest and most impactful combination. The tagline should be concise and leave the reader hooked and wanting to read more.
-  * Generate a six-week promotional plan for a book tour, including what locations I should visit and what channels I should utilize to promote each stop on the tour.
+- prompt chaining
+  - Generate three options for a one-sentece summary of this novel manuscript. The summary should be similar in voice and tone to the manuscript but more catchy and engaging.
+    - Taks: Generate three options for a one-sentece summary of this novel manuscript.
+    - Output: The summary should be similar in voice and tone to the manuscript but more catchy and engaging.
+  - Create a tagline that is a combination of the previous three options, with a special focus on the exciting plot twist and mystery of the book. Find the catchiest and most impactful combination. The tagline should be concise and leave the reader hooked and wanting to read more.
+    - Task: Create a tagline that is a combination of the previous three options
+    - Context: with a special focus on the exciting plot twist and mystery of the book
+    - Output: Find the catchiest and most impactful combination. The tagline should be concise and leave the reader hooked and wanting to read more.
+  - Generate a six-week promotional plan for a book tour, including what locations I should visit and what channels I should utilize to promote each stop on the tour.
 
-* Tree-of-thought prompting
-  * imagine three different designers are pitching their design to me. All designers will write down one step of their thining, then share it with the group. Then all experts will go on to the next step, etc. If any expert realizes they're wront at any point they will leave. The question is: Generate an image that is visually energetic, and getures images of art supplies and computers. Show me three suggestions in very different styles from simple to detailed and complex.
-    * prompt after looking at the generated images:
-      * I like the first one, and I would like to expand the idea a little bit more and perhaps generate three different color schemes for that concept.
+- Tree-of-thought prompting
+  - imagine three different designers are pitching their design to me. All designers will write down one step of their thining, then share it with the group. Then all experts will go on to the next step, etc. If any expert realizes they're wront at any point they will leave. The question is: Generate an image that is visually energetic, and getures images of art supplies and computers. Show me three suggestions in very different styles from simple to detailed and complex.
+    - prompt after looking at the generated images:
+      - I like the first one, and I would like to expand the idea a little bit more and perhaps generate three different color schemes for that concept.
 
-* You can combine tree of thought and chain of thought by asking the ai to explain its reasoning at each itteration, so you can provide feedback.
+- You can combine tree of thought and chain of thought by asking the ai to explain its reasoning at each itteration, so you can provide feedback.
 
-* write a casual summary
-  * write a a summary in a friendly, easy to understand tone like explaining to a curious friend
-  * you can also reference other e-mails that you have written in the past and tell the AI to match the tone
+- write a casual summary
+  - write a a summary in a friendly, easy to understand tone like explaining to a curious friend
+  - you can also reference other e-mails that you have written in the past and tell the AI to match the tone
 
 #### ChatGPT prompt formula
 
-* [Master the Perfect ChatGPT Prompt Formula (in just 8 minutes)!](https://www.youtube.com/watch?v=jC4v5AS4RIM)
+- [Master the Perfect ChatGPT Prompt Formula (in just 8 minutes)!](https://www.youtube.com/watch?v=jC4v5AS4RIM)
 
-* task (mandatory) -
-  * Always start the task sentence with an action verb,
-    * Generate
-    * Give
-    * Write
-    * Analyze
-    * etc.
-  * Include what the endgoal is
-    * simple task
-    * multi-taks
-* context (important) -
-  * you need to limit the endless possibilities for context
-  * what is the subjects background
-  * what does success look like
-  * what environment are they in
-* exemplar (important) - including a relevant example will greatly improve the quality of your output
-* persona (nice to have) - who you want chatgpt to be
-  * think of someone you wish you had instant access to witht eh task you're facing
-  * you are an experienced physical therapist with over 20 years of
-* format (nice to have) - visualize the exact format you want the end result to be in
-  * e.g.
-    * output in table format with coumn headers: feedback, team and priority
-    * e-mails
-    * bullet points
-    * code blocks
-    * paragraphs
-    * markdown
-* tone (nice to have) -
-  * use a casual tone of voice
-  * use a formal tone of voice
-  * give me a witty output
-  * show enthusiasm
-  * sound pessimistic
+- task (mandatory) -
+  - Always start the task sentence with an action verb,
+    - Generate
+    - Give
+    - Write
+    - Analyze
+    - etc.
+  - Include what the endgoal is
+    - simple task
+    - multi-taks
+- context (important) -
+  - you need to limit the endless possibilities for context
+  - what is the subjects background
+  - what does success look like
+  - what environment are they in
+- exemplar (important) - including a relevant example will greatly improve the quality of your output
+- persona (nice to have) - who you want chatgpt to be
+  - think of someone you wish you had instant access to witht eh task you're facing
+  - you are an experienced physical therapist with over 20 years of
+- format (nice to have) - visualize the exact format you want the end result to be in
+  - e.g.
+    - output in table format with coumn headers: feedback, team and priority
+    - e-mails
+    - bullet points
+    - code blocks
+    - paragraphs
+    - markdown
+- tone (nice to have) -
+  - use a casual tone of voice
+  - use a formal tone of voice
+  - give me a witty output
+  - show enthusiasm
+  - sound pessimistic
 
-* e.g.
-  * context task
-    * I'm a 70kg make, give me a 3-month training program
+- e.g.
+  - context task
+    - I'm a 70kg make, give me a 3-month training program
 
-* examples
-  * proofread this email below and correct all typos and grammar mistakes. Bold all changes you make: xxx
+- examples
+  - proofread this email below and correct all typos and grammar mistakes. Bold all changes you make: xxx
 
 #### AI Agent prompting
 
-* Act as a career development training simulator. Your task is to help interns master interview skills and conduct converstaions with potential managers. You need to support the following types of conversations: Articulating strenght and skills. Communicating professionally and confidently. Discussing future career development goals. Once an intern has picked a conversation topic, provide details abou the situation and the iterviewers role. Then act as the inverviewer and allow the intern to participate as the employee. Make sure to guide the conversation in a way that will allow the intern to exercise their interview skills. Continue the role play until the intern replies with "JAZZ HANDS" After the inter give s the stop rule "JAZZ HANDS" provides them with key takeaways for the simulation and skulls they can work on.
+- Act as a career development training simulator. Your task is to help interns master interview skills and conduct converstaions with potential managers. You need to support the following types of conversations: Articulating strenght and skills. Communicating professionally and confidently. Discussing future career development goals. Once an intern has picked a conversation topic, provide details abou the situation and the iterviewers role. Then act as the inverviewer and allow the intern to participate as the employee. Make sure to guide the conversation in a way that will allow the intern to exercise their interview skills. Continue the role play until the intern replies with "JAZZ HANDS" After the inter give s the stop rule "JAZZ HANDS" provides them with key takeaways for the simulation and skulls they can work on.
 
-* Always ask it to explain its reasoning, this will give better outcomes [Agentic AI Engineering: Complete 4-Hour Workshop feat. MCP, CrewAI and OpenAI Agents SDK](https://youtu.be/LSk5KaEGVk4?si=kVC-VuIFgwu-tuHG&t=2726)
-  * it is more likely to output tokens consistent with its reasoning, if you have asked for the reasoning. (local bias)
+- Always ask it to explain its reasoning, this will give better outcomes [Agentic AI Engineering: Complete 4-Hour Workshop feat. MCP, CrewAI and OpenAI Agents SDK](https://youtu.be/LSk5KaEGVk4?si=kVC-VuIFgwu-tuHG&t=2726)
+  - it is more likely to output tokens consistent with its reasoning, if you have asked for the reasoning. (local bias)
 
 ## Tools
 
@@ -354,97 +355,97 @@ Example
 
 ### Ollama
 
-* [Importing Open Source Models to Ollama](https://www.youtube.com/watch?v=fnvZJU5Fj3Q)
-* [Ollama](https://ollama.com/)
-* [running ollama with Radeon GPU](https://blog.rabu.me/ollama-running-on-an-amd-gpu/)
-* [How to install the Radeon drivers on linux](https://rocm.docs.amd.com/_/downloads/install-on-linux/en/develop/pdf/)
-* [](https://cheatsheet.md/llm-leaderboard/ollama)
-* [](https://github.com/ollama/ollama/blob/main/docs/tutorials/langchainpy.md)
-* [](https://thoughtbot.com/blog/how-to-use-open-source-LLM-model-locally)
-* [](https://thenewstack.io/how-to-set-up-and-run-a-local-llm-with-ollama-and-llama-2/)
-* [OLLAMA: How to Run Local Language Models Like a Pro](https://cheatsheet.md/llm-leaderboard/ollama)
-* [Run ollama with an AMD GPU on Arch](https://blog.rabu.me/ollama-running-on-an-amd-gpu/)
+- [Importing Open Source Models to Ollama](https://www.youtube.com/watch?v=fnvZJU5Fj3Q)
+- [Ollama](https://ollama.com/)
+- [running ollama with Radeon GPU](https://blog.rabu.me/ollama-running-on-an-amd-gpu/)
+- [How to install the Radeon drivers on linux](https://rocm.docs.amd.com/_/downloads/install-on-linux/en/develop/pdf/)
+- [](https://cheatsheet.md/llm-leaderboard/ollama)
+- [](https://github.com/ollama/ollama/blob/main/docs/tutorials/langchainpy.md)
+- [](https://thoughtbot.com/blog/how-to-use-open-source-LLM-model-locally)
+- [](https://thenewstack.io/how-to-set-up-and-run-a-local-llm-with-ollama-and-llama-2/)
+- [OLLAMA: How to Run Local Language Models Like a Pro](https://cheatsheet.md/llm-leaderboard/ollama)
+- [Run ollama with an AMD GPU on Arch](https://blog.rabu.me/ollama-running-on-an-amd-gpu/)
 
 #### Installing Ollama
 
-* OLLAMA_HOST=0.0.0.0:11434 ollama serve
+- OLLAMA_HOST=0.0.0.0:11434 ollama serve
 
 ## Agentic frameworks
 
 ### CrewAI core concepts
 
-* Agent: an autonomous unit, wih
-  * an LLM
-  * a role
-  * a goal
-  * a backstory
-  * memory
-  * tools
-* Task: a specific assignment  to be carried out, with 
-  * a description
-  * expected output
-  * agent
-* crew: a team of agents and tasks; either:
-  * Sequentail: run tasks in order they are defined
-  * Hierarchical: use a manager LLM to assign
+- Agent: an autonomous unit, wih
+  - an LLM
+  - a role
+  - a goal
+  - a backstory
+  - memory
+  - tools
+- Task: a specific assignment to be carried out, with
+  - a description
+  - expected output
+  - agent
+- crew: a team of agents and tasks; either:
+  - Sequentail: run tasks in order they are defined
+  - Hierarchical: use a manager LLM to assign
 
 Lightweight, but somewhat more opinionated than OpenAI agents SDK - more terminology, more prescriptive.
 
 #### Five steps to a crew AI project
 
-* Create the project
-  * `crewai create crew my_project`
-* Fill in the confi yaml files to define the Agents and Tasks
-  * agents.yaml
-  * tasks.yaml
-  * there are other ways but this is the easiest.
-* complete the crew.py module to create the Agents, Takss and Crew, referencing the config.
-  * stiches together your crew.
-* update main.py to set any inputs.
-* run with: `crewai run`
+- Create the project
+  - `crewai create crew my_project`
+- Fill in the confi yaml files to define the Agents and Tasks
+  - agents.yaml
+  - tasks.yaml
+  - there are other ways but this is the easiest.
+- complete the crew.py module to create the Agents, Takss and Crew, referencing the config.
+  - stiches together your crew.
+- update main.py to set any inputs.
+- run with: `crewai run`
 
 ## fine tuning
 
-* [What If Your LLM Could Become an Expert on Anything You Want?](https://www.youtube.com/watch?v=mQBgMA1B840)
-* [Top 5 LLM Fine-Tuning Use Cases you need to know](https://www.youtube.com/watch?v=v1R8uPqjNAU)
+- [What If Your LLM Could Become an Expert on Anything You Want?](https://www.youtube.com/watch?v=mQBgMA1B840)
+- [Top 5 LLM Fine-Tuning Use Cases you need to know](https://www.youtube.com/watch?v=v1R8uPqjNAU)
 
-* not adding new data
-* restructuring its existing knowledge
-* how to behave in specific manner
-* advantages
-  * improved UX
-  * higher quality output
-  * less hallucinations
-  * shorter prompts
-  * excellent accuracy
-* fine tune on
-  * ?
-  * custom tone, to be used as a company support ai, to give brand consistency.
-  * language translation -
-  * data extraction -
-* tools for finetuning
-  * CodeAlpaca-20k
-  * [Evol-Instruct-Code-80k-v1](https://github.com/nickrosh/evol-teacher)
-  * codeparrot/github-code
-* terms/concepts
-  * [Transformers](https://www.youtube.com/watch?v=_UVfwBqcnbM) - Transformers provides APIs and tools to easily download and train state-of-the-art pretrained models
-  * Datasets- Datasets is a library for easily accessing and sharing datasets for Audio, Computer Vision, and Natural Language Processing (NLP) tasks
-  * PEFT - Parameter-Efficient Fine-Tuning
-    * methods enable efficient adaptation of pre-trained language models (PLMs) to various downstream applications without fine-tuning all the model's parameters
-  * trl - Transformer Reinforcement Learning
-    * a set of tools to train transformer language models. In this case the Supervised Fine-tuning step (SFT)
-  * QLora
-  * Quantized model
-  * SFT - Supervised Fine-tuning step
+- not adding new data
+- restructuring its existing knowledge
+- how to behave in specific manner
+- advantages
+  - improved UX
+  - higher quality output
+  - less hallucinations
+  - shorter prompts
+  - excellent accuracy
+- fine tune on
+  - ?
+  - custom tone, to be used as a company support ai, to give brand consistency.
+  - language translation -
+  - data extraction -
+- tools for finetuning
+  - CodeAlpaca-20k
+  - [Evol-Instruct-Code-80k-v1](https://github.com/nickrosh/evol-teacher)
+  - codeparrot/github-code
+- terms/concepts
+  - [Transformers](https://www.youtube.com/watch?v=_UVfwBqcnbM) - Transformers provides APIs and tools to easily download and train state-of-the-art pretrained models
+  - Datasets- Datasets is a library for easily accessing and sharing datasets for Audio, Computer Vision, and Natural Language Processing (NLP) tasks
+  - PEFT - Parameter-Efficient Fine-Tuning
+    - methods enable efficient adaptation of pre-trained language models (PLMs) to various downstream applications without fine-tuning all the model's parameters
+  - trl - Transformer Reinforcement Learning
+    - a set of tools to train transformer language models. In this case the Supervised Fine-tuning step (SFT)
+  - QLora
+  - Quantized model
+  - SFT - Supervised Fine-tuning step
 
-* You need a database for fine-tuning
-  * google?
-  * kaggel
-  * create your own
-* follow instructions on [Fine_tuned_Llama_PEFT_QLora.ipynb](https://colab.research.google.com/drive/1Ud2vVdjxs18qPCXG334E5rZfvo9b3nUN?usp=sharing)
+- You need a database for fine-tuning
+  - google?
+  - kaggel
+  - create your own
+- follow instructions on [Fine_tuned_Llama_PEFT_QLora.ipynb](https://colab.research.google.com/drive/1Ud2vVdjxs18qPCXG334E5rZfvo9b3nUN?usp=sharing)
 
-* fine tuning with [Fine Tune LLaMA 2 In FIVE MINUTES! - "Perform 10x Better For My Use Case"](https://www.youtube.com/watch?v=74NSDMvYZ9Y)
-  * [gradient](https://grdt.ai/mberman)
+- fine tuning with [Fine Tune LLaMA 2 In FIVE MINUTES! - "Perform 10x Better For My Use Case"](https://www.youtube.com/watch?v=74NSDMvYZ9Y)
+  - [gradient](https://grdt.ai/mberman)
 
 ## Scratchpad
 
@@ -452,8 +453,8 @@ Lightweight, but somewhat more opinionated than OpenAI agents SDK - more termino
 
 look at
 
-* WizardCoder-python-34b
-* huggingfaceh4/open_llm_leaderboard
+- WizardCoder-python-34b
+- huggingfaceh4/open_llm_leaderboard
 
 ### LLM vs ML
 
@@ -473,20 +474,20 @@ Machine learning is a broader concept that encompasses various algorithms and te
 
 The math behind Large Language Models (LLMs) involves the use of neural network architectures, particularly deep learning techniques. LLMs, such as GPT (Generative Pre-trained Transformer) models, are built upon transformer architectures. Here are key mathematical concepts involved:
 
-* Linear Algebra:
-  * Matrices and Vectors: LLMs process input data, such as sequences of words or tokens, using matrices and vectors. The weights connecting the neurons in the neural network are represented by matrices.
-  * Matrix Multiplication: The core operation in neural networks is matrix multiplication. It is used to transform input vectors through the layers of the network.
-* Calculus:
-  * Derivatives: Training a neural network involves minimizing a cost function. Calculus, specifically derivatives, is used to find the gradient of the cost function with respect to the model parameters. This gradient is used in optimization algorithms like stochastic gradient descent to update the model parameters during training.
-* Probability and Statistics:
-  * Softmax Activation: The softmax function is often used in the output layer of a language model to convert the raw model outputs into probabilities. This is crucial for generating coherent and meaningful sequences of words.
-  * Cross-Entropy Loss: Cross-entropy is a common loss function used in language models. It measures the difference between the predicted probability distribution (model output) and the true distribution (ground truth).
-* Attention Mechanism:
-  * Attention Weights: Transformers, the architecture underlying many LLMs, use attention mechanisms. Attention involves assigning weights to different parts of the input sequence when processing a particular token. The attention weights are computed using softmax and are influenced by the similarity between tokens.
-* Optimization Algorithms:
-  * Stochastic Gradient Descent (SGD) and Variants: These algorithms are used to update the model parameters during training. They involve adjusting weights in the direction that minimizes the loss function.
-* Activation Functions:
-  * ReLU (Rectified Linear Unit), Sigmoid, Tanh: These are activation functions that introduce non-linearity into the model, enabling it to learn complex patterns.
+- Linear Algebra:
+  - Matrices and Vectors: LLMs process input data, such as sequences of words or tokens, using matrices and vectors. The weights connecting the neurons in the neural network are represented by matrices.
+  - Matrix Multiplication: The core operation in neural networks is matrix multiplication. It is used to transform input vectors through the layers of the network.
+- Calculus:
+  - Derivatives: Training a neural network involves minimizing a cost function. Calculus, specifically derivatives, is used to find the gradient of the cost function with respect to the model parameters. This gradient is used in optimization algorithms like stochastic gradient descent to update the model parameters during training.
+- Probability and Statistics:
+  - Softmax Activation: The softmax function is often used in the output layer of a language model to convert the raw model outputs into probabilities. This is crucial for generating coherent and meaningful sequences of words.
+  - Cross-Entropy Loss: Cross-entropy is a common loss function used in language models. It measures the difference between the predicted probability distribution (model output) and the true distribution (ground truth).
+- Attention Mechanism:
+  - Attention Weights: Transformers, the architecture underlying many LLMs, use attention mechanisms. Attention involves assigning weights to different parts of the input sequence when processing a particular token. The attention weights are computed using softmax and are influenced by the similarity between tokens.
+- Optimization Algorithms:
+  - Stochastic Gradient Descent (SGD) and Variants: These algorithms are used to update the model parameters during training. They involve adjusting weights in the direction that minimizes the loss function.
+- Activation Functions:
+  - ReLU (Rectified Linear Unit), Sigmoid, Tanh: These are activation functions that introduce non-linearity into the model, enabling it to learn complex patterns.
 
 In summary, the math behind LLMs involves a combination of linear algebra, calculus, probability, and statistics, with specific attention to neural network architectures and optimization algorithms. The use of deep learning techniques allows these models to capture intricate patterns and relationships in large amounts of language data.
 
@@ -494,23 +495,86 @@ In summary, the math behind LLMs involves a combination of linear algebra, calcu
 
 Further training a Large Language Model (LLM) involves fine-tuning or continuing the pre-training process on specific datasets or tasks. The process may vary depending on the architecture of the LLM, but here are general steps for fine-tuning:
 
-* Data Preparation:
-  * Assemble a dataset that is relevant to the specific task you want the LLM to perform better on. This could be a domain-specific corpus or a dataset tailored to a particular language task.
-* Model Selection:
-  * Choose the pre-trained LLM that best aligns with your task. For example, GPT models pre-trained on a diverse range of data can be fine-tuned for various tasks.
-* Fine-tuning Architecture:
-  * Modify the architecture if necessary. Some LLMs come with specific fine-tuning mechanisms, allowing you to adjust hyperparameters or add task-specific layers.
-* Loss Function:
-  * Define a task-specific loss function. This guides the model towards optimal performance for the specific task you're focusing on.
-* Optimization:
-  * Use an optimization algorithm, such as stochastic gradient descent (SGD) or its variants, to minimize the defined loss function. Adjust learning rates and other hyperparameters based on the specifics of your task.
-* Training:
-  * Train the model on your task-specific dataset. Depending on the scale of the fine-tuning task, you may need fewer training steps compared to the initial pre-training.
-* Validation and Evaluation:
-  * Monitor the model's performance on a validation set throughout training. Evaluate its performance on a separate test set to ensure generalization to new data.
-* Iterative Process:
-  * Fine-tuning is often an iterative process. You may need to experiment with different hyperparameters, adjust the dataset, or fine-tune for different durations to achieve the desired performance.
+- Data Preparation:
+  - Assemble a dataset that is relevant to the specific task you want the LLM to perform better on. This could be a domain-specific corpus or a dataset tailored to a particular language task.
+- Model Selection:
+  - Choose the pre-trained LLM that best aligns with your task. For example, GPT models pre-trained on a diverse range of data can be fine-tuned for various tasks.
+- Fine-tuning Architecture:
+  - Modify the architecture if necessary. Some LLMs come with specific fine-tuning mechanisms, allowing you to adjust hyperparameters or add task-specific layers.
+- Loss Function:
+  - Define a task-specific loss function. This guides the model towards optimal performance for the specific task you're focusing on.
+- Optimization:
+  - Use an optimization algorithm, such as stochastic gradient descent (SGD) or its variants, to minimize the defined loss function. Adjust learning rates and other hyperparameters based on the specifics of your task.
+- Training:
+  - Train the model on your task-specific dataset. Depending on the scale of the fine-tuning task, you may need fewer training steps compared to the initial pre-training.
+- Validation and Evaluation:
+  - Monitor the model's performance on a validation set throughout training. Evaluate its performance on a separate test set to ensure generalization to new data.
+- Iterative Process:
+  - Fine-tuning is often an iterative process. You may need to experiment with different hyperparameters, adjust the dataset, or fine-tune for different durations to achieve the desired performance.
 
 It's crucial to note that fine-tuning should be done responsibly, considering ethical implications and potential biases in the data. Also, be aware of potential overfitting to the specific fine-tuning dataset, which might affect the model's generalization to new, unseen data.
 
 Specific tools and libraries like Hugging Face's Transformers or TensorFlow's Keras API often provide convenient interfaces for fine-tuning popular LLMs. Always refer to the documentation provided by the model's developers for guidelines specific to the model you are using.
+
+## vibe coding
+
+- [Build Better Apps with AI Using This One Simple Document (PRD Guide)](https://www.youtube.com/watch?v=MZjW7mlRgdw)
+
+### Vibe coding steps overview
+
+- Prompt for prd
+- review the prd document
+- TODO Look into requirements
+- Step 2: Define the repository layout
+- Step 3: Define service contracts (lightweight)
+- Step 4: Define the observability baseline
+- Step 5: Generate the skeleton, not the full system
+  - Builds
+  - Runs
+  - Emits telemetry
+  - Does not yet do “real work”
+  - Each service should:
+    - start
+    - connect to NATS
+    - expose one endpoint or subscription
+    - emit at least one trace + metric
+- Step 6: Iterate service by service
+  - Only after the skeleton is solid:
+    - add DB simulation
+    - add aggregation
+    - add failure injection
+    - add richer spans/logs
+
+### AI prompts
+
+### PRD prompt
+
+What the PRD prompt consists of
+
+- Please help create a Product Reqquirement Document.
+- What is being built
+- The tech stack
+- Features
+- Ask if there is anything that needs to be clarified
+
+For implementation do: build the app as specified in the prd_rust_based_microservice_api_simulator.md
+
+#### First attempt
+
+Please help create a Product Reqquirement Document.
+Here is what is to be built: A set of rust binaries that can be used to simulat a microservice api application.
+
+The tech stack to use is:
+
+- rust for programming
+- each rust binary to run in a separate container
+- use opentelemtry for telemetry.
+- use the opentelemetry collector for receiving the telemetry
+- use nats for message exchange.
+- at the very least provide:
+  - api micro service
+  - message router micro service
+  - simulated database micro service
+  - any other simulated micro service?
+
+Ask if there is anything that needs to be clarified
