@@ -1514,6 +1514,8 @@ spec:
   - curl localhost
   - exit
 - kubectl get pods -A
+- kubectl -n demo delete pod silly-demo-debug
+- kubectl -n demo delete deployment nginx-deployment
 
 vi tmp/nginx-deployment.yaml
 

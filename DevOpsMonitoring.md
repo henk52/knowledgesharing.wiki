@@ -256,6 +256,9 @@ See: [](https://towardsdatascience.com/what-is-data-observability-40b337971e3e)
 - [Span Status](https://opentelemetry.io/docs/concepts/signals/traces/#span-links) - an additional operation is queued to be executed, but its execution is asynchronous
 - [Span Kind](https://opentelemetry.io/docs/concepts/signals/traces/#span-kind) -
 
+- TODO IMPORTANT - Semantic conventions - Standadized naming for seamless analysis
+  - so that both you and vendors use the same name for the same thing like e.g. 'user.id'
+
 ## Fluent bit
 
 - [Fluentbit , the Telemetry Agent - with Eduardo Silva](https://www.youtube.com/watch?v=nZqR0h8P5cU)
