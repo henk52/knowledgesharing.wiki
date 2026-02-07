@@ -444,6 +444,40 @@ without filter
     - You can filter by service name, span name, or trace ID.
   - View Trace Details: Click on a trace ID to see the waterfall view, which shows span timing, service interactions, and any associated logs or errors.
 
+```text
+Waiting for the OpenTelemetry collector and the Grafana LGTM stack to start up...
+Running Tempo v2.9.0 logging=false
+Running Prometheus v3.9.1 logging=false
+Running OpenTelemetry Collector v0.143.1 logging=false
+Running Grafana v12.3.1 logging=false
+Running Loki v3.6.3 logging=false
+Running Pyroscope v1.17.1 logging=false
+Tempo is up and running. Startup time: 27 seconds
+Pyroscope is up and running. Startup time: 39 seconds
+Loki is up and running. Startup time: 40 seconds
+Prometheus is up and running. Startup time: 44 seconds
+Otelcol is up and running. Startup time: 54 seconds
+Grafana is up and running. Startup time: 103 seconds
+Total startup time: 103 seconds
+
+Startup Time Summary:
+---------------------
+Grafana: 103 seconds
+Loki: 40 seconds
+Prometheus: 44 seconds
+Tempo: 27 seconds
+Pyroscope: 39 seconds
+OpenTelemetry collector: 54 seconds
+Total: 103 seconds
+The OpenTelemetry collector and the Grafana LGTM stack are up and running. (created /tmp/ready)
+Open ports:
+ - 4317: OpenTelemetry GRPC endpoint
+ - 4318: OpenTelemetry HTTP endpoint
+ - 3000: Grafana (http://localhost:3000). User: admin, password: admin
+ - 4040: Pyroscope endpoint
+ - 9090: Prometheus endpoint
+```
+
 ## Trouble shooting
 
 ### Troubleshooting grafana
