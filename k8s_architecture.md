@@ -22,6 +22,7 @@
   - API server
   - ETCD
   - management controller
+  - cloud-controler
 
 ## Cluster overview
 
