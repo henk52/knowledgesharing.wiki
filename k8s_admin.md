@@ -2171,6 +2171,22 @@ $ kubectl cluster-info
 Please enter Username:
 ```
 
+#### Unable to exec in container
+
+```bash
+> kubectl -n postal exec -it  postal-7dd7fc5d8d-mfp9s -c postal-runner -- bash
+error: Internal error occurred: unable to upgrade connection: container not found ("postal-runner")
+> kubectl -n postal get pod postal-7dd7fc5d8d-mfp9s -o jsonpath='{.spec.initContainers[*].name}'
+> kubectl -n postal exec -it postal-7dd7fc5d8d-mfp9s -c postal-web -- bash
+error: Internal error occurred: unable to upgrade connection: container not found ("postal-web")
+> kubectl -n postal get pod postal-7dd7fc5d8d-mfp9s -o jsonpath='{range .status.containerStatuses[*]}{.name}{"\t"}{.state}{"\n"}{end}'
+postal-cron     {"waiting":{"reason":"ContainerCreating"}}
+postal-requeuer {"waiting":{"reason":"ContainerCreating"}}
+postal-runner   {"waiting":{"reason":"ContainerCreating"}}
+postal-smtp     {"waiting":{"reason":"ContainerCreating"}}
+postal-web      {"waiting":{"reason":"ContainerCreating"}}
+```
+
 ### Troubleshooting kubelet and kubectl issues
 
 #### Troubleshoot kubelet
@@ -2390,3 +2406,23 @@ spec:
 ```
 
 * [](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+
+
+### Troubleshooting DNS
+
+#### Longhorn-manager in CrashLoopBack
+
+- https://longhorn.io/kb/troubleshooting-manager-stuck-in-crash-loop-state-due-to-inaccessible-webhook/
+- https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/
+
+- export KUBECONFIG=~/.kube/longhorn_test
+- kubectl apply -f ~/tmp/dnsutils.yaml
+- kubectl get pods dnsutils
+- kubectl exec -i -t dnsutils -- nslookup kubernetes.default
+  - `;; connection timed out; no servers could be reached`
+- kubectl get pods --namespace=kube-system -l k8s-app=kube-dns
+  - lists the coredns as running.
+- kubectl get svc --namespace=kube-system
+  - `coredns          ClusterIP   10.233.0.3      <none>        53/UDP,53/TCP,9153/TCP   122m`
+- kubectl get endpointslice -l k8s.io/service-name=kube-dns --namespace=kube-system
+  - `No resources found in kube-system namespace.`

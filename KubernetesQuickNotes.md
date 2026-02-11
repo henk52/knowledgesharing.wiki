@@ -1565,6 +1565,22 @@ spec:
       nodePort: 30007
 ```
 
+#### Debugging longhorn directly
+
+- export KUBECONFIG=~/.kube/longhorn_test
+- kubectl -n longhorn-system get pods
+- export POD_NAME="longhorn-manager-rc8j9"
+- kubectl -n longhorn-system get pod $POD_NAME -o jsonpath='{range .spec.containers[*]}{.name}{"\n"}{end}'
+- kubectl --namespace longhorn-system debug $POD_NAME --image alpine --stdin --tty --target longhorn-manager
+
+
+#### Debugging longhorn via copy
+
+- export KUBECONFIG=~/.kube/longhorn_test
+- kubectl -n longhorn-system get pods
+- export POD_NAME="longhorn-manager-rc8j9"
+- kubectl --namespace longhorn-system debug $POD_NAME --image alpine --stdin --tty --share-processes --copy-to mgr-debug
+
 ## Volumes
 
 (Nan20, 8.2)

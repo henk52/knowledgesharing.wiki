@@ -181,7 +181,7 @@ iptables \
 - kubectl get pods
 
 ```bash
-kubectl exec -it nginx-bf5d5cf98-qjbdx -- cat /etc/resolv.conf
+> kubectl exec -it nginx-bf5d5cf98-qjbdx -- cat /etc/resolv.conf
 nameserver 10.96.0.10
 search default.svc.cluster.local svc.cluster.local cluster.local
 options ndots:5

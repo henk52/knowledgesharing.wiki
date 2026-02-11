@@ -83,3 +83,18 @@ _script()
 complete -o nospace -F _script test_completion.sh
 ```
 
+# Clear session history
+history -c
+history -w
+
+
+
+Temporaray
+
+```bash
+unset HISTFILE
+# Commands after this won't be saved
+set +o history               # Turn off history
+# Run your sensitive commands
+set -o history               # Turn back on
+```
