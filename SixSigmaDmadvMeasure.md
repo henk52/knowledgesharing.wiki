@@ -173,19 +173,21 @@ As with opportunities and threats, strengths and weaknesses are stated in positi
       * 
 
 #### Assigning Importance Weights
+
 The weights of importance are determined based on how much influence the presence of that opportunity or strength has on our company's ability to achieve success in the marketplace.
 
- 	 	Candy Wrappers	Hot Food Wrap	Video Screen Film	Safety Glass Film
-Opportunities and Threats	Weight	Rating	Score	Rating	Score	Rating	Score	Rating	Score
-High Level of Customer Satisfaction	19	3	57	1	19	2	38	0	0
-Many Customers in the Market	15	2	30	1	15	-1	-15	-1	-15
-Large % of Customers Using Our Type of Product	15	3	45	2	30	3	45	3	45
-High Willingness of Customers to Use Our Type of Product	15	2	30	2	30	3	45	1	15
-High Level of Customer Expectation from Product Performance	14	2	28	-1	-14	0	0	0	0
-Low Level of Competitor Activity	10	0	0	1	10	2	20	2	20
-Large Customer Base	8	1	8	2	16	3	24	0	0
-End Use Provides Significant Benefit to Society	4	3	12	0	0	3	12	1	4
-TOTAL	100	 	210	 	106	 	169	 	69
+|                                                             |        | Candy Wrappers | Hot Food Wrap  | Video Screen Film | Safety Glass Film |
+| Opportunities and Threats                                   | Weight | Rating	Score  |	Rating	Score	  | Rating	Score	  | Rating	Score |
+| ----------------------------------------------------------- | ------ | -------------- | -------------- | ----------------- | ----------------- |
+| High Level of Customer Satisfaction                         | 19     | 3	57	          | 1	19          | 2	38            | 0	0  |
+| Many Customers in the Market                                | 15     | 2	30	          | 1	15          | -1 -15            | -1	-15  |
+| Large % of Customers Using Our Type of Product              | 15     | 3	45	          | 2	30          | 3	45            | 3	45  |
+| High Willingness of Customers to Use Our Type of Product    | 15     | 2	30	          | 2	30          | 3	45            |	1	15  |
+| High Level of Customer Expectation from Product Performance | 14     | 2	28	          | -1             | -1 4              |	0	0  |
+| Low Level of Competitor Activity                            | 10     | 0	0            | 1	10          | 2	20            |	2	20  |
+| Large Customer Base                                         | 8      | 1	8            | 2	16          | 3	24            |	0	0  |
+| End Use Provides Significant Benefit to Society             | 4      | 3	12	          | 0	0           | 3	12            |	1	4  |
+| TOTAL                                                       | 100    | 210            | 106            | 169               |      69     |
  	 	 	 	 	 	 	 	 	 
  	 	Candy Wrappers	Hot Food Wrap	Video Screen Film	Safety Glass Film
 Strengths and Weaknesses	Weight	Rating	Score	Rating	Score	Rating	Score	Rating	Score
