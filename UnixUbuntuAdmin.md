@@ -257,7 +257,7 @@ See: [](https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-
   - Encrypt
   - click OK
 - click Install Now
-
+- fill out security key and click Install Now
 
 #### USB installation with swap partition
 
