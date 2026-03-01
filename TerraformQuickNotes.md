@@ -718,6 +718,64 @@ mounts:
   - [/dev/vdb1, /data, ext4, 'defaults,discard,nofail', '0', '2']
 ```
 
+## Various resources
+
+### Adding a helm_release resource
+
+- [Terraform documentation for Resource: helm_release](https://registry.terraform.io/providers/hashicorp/helm/latest/docs/resources/release)
+
+The Manual steps:
+
+```bash
+helm repo add longhorn https://charts.longhorn.io
+helm repo update
+export KUBECONFIG=~/.kube/longhorn_test
+helm install longhorn longhorn/longhorn --namespace longhorn-system --create-namespace --version 1.11.0
+```
+
+the terraform file:
+
+```terraform
+resource "helm_release" "longhorn" {
+  chart      = "longhorn"
+  name       = "longhorn"
+  repository = "https://charts.longhorn.io"
+  version    = "1.11.0"
+}
+```
+
+Show the values availabel:
+
+- `helm show values longhorn/longhorn --version 1.11.0`
+
+```terraform
+resource "helm_release" "longhorn" {
+  chart      = "longhorn"
+  name       = "longhorn"
+  repository = "https://charts.longhorn.io"
+  version    = "1.11.0"
+
+  set = [
+    {
+      name  = "defaultSettings.allowCollectingLonghornUsageMetrics"
+      value = "false"
+    },
+    {
+      name  = "defaultSettings.upgradeChecker"
+      value = "false"
+    },
+    {
+      name  = "defaultSettings.upgradeResponderURL"
+      value = ""
+    }
+  ]
+}
+```
+
+#### If you have already applied it using helm
+
+`terraform import -var-file=${USER}.tfvars  helm_release.longhorn longhorn-system/longhorn`
+
 ## Troubleshooting
 
 ### troubleshooting libvirt
@@ -904,6 +962,7 @@ azurerm_network_interface_security_group_association.csgo_nsg_association: Creat
 
 ### Troubleshooting the azure provisioner
 
+
 #### Inappropriate value for attribute "destination_port_range": string required
 
 this works: `destination_port_range     = "27015-27017"`
@@ -916,3 +975,8 @@ this works: `destination_port_range     = "27015-27017"`
 │ 
 │ Inappropriate value for attribute "destination_port_range": string required.
 ```
+
+### troubleshoot discrepency between statefile and target
+
+- terraform state rm helm_release.prometheus
+- terraform import helm_release.kube-prometheus-stack prometheus/kube-prometheus-stack

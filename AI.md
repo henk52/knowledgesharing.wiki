@@ -447,6 +447,27 @@ Lightweight, but somewhat more opinionated than OpenAI agents SDK - more termino
 - fine tuning with [Fine Tune LLaMA 2 In FIVE MINUTES! - "Perform 10x Better For My Use Case"](https://www.youtube.com/watch?v=74NSDMvYZ9Y)
   - [gradient](https://grdt.ai/mberman)
 
+## CLI agents
+
+### Claude cli agent
+
+#### Installing Claude cli agent
+
+- `curl -fsSL https://claude.ai/install.sh | bash`
+  - [Terminal](https://claude.ai/code/family)
+- `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.config/zsh/.zshrc && source ~/.config/zsh/.zshrc`
+- `claude --help`
+- [Claude Code overview](https://code.claude.com/docs/en/overview)
+
+#### Configure the claude cli agent
+
+- TODO Allow it to send slack messages
+- TODO allow it to use kubectl
+- TODO allow it to use confluence
+- TODO allow it to search jira
+- TODO allow it to search gitlab
+- TODO allow it to search AWS documentation
+
 ## Scratchpad
 
 ### TODO
@@ -544,6 +565,29 @@ Specific tools and libraries like Hugging Face's Transformers or TensorFlow's Ke
     - add aggregation
     - add failure injection
     - add richer spans/logs
+
+#### prompts for investigations
+
+- also gives it backgroun
+- come up with a plan
+- come up with a plan on how to investigate this
+- go through the summary and produce citation style references
+- go through the final symmary for every reference if the there is no concrete references remove it
+
+
+#### Prompts for coding
+
+- make a plan
+- if you are uncertain then ask questions
+- tell it to break down to as small tasks as possible and run them in parralllel.
+- review the changes would you do anything differently?
+- tell it where the script is, where it gets the information from and where it puts the information.
+
+- use opus 4.6 (knows what effort it needs to run on)
+
+#### make a capability document.
+
+- ask what can you do right now
 
 ### AI prompts
 

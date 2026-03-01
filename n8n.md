@@ -250,12 +250,16 @@ Click Save Changes
 
 #### Verify slack webhook
 
-[Slack webhook - verify signature](https://n8n.io/workflows/2009-slack-webhook-verify-signature/)
+- [Verifying requests from Slack](https://docs.slack.dev/authentication/verifying-requests-from-slack/)
+- [Slack webhook - verify signature](https://n8n.io/workflows/2009-slack-webhook-verify-signature/)
 
 - TODO if there are multiple jsons should I verify the header of each?
 - TODO how do I get the known secret, from the slack app thingy, from a secure storage so it is not part of the code?
 
+- TODO HMAC
 
+
+The signature is created by hashing the request body with the SHA-256 function, and combining it with an HMAC signing secret. The resulting signature is unique to each request and doesn't contain any secret information, keeping your app secure.
 
 ```javascript
 function encodeFormData(data) {

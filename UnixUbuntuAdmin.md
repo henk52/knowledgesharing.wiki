@@ -8,30 +8,30 @@ Describe Ubuntu administrator quick notes.
 
 ### General commands
 
-* `lsb_release -sc` : get the name of the release.
+- `lsb_release -sc` : get the name of the release.
 
 ### Repo / Packages
 
-* [Ubuntu](https://help.ubuntu.com/community/Repositories/Ubuntu)
-* [Repositories/CommandLine](https://help.ubuntu.com/community/Repositories/CommandLine)
-* [SecureApt](https://wiki.debian.org/SecureApt)
-* [Synaptic/Offline](https://help.ubuntu.com/community/Synaptic/Offline)
+- [Ubuntu](https://help.ubuntu.com/community/Repositories/Ubuntu)
+- [Repositories/CommandLine](https://help.ubuntu.com/community/Repositories/CommandLine)
+- [SecureApt](https://wiki.debian.org/SecureApt)
+- [Synaptic/Offline](https://help.ubuntu.com/community/Synaptic/Offline)
 
 ### Tools
 
-* scanpackages: Generate the `Packages` db file used by the `apt-get install`.
-  * `sudo apt-get install dpkg-dev`
-    * [](http://ubuntuforums.org/showthread.php?t=778188)
-    * Uses quite a lot of packages; like gcc
-    * [](http://manpages.ubuntu.com/manpages/jaunty/man1/dpkg-scanpackages.1.html)
-* apt
-  * `sudo apt clear`: Clear the /var/cache/apt/archives
-* apt-cache search : search for packages
-* dpkg
+- scanpackages: Generate the `Packages` db file used by the `apt-get install`.
+  - `sudo apt-get install dpkg-dev`
+    - [](http://ubuntuforums.org/showthread.php?t=778188)
+    - Uses quite a lot of packages; like gcc
+    - [](http://manpages.ubuntu.com/manpages/jaunty/man1/dpkg-scanpackages.1.html)
+- apt
+  - `sudo apt clear`: Clear the /var/cache/apt/archives
+- apt-cache search : search for packages
+- dpkg
 
 Install local deb file: sudo apt install path_to_deb_file
 
-* ssh-keygen -t ed25519 -f ~/.ssh/some_key -C "key comment"
+- ssh-keygen -t ed25519 -f ~/.ssh/some_key -C "key comment"
 
 ### Update
 
@@ -42,33 +42,33 @@ Install local deb file: sudo apt install path_to_deb_file
 
 If you need to force it:
 
-* sudo do-release-upgrade
+- sudo do-release-upgrade
 
 ### Clean up /boot
 
-* [What is the safest way to clean up /boot partition?](https://askubuntu.com/questions/345588/what-is-the-safest-way-to-clean-up-boot-partition)
+- [What is the safest way to clean up /boot partition?](https://askubuntu.com/questions/345588/what-is-the-safest-way-to-clean-up-boot-partition)
 
-* sudo uname -r
-* sudo dpkg --list 'linux-image*'|awk '{ if ($1=="ii") print $2}'|grep -v `uname -r`
-* sudo apt purge linux-image-5.15.0-78-generic
-* sudo apt-get -f install
-* sudo apt autoremove
+- sudo uname -r
+- sudo dpkg --list 'linux-image\*'|awk '{ if ($1=="ii") print $2}'|grep -v `uname -r`
+- sudo apt purge linux-image-5.15.0-78-generic
+- sudo apt-get -f install
+- sudo apt autoremove
 
-* if all else fails delete some of the old files in /boot
-* then
-  * sudo apt-get -f install
-  * sudo apt purge linux-image-5.15.0-78-generic
-  * sudo apt autoremove
+- if all else fails delete some of the old files in /boot
+- then
+  - sudo apt-get -f install
+  - sudo apt purge linux-image-5.15.0-78-generic
+  - sudo apt autoremove
 
 #### Core dumps
 
 To do a core dump:
 
-* ulimit -c unlimited
-* ulimit -c
-  * Should state 'unlimited'
-* sudo systemctl status apport.service
-* run your failing command
+- ulimit -c unlimited
+- ulimit -c
+  - Should state 'unlimited'
+- sudo systemctl status apport.service
+- run your failing command
 
 If it does not generate a 'core' file in the current dir, try:
 
@@ -95,27 +95,27 @@ Try coredumpctl
 
 #### Find out what package provides a file
 
-* dpkg -S FILE
-  * e.g.: dpkg -S /usr/sbin/anacron
+- dpkg -S FILE
+  - e.g.: dpkg -S /usr/sbin/anacron
 
 #### get information on a package
 
-* apt info PACKAGE
-  * e.g.: apt info anacron
+- apt info PACKAGE
+  - e.g.: apt info anacron
 
 #### list installed packages
 
-* apt list --installed | grep docker-ce
+- apt list --installed | grep docker-ce
 
 #### Get list of package versions
 
-* apt-cache policy docker-ce
+- apt-cache policy docker-ce
 
 #### Install specific pkg version
 
-* [](https://www.tecmint.com/disable-lock-blacklist-package-updates-ubuntu-debian-apt/)
+- [](https://www.tecmint.com/disable-lock-blacklist-package-updates-ubuntu-debian-apt/)
 
-* /etc/apt/preferences
+- /etc/apt/preferences
 
 ```text
 Package: docker-ce*
@@ -127,19 +127,19 @@ See also: [](https://linux.die.net/man/5/apt_preferences)
 
 #### dry-run installation
 
-* apt install --dry-run docker-ce
+- apt install --dry-run docker-ce
 
 ### Create your own repo
 
-* [](https://help.ubuntu.com/community/Repositories/Personal)
-* [](https://help.ubuntu.com/community/AptGet/Offline/Repository)
+- [](https://help.ubuntu.com/community/Repositories/Personal)
+- [](https://help.ubuntu.com/community/AptGet/Offline/Repository)
 
 #### Downloading packages to a local repo
 
-* `sudo apt-get install --downloadonly PKG`
-  * [](http://stackoverflow.com/questions/4419268/how-do-i-download-a-package-from-apt-get-without-installing-it)
-* /var/cache/apt/archives/
-  * This is where the downloaded files are stored.
+- `sudo apt-get install --downloadonly PKG`
+  - [](http://stackoverflow.com/questions/4419268/how-do-i-download-a-package-from-apt-get-without-installing-it)
+- /var/cache/apt/archives/
+  - This is where the downloaded files are stored.
 
 e.g.:
 
@@ -162,9 +162,9 @@ sudo apt-get install --download-only jenkins
 
 See: [](https://askubuntu.com/questions/337204/cron-daily-jobs-not-running)
 
-* Put your script in one of: /etc/cron.hourly /etc/cron.daily etc.
-* Make sure that the filename has only alphanumeric characters, not dots, dashes etc.
-* For daily and up make sure /usr/sbin/anacron is installed (see: /etc/crontab)
+- Put your script in one of: /etc/cron.hourly /etc/cron.daily etc.
+- Make sure that the filename has only alphanumeric characters, not dots, dashes etc.
+- For daily and up make sure /usr/sbin/anacron is installed (see: /etc/crontab)
 
 ## Network
 
@@ -172,9 +172,9 @@ See: [](https://askubuntu.com/questions/337204/cron-daily-jobs-not-running)
 
 #### Hardcode IP addresses in Ubuntu 20.04
 
-* sudo vi /etc/netplan/00-installer-config.yaml
-  * See below for content
-* sudo netplan apply
+- sudo vi /etc/netplan/00-installer-config.yaml
+  - See below for content
+- sudo netplan apply
 
 ```text
 # This is the network config written by 'subiquity'
@@ -192,13 +192,13 @@ network:
 
 See: [](https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-ens33-to-old-eth0-on-ubuntu-16-04.html)
 
-* sudo vi /etc/default/grub
-  * GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"
-  * There can only be one line with 'GRUB_CMDLINE_LINUX' otherwise it seems the last GRUB_CMDLINE_LINUX is the one being used.
-* sudo update-grub
-  * or?: sudo grub-mkconfig -o /boot/grub/grub.cfg
-* sudo vi /etc/netplan/00-installer-config.yaml
-  * Change the ethernet names to eth0, eth1 etc.
+- sudo vi /etc/default/grub
+  - GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"
+  - There can only be one line with 'GRUB_CMDLINE_LINUX' otherwise it seems the last GRUB_CMDLINE_LINUX is the one being used.
+- sudo update-grub
+  - or?: sudo grub-mkconfig -o /boot/grub/grub.cfg
+- sudo vi /etc/netplan/00-installer-config.yaml
+  - Change the ethernet names to eth0, eth1 etc.
 
 ### SSH server
 
@@ -209,16 +209,16 @@ See: [](https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-
 
 ### NFS server
 
-* [How to Install and Configure an NFS Server on Ubuntu 22.04](https://linuxhint.com/install-and-configure-nfs-server-ubuntu-22-04/)
+- [How to Install and Configure an NFS Server on Ubuntu 22.04](https://linuxhint.com/install-and-configure-nfs-server-ubuntu-22-04/)
 
-* sudo apt install nfs-kernel-server
-* sudo mkdir -p /hdd1/airsonic/music
-  * sudo chown -R nobody:nogroup /hdd1/airsonic/music
-* sudo chmod 777 /hdd1/airsonic/music
-* sudo vi /etc/exports
-* sudo exportfs -a
-* sudo systemctl restart nfs-kernel-server
-* showmount -e
+- sudo apt install nfs-kernel-server
+- sudo mkdir -p /hdd1/airsonic/music
+  - sudo chown -R nobody:nogroup /hdd1/airsonic/music
+- sudo chmod 777 /hdd1/airsonic/music
+- sudo vi /etc/exports
+- sudo exportfs -a
+- sudo systemctl restart nfs-kernel-server
+- showmount -e
 
 ```text
 /hdd1/airsonic/music 192.168.49.0/24(rw,sync,no_subtree_check)
@@ -228,27 +228,40 @@ See: [](https://www.itzgeek.com/how-tos/mini-howtos/change-default-network-name-
 
 ### Scheduling
 
-* Check current policies for a PID:
-  * chrt -p 29522
-* List available priorities
-  * chrt -m
-* Set PID to RR top? priority
-  * Set sudo chrt --rr --pid 99 29522
+- Check current policies for a PID:
+  - chrt -p 29522
+- List available priorities
+  - chrt -m
+- Set PID to RR top? priority
+  - Set sudo chrt --rr --pid 99 29522
 
 ## Installation
 
 ### USB installation
 
-* [How to optimize installation process during offline autoinstall Ubuntu 22.04?](https://askubuntu.com/questions/1490821/how-to-optimize-installation-process-during-offline-autoinstall-ubuntu-22-04)
-* [ubuntu-autoinstall-generator](https://github.com/covertsh/ubuntu-autoinstall-generator)
-* [autoinstall-desktop](https://github.com/canonical/autoinstall-desktop)
-* [](https://askubuntu.com/questions/1490821/how-to-optimize-installation-process-during-offline-autoinstall-ubuntu-22-04)
-* [](https://github.com/michaeltandy/ubuntu-desktop-22.04-autoinstall/blob/main/make-autoinstall-image.sh)
-* [](https://github.com/canonical/autoinstall-desktop/tree/main)
+- [How to optimize installation process during offline autoinstall Ubuntu 22.04?](https://askubuntu.com/questions/1490821/how-to-optimize-installation-process-during-offline-autoinstall-ubuntu-22-04)
+- [ubuntu-autoinstall-generator](https://github.com/covertsh/ubuntu-autoinstall-generator)
+- [autoinstall-desktop](https://github.com/canonical/autoinstall-desktop)
+- [](https://askubuntu.com/questions/1490821/how-to-optimize-installation-process-during-offline-autoinstall-ubuntu-22-04)
+- [](https://github.com/michaeltandy/ubuntu-desktop-22.04-autoinstall/blob/main/make-autoinstall-image.sh)
+- [](https://github.com/canonical/autoinstall-desktop/tree/main)
+
+#### USB installation on dell 5420
+
+- get ISO from [](https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/software-and-downloads/how-to-download-install-ubuntu-linux-recovery-image)
+- boot from USB
+  - spam the f12 after power on
+- Select Customize installation and click 'Continue'
+- Select 'Erase disk and install Ubuntu' and click 'Advanced features...'
+  - Use LVM
+  - Encrypt
+  - click OK
+- click Install Now
+
 
 #### USB installation with swap partition
 
-* Copy the ISO image to local dir
+- Copy the ISO image to local dir
 
 ```bash
 mkdir ~/ubuntu-custom
@@ -259,14 +272,14 @@ rsync -a mnt/ iso/
 sudo umount mnt
 ```
 
-* Create the autoinstall config file
+- Create the autoinstall config file
 
 ```bash
 mkdir -p ~/ubuntu-custom/iso/autoinstall
 nano ~/ubuntu-custom/iso/autoinstall/user-data
 ```
 
-* user-data yaml file
+- user-data yaml file
 
 ```yaml
 #cloud-config
@@ -334,7 +347,7 @@ autoinstall:
 
   late-commands:
     # late-commands section (runs in target system chroot, after install but before reboot.
-    
+
     # Mount the installed system (already done by installer)
     # Find swap partition UUID and update GRUB for hibernation
     - curtin in-target --target=/target bash -c '
@@ -349,7 +362,7 @@ autoinstall:
       '
 ```
 
-* rebuild the ISO
+- rebuild the ISO
 
 ```bash
 cd ~/ubuntu-custom/iso
@@ -358,7 +371,7 @@ sudo mkisofs -D -r -V "UBUNTU-AUTO" -cache-inodes -J -l \
 -boot-load-size 4 -boot-info-table -o ../ubuntu-22.04-auto.iso .
 ```
 
-* Write to USB
+- Write to USB
 
 ```bash
 sudo dd if=~/ubuntu-custom/ubuntu-22.04-auto.iso of=/dev/sdX bs=4M status=progress && sync
@@ -370,7 +383,7 @@ sudo dd if=~/ubuntu-custom/ubuntu-22.04-auto.iso of=/dev/sdX bs=4M status=progre
 
 #### WARNING: The following packages cannot be authenticated
 
-* [](http://jenkins-ci.361315.n4.nabble.com/Problem-installing-Hudson-on-Ubuntu-WARNING-The-following-packages-cannot-be-authenticated-td964213.html)
+- [](http://jenkins-ci.361315.n4.nabble.com/Problem-installing-Hudson-on-Ubuntu-WARNING-The-following-packages-cannot-be-authenticated-td964213.html)
 
 1. cd /vagrant/repo/binary
 1. wget [](http://pkg.jenkins-ci.org/debian/binary/Release.gpg)
@@ -378,19 +391,19 @@ sudo dd if=~/ubuntu-custom/ubuntu-22.04-auto.iso of=/dev/sdX bs=4M status=progre
 1. apt-get update
 1. dpkg-scanpackages . /dev/null > Packages
 
-#### W: Failed to fetch file:/vagrant/repo/binary/Packages  Hash Sum mismatch
+#### W: Failed to fetch file:/vagrant/repo/binary/Packages Hash Sum mismatch
 
 1. cd /vagrant/repo/binary
 1. wget [](http://pkg.jenkins-ci.org/debian/binary/Packages.gz)
 1. apt-get update
-E: Some index files failed to download. They have been ignored, or old ones used instead.
+   E: Some index files failed to download. They have been ignored, or old ones used instead.
 
 #### Errors were encountered while processing: openmpi-bin
 
 After update from 20.04 to 21.04
 
 ```text
-sudo apt-get purge --auto-remove openmpi-bin  
+sudo apt-get purge --auto-remove openmpi-bin
 Reading package lists... Done
 Building dependency tree... Done
 Reading state information... Done
@@ -419,7 +432,7 @@ See: [](https://stackoverflow.com/questions/62464085/openmpi-bin-error-after-upd
 1. sudo rm /var/lib/dpkg/alternatives/mpi
 2. sudo apt-get purge --auto-remove openmpi-bin
 
-#### The following packages have been kept back:  dh-python
+#### The following packages have been kept back: dh-python
 
 ```text
 sudo apt-get --with-new-pkgs upgrade
@@ -438,9 +451,9 @@ Fix: sudo apt-get install --reinstall dh-python
 
 OR
 
-* `apt-cache policy  python3-distupgrade`
-  * to see what is holding it back.
-  * [Phase updates](https://askubuntu.com/questions/1420969/how-to-force-packages-that-have-been-kept-back-to-be-installed-as-automat)
+- `apt-cache policy  python3-distupgrade`
+  - to see what is holding it back.
+  - [Phase updates](https://askubuntu.com/questions/1420969/how-to-force-packages-that-have-been-kept-back-to-be-installed-as-automat)
 
 ## Network troubleshooting
 
