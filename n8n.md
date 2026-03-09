@@ -487,3 +487,191 @@ Outcome: Send a slack message if the MR causes no plan changes, which means it c
       - Name: body
       - Value: atlantis unlock
 
+### Handeling different types of events
+
+- 'challenge' seems to present in the body, when it is a url challenge.
+- 'command' seems to present in the body, when it is a '/command'.
+- 'event' seems to be present in the body, when it is a mention
+
+### Handling the url challenge
+
+```json
+[
+  {
+    "headers": {
+      "x-forwarded-for": "REDACTED",
+      "x-forwarded-proto": "https",
+      "x-forwarded-port": "443",
+      "host": "REDACTED",
+      "x-amzn-trace-id": "Root=REDACTED",
+      "content-length": "129",
+      "user-agent": "Slackbot 1.0 (+https://api.slack.com/robots)",
+      "accept": "*/*",
+      "accept-encoding": "gzip,deflate",
+      "content-type": "application/json",
+      "x-slack-signature": "REDACTED_v0=REDACTED",
+      "x-slack-request-timestamp": "1772486613"
+    },
+    "params": {},
+    "query": {},
+    "body": {
+      "token": "REDACTED",
+      "challenge": "REDACTED",
+      "type": "url_verification"
+    },
+    "webhookUrl": "https://REDACTED/webhook-test/REDACTED",
+    "executionMode": "test"
+  }
+]
+```
+
+
+### Support /n8n command in a channel
+
+- [slack: how to implement slash commands](https://docs.slack.dev/interactivity/implementing-slash-commands/)
+
+- [Event Subscriptions](https://docs.slack.dev/apis/events-api/)
+
+- test Open the node and see the Test URL
+
+- [The Events API](https://docs.slack.dev/apis/events-api/)
+
+
+https://docs.slack.dev/reference/events/app_mention/
+
+
+in slack: `/invite n8n`
+
+```json
+{
+  "token": "REDACTED",
+  "team_id": "REDACTED",
+  "team_domain": "REDACTED",
+  "channel_id": "REDACTED",
+  "channel_name": "REDACTED-n8n-testing",
+  "user_id": "REDACTED",
+  "user_name": "REDACTED",
+  "command": "/n8ntest",
+  "text": "test4 more",
+  "api_app_id": "REDACTED",
+  "is_enterprise_install": "false",
+  "response_url": "https://hooks.slack.com/commands/REDACTED/REDACTED/REDACTED",
+  "trigger_id": "REDACTED"
+}
+```
+
+
+Command response body
+
+```json
+{
+  "response_type": "in_channel",
+  "text": "<@{{ $json.body.user_name }}> The request for '{{ $json.body.text }}' has been received from channel: {{ $json.body.channel_name }}"
+} 
+```
+
+
+```text
+Slack  22:48
+/n8ntest failed with the error "operation_timeout"
+```
+(Seems that time had to pass????)
+
+
+### support @n8n
+
+text in slack channel: `hello @n8n test`
+
+
+
+```json
+{
+  "token": "REDACTED",
+  "team_id": "REDACTED",
+  "api_app_id": "REDACTED",
+  "event": {
+    "type": "app_mention",
+    "user": "REDACTED",
+    "ts": "1772488955.516069",
+    "client_msg_id": "REDACTED",
+    "text": "hello <@REDACTED> test",
+    "team": "REDACTED",
+    "blocks": [
+      {
+        "type": "rich_text",
+        "block_id": "sfXum",
+        "elements": [
+          {
+            "type": "rich_text_section",
+            "elements": [
+              {
+                "type": "text",
+                "text": "hello "
+              },
+              {
+                "type": "user",
+                "user_id": "REDACTED"
+              },
+              {
+                "type": "text",
+                "text": " test"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "channel": "REDACTED",
+    "event_ts": "1772488955.516069"
+  },
+  "type": "event_callback",
+  "event_id": "REDACTED",
+  "event_time": 1772488955,
+  "authorizations": [
+    {
+      "enterprise_id": null,
+      "team_id": "REDACTED",
+      "user_id": "REDACTED",
+      "is_bot": true,
+      "is_enterprise_install": false
+    }
+  ],
+  "is_ext_shared_channel": false,
+  "event_context": "REDACTED"
+}
+```
+
+
+## Troubleshooting
+
+#### Problem in node 'Switch' Wrong type
+
+```text
+Problem in node ‘Switch‘
+Wrong type: '[object Object]' is an object but was expecting a string [condition 0, item 0]
+```
+
+Fix:
+
+Fix: Use a safer expression
+Replace all three conditions with Object.hasOwn:
+ConditionExpressionOperatorchallenge{{ Object.hasOwn($json.body, 'challenge') }}is truecommand{{ Object.hasOwn($json.body, 'command') }}is trueevent{{ Object.hasOwn($json.body, 'event') }}is true
+
+
+
+---
+Required OAuth Scope
+ScopeDescriptionchannels:historyRead messages in public channelsgroups:historyRead messages in private channels
+
+Required Event Subscription
+In addition to the scope, you must also enable the event in Event Subscriptions → Subscribe to Bot Events:
+EventTriggermessage.channelsEvery message in public channelsmessage.groupsEvery message in private channels
+---
+
+#### Where to find the signature secret in slack app
+
+Go to api.slack.com/apps
+Click on your app
+In the left sidebar → Basic Information
+Scroll down to "App Credentials" section
+Find "Signing Secret" → click "Show"
