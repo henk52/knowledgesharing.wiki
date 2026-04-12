@@ -164,7 +164,7 @@ Create the slack app for n8n(I think this is on slack)
   - chat:write
     - must be invited to the channel.
 
-Create credential for n8n slack
+#### Create credential for n8n slack
 
 - Configure the slack connection in n8n
   - click the ‘Credential’ tab on the front page
@@ -173,11 +173,11 @@ Create credential for n8n slack
   - Find the ‘Slack API’ and click continue
     - go to the [Slack api page](https://api.slack.com/apps/)
   - Access Token
-    - In the n8n slack app find the ‘Bot User OAuth Token' and copy that into the 'Access Token’ field
+    - In the desired slack app under 'OAuth & Permissions' find the ‘Bot User OAuth Token' and copy that into the 'Access Token’ field
       - Under Settings -> Install App (in the left column of the slack app page)
         - Bot User OAuth Token
   - Signature Secret
-    - from slack: Settings -> Basic Infromation (in the left column of the slack app page)
+    - from slack: Settings -> Basic Information (in the left column of the slack app page)
       - Signing Secret
   - Click ‘Save’
   - Click 'x' to close the credentials window.
@@ -248,70 +248,16 @@ message.im - for direct messages (if needed)
 
 Click Save Changes
 
+
 #### Verify slack webhook
 
-- [Verifying requests from Slack](https://docs.slack.dev/authentication/verifying-requests-from-slack/)
-- [Slack webhook - verify signature](https://n8n.io/workflows/2009-slack-webhook-verify-signature/)
-
-- TODO if there are multiple jsons should I verify the header of each?
-- TODO how do I get the known secret, from the slack app thingy, from a secure storage so it is not part of the code?
-
-- TODO HMAC
-
-
-The signature is created by hashing the request body with the SHA-256 function, and combining it with an HMAC signing secret. The resulting signature is unique to each request and doesn't contain any secret information, keeping your app secure.
-
-```javascript
-function encodeFormData(data) {
-  const encodedData = Object.keys(data)
-    .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
-    .join('&')
-    .replaceAll("%20", "+") // Slack does not encode "+" signs
-    .replaceAll("*", "%2A") // Slack encodes "*" signs
-    .replaceAll("~", "%7E"); // Slack encodes "~" signs
-    
-  return encodedData;
-}
-
-function buildSignatureBaseString(requestJson) {
-  const version = "v0"; // Slack Webhook version (Always v0 for the moment)
-  
-  const timestamp = requestJson.headers["x-slack-request-timestamp"];
-  
-  const body = requestJson.body;
-  const encodedBody = encodeFormData(body);
-  
-  const signatureBaseString = `${version}:${timestamp}:${encodedBody}`;
-
-  return signatureBaseString;
-}
-
-# TODO this only gets the first message, what about the rest of the messages?
-const requestJson = $input.first().json;
-
-const signatureBaseString = buildSignatureBaseString(requestJson);
-
-const requestSignature = requestJson.headers["x-slack-signature"];
-
-console.log({
-    signatureBaseString,
-    requestSignature
-  });
-return {
-  json: {
-    signatureBaseString,
-    requestSignature
-  },
-  pairedItem: 0
-}
-```
+See the Slack.md for details
 
 ## Projects
 
 ### First project - Send messages to slack
 
-
-
+#### In Slack
 - create the slack “application” for n8n to connect to slack
 - Create a channel
   - Click the big '+' above the profile picture in the lower left corner
@@ -323,6 +269,18 @@ return {
 - Get the Channel id
   - Click the channel name
   - In the pop-up window at the very bottom there is a ‘Channel ID: xxx’ with a copy icon, copy that.
+
+#### In slack api
+
+allow chat:write:bot
+
+- OAuth & Permissions
+  - Bot Token Scopes
+    - chat:write
+- Re-install the app
+
+#### In n8n
+
 - Create a workflow
   - Click the ‘workflows’ tab
   - Click ‘Create workflow’ in the upper right corner.
@@ -493,7 +451,7 @@ Outcome: Send a slack message if the MR causes no plan changes, which means it c
 - 'command' seems to present in the body, when it is a '/command'.
 - 'event' seems to be present in the body, when it is a mention
 
-### Handling the url challenge
+### Handling the url challenge - x-slack-signature
 
 ```json
 [
@@ -525,6 +483,114 @@ Outcome: Send a slack message if the MR causes no plan changes, which means it c
 ]
 ```
 
+env: NODE_FUNCTION_ALLOW_BUILTIN=crypto
+
+
+- [](https://docs.slack.dev/authentication/verifying-requests-from-slack/)
+  - [](https://community.n8n.io/t/feature-proposal-hmac-signature-verification-for-webhook-node/223375)
+- [Slack credentials](https://docs.n8n.io/integrations/builtin/credentials/slack/#scopes)
+- [Slack webhook - verify signature](https://n8n.io/workflows/2009-slack-webhook-verify-signature/)
+- [Validating slack slash command request](https://community.n8n.io/t/validating-slack-slash-command-request/95857)
+- [Major Update to n8n-autoscaling build! Step by step guide included for beginners.](https://www.reddit.com/r/n8n/comments/1l9mi6k/major_update_to_n8nautoscaling_build_step_by_step/?share_id=o2EXjQmdtHtc14pgZHkZG&utm_content=1&utm_medium=ios_app&utm_name=ioscss&utm_source=share&utm_term=1)
+  - [github n8n-autoscaling](https://github.com/conor-is-my-name/n8n-autoscaling)
+
+
+#### Verifivation code module - with command support /n8ntest
+
+```js
+const crypto = require('crypto');
+
+const signingSecret = 'REPLACE_ME'; // 🔑 replace this
+
+const item      = $input.first().json;
+const headers   = item.headers;
+const slackSig  = headers['x-slack-signature'];
+const timestamp = headers['x-slack-request-timestamp'];
+
+// Use rawBody if available, otherwise reconstruct based on content-type
+let rawBody = item.rawBody;
+if (!rawBody && item.body) {
+  const contentType = headers['content-type'] || '';
+  if (contentType.includes('application/x-www-form-urlencoded')) {
+    // Reconstruct form-encoded body — must match exactly what Slack signed
+    rawBody = Object.entries(item.body)
+      .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+      .join('&');
+  } else {
+    // JSON body (e.g. url_verification)
+    rawBody = JSON.stringify(item.body);
+  }
+}
+
+if (!slackSig || !timestamp || !rawBody) {
+  throw new Error(`Missing data — slackSig:${!!slackSig} timestamp:${!!timestamp} rawBody:${!!rawBody}`);
+}
+
+// Replay attack prevention (skip during testing if needed)
+const age = Math.floor(Date.now() / 1000) - Number(timestamp);
+if (age > 300 || age < -60) {
+  throw new Error(`Timestamp out of range (age: ${age}s) — possible replay attack`);
+}
+
+const sigBaseString = `v0:${timestamp}:${rawBody}`;
+
+const expectedSig = 'v0=' + crypto
+  .createHmac('sha256', signingSecret)
+  .update(sigBaseString, 'utf8')
+  .digest('hex');
+
+if (expectedSig !== slackSig) {
+  throw new Error(`Signature mismatch.\nExpected: ${expectedSig}\nGot:      ${slackSig}`);
+}
+
+// Pass the full payload downstream
+return [{ json: item }];
+```
+
+#### verification code module - only webhook not command
+
+```js
+const crypto = require('crypto');
+
+const signingSecret = 'REPLACE_ME'; // 🔑 replace this
+
+const item      = $input.first().json;
+const headers   = item.headers;
+const slackSig  = headers['x-slack-signature'];
+const timestamp = headers['x-slack-request-timestamp'];
+
+// Use rawBody if available, otherwise fall back to re-serialized body.
+// NOTE: re-serializing only works reliably if Slack sends compact JSON
+// with keys in the same order — for url_verification this is fine.
+// For production events, rawBody populated via Raw Body option is preferred.
+let rawBody = item.rawBody;
+if (!rawBody && item.body) {
+  rawBody = JSON.stringify(item.body);
+}
+
+if (!slackSig || !timestamp || !rawBody) {
+  throw new Error(`Missing data — slackSig:${!!slackSig} timestamp:${!!timestamp} rawBody:${!!rawBody}`);
+}
+
+// Replay attack prevention (skip during testing if needed)
+const age = Math.floor(Date.now() / 1000) - Number(timestamp);
+if (age > 300 || age < -60) {
+  throw new Error(`Timestamp out of range (age: ${age}s) — possible replay attack`);
+}
+
+const sigBaseString = `v0:${timestamp}:${rawBody}`;
+
+const expectedSig = 'v0=' + crypto
+  .createHmac('sha256', signingSecret)
+  .update(sigBaseString, 'utf8')
+  .digest('hex');
+
+if (expectedSig !== slackSig) {
+  throw new Error(`Signature mismatch.\nExpected: ${expectedSig}\nGot:      ${slackSig}`);
+}
+
+return $input.all();
+```
 
 ### Support /n8n command in a channel
 

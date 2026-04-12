@@ -240,11 +240,17 @@ shutdown_timeout = 0
 - [ompliance pipelines in favor of security policies](https://about.gitlab.com/blog/why-gitlab-is-deprecating-compliance-pipelines-in-favor-of-security-policies/)
 - [Compliance frameworks](https://docs.gitlab.com/user/compliance/compliance_frameworks/)
   - 'compliance center' is under the 'secure' entry for the Group.
-- []()
-- []()
 
 - How do we enroll a project in the compliance framework? Do we mannually add it to the framwork via the compliance center?
--
+
+## Pipeline
+
+- needs
+
+#### needs
+
+- [Make jobs start earlier with needs](https://docs.gitlab.com/ci/yaml/needs/)
+- [Pipeline architecture](https://docs.gitlab.com/ci/pipelines/pipeline_architectures/#basic-pipelines)
 
 ## logging
 
@@ -304,3 +310,86 @@ curl --header "PRIVATE-TOKEN: $GITLAB_TOKEN" --upload-file "${UPLOAD_FILENAME}" 
 - Token description: Used for package registry access.
 - Expiration date: ?
 - Select a role: Developer
+
+
+## Webhooks
+
+- [Webhooks](https://docs.gitlab.com/user/project/integrations/webhooks/)
+
+### Webhook configurations
+
+- `https://your-webhook-url.com/hook?slack-channel-name-list=tpm,beta`
+
+
+### Merge request events
+
+- [Merge request events](https://docs.gitlab.com/user/project/integrations/webhook_events/#merge-request-events)
+- [Complete payload example](https://docs.gitlab.com/user/project/integrations/webhook_events/#complete-payload-example)
+- [private e-mail are redacted in webhooks](https://docs.gitlab.com/development/webhooks/#what-should-not-be-in-a-webhook-payload)
+
+- [Custom headers](https://docs.gitlab.com/user/project/integrations/webhooks/#custom-headers)
+- [Custom webhook template](https://docs.gitlab.com/user/project/integrations/webhooks/#custom-webhook-template)
+
+### n8n workflow
+
+- create the lb
+- deploy the vm
+- Create the workflow
+  - Add a webhook
+  - POST
+  - header authentication
+    - Name: X-Gitlab-Token
+    - Value: TOKEN_KEY_ENTERED_IN_GITLAB
+
+
+- Optional [Create a slack app to allow access to channels](n8n.md### configure Access to slack).
+
+
+```text
+changes
+updated_at
+previous:2026-03-11 13:32:04 UTC
+current:2026-03-13 22:32:50 UTC
+updated_by_id
+previous:null
+current:22698729
+reviewers
+previous:[empty array]
+current
+0
+id:21826781
+name:GitLab Duo
+username:GitLabDuo
+avatar_url:https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png
+email:[REDACTED]
+state:unreviewed
+re_requested:false
+```
+
+
+print all current labels: {{ $json.body.object_attributes.labels.map(l => l.title).join(', ') }}
+
+#### n8n - Select channel based on project.name
+
+- Resource: Message
+- Operation: Send
+- Send Message To: Channel
+- Channel
+  - expression
+  - `{{ $json.body.project.name === 'infrastructure' ? '#mr-infrastructure-team' : '#infrastructure-n8n-testing' }}`
+
+
+```json
+{{ $json.body.project.name === 'my-project' ? 'infrastructure-alerts' : 'general' }}
+```
+
+{{ $json.body.project.name === 'infrastructure' ? '#mr-infrastructure-team' : '#infrastructure-n8n-testing' }}
+
+
+```json
+{{ ({
+  'project-a': 'channel-a',
+  'project-b': 'channel-b',
+  'project-c': 'channel-c'
+})[$json.body.project.name] ?? 'general' }}
+```

@@ -31,7 +31,10 @@ Describe Ubuntu administrator quick notes.
 
 Install local deb file: sudo apt install path_to_deb_file
 
-- ssh-keygen -t ed25519 -f ~/.ssh/some_key -C "key comment"
+- ssh-keygen -q -N "" -t ed25519 -f vm_devops -C "comment-dont-use-spaces"
+  - do not use spaces in the comment. It causes problems in some places.
+  - -q - quiet
+  - -N "" - set password to empty. Avoid being prompted for password.
 
 ### Update
 

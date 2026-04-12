@@ -55,6 +55,8 @@ In the CTMcloud page
 - It seems that only 'Temporary Access Key' is available and max age is 24h
 
 
+- If you are adding new credentials then it might be required to delete ~/.obsutilconfig before configuraring the new credentials.
+
 obsutil config -interactive
 ```
 It will prompt you for:
