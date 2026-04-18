@@ -595,7 +595,7 @@ Specific tools and libraries like Hugging Face's Transformers or TensorFlow's Ke
 
 What the PRD prompt consists of
 
-- Please help create a Product Reqquirement Document.
+- Please help create a Product Requirement Document.
 - What is being built
 - The tech stack
 - Features
@@ -605,7 +605,7 @@ For implementation do: build the app as specified in the prd_rust_based_microser
 
 #### First attempt
 
-Please help create a Product Reqquirement Document.
+Please help create a Product Requirement Document.
 Here is what is to be built: A set of rust binaries that can be used to simulat a microservice api application.
 
 The tech stack to use is:
@@ -622,3 +622,196 @@ The tech stack to use is:
   - any other simulated micro service?
 
 Ask if there is anything that needs to be clarified
+
+### Working with copilot
+
+Start with `/init` in the chat prompt when the project has been started
+
+
+There are two natural homes:
+
+README.md — project background, purpose, high-level description, and user-facing context. This is where humans (and agents) look first to understand what the project is and why it exists.
+
+copilot-instructions.md — agent-focused: how to work in the codebase. Keep this focused on actionable guidance (build commands, architecture, conventions), not on product requirements.
+
+For detailed requirements specifically, two common approaches:
+
+A docs/ directory (e.g. docs/requirements.md, docs/architecture.md) — good for structured, growing documentation
+A top-level REQUIREMENTS.md or SPEC.md — simpler, fine for early-stage projects
+
+Given that this is an early scaffold, I'd suggest adding a Background and Planned Features section to README.md now, and creating docs/ once requirements become detailed enough to warrant it. Would you like me to draft that README section?
+
+#### Prep for prd doc - prompt
+
+- Please look at the available files in this project. What information needs to be added where to prepare to create a  production document
+  - address important findings.
+- Please help create a Product Requirement Document. Please scan the project for information. Ask if there is anything that needs to be clarified
+
+
+## Company custom AI agents
+
+- [Viktor Farcic on github](https://github.com/vfarcic)
+
+### AI Agent Architecture
+
+See: [AI agent architecture](https://youtu.be/98yYcWwD95I?si=4okTItWDnFBRBPDt&t=674)
+
+
+```mermaid
+graph LR;
+  Agent;
+  git[git repos]-->inpipeline[Ingestion pipeline];
+  concluence-->inpipeline;
+  slack-->inpipeline;
+  jira-->inpipeline;
+  inpipeline--embed-->emodel[Embeding Model];
+  emodel--store-->db[Vector DB];
+  Agent--query-->equery[Embeded qiery];
+  equery--search-->db;
+  db--relevant results-->Agent;
+  Agent--track-->stm[Short-term memory];
+  Agent--feed back learnings-->kb[knowledge base];
+  kb--enrich future interactions-->Agent;
+```
+
+
+
+- Semantic search - 
+- Agent
+- Ingestion pipeline - continually scan the sources
+- Embedding model - converts text into numerical vectors.
+  - OpenAI - textembding model large
+  - Open source - bgm3
+- Short-term memory - so agent can keep track of what it is doing.
+  - steps
+  - tool calse
+  - Results
+- Vector DB
+  - quadrant
+  - pincone
+  - pgvector
+  - viviate (maybe with a W)
+
+
+Can also use knowlege graphs.
+
+### Multi-agent Orchestration
+
+See: [Multi-agent Orchestration](https://youtu.be/98yYcWwD95I?si=KRYB7F9nyqCk9qvm&t=795)
+
+```mermaid
+graph LR;
+  codA[Coding agent]--MCP-->Agent;
+  Others[Custom apps/support tools/CI-CD]--rest HTTP-->Agent;
+  WebUI[Web UI]--rest HTTP-->Agent;
+```
+
+Run the agents in k8s.
+
+- Agent(s) - Narrow agents the go deep.
+  - Coding agent
+  - Kubernetes agent
+  - incident agent
+- Coding agent
+  - Claude code.
+  - Cursor.
+  - Winsurf.
+  - ...
+- dedicated orchestration - migh be required.
+- Mesh - some dedicated agents might be connected via mesh.
+- MCP - Model Context Protocol
+  - modelcontextprotocol.io
+  -  [](https://github.com/modelcontextprotocol)
+
+### Agent security an observability
+
+See: [Agent security an observability](https://youtu.be/98yYcWwD95I?si=Qj7qjbxM1haqBW1N&t=1081)
+
+```mermaid
+graph TD;
+  llm[LLM Decision]-->gr[Guardrails];
+  gr--Blocked-->Rejected;
+  gr--Allowed-->pac[Permissions and Access Contol];
+  pac-->agid[Agent Identity];
+  agid--critical operations-->human[Human-in-the-loop];
+  agid--routine operation-->Execute;
+  human--Approve-->Execute;
+  human--reject-->Rejected;
+```
+
+- Guardrails - hard limits on what the llm can and cannot do.
+  - The llm might halucinate and issue a destructive command.
+  - The guardrails are there to ensure the destructive commands are not executed.
+- Human - in the loop to ensure no one gets page at 0300 because an agent decided to scale critical infrastructure to zero.
+
+
+#### Observability
+
+- Trace every step of the agentic loop.
+  - what the user asked
+  - what the llm decided
+  - which tools the llm called
+  - what results came back
+  - what the final response was
+- Tack performance metrics
+  - Success rate
+  - latency
+  - cost
+  - to track
+    - how often does an agent solve a users problem
+    - how many tool call does it take
+    - how long does a typical interaction last.
+
+- Undetermanistic
+  - Inputs
+  - Processing
+  - Outputs
+
+- Opentelemetry
+  - genai sematic conventions.
+  - libraries
+    - openllm metry
+    - llm instrumentation
+
+- trace
+  - agent http calls.
+  - agent db queries
+  - agent llm calls
+  - tool executions
+
+- langfuse
+- arisefannings
+- langsmith
+
+#### keep cost down using routing inside the agent.
+
+- use powerful model for
+  - reasoning
+- use cheap model for
+  - summarize
+  - classify
+
+#### Testing and evaluation
+
+See: [evaluation](https://youtu.be/98yYcWwD95I?si=ue7b_E2OrGSL7WV0&t=1396)
+
+Use the observability data to evaluate 
+
+```mermaid
+graph LR;
+  User-->Agent;
+  Agent--collect traces-->data[Observability data];
+  data--Analyze-->Patterns;
+  Patterns-->failures[Tool call failures];
+  Patterns-->wrong[Wrong answers];
+  Patterns--improve-->Agent;
+```
+
+The analazies feeds into improvements.
+
+- better system context.
+- better tool descriptions.
+- different models.
+- updated knowledge.
+
+TODO add vfarcig relevant github links.

@@ -351,11 +351,10 @@ network:
 * virsh -c lxc+ssh://root@HOSTNAME/ list
   * [](http://libvirt.org/guide/html/Application_Development_Guide-Architecture-Remote_URIs.html)
 
-## Cookbook
 
-### VM Cookbook
+## VM Cookbook
 
-#### Creating VMs
+### Creating VMs
 
 * [](https://raymii.org/s/articles/virt-install_introduction_and_copy_paste_distro_install_commands.html)
 
@@ -372,6 +371,8 @@ network:
 * [](http://www.thegeekstuff.com/2012/04/nc-command-examples/)
 * [](http://www.g-loaded.eu/2006/11/06/netcat-a-couple-of-useful-examples/)
 
+### Create guest VM via net-install
+
 #### KS Install Fedora 23 KVM guest on qcow2
 
 * `virt-install --name base_f23_x86_64 --memory 1024 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/mirrors/fedora23/linux/releases/23/Server/x86_64/os --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_fedora-23-x86_64_http_kvm_guest.cfg" --network bridge:virbr0`
@@ -384,13 +385,15 @@ network:
 
 * `virt-install --name base_rhel6_x86_64 --memory 768 --disk "pool=qcows,bus=virtio,size=6" --vcpus 1 --location http://10.1.233.3/images/rhel-6Server-x86_64 --graphics none --extra-args="console=tty0 console=ttyS0,115200 ks=http://10.1.233.3/configs/ks_rhel66-x86_64_http_kvm_guest_no_cloud_init.cfg"  --network bridge:virbr0`
 
-#### Creating a instance based on a base image using qcow2 images
+### Creating an instance based on a base image using qcow2 images
 
 See: [](http://stackoverflow.com/questions/12386398/does-libvirt-support-clone-qcow2-with-copy-on-write)
 [](http://forums.fedoraforum.org/showthread.php?t=292912)
 
 * qemu-img create -f qcow2 -o backing_file=/virt_images/baseks-1.qcow2 /virt_images/vrouter.qcow2
 * virsh define --file /opt/gas/vrouter.xml
+
+### Creating guest VM from ISO
 
 ### Domain creation
 
@@ -511,9 +514,9 @@ VD: error VERR_VD_VMDK_INVALID_HEADER opening image file 'disk1.vmdk' (VERR_VD_V
 The 'ovf:capacityAllocationUnits' was wrong (it was 2^10).
  <Disk ovf:capacity="10" ovf:capacityAllocationUnits="byte * 2^30" ...
 
-### Network cookbook
+## Network cookbook
 
-#### Creating a private network
+### Creating a private network
 
 * [](http://serverfault.com/questions/383208/creating-a-private-network-for-two-vms)
 * [](https://help.ubuntu.com/community/KVM/Networking)
@@ -532,7 +535,7 @@ From: [](https://bugzilla.redhat.com/show_bug.cgi?id=512206)
 * Define the private network and set it to forward to the relevant virtual bridge
 * Configure the domain to use the private network.
 
-#### Creating a host network
+### Creating a host network
 
 A network with "direct" access to the hosts interface
 
@@ -559,7 +562,7 @@ network::if::bridge { "$szSecondInterface":
 }
 ```
 
-#### Getting the IP address of a Guest VM
+### Getting the IP address of a Guest VM
 
 See: [](http://stackoverflow.com/questions/19057915/libvirt-fetch-ipv4-address-from-guest)
 
@@ -575,7 +578,7 @@ e.g.
 192.168.122.44           ether   52:54:00:68:0c:1e   C                     virbr0
 ```
 
-#### Assigning static IP addresses to guests
+### Assigning static IP addresses to guests
 
 [Static IP addresses in a KVM network](https://tqdev.com/2020-kvm-network-static-ip-addresses)
 

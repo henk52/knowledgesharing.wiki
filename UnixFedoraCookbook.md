@@ -517,3 +517,16 @@ in this environment. You may get a more descriptive message by running the
 program as a non-root user or by removing the suid bit on the executable.
 xterm Xt error: Can't open display: %s
 ```
+
+## Other
+
+### Write iso to usb
+
+#### Write fedora iso to usb on ubuntu 20
+
+- sudo add-apt-repository ppa:flatpak/stable
+- sudo apt update
+- sudo apt upgrade
+- flatpak install flathub org.fedoraproject.MediaWriter
+- flatpak run org.fedoraproject.MediaWriter
+

@@ -29,3 +29,25 @@ alias tf='terraform'
 
 alias prusa='flatpak run com.prusa3d.PrusaSlicer'
 ```
+
+### tv - television
+
+- [alexpasmantier/television](https://github.com/alexpasmantier/television)
+- [Quick start guide](https://alexpasmantier.github.io/television/getting-started/quickstart/)
+
+#### Installation
+
+See description on the github page?
+
+For older OS, go to cargo instllation
+
+- `cargo install --locked television`
+- sudo apt install bat fdclone
+- On ubuntu 20
+  - sudo ln -s /usr/bin/batcat /usr/bin/bat
+
+Also install
+
+- fd - console-base lightweight file manager
+- bat - cat(1) clone with syntax highlighting and git integration
+
