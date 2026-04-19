@@ -51,3 +51,6 @@ Also install
 - fd - console-base lightweight file manager
 - bat - cat(1) clone with syntax highlighting and git integration
 
+### herdoc
+
+- [Heredocs in Bash! Understanding how they work and a few gotchas. You Suck at Programming #069](https://www.youtube.com/watch?v=-a1VAole01s)

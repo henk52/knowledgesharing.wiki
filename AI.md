@@ -654,7 +654,15 @@ Given that this is an early scaffold, I'd suggest adding a Background and Planne
 
 ### AI Agent Architecture
 
-See: [AI agent architecture](https://youtu.be/98yYcWwD95I?si=4okTItWDnFBRBPDt&t=674)
+See:
+- [AI agent architecture](https://youtu.be/98yYcWwD95I?si=4okTItWDnFBRBPDt&t=674)
+- [DevOps AI Toolkit](https://github.com/vfarcic/dot-ai)
+
+
+- Summary
+  - read through all company documentation and translate for llm use in vector DB.
+  - agent handle requests and uses vector db as part of the knowledge base.
+  - guardrails reduce the likelyhood the agent accidentaly execute destructive commands.
 
 
 ```mermaid
@@ -673,8 +681,6 @@ graph LR;
   Agent--feed back learnings-->kb[knowledge base];
   kb--enrich future interactions-->Agent;
 ```
-
-
 
 - Semantic search - 
 - Agent
