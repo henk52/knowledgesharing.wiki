@@ -370,6 +370,10 @@ Example
 
 - OLLAMA_HOST=0.0.0.0:11434 ollama serve
 
+### Claude
+
+- [How to Structure .Claude/ Folder for Maximum Efficiency](https://levelup.gitconnected.com/how-to-structure-claude-folder-for-maximum-efficiency-c26ef3f552ba)
+
 ## Agentic frameworks
 
 ### CrewAI core concepts
