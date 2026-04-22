@@ -1661,7 +1661,7 @@ Seems to spread accross a region
     * 24/7 access to AWS DDos response team (DRP)
     * Protect against higher fees during usage spikes due to DDos
 
-#### WAF
+#### WAF usage
 
 * AWS WAF: Filter specific requests based on rules
 * CloudFront and Route53
@@ -1719,6 +1719,12 @@ Seems to spread accross a region
       * login
       * API requests
 * For any other simulated evens contact aws-security
+
+### WAF overview
+
+- [AWS WAF](https://aws.amazon.com/waf/)
+- [How AWS WAF works](https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works.html)
+
 
 ### Encryption
 

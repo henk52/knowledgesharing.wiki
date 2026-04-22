@@ -497,27 +497,43 @@ env: NODE_FUNCTION_ALLOW_BUILTIN=crypto
 
 #### Verifivation code module - with command support /n8ntest
 
+IMPORTANT: the webhook node has to have the options: 'Raw Body' enabled.
+
+- Webhook node:
+  - HTTP Method: POST
+  - Path: REPLACE_WITH_YOUR_OWN_PATH
+    - eg. handle-message
+  - Authentication: None
+  - Respond: Using 'Respond to Webhook' Node
+
+Content of the 'Code in JavaScript' node:
+
 ```js
 const crypto = require('crypto');
-
-const signingSecret = 'REPLACE_ME'; // 🔑 replace this
+const signingSecret = 'REPLACE_ME';
 
 const item      = $input.first().json;
 const headers   = item.headers;
 const slackSig  = headers['x-slack-signature'];
 const timestamp = headers['x-slack-request-timestamp'];
 
-// Use rawBody if available, otherwise reconstruct based on content-type
-let rawBody = item.rawBody;
+// n8n stores rawBody as base64 when Raw Body is enabled — decode it
+let rawBody = item.rawBody
+  ? Buffer.from(item.rawBody, 'base64').toString('utf8')
+  : null;
+
+// Fallback if rawBody is already a plain string (not base64)
+if (rawBody && rawBody.startsWith('{') === false && rawBody.startsWith('v0') === false) {
+  // looks like it might already be decoded, use as-is
+}
+
 if (!rawBody && item.body) {
   const contentType = headers['content-type'] || '';
   if (contentType.includes('application/x-www-form-urlencoded')) {
-    // Reconstruct form-encoded body — must match exactly what Slack signed
     rawBody = Object.entries(item.body)
       .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
       .join('&');
   } else {
-    // JSON body (e.g. url_verification)
     rawBody = JSON.stringify(item.body);
   }
 }
@@ -526,14 +542,13 @@ if (!slackSig || !timestamp || !rawBody) {
   throw new Error(`Missing data — slackSig:${!!slackSig} timestamp:${!!timestamp} rawBody:${!!rawBody}`);
 }
 
-// Replay attack prevention (skip during testing if needed)
+// Replay attack prevention
 const age = Math.floor(Date.now() / 1000) - Number(timestamp);
 if (age > 300 || age < -60) {
-  throw new Error(`Timestamp out of range (age: ${age}s) — possible replay attack`);
+  throw new Error(`Timestamp out of range (age: ${age}s)`);
 }
 
 const sigBaseString = `v0:${timestamp}:${rawBody}`;
-
 const expectedSig = 'v0=' + crypto
   .createHmac('sha256', signingSecret)
   .update(sigBaseString, 'utf8')
