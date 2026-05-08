@@ -454,6 +454,69 @@ WantedBy=multi-user.target
 - [](https://blog.kloud.com.au/2016/05/30/installing-mono-into-amazon-linux/)
 - [](http://www.mono-project.com/download/#download-lin-centos)
 
+
+### Installing Microsoft applications
+
+#### Install Edge
+
+- [](https://linuxcapable.com/install-microsoft-edge-on-fedora-linux/)
+- sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+- add repo, see below
+- sudo dnf install microsoft-edge-stable
+
+
+```bash
+sudo tee /etc/yum.repos.d/microsoft-edge.repo > /dev/null << 'EOF'
+[microsoft-edge]
+name=microsoft-edge
+baseurl=https://packages.microsoft.com/yumrepos/edge
+enabled=1
+gpgcheck=1
+repo_gpgcheck=0
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+EOF
+```
+
+#### Install intune
+
+- sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+- repo
+- sudo dnf update
+
+https://github.com/microsoft/shell-intune-samples/tree/master/Linux/Intune%20Installer
+
+
+https://learn.microsoft.com/en-us/intune/user-help/company-portal/intune-app-linux
+https://learn.microsoft.com/en-us/linux/packages
+
+https://packages.microsoft.com/fedora/43/prod/
+
+```bash
+sudo tee /etc/yum.repos.d/microsoft-prod.repo > /dev/null << 'EOF'
+[microsoft-edge]
+name=microsoft-edge
+baseurl=https://packages.microsoft.com/fedora/43/prod
+enabled=1
+gpgcheck=1
+repo_gpgcheck=0
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+EOF
+```
+
+TODO try https://almalinux.org/get-almalinux/
+
+The problem was the gpgkey, this works:
+```bash
+cat /etc/yum.repos.d/microsoft-prod.repo
+[microsoft-prod]
+name=Microsoft prod - RHEL 10
+baseurl=https://packages.microsoft.com/rhel/10/prod
+enabled=1
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft-2025.asc 
+#gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+```
+
 ## Installation
 
 ### Create USB for booting

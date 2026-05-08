@@ -306,10 +306,19 @@ curl --header "PRIVATE-TOKEN: $GITLAB_TOKEN" --upload-file "${UPLOAD_FILENAME}" 
 
 #### Create a token for the package registry
 
-- Token name: macau_setup_api
+- Token name: some_token_name
 - Token description: Used for package registry access.
 - Expiration date: ?
 - Select a role: Developer
+- scope: read_repository
+- save in: ~/tokens/gitlab_MY_CONTAINER_repository
+
+#### Pull image
+
+- docker login registry.gitlab.com
+  - username
+  - password:
+    - content of ~/tokens/gitlab_MY_CONTAINER_repository
 
 
 ## Webhooks

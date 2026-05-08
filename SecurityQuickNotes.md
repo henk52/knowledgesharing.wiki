@@ -1,6 +1,10 @@
-# Introduction
+## Security quick notes
 
-## Vocabulary
+## Introduction
+
+### Purpose
+
+### Vocabulary
 
 - 2FA - Two factor Authentication
 - AES - Advanced Encryption Standard. 128, 192 and 256 bit.
@@ -88,7 +92,7 @@
 - VPN - Virtual Private Network
 - XSS - Cross site scripting
 
-## References
+### References
 
 - [Nan24: DevSecOps boot camp](https://techworld-with-nana.teachable.com/courses/devsecops-bootcamp)
 - [Python Security: Top 5 Best Practices](https://dev.to/leahfb/python-security-top-5-best-practices-2of3)
@@ -318,7 +322,7 @@ ENG301
 
 eng311
 
-[](https://owasp.org/www-project-cheat-sheets/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html)
+[Attack Surface Analysis Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html)
 
 Attack surface reduction is an attack risk reduction.
 
@@ -676,7 +680,7 @@ Implementing the MS SDL Threat modeling tool
 
 ENG-195
 
-[](https://www.microsoft.com/en-us/download/details.aspx?id=49168)
+[Microsoft Threat Modeling Tool 2016](https://www.microsoft.com/en-us/download/details.aspx?id=49168)
 
 - Threat models - what threats can affect your software. Classify threats and prioritize vulnerabilities.
   - Attacker centric - anticipate what an attacker might do
@@ -726,13 +730,11 @@ Should containe:
 - Title - Short descriptive title to sum up the issue.
 - Reference to attack surface
 - Description of the threat.
-- Agent - what type of agent could execute this threat.
+- Actor - what type of actor could execute this threat.
 - Category - STRIDE category.
-- Objective affected - What objecte/entity/component is affected.
+- Objective affected - What object/entity/component is affected.
 - Outcome - what can happen in case this threat is successfully executed.
   - This can be a list of multiple things.
-- Vulnerabilities? - (saw it in a sheet on the internet)
-- Controls? - (saw it in a sheet on the internet)
 - Ticket - tag or reference to the ticket system used for tracking these issues.
 - Status
   - New - Arrived and no one has looked at it.
@@ -744,7 +746,7 @@ Should containe:
   - Ignored? - wont fix?
 - Risk - See DREAD calculations below.
 - Dread - [](https://owasp.org/www-project-cheat-sheets/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
-  - [](https://docs.microsoft.com/en-us/archive/blogs/david_leblanc/dreadful)
+  - [DREADful](https://docs.microsoft.com/en-us/archive/blogs/david_leblanc/dreadful)
   - Damage - how bad would an attack be?
     - This has to be judged in the context of your app. For a server app, any sort of crash is probably a bad thing, whereas if notepad crashes non-exploitably, that's an anklebiter attack, not really a vuln.
     - Impact?
@@ -879,7 +881,7 @@ Vector Prevalence Detectability Impact Probability Rating
 - Complete threat models for all functionality identified during the cost analysis phase
 - Ensure all threat models meet minimal threat model quality requirements
 - All threat model and reference mitigations must be reviewed and approved by at least one developer, one test and one program manager.
-- Confirm that threat model data and assoiciated ddocumentation is stored using a document control system.
+- Confirm that threat model data and assoiciated documentation is stored using a document control system.
 - The person managing threat modeling efforts should complete training beforehand.
 - Any design change request(DCRs) should trigger an assement of the changes to help ensure
   - new threats or vulnerabilities are not introduced
@@ -1408,8 +1410,7 @@ Each of the tables should include the following items:
 
 #### Dependencies
 
-The goal of the dependencies section is to enumerate your application's dependencies, explain why they are necessary, and to provide
-any security notes that were produced while selecting them.
+The goal of the dependencies section is to enumerate your application's dependencies, explain why they are necessary, and to provide any security notes that were produced while selecting them.
 Dependencies should be listed when:
 
 - A failure in the dependency can lead to a security flaw.
@@ -1494,7 +1495,7 @@ Risk Management approach:
 - Helps focus your security budget, resources and activities on highter risk items first, most bang for the buck.
 - Ultimately reduces costs by guiding you to the most effective, well-targetd security activities and solutions.
 
-The four phases of risk management\_
+The four phases of risk management
 
 - Asset identification
   - List all the assets that the organization want to protect.
@@ -1572,7 +1573,7 @@ The four phases of risk management\_
   - Security design and coding standards
   - Threat model
   - Design review
-  - Code review(automated and manual analuysis)
+  - Code review(automated and manual analysis)
   - Privacy review
   - Deployment review
 - Medium
@@ -3489,7 +3490,7 @@ Internal threats:
       - espionage
   - malicious code
     - infected laptop brought to work
-    - browsing malicius sites within ompany
+    - browsing malicius sites within company
     - activating e-mail attachments.
     - compromised vendors
 
@@ -4401,7 +4402,7 @@ Example of improving the security of database servers
 
 ## Microsoft SDL Optimization Model
 
-- LOB - Line of Bunsiness
+- LOB - Line of Business
 - TAM - Threat Analysis and Modeling Tool
 
 Microsoft SDL Optimization Model
@@ -5046,9 +5047,7 @@ To avoid the risks of weak authentication, follow these best practices:
 
 ### Sources of Untrusted Inputs
 
-All input is untrustworthy and has the potential to cause harm. You should be skeptical of every
-
-interface, including GUI, API, file system, network, and other third-party software.
+All input is untrustworthy and has the potential to cause harm. You should be skeptical of every interface, including GUI, API, file system, network, and other third-party software.
 If you accept input, do not process it until it is validated. Check for the following when validating input:
 
 - Look for valid input instead of guessing what bad data may look like - use a whitelist instead of a blacklist
@@ -5944,7 +5943,7 @@ Concept blocks(25:43)
     CWE
     Security incidents.
 
-####
+#### xxx
 
 - roles and responsibilities 2.1
 
@@ -5963,7 +5962,8 @@ Concept blocks(25:43)
     - trains dev and ops on how to detect and fix issues(using the tools)
 
 - DevSecOps
-  - Create hte process and demonstrate what needs to be done(2.2)
+  - Create the process and demonstrate what needs to be done(2.2)
   - train people in different aspects of security
-  - facilitate tthe knowledge sharing
+  - facilitate the knowledge sharing
     - strong collaboraion, communication and leadership skills are essential.
+
