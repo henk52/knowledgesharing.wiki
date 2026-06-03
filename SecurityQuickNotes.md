@@ -15,7 +15,7 @@
 - CC - The Common Criteria for information tehcnology security education
 - CIS - [Center for Internet Security, Inc.](https://www.cisecurity.org/)
 - CISA - Cybersecurity and Infrastructure Security Agency
-- CLASP - Comprehensive Lghtweight Application Security Process.
+- CLASP - Comprehensive Lightweight Application Security Process.
 - CORS- Cross-Origin Resource Sharing.
 - CSA - Cloud Security Alliance
 - CSF - The Cybersecurity Framework

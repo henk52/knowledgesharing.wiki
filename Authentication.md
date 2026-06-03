@@ -11,17 +11,29 @@ Learn how to do authentication
 - AS - Authorization Server.
 - Authentication - prove that you are who you claim to be.
 - CIMD - Client ID Metadata Document.
+- ID token - identificaiton token.
 - JWT - Java Web Token.
+- local token validation - offline method for token introspection
+  - only possible for JWT.
 - M2M - Machine-to-machine.
 - OAuth - Open Authentication.
 - PKCE - Proof Key for Code Exchange.
 - OAuth - Open Authentication.
-- OIDC - OpenID Connect.
+- OIDC - OpenID Connect. Identity layer built on top of the OAuth 2.0 framework.
+  - Allows 3rd party apps to verify the id of the end-user and to obtain basic user profile information.
+  - Not for M2M TODO why does aws EKS use it then?
+- Opeaque token - random string of characters, with no information in it.
+  - Requires serverside validation.
+- PKCE - Proof Key for Code Exchange.
+- Referesh token - for refreshing the token
 - RO - Resource Owner.
 - RS - Resource Server.
 - SAML - Security Assertion Markup Language.
 - SDLC - Software Development Life Cycle.
 - SSO  - Single Sign-on.
+- Token introspection - verify token via the AS.
+  - Required  for Opeaque token
+  - optional for JWT token.
 
 ### References
 
@@ -59,10 +71,35 @@ Learn how to do authentication
 
 TODO https://auth0.com/docs/get-started/authentication-and-authorization-flow/which-oauth-2-0-flow-should-i-use
 
-There are two ways to handle tokens
+
+#### Endpoints on the AS
+
+- /authorize
+- /introspect
+- /userinfo
+- /token - used to exchange authorization code for a token.
+
+### There are two ways to handle tokens
 
 - opaque
 - JWT
+
+#### JWT token
+
+- Payload
+  - iss: Issuer
+  - sub: Subject
+  - aud: Audience
+  - exp: Expiration Time
+  - iat: Issued At
+  - jti: JWT ID
+  - azp: Authorized Party
+  - scope: Defines the permissions of the token.
+  - roles: A list of roles assined to the user.
+  - Signature
+    - Symetric signing - Sinle shared secret used for signing and verification
+    - Asymetric signing - pub/priv key.
+- self validation
 
 #### Register ResourceServer with AuthorizationServer
 
@@ -95,8 +132,37 @@ sequenceDiagram
   AuthorizationServer-->>Client : resource access token
 ```
 
+Implicit flow, deprecated for security issues.
+
+```mermaid
+sequenceDiagram
+  ResourceOwner->>Browser : login
+  Browser->>Client: ?
+  Client-->>Browser : URL-AS/authorize?
+  Browser->>AuthorizationServer : URL-AS/authorize? scope+state
+  AuthorizationServer->>Browser : authenticate and approve
+  Browser->>ResourceOwner : x
+  ResourceOwner-->>Browser : user+password + ack
+  Browser-->>AuthorizationServer : user+password + ack
+  AuthorizationServer->>AuthorizationServer: verify user+password
+  AuthorizationServer-->>Browser : redirect-url + accessToeken
+  Browser-->>Client : redirect-url + accessToken
+  Client->>ResourceServer : getResource + accessToken
+  ResourceServer->>AuthorizationServer : Introspection
+  AuthorizationServer-->ResourceServer : response
+
+```
+
+Introspection
+- Must be on the AS for opaque tokens.
+- for the JWT token it can be local or via the AS.
+
 - AuthRequest
   - This could be e.g. login to google to gain access to dndbeyond.com
+
+
+- curl -X GET "URL-AS/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<URI>&scope=<orders:read>&state=<random12>"
+  - state - helps maintain state and prevent agains cfs? attacks
 
 #### Revoke access
 
