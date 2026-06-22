@@ -799,6 +799,65 @@ services:
 * [Get started with Elastic Observability](https://www.elastic.co/docs/solutions/observability/get-started)
 * [Application performance monitoring (APM)](https://www.elastic.co/docs/solutions/observability/apm)
 
+
+### Is it possible to link from a log line to a trace
+
+- https://discuss.elastic.co/t/jump-from-trace-id-in-discovery-mode-to-apm-trace-view/235694
+
+It seems like it is only possible to get the automatic relation in the observabiliyty -> logs thingy
+NOT in the discovery log.
+
+#### Add lkink via scripted field
+
+- Stack Management → Index Patterns → logstash*
+- Scripted fields tab → Add scripted field
+- Set:
+  - Name: apm_link
+  - Language: painless
+  - Type: string
+  - Format: URL, 
+  - URL template: ../apm/traces?kuery=trace.id%3A%22{{value}}%22
+  - Script:
+    - `return doc['trace.id.keyword'].value`
+
+- /app/apm/traces?kuery=trace.id%3A%22{{value}}%22
+  - works
+- ../apm/traces?kuery=trace.id%3A%22{{value}}%22
+  - fails
+
+Maybe move the trace.id entry
+
+```yaml
+    filter {
+      if [message] =~ /^\{.*\}$/ {
+        json {
+          source => "message"
+          target => "json_log"      # Optional target to store JSON data separately
+          add_tag => ["json_full_parsed"]   # Tag for JSON messages
+        }
+        mutate {
+          rename => { 
+            "[json_log][trace][id]" => "[trace][id]"
+            "[json_log][trace.id]" => "[trace][id]"
+            "[json_log.trace.id]" => "[trace][id]"
+            "[json_log][transaction][id]" => "[transaction][id]"
+            "[json_log][transaction.id]" => "[transaction][id]"
+          }
+        }
+      } else {
+```
+
+alternative on the global level:
+
+```yaml
+
+      if [json_log][trace.id] {
+        mutate {
+          rename => { "[json_log][trace.id]" => "[trace][id]" }
+        }
+      }
+```
+
 ## Trouble shooting
 
 * `curl -XGET 'http://localhost:9200/_cat/health?v'`

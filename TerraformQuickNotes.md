@@ -86,6 +86,9 @@ x. terraform destroy !!! it seems it also tries to delete the resource group :-(
   * terraform settings block
   * terraform configuration block
 
+- State file in an s3 bucket [](https://developer.hashicorp.com/terraform/language/backend/s3)
+- https://medium.com/all-things-devops/how-to-store-terraform-state-on-s3-be9cd0070590
+
 #### terraform block - provider list
 
 ```

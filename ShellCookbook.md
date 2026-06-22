@@ -4,14 +4,28 @@
 
 ### Purpose
 
-* [10 CLIs I Can Not Live Without!](https://www.youtube.com/watch?v=7ItANF7eytU)
+### References
+
+- [10 CLIs I Can Not Live Without!](https://www.youtube.com/watch?v=7ItANF7eytU)
+- [10 CLI Tools Worth Installing Right Now](https://medium.com/@keshrianjani20/10-cli-tools-worth-installing-right-now-47acb73e7a55)
+  - bat - A replacement for cat with syntax highlighting, line numbers, and Git integration.
+  - btm - A cross-platform system monitor that replaces top and htop.
+  - curlie - curl with HTTPie-style output formatting.
+  - fzf - general-purpose fuzzy finder
+  - HTTPie - A human-friendly HTTP client for the terminal.
+  - jq - A command-line JSON processor.
+  - k9s - A terminal UI for Kubernetes
+  - lazygit - A terminal UI for Git
+  - tldr - Simplified, practical man pages with real examples.
+  - zoxide - A smarter cd that learns which directories you actually use.
+- [](https://charm.land/)
 
 
 ## CLI tools
 
 ### eza
 
-* sudo apt install eza
+- sudo apt install eza
 
 ## Aliases
 

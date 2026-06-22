@@ -52,6 +52,36 @@
   - I looks like the "inode" for shm is actually the shmid (not the key)
     - it seems that all the /SYSV are shared memory.
 
+## Installing Fedora
+
+### Manual installation of Fedora 43
+
+To get a swap partion it requires insalling fedora twice.
+The first time to get the boot and uefi boot partitions set up correctly.
+
+- Boot live media
+- Install to harddisk.
+- reboot from live media.
+- Start disk app
+  - delete the root partition
+  - create a swap partiion of RAM+2GB
+    - it is under other
+  - create the rest as root
+  - save and exit
+- start installation
+- Under the disk choose the map something
+  - map the big partition to root
+    - remember to choose encrypt
+  - also add the swap
+  - save
+- continue with installation as normal.
+
+#### After manual installation
+
+- permanently set the hostname
+  - TODO how? hostnamectl?
+
+
 ## Cook Book
 
 ### DNF
