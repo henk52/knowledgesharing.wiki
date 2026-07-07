@@ -1,5 +1,7 @@
 # AI
 
+
+- [DevOps AI Toolkit](https://devopstoolkit.ai/)
 - [](https://github.com/gpt-engineer-org/gpt-engineer/tree/main)
 - [](https://github.com/OpenBMB/ChatDev)
 - [LM studio](https://lmstudio.ai/)
@@ -58,6 +60,7 @@
 - Modality
   - Pretrained -
   - Finetuned -
+- MoE - Mixture-of-Experts.
 - MT-Bench -
 - Multimodal prompting
   - Audio
@@ -572,7 +575,7 @@ Specific tools and libraries like Hugging Face's Transformers or TensorFlow's Ke
 
 #### prompts for investigations
 
-- also gives it backgroun
+- also gives it background
 - come up with a plan
 - come up with a plan on how to investigate this
 - go through the summary and produce citation style references
@@ -651,10 +654,142 @@ Given that this is an early scaffold, I'd suggest adding a Background and Planne
   - address important findings.
 - Please help create a Product Requirement Document. Please scan the project for information. Ask if there is anything that needs to be clarified
 
+## Prompting
+
+## agentic systems
+
+[](https://medium.com/data-science-collective/a-step-by-step-guide-for-developing-your-personal-agentic-system-24c6cd6fa849)
+
+- when we try to use language models for complex tasks, they require multiple forms of reasoning simultaneously. What we want in a single prompt is:
+  - Retrieve information,
+  - Reason over documents,
+  - Validate structure,
+  - Provide feedback,
+  - Maintain consistency,
+  - generate a coherent final response.
+
+Trying to solve everything in one large prompt becomes messy and unreliable. This is exactly where AI agents enter the stage. Instead of asking one massive model to solve an entire problem at once, agentic systems decompose the task into smaller, specialized subtasks. Multiple agents can then work together toward a shared objective, where each agent focuses on a specific responsibility.
+
+
+- Prompt Instability:
+  - Single-pass architectures are highly sensitive to minor structural variances. Small changes in wording can significantly alter the output scores and feedback quality, even when evaluating the same underlying document.
+- Lack of Structure:
+  - A single prompt produces a single output. No checkpoints. No reasoning steps. This makes the system incredibly difficult to debug, validate, or audit. If the final answer is incorrect, there is no clear way to trace where the reasoning chain fractured.
+- The solution?
+  - Create a large modular system out of simpler parts by using Small Local Language Models for Specialized Tasks.
+- when you use one large language model, you call it a model, but when you use multiple LLM models in a joint goal, you can talk about an agentic system.
+
+most common agents:
+
+- A1: Retrieval agent: To identify relevant sections of a document.
+- A2: Reasoning agent: To analyze the retrieved context.
+- A3: Summary agent: To summarize the retrieved context.
+- A4: Evaluation agent: To validate completeness or quality.
+- A5: Scoring agent: To assign confidence or ranking.
+- A6: Orchestration agent: To aggregate the final response and determine whether the task is done or needs another round of thinking.
+
+
+### RAG
+
+Retrieval-Augmented Generation (RAG) fixes this problem by introducing an external retrieval layer before generation. Instead of sending the full document to the model, the system first searches for the most relevant text fragments and only provides those fragments as contextual input to the LLM.
+
+Imagine your brain was split into thousands of tiny, searchable memory fragments. When you ask yourself, “Where are my keys?”, you do not replay your entire life story. Instead, you subconsciously retrieve only the memories that seem relevant: arriving home, putting something on the kitchen table, grabbing your jacket, and so on. RAG works similarly.
+
+If an important chunk is not retrieved, the model may fill the missing gap with a plausible-sounding answer rather than the correct one. In other words, the generation quality is fundamentally constrained by the retrieval pipeline. 
+
+In many modern agentic systems, RAG acts as the external memory layer of the architecture. The context window becomes temporary working memory, while the vector database functions as persistent semantic storage.
+
+- In many modern agentic systems, RAG acts as the external memory layer of the architecture. 
+  - The context window becomes temporary working memory, while the vector database functions as persistent semantic storage.
+  - Together, they form one of the foundational building blocks of practical LLM Operating Systems.
+  - The retrieval system searches for chunks that are most similar to the query and forwards only those fragments to the language model.
+  - To address the limitations of “zooming in” and “zooming out” of the document, many practical systems introduce an additional reasoning layer before final generation.
+
+- Multi-step reasoning approach.
+  - First, the chunks of interest are retrieved, analyzed, and summaries together with observations are generated.
+  - Then, the results are merged and aggregated.
+  - Then the prompt can be optimized, and the final step is for the LLM to use the optimized prompt, along with the aggregated summaries, to reason and generate the final response. 
+
+- Global reasoning workflows are closely related to hierarchical reasoning systems because,
+  - at the lowest level, chunks contain local information.
+  - At intermediate levels, summaries capture section-level meaning.
+  - At higher levels: aggregated summaries represent the document globally.
+
+#### Simple RAG/Naive RAG
+
+- chunking - Chunking Strategy: Defines how source documents are split into smaller, coherent segments.
+- embedding - Embedding Strategy: Each chunk is transformed into a numerical representation called an embedding.
+  - Embedding models convert text into high-dimensional vectors such that semantically similar text fragments become mathematically close to one another.
+  - This allows the system to search documents based on meaning rather than exact keyword matches.
+  - Options include
+    - TF-IDF
+    - Word2Vec
+    - Sentence-BERT
+    - or modern OpenAI embeddings.
+- searching - Search/Retrieval Strategy: When a user submits a query, the query itself is also embedded into the vector space.
+  - The system then computes similarity scores between the query embedding and all document chunks.
+  - Options include:
+    - brute-force nearest neighbor search.
+    - FAISS approximate nearest neighbor (ANN)
+    - MemVid
+  - The strategy also depends on dataset size, latency requirements, and hardware constraints.
+- scoring - Scoring Strategy: Chunks with the highest similarity scores are assumed to be most relevant to the question.
+
+- Ranking and Aggregation of the Chunks
+  - After retrieval, the top-k most relevant chunks are selected and aggregated into a new context window. 
+    - This step is more important than it initially appears.
+    - Simply retrieving relevant chunks is not always sufficient. 
+    - Retrieved chunks may overlap, contain redundant information, or miss important supporting context.
+    - Additional ranking strategies are therefore often used, such as the re-ranking models, metadata filtering, hybrid retrieval, or the heuristic aggregation of methods.
+- Final Step is Generation
+  - final step is the generation of the answer based on the selected context + instructions + prompts
+
+### The Two-Step Global Reasoning Strategy
+
+A simplified workflow looks like this:
+
+- Split the document into chunks.
+- Analyze each chunk independently.
+- Generate local summaries or observations.
+- Aggregate these intermediate summaries.
+- Construct a global representation of the document.
+- Answer the original question using the aggregated context.
+
+- The difference may appear subtle, but architecturally it is extremely important.
+  - This means that the model is no longer forced to compress all reasoning into one generation step.
+  - Instead, the system gradually builds higher-level abstractions over the document.
+  - A global reasoning approach mirrors how we read long documents.
+  - We rarely memorize every sentence individually. Instead, we continuously compress information into higher-level mental representations while reading.
+
+#### Query Rewriting
+
+- Another important component of global reasoning is query rewriting.
+  - Highly specific user questions are often difficult to use directly during chunk summarization because they bias the model toward local retrieval behavior.
+  - Instead, the system may first reformulate the query into a broader analytical objective.
+
+For example:
+
+- Original query: “Is the proposal well thought out?”
+- Rewritten reasoning objective: “Analyze the coherence, structure, feasibility, and consistency of the document.”
+
+This broader reasoning instruction allows the chunk-level analyses to focus on extracting higher-level signals rather than searching for explicit keywords.
+
+
+### Local and Global Reasoning Together
+In practice, it is best to combine the local and global strategies.
+
+Local retrieval pipelines for deterministic questions,
+And global reasoning workflows for abstract or holistic evaluations.
+
+This hybrid approach is one of the key architectural patterns emerging in modern agentic systems.
+
+In many ways, this represents a shift from prompt engineering toward reasoning engineering: designing workflows that allow language models to operate on information at multiple levels of abstraction.
+
 
 ## Company custom AI agents
 
 - [Viktor Farcic on github](https://github.com/vfarcic)
+- [How to Build an AI Agent That Manages Your Kubernetes Cluster](https://medium.com/devops-ai-decoded/how-to-build-an-ai-agent-that-manages-your-kubernetes-cluster-753e1d1fa8ed)
 
 ### AI Agent Architecture
 
@@ -824,4 +959,4 @@ The analazies feeds into improvements.
 - different models.
 - updated knowledge.
 
-TODO add vfarcig relevant github links.
+TODO add vfarcic relevant github links.

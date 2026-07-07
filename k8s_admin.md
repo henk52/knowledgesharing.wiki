@@ -1470,6 +1470,39 @@ During the exam use imperative kubectl commands, instead of creating yaml file(N
       * --resource : generate the source code for the custom api
       * --controller : generates the controller code.
 
+https://spacelift.io/blog/kubernetes-crd
+
+
+- kubectl api-resources
+- kubectl api-resources -o wide
+
+```text
+NAME                                SHORTNAMES   APIVERSION                          NAMESPACED   KIND                               VERBS                                                        CATEGORIES
+bindings                                         v1                                  true         Binding                            create                                                       
+componentstatuses                   cs           v1                                  false        ComponentStatus                    get,list                                                     
+configmaps                          cm           v1                                  true         ConfigMap                          create,delete,deletecollection,get,list,patch,update,watch   
+...
+namespaces                          ns           v1                                  false        Namespace                          create,delete,get,list,patch,update,watch                    
+...
+mutatingwebhookconfigurations                    admissionregistration.k8s.io/v1     false        MutatingWebhookConfiguration       create,delete,deletecollection,get,list,patch,update,watch   api-extensions
+validatingadmissionpolicies                      admissionregistration.k8s.io/v1     false        ValidatingAdmissionPolicy          create,delete,deletecollection,get,list,patch,update,watch   api-extensions
+...
+deployments                         deploy       apps/v1                             true         Deployment                         create,delete,deletecollection,get,list,patch,update,watch   all
+...
+tokenreviews                                     authentication.k8s.io/v1            false        TokenReview                        create                                                       
+...
+horizontalpodautoscalers            hpa          autoscaling/v2                      true         HorizontalPodAutoscaler            create,delete,deletecollection,get,list,patch,update,watch   all
+cronjobs                            cj           batch/v1                            true         CronJob                            create,delete,deletecollection,get,list,patch,update,watch   all
+...
+```
+
+
+https://medium.com/@muppedaanvesh/a-hand-on-guide-to-kubernetes-custom-resource-definitions-crds-with-a-practical-example-%EF%B8%8F-84094861e90b
+
+
+
+
+
 ## Volumes
 
 [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
@@ -1829,7 +1862,60 @@ CNI concerns itself only with network connectivity of containers and removing al
 * kubectl create -f custom-resources.yaml
 * watch kubectl get pods -n calico-system
 
+### Gateway
+
+- [Getting started with Gateway API](https://gateway-api.sigs.k8s.io/guides/getting-started/)
+- []()
+- [Gateway Implementations](https://gateway-api.sigs.k8s.io/implementations/)
+- []()
+
+
+#### replacing ingress-nginx with 
+
+- [Ingress NGINX Retirement: What You Need to Know](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
+- [A Practical Approach to Replacing Ingress-NGINX](https://medium.com/@josephsims1/a-practical-approach-to-replacing-ingress-nginx-6a168bcd4889)
+- [Migrating from Ingress](https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress/)
+
+- TODO
+  - TODO do we use any old helm charts that depends on ingress?
+
+#### gateway overview
+
+- When a cluster admin creates a Gateway resource, Depending on the GatewayClass (e.g., AWS ALB, Google Cloud Load Balancer, or Envoy), the controller sees the new Gateway YAML and instantly spins up the actual physical or virtual infrastructure.
+  -  It might deploy a fresh fleet of Envoy pods into the cluster, or it might make API calls to AWS to provision a brand-new Application Load Balancer outside the cluster.
+- Multi-Resource Watch Loop
+  - the Gateway Controller runs a watch loop that monitors a highly decoupled hierarchy of resources:
+    - GatewayClasses: Defined by infrastructure providers (e.g., "Istio", "GKE L7 LoadBalancer").
+    - Gateways: Defined by platform admins to represent a physical listener (e.g., "Listen on Port 443 with this wildcard TLS cert").
+    - Routes (HTTPRoute, TCPRoute, GRPCRoute): Defined by application developers (e.g., "Route traffic for my-app.com/api to my specific Service").
+- Attachment and Validation (The Security Gate)
+  - the controller constantly evaluates Attachment rules. It checks: "Does this HTTPRoute have permission to attach to this Gateway?"
+- Translation (The Merge)
+  - Once the controller validates that a Route is allowed to attach to a Gateway, it merges all these separate YAML files into a single logical routing graph.
+    - it translates this final graph into the native configuration format of the underlying proxy
+- Direct-to-Pod Routing
+  - The controller watches Kubernetes EndpointSlices to keep track of individual Pod IP addresses.
+    - It programs the proxy to bypass kube-proxy and send incoming traffic directly to the underlying Pod IPs, enabling advanced load balancing, weight-based traffic splitting (like canary deployments), and header manipulation.
+
+- Gateway controllers reconcile the Gateway resource and are intended to handle north-south traffic, mainly concerned with coming from outside the cluster to inside.[Implementation profiles](https://gateway-api.sigs.k8s.io/implementations/#implementation-profiles)
+- Mesh controllers reconcile Service resources with HTTPRoutes attached and are intended to handle east-west traffic, within the same cluster or set of clusters.
+
+- Conformant implementations
+  - All core conformance tests for at least one combination of Route type and Profile
+  - All claimed Extended features
+  - Airlock Microgateway
+- Partially Conformant implementations
+  - These implementations are aiming for full conformance but are not currently achieving it. They have submitted at least one conformance report passing some of the tests to be Conformant for one of the three most recent Gateway API releases. 
+
+
+- https://gateway-api.sigs.k8s.io/guides/getting-started/introduction/
+
+
 ### Ingress
+
+### Old nginx Ingress
+
+The Ingress API is no longer being developed, and will have no further changes or updates made to it.
 
 * [Getting Started with Kubernetes Ingress-Nginx on Minikube](https://awkwardferny.medium.com/getting-started-with-kubernetes-ingress-nginx-on-minikube-d75e58f52b6c)
 * [Set up Ingress on Minikube with the NGINX Ingress Controller](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/)
@@ -1840,6 +1926,20 @@ CNI concerns itself only with network connectivity of containers and removing al
 * [F5 NGINX Ingress Controller](https://www.f5.com/products/nginx/nginx-ingress-controller)
 
 * kubectl describe ingress my-app-ingress
+
+#### Ingress overview
+
+- basically the ingress is a reverse proxy.
+- the ingress controller listens to the kubernetes API for changes in one of these:
+  - Ingresses: The routing rules you create.
+  - Services: The logical grouping of pods you want to route to.
+  - Endpoints / EndpointSlices: The actual, underlying IP addresses of the running Pods.
+  - Secrets: TLS certificates for HTTPS termination.
+- translate the yaml to native reverse-proxy configuration
+- reconfigure the reverse proxy with the new updates
+  - for some reverse-proxy' it requires a restart, for some it can be done on the fly.
+
+- some reverse-proxy skips the kube-proxy, services etc and send directly to the pod.
 
 #### Ingress example
 

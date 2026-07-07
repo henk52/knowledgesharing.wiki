@@ -44,12 +44,41 @@ alias tf='terraform'
 alias prusa='flatpak run com.prusa3d.PrusaSlicer'
 ```
 
+### tmux
+
+
+- [Tmux cheat sheet — you can do more with your terminal!](https://medium.com/@marizombie/tmux-cheat-sheet-main-commands-to-use-in-your-terminal-e82426674c1c)
+- [tmux Cheat Sheet - github](https://gist.github.com/michaellihs/b6d46fa460fa5e429ea7ee5ff8794b96)
+- [book: tmux 2 - Productive Mouse-Free Development](https://pragprog.com/titles/bhtmux2/tmux-2/)
+- [The Linux Command I Ignored for 10 Years Just Saved Me 3 Hours a Day](https://medium.com/@ArkProtocol1/the-linux-command-i-ignored-for-10-years-just-saved-me-3-hours-a-day-3a40b2781230)
+
+- zoom pane to copy: ctrl+b  z
+  - the same to get back.
+- split horizontally: ctrl+b  "
+- split vartically: ctrl+b  %
+- move between panes: ctrl+b then keyboard-arrow
+- close window/pane: ctrl+b  x
+- exapand pane: ctrl+b + keyboard-arrow
+
+- tmux commands
+  - tmux - start
+  - tmux new -s work
+  - tmux ls - list tmux sessions.
+  - tmux attach -t SESSION_ID
+    - tmux attach -t work
+
+#### ~/.tmux.conf
+
+```bash
+set -g mouse on
+```
+
 ### tv - television
 
 - [alexpasmantier/television](https://github.com/alexpasmantier/television)
 - [Quick start guide](https://alexpasmantier.github.io/television/getting-started/quickstart/)
 
-#### Installation
+#### tv - installation
 
 See description on the github page?
 
@@ -68,3 +97,4 @@ Also install
 ### herdoc
 
 - [Heredocs in Bash! Understanding how they work and a few gotchas. You Suck at Programming #069](https://www.youtube.com/watch?v=-a1VAole01s)
+
