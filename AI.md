@@ -13,6 +13,8 @@
 - [Training Your Own AI Model Is Not As Hard As You (Probably) Think](https://www.youtube.com/watch?v=fCUkvL0mbxI)
 - [Building a Research Multi Agent System](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/agents/research-multi-agents/intro_research_multi_agents_gemini_2_0.ipynb)
 
+- [ZTA: Zero Token Architecture - Kelsey Hightower | PlatformCon 2026](https://www.youtube.com/watch?v=A7WFt2JQ5sg) - using zero ai tokens once you have the concept.
+
 ## Introduction
 
 ### Vocabulary
@@ -351,6 +353,80 @@ Example
 
 - Always ask it to explain its reasoning, this will give better outcomes [Agentic AI Engineering: Complete 4-Hour Workshop feat. MCP, CrewAI and OpenAI Agents SDK](https://youtu.be/LSk5KaEGVk4?si=kVC-VuIFgwu-tuHG&t=2726)
   - it is more likely to output tokens consistent with its reasoning, if you have asked for the reasoning. (local bias)
+
+## Model selection
+
+
+- Use Sonnet 4.6 as your primary model for drafting, structuring, and iterating on Product Requirements Documents (PRDs). Reserve Opus 4.6 strictly for the final review pass on highly complex, cross-functional specs.
+
+
+## Product development with LLM
+
+please update PRD.md to allign with the documentation directives
+
+### PRD vs SyRs preference for LLMs
+
+(from the claude opus 4.8)
+
+an LLM tends to lean on a PRD more readily than a SyRS because a PRD plays to what the model is good at, while a SyRS plays to what it's weak at.
+Why the PRD is easier for the model
+
+It's written in rich natural language with intent and rationale ("we want X because users struggle with Y"). LLMs are trained overwhelmingly on that kind of narrative prose and reason well over goals and context.
+It's tolerant of inference. Gaps can be filled from surrounding context, which is exactly what an LLM does by default.
+There's far more PRD-shaped material in training data (product blogs, user stories, feature docs) than formal requirements specs.
+
+Why the SyRS is harder
+
+It's terse, atomic "shall" statements stripped of the "why." Less context means less for the model to reason from.
+It assumes a discipline the model doesn't naturally honor: traceability, unique IDs, verifiability, no ambiguity, one requirement per line. An LLM will happily paraphrase or merge these, which quietly breaks that discipline.
+Correctness is conformance, not elaboration. The SyRS wants precise adherence, whereas the model's instinct is to generate and expand — the opposite of what a spec rewards.
+
+So the "keenness" is really the model gravitating toward the document that matches its strengths (narrative reasoning, gap-filling) over the one that demands formal precision and constraint-checking.
+
+#### LLMs take on the differences between PRD and SyRs
+
+The difference between a PRD (Product Requirements Document) and a SyRs (System Requirements Specification) comes down to a shift in perspective: one focuses on the user and business, while the other focuses on the technology and architecture.
+
+Think of it as a baton pass in the product development relay race: the PRD captures the user's problem, and the SyRs translates that problem into exact engineering reality.
+
+The House Analogy
+The PRD is the architect's floor plan and client wish list: "We need a three-bedroom house with an open-concept kitchen, lots of natural light, and a master bathroom that feels like a spa." It describes the experience and the value.
+
+The SyRs is the structural engineer’s blueprint: "The main support beam must handle 5,000 lbs of load, the water lines must use two-inch copper piping, and the electrical panel requires 200-amp service." It describes the technical parameters required to make the house stand up.
+
+Key Differences at a Glance
+
+| Feature        | PRD 	                          | SyRs (System Requirements Specification) |
+| Primary Focus	 | The User & The Business	      | The System & The Software |
+| Core Question	 | What are we building, and why?	| How will the system technically perform it? |
+| Primary Author | Product Manager (PM)         	| Systems Engineer, Enterprise Architect, or Technical BA |
+| Main Audience	 | Design, Marketing, Execs, and Engineering Leads	| Developers, QA Engineers, and DevOps |
+| Key Content	   | User personas, user stories, success metrics, wireframes.	| System architecture, API contracts, data models, hardware constraints. |
+
+- The PRD: Defining the Problem Space
+  - The PRD is a living document used to align the entire cross-functional team on what a new product or feature should achieve. It ignores the underlying code and focuses heavily on the value proposition.
+  - A standard PRD includes:
+    - Objectives and Goals: Why are we building this feature? 
+      - What business metrics (e.g., user retention, revenue) will it drive?
+    - User Personas and Stories: 
+      - "As a frequent traveler, I want to save my passport details securely so I can check out in under 30 seconds."
+    - Scope & Release Criteria: What features are absolute must-haves for the Minimum Viable Product (MVP), and what can wait for V2?
+    - User Experience (UX) Flow: High-level wireframes or user journeys showing how a customer navigates the feature.
+    - Crucial Detail: A good PRD deliberately leaves the technical implementation open.
+      - It tells the engineering team what problem needs solving, giving them the creative freedom to architect the best solution.
+- The SyRs: Defining the Solution Space
+  - Once the PRD is approved, the engineering team or systems engineers take those requirements and map them out into a SyRs. This document is highly technical, strict, and precise.
+  - A standard SyRs includes:
+    - Functional Requirements: Granular breakdowns of system behavior
+      - (e.g., "When the user clicks 'Save,' the system must encrypt the payload using AES-256 and return a 201 Created status code within 200 milliseconds.")
+    - Non-Functional Requirements (NFRs): System qualities like scalability, security, and performance limits 
+      - (e.g., the platform must handle 10,000 concurrent requests or maintain 99.9% uptime).
+    - System Architecture & Data Flows: Block diagrams showing how servers, databases, and third-party APIs interact.
+    - Assumptions & Constraints: Legacy systems that must be integrated, specific programming language limitations, or regulatory compliances (like GDPR or HIPAA) that the code must satisfy.
+
+
+
+
 
 ## Tools
 

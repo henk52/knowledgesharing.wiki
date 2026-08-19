@@ -102,3 +102,31 @@ TODO
 - TODO how to find MR messages to add various bump operations
   - https://docs.slack.dev/messaging/retrieving-messages/
   - use 'user.info' ?
+
+## Connecting to Slack from a program
+
+- Preferred method via WebSocket
+
+### Setting up the slack app for websocket connection
+
+- Pre condition, the slack app has been created
+
+Go to api.slack.com
+
+- App token
+  - From: Basic information
+  - Generate the app leve token, with connections:write scope.
+  - SLACK_APP_TOKEN=xapp-*
+- Signing secret from the Slack app config.
+  - From: app basic information.
+  - SLACK_SIGNING_SECRET=nnn...
+- slack bot token
+  - Slack bot token (starts with xoxb-), used to call the Slack Web API.
+  -  From: OAuth & Permission
+  - SLACK_BOT_TOKEN=xoxb-*
+- enable websocket
+  - From: Socket Mde
+  - Enable socket mode
+- Comma-separated list of Slack channel IDs to monitor for alerts.
+  -  From: channel in slack app
+  - ALERT_CHANNEL_IDS=
