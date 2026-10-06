@@ -154,6 +154,21 @@ Release software fast with quality.
 
 ## Learning path
 
+- [You're Not Lazy. Your Learning Method Is Broken. Here's How To Fix It...](https://www.youtube.com/watch?v=EcpYM__4c8E)
+  - Allocate 30 minutes each week day
+    - 25 minutes learning.
+    - 5 minutes documenting.
+  - Make it the same time each day, like a stand-up.
+    - What 30-minute slot can you protect every single day?
+  - Pick your the current DevOps skill you need/want to learn now.
+    - Learn this for 2-4 weeks.
+  - Plan week 1
+    - On Sunday evening; plan what you will build Monday through Friday.
+      - Make it specific.
+      - Make sure the task on a given day builds on top of what you did on the previous day.
+  - Create a folder with all relevant files worked on during the week.
+    - e.g. .yaml files, READMEs, scripts etc.
+
 - [DevOps boot camp](https://www.techworld-with-nana.com/devops-bootcamp)
 
 - Code repository

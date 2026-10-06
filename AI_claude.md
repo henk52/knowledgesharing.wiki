@@ -14,6 +14,7 @@ Describe how to use Claude.
 - [claude-code](github.com/anthropics/claude-code)
 - [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview)
 - [Common workflows](https://code.claude.com/docs/en/common-workflows)
+- [How One Person Becomes a Dev Team with Claude Code](https://www.brandoncasci.com/2025/09/21/how-to-transform-yourself-into-a-dev-team-using-claude-codes-ai-agents.html)
 
 CLAUDE.md — persistent instructions
   - ./CLAUDE.md (project, shared via git), ./CLAUDE.local.md (personal, gitignore it), ~/.claude/CLAUDE.md (user-wide, all projects)
