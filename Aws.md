@@ -1642,6 +1642,37 @@ Seems to spread accross a region
   * ethtool -i ens5
     should state `driver: ena`
 
+## internet access options
+
+Edge and global services (outside the VPC)
+
+- API Gateway: Managed public endpoints (REST, HTTP, WebSocket) that front Lambda, HTTP backends, or private resources via VPC Link.
+- CloudFront: A CDN in front of S3, ALBs, EC2, or custom origins. With VPC origins, it can reach private subnets directly.
+- Route53
+
+```mermaid
+  graph LR
+  route53[Route53]-.-|resolves to|cf1[CloudFront A]
+  route53-.-|resolves to|apigw1[API GateWay B]
+  route53-.-|resolves to|elb1[ELB C]
+
+  cf2[CloudFront D]---webacl1[WebACL E]
+  webacl1---elb2[ELB F]
+  webacl1---cff1[CloudFront Function G]
+  cff1---sss1[S3 H]
+  webacl1---sss2[S3 I]
+
+  apigw2[API GateWay F]---lambda1[Lambda J]
+  apigw2---httpEp1[HTTP endpoint K]
+```
+- CloudFront Function - code run on packages commin in, before sending to the origin.
+  - the function can be written in e.g. javascript.
+- ELB - Load balancer
+  - Can connect to ingress or k8s gateways inside Kubernetes.
+- WebACL - WAF.
+
+
+
 ## Security and Compliance
 
 ### Protecting from DDoS attack
