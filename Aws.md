@@ -1671,7 +1671,115 @@ Edge and global services (outside the VPC)
   - Can connect to ingress or k8s gateways inside Kubernetes.
 - WebACL - WAF.
 
+### AWS API Gateways
 
+```json
+        {
+            "id": "GW_ID",
+            "name": "HUMAN NAME",
+            "createdDate": "2020-08-12T21:03:45+02:00",
+            "apiKeySource": "HEADER",
+            "endpointConfiguration": {
+                "types": [
+                    "EDGE"
+                ]
+            },
+            "tags": {
+                "aws:cloudformation:logical-id": "ApiGatewayRestApi",
+                "aws:cloudformation:stack-id": "ARN_OF_CLOUDFORMATION_DEPLOYING_THIS",
+                "aws:cloudformation:stack-name": "MAYBE_LAMBDA_NAME"
+            },
+            "disableExecuteApiEndpoint": false,
+            "rootResourceId": "ROOT_SOURCE_ID"
+        },
+```
+
+- id: The API’s unique ID. It appears in the invoke URL: https://GW_ID.execute-api.<region>.amazonaws.com/<stage>.
+- name: The display name shown in the console.
+- createdDate: When the API was created (12 Aug 2020, UTC+2).
+- apiKeySource: HEADER: If usage plans or API keys are enabled, clients send the key in the x-api-key header. The alternative is AUTHORIZER, where a Lambda authorizer supplies the key.
+- endpointConfiguration.types: 
+  - EDGE: The API is edge-optimized, so requests are routed through CloudFront edge locations.
+   The other options are REGIONAL and PRIVATE (VPC-only).
+- tags: These were added automatically by CloudFormation, so the API was deployed as part of a stack:
+- logical-id: ApiGatewayRestApi is the resource’s name inside the template, that deployed the API.
+- stack-id: is the ARN of the CloudFormation stack.
+- stack-name: is the stack’s name. With Serverless it’s usually <service>-<stage>, which often matches the Lambda/service name, as you guessed.
+- disableExecuteApiEndpoint: false: The default execute-api URL is active. If set to true, the API would only be reachable through a custom domain.
+- rootResourceId: The ID of the / resource. All paths (e.g. /users) are child resources under it.
+
+To see the endpoints and methods, run aws apigateway get-resources --rest-api-id GW_ID. To see the deployed stages, run aws apigateway get-stages --rest-api-id GW_ID.
+
+It seems to have sub compomponents, each connecting to a lambda
+
+```json
+            "id": "MY_ID",
+            "parentId": "PARENT_ID",
+            "pathPart": "services",
+            "path": "/services",
+            "resourceMethods": {
+                "GET": {
+                    "httpMethod": "GET",
+                    "authorizationType": "NONE",
+                    "apiKeyRequired": false,
+                    "requestValidatorId": "qpenlg",
+                    "operationName": "getAllServices",
+                    "methodResponses": {
+                        "200": {
+                            "statusCode": "200",
+                            "responseModels": {
+                                "application/json": "ArrayOfMODEL978b5d"
+                            }
+                        }
+                    },
+                    "methodIntegration": {
+                        "type": "AWS_PROXY",
+                        "httpMethod": "POST",
+                        "uri": "arn:aws:apigateway:REGION:lambda:path/2015-03-31/functions/arn:aws:lambda:REGION:ACCOUNT:function:getService/invocations",
+                        "passthroughBehavior": "WHEN_NO_MATCH",
+                        "timeoutInMillis": 29000,
+                        "cacheNamespace": "kwycwu",
+                        "cacheKeyParameters": []
+                    }
+                }
+            }
+        },
+```
+
+This is an AWS API Gateway (REST API); it describes one endpoint, GET /services, that forwards requests to a Lambda function.
+
+- The resource
+  - id / parentId: this resource’s ID and its parent’s (probably the root /).
+  - pathPart / path: the URL segment (services) and full path (/services).
+- The method (GET)
+  - authorizationType: NONE and apiKeyRequired: false: the endpoint is public, with no IAM, Cognito, authorizer, or API key.
+  - methodResponses: declares that a 200 returns JSON matching the model ArrayOfMODEL978b5d, an auto-generated schema name for an array of some model.
+  - operationName: getAllServices: a friendly name, used mainly in SDK generation and OpenAPI exports.
+  - requestValidatorId: a validator that checks incoming requests (e.g., parameters or body) before they reach the backend.
+- The integration (backend)
+  - cacheNamespace / cacheKeyParameters: settings for API Gateway caching. With an empty key list, cache entries don’t vary by any parameter.
+  - httpMethod: POST: how API Gateway calls Lambda internally. Lambda invocations are always POST, regardless of the client’s method.
+  - passthroughBehavior: WHEN_NO_MATCH: passes the request body through unchanged when no mapping template matches the content type. This is mostly irrelevant for proxy integrations.
+  - timeoutInMillis: 29000: a 29-second timeout, the long-standing default maximum.
+  - type: AWS_PROXY: a Lambda proxy integration. The whole HTTP request is passed to Lambda as an event, and Lambda must return the full response (statusCode, headers, body).
+  - uri: the Lambda function being invoked, here getService.
+ 
+
+#### GW endpoint types
+
+I've assumed you meant EDGE, REGIONAL and PRIVATE.
+
+| | EDGE | REGIONAL | PRIVATE |
+|---|---|---|---|
+| Internet access | Yes | Yes | No |
+| Network path | Client → nearest CloudFront edge → AWS backbone → API region | Client → API region directly | Client in VPC → interface VPC endpoint (`execute-api`) → API |
+| CloudFront | AWS-managed, not configurable | None (you can add your own) | None |
+| Response caching at edge | No (only API GW stage cache) | No (unless your own CloudFront) | No |
+| Best for | Clients spread across the world | Same-region clients, or full control via your own CloudFront/WAF | Internal-only APIs |
+| Resource policy | Optional | Optional | Required |
+| Custom domain cert (ACM) | us-east-1 | API's region | API's region |
+| Invoke URL | `GW_ID.execute-api.<region>.amazonaws.com` | `GW_ID.execute-api.<region>.amazonaws.com` | Private DNS name or `vpce-...` hostname |
+| Latency for same-region callers | Slightly higher (extra hop) | Lowest | Low (stays inside AWS network) |
 
 ## Security and Compliance
 
