@@ -23,6 +23,31 @@
 
 ## CLI tools
 
+- Docker
+  - k9s
+  - lazydocker
+  - dive - 
+- git
+  - lazygit
+- other
+  - eza
+  - pgcli - postgresql cli
+  - mc
+  - ag
+  - yazi
+  - htop
+  - lazydns
+  - jq
+  - yq
+  - lazydns
+  - gitleaks - https://github.com/gitleaks/gitleaks
+  - floci - https://github.com/floci-io/floci
+
+### dive
+
+- [Dive Into Docker part 4: Inspecting Docker Image](https://dev.to/klip_klop/dive-into-docker-part-4-inspecting-docker-image-568o)
+- [installing dive](https://github.com/wagoodman/dive#installation)
+
 ### eza
 
 - sudo apt install eza
@@ -43,6 +68,16 @@ alias tf='terraform'
 
 alias prusa='flatpak run com.prusa3d.PrusaSlicer'
 ```
+
+### heredoc
+
+- [Heredocs in Bash! Understanding how they work and a few gotchas. You Suck at Programming #069](https://www.youtube.com/watch?v=-a1VAole01s)
+
+### lazygit
+
+- https://www.freecodecamp.org/news/how-to-use-lazygit-to-improve-your-git-workflow/
+- https://github.com/jesseduffield/lazygit
+
 
 ### tmux
 
@@ -94,7 +129,7 @@ Also install
 - fd - console-base lightweight file manager
 - bat - cat(1) clone with syntax highlighting and git integration
 
-### herdoc
+### yq
 
-- [Heredocs in Bash! Understanding how they work and a few gotchas. You Suck at Programming #069](https://www.youtube.com/watch?v=-a1VAole01s)
+- https://dev.to/waylonwalker/install-yq-a-light-weight-yaml-parser-cli-51o7
 

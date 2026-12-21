@@ -200,6 +200,49 @@ CMD [ "/bin/hello" ]
   * This can be picked up by k8s and docker.
   * TODO is there a reason to use stderr?
 
+### Rootless docker
+
+The rootless docker is where the docker deamon is running as non-root.
+
+The advantage is that with the rootless docker it is not possible to get root access to /.
+
+With the standard docker installation the user can mount / into the container and have root access to the whole system, including making changes to /etc etc.
+(Possibly also change packages etc)
+
+#### PoC hacking with rooted docker
+
+- docker run -it --rm -v /:/rohroh alpine sh
+- vi /rohroh/etc/hosts
+  - Add #KILLROY WAS HERE
+  - Save the file.
+- exit
+- cat /etc/hosts
+  - You will see that killroy was there.
+
+#### Installing rootless docker
+
+- install docker as usual
+- sudo systemctl disable --now docker.service docker.socket
+- sudo systemctl stop --now docker.service docker.socket
+- sudo systemctl status docker.service docker.socket
+  - should be inactive
+- ls -l /run/docker.sock && sudo rm /run/docker.sock
+  - maybe sudo ss -xlp | grep docker.sock
+- grep $USER /etc/subuid /etc/subgid
+  - if the user is missing:
+    - sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 $USER
+- dockerd-rootless-setuptool.sh install
+- systemctl --user enable --now docker
+- sudo loginctl enable-linger $USER   # keeps it running after logout
+- docker context use rootless
+
+#### Verifying
+
+docker run --rm hello-world
+
+If you retry the PoC you will not be allowed to write the file.
+
+
 ## Docker volumes
 
 ### Making a host directory available in a container

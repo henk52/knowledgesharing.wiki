@@ -1662,8 +1662,10 @@ Edge and global services (outside the VPC)
   cff1---sss1[S3 H]
   webacl1---sss2[S3 I]
 
-  apigw2[API GateWay F]---lambda1[Lambda J]
-  apigw2---httpEp1[HTTP endpoint K]
+  apigw2[API GateWay F]---|Base Path map1|lambda1[Lambda J]
+  apigw2---|Base Path map2|httpEp1[HTTP endpoint K]
+  apigw2---|Base Path map3|awsService[AWS Services]
+  apigw2---|Base Path map4|mock[Mock]
 ```
 - CloudFront Function - code run on packages commin in, before sending to the origin.
   - the function can be written in e.g. javascript.
@@ -1672,6 +1674,9 @@ Edge and global services (outside the VPC)
 - WebACL - WAF.
 
 ### AWS API Gateways
+
+
+#### single REST API
 
 ```json
         {

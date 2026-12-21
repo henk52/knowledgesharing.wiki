@@ -376,10 +376,10 @@ An interface can be:
   - Lead developer
   - Application component developer
   - Build engineer
-    - Requirements engineer
-    - QA engineer
-    - Product support engineer
-    - Network specialist
+  - Requirements engineer
+  - QA engineer
+  - Product support engineer
+  - Network specialist
 - Requirements specifications
 - use cases
 - Actually using the running system
@@ -700,7 +700,7 @@ Base severity = Damage + RA_Bonus
 
 RA_Bonus:
 
-```
+```text
   2: R + A > 4
   1: R + A > 3
   0: otherwise
@@ -708,7 +708,7 @@ RA_Bonus:
 
 priority_factor: Explore and Discovery addition.
 
-```
+```text
   4: E = 3 and Di = 3
   3: E = 3, Di = 2  (or E = 2, Di = 3)
   2: E = 3, Di = 1  (or E = 1, Di = 3)
@@ -716,20 +716,6 @@ priority_factor: Explore and Discovery addition.
   0: otherwise
 ```
 
-
-
-
-| Fix value | Fix text |
-| -------------- | ------------- |
-| 1              | Won't fix |
-| 2              | Consider next rel. |
-| 3              | Next release |
-| 4              | Consider SP |
-| 5              | SP |
-| 6              | Consider bulletin |
-| 7              | Bulletin |
-| 8              | Consider high pri |
-| 9              | High Priority Bulletin |
 
 | Value | Suggestion | Meaning |
 | 1 |  Won't fix | Dropped | 
@@ -879,8 +865,10 @@ Vector Prevalence Detectability Impact Probability Rating
 
 The bug bar defines the maximum number of security issue at each severity level for deployment:
 
-- High severity - fix before deployment.
-- Low severity - acceptable to deploy with known issues.
+- Critical severit - 0
+- High severity - 2
+- Moderate severity -3
+- Low severity - 12
 
 
 The possible values for level of severity are:
