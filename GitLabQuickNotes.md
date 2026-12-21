@@ -10,6 +10,130 @@
 
 ## Installing gitlab
 
+### Installing gitlab in docker-compose.yaml
+
+See: .../gitlab_server/deployment/DockerCompose/README.md
+
+- https://medium.com/@BuildWithLal/gitlab-setup-using-docker-compose-a-beginners-guide-3dbf1ef0cbb2
+- https://dev.to/teetoflame/setting-up-a-gitlab-server-community-edition-and-a-gitlab-runner-using-docker-compose-ob6
+
+- Go to [Install GitLab](https://about.gitlab.com/install/)
+  - Scroll to the 'Cloud native' header
+  - Click the link for the Docker 'Installation details'
+- [Install GitLab in a Docker container](https://docs.gitlab.com/install/docker/)
+  - Find the CE image at: https://hub.docker.com/r/gitlab/gitlab-ce
+    - Select the latest release tag.
+    - Currently: docker pull gitlab/gitlab-ce:19.1.0-ce.0
+- Create directories
+  - mkdir -p deployment/DockerCompose
+  - cd deployment/DockerCompose
+  - touch docker-compose.yaml
+  - touch start_docker_env.sh
+  - chmod +x start_docker_env.sh
+- Follow [Install GitLab in a Docker container](https://docs.gitlab.com/install/docker/installation/)
+  - Fill out docker-compose.yaml according to [Install GitLab by using Docker Compose](https://docs.gitlab.com/install/docker/installation/#install-gitlab-by-using-docker-compose)
+- Start the servers: docker compose up
+- Wait 10-15 until things settle
+- Get the root password
+  - docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
+
+
+- docker volume inspect dockercompose_gitlab_config | grep Mountpoint
+- docker volume inspect dockercompose_gitlab_data | grep Mountpoint
+- docker volume inspect dockercompose_gitlab_logs | grep Mountpoint
+
+Named volumes survive docker system prune by default — they are only removed if you explicitly run docker volume prune or docker system prune --volumes.
+
+#### Configuration gitlab server
+
+- https://docs.gitlab.com/install/docker/configuration/
+- https://docs.gitlab.com/install/docker/configuration/#pre-configure-docker-container
+
+- https://docs.gitlab.com/omnibus/settings/configuration/
+
+
+- GITLAB_OMNIBUS_CONFIG
+
+#### Connect to the instance
+
+- get local machines IP address
+  - ip a
+- add local resolution to the address
+  - sudo vi /etc/hosts
+    - 192.168.1.128 gitlab.example.com
+- Connect browser to server: http://gitlab.example.com
+  - Accept the warnings
+- login as root
+- skip group and project creation
+
+#### Post installation
+
+- https://docs.gitlab.com/install/next_steps/
+
+#### Manually create user
+
+- As admin
+  - Overview -> Users
+  - Click the 'New User' button in the top right of the Main pane
+  - fill out the information
+  - save
+  - edit user again
+  - fill out the password
+  - click the button 'Save changes'
+- logout
+- login as user
+  - you will be prompted for the current password and the new password
+  - you are then logged out and have to logg in with the new password
+- First project
+  - Group: firstgroup
+  - Project name: first-project
+  - template: Blank project
+
+### Configure runners
+
+- [GitLab Runner](https://docs.gitlab.com/runner/)
+- [Find Configure the GitLab Runner](https://dev.to/teetoflame/setting-up-a-gitlab-server-community-edition-and-a-gitlab-runner-using-docker-compose-ob6)
+  - TODO create a vm on the lan VM host?
+
+- Create a new instance runner and get the token
+  - login to the the gitlab server
+  - go to Groups
+  - click the vertiacl dot thing
+  - click edit
+  - Build -> Runners
+  - Click: Create group runner
+    - enable: Run untagged jobs
+    - click: Create runner
+
+docker exec -it gitlab-runner gitlab-runner register \
+  --url https://gitlab.example.com \
+  --token <YOUR_TOKEN> \
+  --executor docker \
+  --docker-image alpine:latest \
+  --description "docker-runner" \
+  --non-interactive
+
+
+docker exec -it gitlab-runner gitlab-runner register \
+  --url http://gitlab.example.com \
+  --token glrt-REDACTED \
+  --executor docker \
+  --docker-image alpine:latest \
+  --description "docker-runner" \
+  --non-interactive
+
+### Configure Container registry
+
+- https://docs.gitlab.com/install/next_steps/#container-registry
+
+### Backup and restore
+
+- [Backup and upgrade](https://docs.gitlab.com/install/next_steps/#backup-and-upgrade)
+- [Back up and restore overview](https://docs.gitlab.com/administration/backup_restore/)
+- https://docs.gitlab.com/administration/backup_restore/backup_gitlab/
+- [Create global server hooks for all repositories](https://docs.gitlab.com/administration/backup_restore/backup_gitlab/#storing-configuration-files)
+
+
 ### Deploy the GitLab Helm chart
 
 - [Deploy the GitLab Helm chart](https://docs.gitlab.com/charts/installation/deployment/)
@@ -162,7 +286,13 @@ root password at: /etc/gitlab/initial_root_password
 
 ### Install GitLab Runner
 
+- [Runners](https://docs.gitlab.com/runner/)
+  - Install an application on the instance that will will allow it to communicate with the gitlab server, after registration.
 - [Install GitLab Runner](https://docs.gitlab.com/runner/install/)
+- [Install runner on OSX](https://docs.gitlab.com/runner/install/osx.html)
+- [Control jobs that a runner can run](https://docs.gitlab.com/ee/ci/runners/configure_runners.html#control-jobs-that-a-runner-can-run)
+
+
 
 #### create the docker image
 
@@ -320,6 +450,60 @@ curl --header "PRIVATE-TOKEN: $GITLAB_TOKEN" --upload-file "${UPLOAD_FILENAME}" 
   - password:
     - content of ~/tokens/gitlab_MY_CONTAINER_repository
 
+## Runners / Executors
+
+- [Executor](https://docs.gitlab.com/runner/executors/index.html)
+
+### Runner architecture
+
+- Gitlab support multiple executors
+  - Shell
+    - Most basic and simple
+    - Easy to debug
+    - Limitations see under Shell executor
+  - Docker
+    - Commands are executed inside a container
+    - Jobs run on user provided docker images.
+    - Each job runs in a separate and isolated container.
+  - Docker Autoscaler Executor
+    - Creates instances on demands.
+    - Uses fleeting plugins to autoscale, which is an abstraction for cloud providers' instance groups
+      - AWS
+      - Azure
+      - GPC
+  - kubernetes - will start containers
+  - SSH
+  - VMs
+    - slow
+  - ...
+
+When registering the runner, you chooose your type of executor.
+
+- You can register multiple runners on the same host.
+
+
+#### Execution flow
+
+1. The Runner requests new jobs from the GitLab instance.
+2. The Runner gathers and sends the job payload to the Executor
+3. The Executor clones the sources or downloads the artifacts fromt he GitLab instance and executes the job.
+4. The Executor returns the job output and status to the Runner.
+4. The Runner updates the job output and status to t e GitLab instance.
+
+
+#### Shell executor
+
+- The runner will fetch a job from the gitlab server
+- The runner will execute the job in the shell of the local runner.
+  - Simplest executor
+  - Called a shell executor.
+  - All required programs for the execution of the jobs need to be installed manually.
+  - There is no cleaning of the build environment, so there are leftovers of every job execution.
+    - You need to clean up yourself.
+
+### Project runners
+
+- [](https://docs.gitlab.com/ee/ci/runners/runners_scope.html#project-runners)
 
 ## Webhooks
 
@@ -402,3 +586,22 @@ print all current labels: {{ $json.body.object_attributes.labels.map(l => l.titl
   'project-c': 'channel-c'
 })[$json.body.project.name] ?? 'general' }}
 ```
+## .gitlab-ci.yml
+
+- job entries
+  - [image](https://docs.gitlab.com/ee/ci/yaml/#image) - specify the image, only has effect on docker runners.
+  - [only](https://docs.gitlab.com/ci/yaml/#only--except) - Unless any exceptions are made, then the pipeline is run in any branch that is created.
+  - [needs](https://docs.gitlab.com/ci/yaml/#needs) - defines a list of job dependencies.
+  - [scripts](https://docs.gitlab.com/ci/yaml/#script) - execute script commands.
+
+- global entries
+  - [image](https://docs.gitlab.com/ee/ci/yaml/#image) - specify the image, only has effect on docker runners. Affects all jobs, except for jobs with their own image specification.
+  - [stages](https://docs.gitlab.com/ci/yaml/#stages) - defines the block in which jobs are separated
+    - If not expressed there is a default stages list.
+    - If the is a compliance framework in place, then the stages in the framwork is the only valid stages and can not be overwritten.
+  - [variables - predefined](https://docs.gitlab.com/ci/variables/predefined_variables/)
+  - [workflow](https://docs.gitlab.com/ci/yaml/workflow/) - define in what situation the whole pipeline is active.
+
+
+
+In the gitlab web console choose : Build -> Pipeline editor, then the validate tab
